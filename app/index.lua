@@ -35,6 +35,7 @@ local SEARCH_MAX = 150
 local BLACK, WHITE = 15, 0
 
 local cats, cat_by_key, groups_of, meta = {}, {}, {}, {}
+local guide_cat = nil
 local favs = {}
 local screen = 'home'           -- home | list | groups | detail | about
 local status = nil
@@ -114,7 +115,7 @@ local function split(s, sep)
 end
 local function lower(s) return (s:lower()) end
 
-local function pkg_read(name)
+local function pkg_read_raw(name)
   local ok, s = pcall(function() return ctx.package:read(name) end)
   if ok and type(s) == 'string' then return s end
   ok, s = pcall(function() return ctx.data:read_text(name) end)
@@ -123,6 +124,16 @@ end
 local function store_read(name)
   local ok, s = pcall(function() return ctx.storage:read(name) end)
   return (ok and type(s) == 'string') and s or nil
+end
+-- catalog files downloaded by the updater: data file name -> the storage file holding the newer copy
+local override, override_sha, override_stamp, override_gen = {}, {}, nil, nil
+local function pkg_read(name)
+  local st = override[name]
+  if st then
+    local s = store_read(st)
+    if s then return s end
+  end
+  return pkg_read_raw(name)
 end
 local function store_write(name, s) pcall(function() ctx.storage:write(name, s) end) end
 local function gc() pcall(function() ctx:gc() end) end
@@ -141,13 +152,15 @@ end
 ------------------------------------------------------------------ data
 
 local function load_cats()
+  cats, cat_by_key, groups_of, meta, guide_cat = {}, {}, {}, {}, nil
   local s = pkg_read('cats.tsv')
   if not s then status = 'Catalog data missing'; return end
   for line in s:gmatch('[^\n]+') do
     local f = split(line, '\t')
     if f[1] == 'C' then
       local c = { key = f[2], label = f[3], count = tonumber(f[4]) or 0 }
-      cats[#cats + 1] = c
+      -- the Guide (keybinds, how things work) has its own tab instead of a tile on the grid
+      if c.key == 'guide' then guide_cat = c else cats[#cats + 1] = c end
       cat_by_key[c.key] = c
       groups_of[c.key] = {}
     elseif f[1] == 'G' and groups_of[f[2]] then
@@ -352,6 +365,11 @@ local ICONS = {
   end,
 }
 local TAB_ICONS = {
+  guide = function(g, x, y)   -- a keyboard
+    g:rect(x, y + 5, 30, 20, { radius = 4, line_width = 3 })
+    for i = 0, 3 do g:rect(x + 5 + i * 6, y + 10, 3, 3, { fill = true }) end
+    g:rect(x + 8, y + 17, 14, 3, { fill = true })
+  end,
   home = function(g, x, y)
     g:polygon({ x + 2, y + 14, x + 14, y + 3, x + 26, y + 14 }, { fill = true })
     g:rect(x + 6, y + 14, 16, 12, { line_width = 3 })
@@ -469,7 +487,10 @@ local function search(q)
   leave_home()
   local found, more = {}, false
   list.src, list.offs, list.items = nil, nil, nil
-  for _k, c in ipairs(cats) do
+  local where = {}
+  for _k, c in ipairs(cats) do where[#where + 1] = c end
+  if guide_cat then where[#where + 1] = guide_cat end
+  for _k, c in ipairs(where) do
     local s = pkg_read('i_' .. c.key .. '.tsv') or ''
     for line in s:gmatch('[^\n]+') do
       local name, sub = line:match('^[^\t]*\t([^\t]*)\t([^\t]*)')
@@ -496,7 +517,7 @@ local function search(q)
 end
 local function ask_search()
   local ok = pcall(function()
-    ctx.input:text({ title = 'Search ships and items', text = '' }, function(_c, t)
+    ctx.input:text({ title = 'Search ships, items and keys', text = '' }, function(_c, t)
       search(t)
       refresh()
     end)
@@ -518,6 +539,58 @@ local function find_saved(v)
 end
 
 ------------------------------------------------------------------ detail layout
+
+-- a keybind: "&Label=mode|Cap+Cap,mode|Cap=description" (mode: '', 'Hold', 'Double-tap', ...)
+local CAP_H = 28
+local function cap_w(t) return width('small', t) + 18 end
+local function alt_w(a)
+  local w = (a.mode ~= '') and (width('small', a.mode) + 8) or 0
+  for j, c in ipairs(a.caps) do w = w + cap_w(c) + ((j > 1) and 18 or 0) end
+  return w
+end
+local function key_block(s)
+  local f = split(s, '=')
+  local label, desc = f[1] or '', f[3] or ''
+  local alts = {}
+  for _k, alt in ipairs(split(f[2] or '', ',')) do
+    local bar = alt:find('|', 1, true)
+    alts[#alts + 1] = { mode = bar and alt:sub(1, bar - 1) or '', caps = split(bar and alt:sub(bar + 1) or alt, '+') }
+  end
+  -- alternatives packed in rows ("or" between them)
+  local rows, row, rw = {}, {}, 0
+  local orw = width('small', 'or') + 16
+  for _k, a in ipairs(alts) do
+    local w = alt_w(a)
+    if #row > 0 and rw + orw + w > CW then rows[#rows + 1] = { alts = row, w = rw }; row, rw = {}, 0 end
+    if #row > 0 then rw = rw + orw end
+    row[#row + 1] = a
+    rw = rw + w
+  end
+  if #row > 0 then rows[#rows + 1] = { alts = row, w = rw } end
+  local b = { k = 'key', rows = rows }
+  if #rows == 1 and width('small', label) + 16 + rows[1].w <= CW then
+    b.lines, b.inline, b.h = { label }, true, 38
+  else
+    b.lines, b.inline = wrap(label, 'small', CW), false
+    b.h = 8 + #b.lines * 24 + #rows * 34 + 4
+  end
+  b.desc = (desc ~= '') and wrap(desc, 'small', CW - 12) or {}
+  b.h = b.h + #b.desc * 22 + 6
+  return b
+end
+local function draw_alts(g, x, y, alts)
+  for i, a in ipairs(alts) do
+    if i > 1 then text(g, x + 8, y + 4, 'or', 'small'); x = x + width('small', 'or') + 16 end
+    if a.mode ~= '' then text(g, x, y + 4, a.mode, 'small'); x = x + width('small', a.mode) + 8 end
+    for j, c in ipairs(a.caps) do
+      if j > 1 then text(g, x + 4, y + 4, '+', 'small'); x = x + 18 end
+      local w = cap_w(c)
+      rrect(g, x, y, w, CAP_H, 6, { lw = 2 })
+      bold(g, x + 9, y + 4, c, 'small')
+      x = x + w
+    end
+  end
+end
 
 -- blocks: { k = kind, h = height, ... }; pages: lists of block indexes
 local function detail_blocks(raw, title, sub, img)
@@ -572,6 +645,9 @@ local function detail_blocks(raw, title, sub, img)
     elseif c == '~' then
       local t = field:sub(2):gsub('\\n', '\n')
       for _j, l in ipairs(wrap(t, 'small', CW)) do add({ k = 'p', t = l, h = 25 }) end
+      add({ k = 'gap', h = 8 })
+    elseif c == '&' then
+      add(key_block(field:sub(2)))
     else
       local eq = field:find('=', 1, true)
       if eq then
@@ -658,7 +734,7 @@ local function tile_rect(k)
   local col, row = (k - 1) % 3, idiv((k - 1), 3)
   return M + col * (tw + GAP), GRID_Y + row * (TILE_H + GAP), tw, TILE_H
 end
-local TABS = { { 'home', 'Home' }, { 'search', 'Search' }, { 'saved', 'Saved' }, { 'about', 'About' } }
+local TABS = { { 'home', 'Home' }, { 'search', 'Search' }, { 'guide', 'Guide' }, { 'saved', 'Saved' }, { 'about', 'About' } }
 
 local function draw_tabs(g, active)
   hrule(g, 0, TAB_Y, W, 2)
@@ -831,6 +907,20 @@ local function draw_block(g, b, y)
     dashed(g, M, y + b.h - 3, CW)
   elseif b.k == 'p' then
     text(g, M, y + 2, b.t, 'small')
+  elseif b.k == 'key' then
+    local dy
+    if b.inline then
+      text(g, M, y + 9, b.lines[1], 'small')
+      draw_alts(g, W - M - b.rows[1].w, y + 5, b.rows[1].alts)
+      dy = y + 38
+    else
+      for j, l in ipairs(b.lines) do text(g, M, y + 8 + (j - 1) * 24, l, 'small') end
+      local ry = y + 8 + #b.lines * 24 + 2
+      for j, r in ipairs(b.rows) do draw_alts(g, M, ry + (j - 1) * 34, r.alts) end
+      dy = ry + #b.rows * 34 + 2
+    end
+    for j, l in ipairs(b.desc) do text(g, M + 12, dy + (j - 1) * 22, l, 'small') end
+    dashed(g, M, y + b.h - 3, CW)
   end
 end
 
@@ -857,6 +947,189 @@ local function draw_detail(g)
   footer(g, saved and 'Saved · tap the star to remove' or 'Tap the star to save · swipe for more')
 end
 
+------------------------------------------------------------------ updates
+-- The public repo holds the newest catalog and an update.tsv listing every file (tools/manifest.py).
+-- On the X4 Pro (net permission) the app downloads the changed data files into its own storage and
+-- reads them in place of the package's; the app's code itself is updated by the store. A host that
+-- can update the whole app (the KOReader plugin: ctx.host_update) does it its own way.
+
+local UPDATE_URL = 'https://raw.githubusercontent.com/DanZ0RR/versecodex.koplugin/main/'
+local DATA_FORMAT = 2
+local upd = { state = 'idle', text = nil, btn = nil }
+
+local function can_update()
+  local ok, f = pcall(function() return ctx.host_update end)
+  if ok and type(f) == 'function' then return 'host' end
+  local ok2, n = pcall(function() return ctx.net end)
+  if ok2 and n ~= nil then return 'net' end
+  return nil
+end
+
+local function parse_manifest(s)
+  local m = { files = {}, order = {} }
+  for line in (s or ''):gmatch('[^\n]+') do
+    local f = split(line, '\t')
+    if f[1] == 'V' and f[2] == 'app' then m.app = f[3]
+    elseif f[1] == 'V' and f[2] == 'data' then m.stamp, m.game, m.format = f[3] or '', f[4] or '', tonumber(f[5]) or 0
+    elseif f[1] == 'F' and f[2] then
+      m.files[f[2]] = { size = tonumber(f[3]) or -1, sha1 = f[4] or '' }
+      m.order[#m.order + 1] = f[2]
+    end
+  end
+  return m
+end
+
+local function newer(a, b)   -- version a > version b ("1.10.0" > "1.9.2")
+  local x, y = split(a or '0', '.'), split(b or '0', '.')
+  for i = 1, math.max(#x, #y) do
+    local p, q = tonumber(x[i]) or 0, tonumber(y[i]) or 0
+    if p ~= q then return p > q end
+  end
+  return false
+end
+
+-- which downloaded files to use; a package at least as new as the download (a store update) wins
+local function load_overrides()
+  override, override_sha, override_stamp, override_gen = {}, {}, nil, nil
+  local s = store_read('active.tsv')
+  if not s then return end
+  local own = parse_manifest(pkg_read_raw('update.tsv'))
+  local stamp, gen, map, shas = nil, nil, {}, {}
+  for line in s:gmatch('[^\n]+') do
+    local f = split(line, '\t')
+    if f[1] == 'S' then stamp, gen = f[2], f[3]
+    elseif f[1] == 'O' and f[3] then map[f[2]] = f[3]; shas[f[2]] = f[4] or '' end
+  end
+  if not stamp or (own.stamp and own.stamp >= stamp) then
+    for _n, st in pairs(map) do pcall(function() ctx.storage:remove(st) end) end
+    pcall(function() ctx.storage:remove('active.tsv') end)
+    return
+  end
+  override, override_sha, override_stamp, override_gen = map, shas, stamp, gen
+end
+
+local function http_get(url, fn)
+  local ok, e = pcall(function()
+    ctx.net:request({ url = url, method = 'GET', timeout_ms = 30000 }, function(_c, resp)
+      local code = (type(resp) == 'table') and tonumber(resp.status or resp.status_code or resp.code) or nil
+      local body = (type(resp) == 'table') and resp.body or nil
+      if type(body) == 'string' and (code == nil or code == 200) then fn(body)
+      else fn(nil, code and ('HTTP ' .. code) or 'no answer') end
+    end)
+  end)
+  if not ok then fn(nil, tostring(e)) end
+end
+
+local function sha1_of(s)
+  local ok, h = pcall(function() return ctx.hash:sha1(s) end)
+  if not ok or type(h) ~= 'string' then return nil end
+  if #h == 20 then h = h:gsub('.', function(c) return string.format('%02x', c:byte()) end) end
+  return h:lower()
+end
+
+local function mb(n)
+  if n < 1e6 then return math.max(1, math.floor(n / 1000 + 0.5)) .. ' KB' end
+  return string.format('%.1f MB', n / 1e6)
+end
+
+local function upd_fail(msg) upd.state, upd.text = 'error', msg; refresh() end
+
+local function check_update()
+  if can_update() == 'host' then pcall(function() ctx:host_update() end); return end
+  upd.state, upd.text = 'checking', 'Checking for a new catalog...'
+  refresh()
+  pcall(function() ctx.net:keep_wifi(120000) end)
+  http_get(UPDATE_URL .. 'update.tsv', function(body, err)
+    if not body then upd_fail('No connection (' .. tostring(err) .. ').'); return end
+    local remote = parse_manifest(body)
+    local own = parse_manifest(pkg_read_raw('update.tsv'))
+    local cur = override_stamp or own.stamp or ''
+    local app_note = (remote.app and own.app and newer(remote.app, own.app)) and (' App ' .. remote.app .. ' is out: update it from the store.') or ''
+    if not remote.stamp then upd_fail('The update list could not be read.'); return end
+    if (remote.format or 0) > DATA_FORMAT then
+      upd_fail('The new catalog needs a newer app.' .. app_note)
+      return
+    end
+    if remote.stamp <= cur then
+      upd.state, upd.text = 'idle', 'The catalog is up to date (' .. (meta.game or '') .. ').' .. app_note
+      refresh()
+      return
+    end
+    local todo, bytes = {}, 0
+    for _k, path in ipairs(remote.order) do
+      local name = path:match('^data/([^/]+)$')
+      if name and name ~= 'update.tsv' then
+        local f = remote.files[path]
+        local have = override_sha[name] or (own.files[path] and own.files[path].sha1)
+        if have ~= f.sha1 then todo[#todo + 1] = { name = name, size = f.size, sha1 = f.sha1 }; bytes = bytes + math.max(0, f.size) end
+      end
+    end
+    upd.remote, upd.todo = remote, todo
+    upd.state = 'ready'
+    upd.text = 'New catalog for Star Citizen ' .. remote.game .. ': ' .. #todo .. ' files, ' .. mb(bytes) .. '.'
+    refresh()
+  end)
+end
+
+local function finish_update(remote, got, gen)
+  local lines, keep = { 'S\t' .. remote.stamp .. '\t' .. gen }, {}
+  for _k, path in ipairs(remote.order) do
+    local name = path:match('^data/([^/]+)$')
+    if name and name ~= 'update.tsv' then
+      local f = remote.files[path]
+      if got[name] then
+        lines[#lines + 1] = 'O\t' .. name .. '\t' .. got[name] .. '\t' .. f.sha1
+        keep[got[name]] = true
+      elseif override[name] and override_sha[name] == f.sha1 then
+        lines[#lines + 1] = 'O\t' .. name .. '\t' .. override[name] .. '\t' .. f.sha1
+        keep[override[name]] = true
+      end
+    end
+  end
+  local ok, w = pcall(function() return ctx.storage:write('active.tsv', table.concat(lines, '\n') .. '\n') end)
+  if not ok or w == false then upd_fail('Could not save the update.'); return end
+  for _n, st in pairs(override) do
+    if not keep[st] then pcall(function() ctx.storage:remove(st) end) end
+  end
+  load_overrides()
+  load_cats()
+  upd.state, upd.text, upd.todo, upd.remote = 'done', 'Catalog updated to Star Citizen ' .. (meta.game or remote.game) .. '.', nil, nil
+  refresh()
+end
+
+local function download_update()
+  local todo, remote = upd.todo or {}, upd.remote
+  if not remote then return end
+  local gen = 'u' .. (remote.stamp:gsub('%D', '')):sub(3, 14)   -- a fresh prefix per update
+  local got, i = {}, 0
+  release(det.img); det.img = nil
+  release(feat.img); feat.img = nil
+  gc()
+  upd.state = 'busy'
+  local function step()
+    i = i + 1
+    if i > #todo then finish_update(remote, got, gen); return end
+    local t = todo[i]
+    upd.text = 'Downloading ' .. i .. ' of ' .. #todo .. '...'
+    refresh()
+    pcall(function() ctx.net:keep_wifi(120000) end)
+    http_get(UPDATE_URL .. 'data/' .. t.name, function(body, err)
+      if not body then upd_fail('Download stopped (' .. tostring(err) .. '). Try again later.'); return end
+      if t.size >= 0 and #body ~= t.size then upd_fail('A file arrived damaged. Try again.'); return end
+      local h = sha1_of(body)
+      if h and h ~= t.sha1 then upd_fail('A file arrived damaged. Try again.'); return end
+      local st = gen .. '_' .. t.name
+      local ok, w = pcall(function() return ctx.storage:write(st, body) end)
+      body = nil
+      gc()
+      if not ok or w == false then upd_fail('Not enough storage for the update.'); return end
+      got[t.name] = st
+      step()
+    end)
+  end
+  step()
+end
+
 ------------------------------------------------------------------ about
 
 local function draw_about(g)
@@ -870,20 +1143,38 @@ local function draw_about(g)
   star(g, cx - 130, cy + 60, 7, true)
   text_c(g, idiv(W, 2), 250, 'VERSE CODEX', 'large')
   text_c(g, idiv(W, 2), 284, (meta.game and ('Star Citizen ' .. meta.game .. ' · ') or '') .. 'built ' .. (meta.date or ''), 'small')
-  local y = 324
+  local y = 316
   local paras = {
-    'A pocket catalog of ships, vehicles, weapons, armor and components. Works offline.',
+    'A pocket catalog of ships, vehicles, weapons, armor and components, with a guide to flight and every default PC keybind (from the game itself' .. (meta.keys and (', ' .. meta.keys) or '') .. '). Works offline.',
     'Data and pictures: the Star Citizen Wiki (starcitizen.tools). Text is CC BY-SA 4.0; pictures are Cloud Imperium game art. Thanks to the wiki editors.',
     'Unofficial fan-made app, not affiliated with or endorsed by Cloud Imperium Games. Star Citizen is a trademark of Cloud Imperium Rights LLC.',
   }
   for _k, p in ipairs(paras) do
-    for _j, l in ipairs(wrap(p, 'small', CW)) do text(g, M, y, l, 'small'); y = y + 24 end
-    y = y + 14
+    for _j, l in ipairs(wrap(p, 'small', CW)) do text(g, M, y, l, 'small'); y = y + 23 end
+    y = y + 10
   end
-  rrect(g, M, y, CW, 96, 12, { lw = 2 })
-  bold(g, M + 16, y + 12, 'Tips', 'small')
-  text(g, M + 16, y + 38, 'Swipe or use the side keys to turn pages.', 'small')
-  text(g, M + 16, y + 62, 'Bars compare an entry with similar ones.', 'small')
+  upd.btn = nil
+  if can_update() then
+    rrect(g, M, y, CW, 84, 12, { lw = 2 })
+    bold(g, M + 16, y + 10, 'Updates', 'small')
+    local label = (upd.state == 'ready') and 'Download' or ((upd.state == 'busy' or upd.state == 'checking') and nil or 'Check')
+    local bw = label and pill_w(label) or 0
+    local msg = upd.text or ('Catalog built ' .. (meta.date or '?') .. '. Check for a newer one.')
+    for j, l in ipairs(wrap(msg, 'small', CW - 40 - bw)) do
+      if j <= 2 then text(g, M + 16, y + 34 + (j - 1) * 22, l, 'small') end
+    end
+    if label then
+      local bx, by = W - M - 14 - bw, y + 27
+      pill(g, bx, by, label, false)
+      bold(g, bx + 12, by + idiv((30 - line_h('small')), 2), label, 'small')
+      upd.btn = { bx - 10, by - 12, bw + 20, 54 }
+    end
+  else
+    rrect(g, M, y, CW, 84, 12, { lw = 2 })
+    bold(g, M + 16, y + 10, 'Tips', 'small')
+    text(g, M + 16, y + 34, 'Swipe or use the side keys to turn pages.', 'small')
+    text(g, M + 16, y + 56, 'Bars compare an entry with similar ones.', 'small')
+  end
   footer(g, 'Unofficial fan app')
 end
 
@@ -944,6 +1235,7 @@ local function tap_home(x, y)
     local k = idiv(x, (idiv(W, #TABS))) + 1
     local t = TABS[k] and TABS[k][1]
     if t == 'search' then ask_search()
+    elseif t == 'guide' then if guide_cat then open_cat(guide_cat) end
     elseif t == 'saved' then open_saved()
     elseif t == 'about' then leave_home(); go('about') end
     return
@@ -971,7 +1263,13 @@ local function tap(x, y)
     if screen == 'detail' and x > W - 100 then toggle_fav() elseif x < idiv(W, 2) then go_back() end
     return
   end
-  if screen == 'about' then return end
+  if screen == 'about' then
+    local b = upd.btn
+    if b and in_box(x, y, b[1], b[2], b[3], b[4]) then
+      if upd.state == 'ready' then download_update() else check_update() end
+    end
+    return
+  end
   local ph = pager_hit(x, y)
   if ph then page(ph); return end
   if y >= PAGER_Y - 6 then return end
@@ -1038,6 +1336,7 @@ function on_input(c, ev)
 end
 
 function on_load(c)
+  load_overrides()
   load_cats()
   load_favs()
   screen = 'home'
@@ -1051,5 +1350,6 @@ end
 
 -- state for tools/test_app.py (the offline test); the host never calls it
 function _codex_state()
-  return { screen = screen, status = status, list = list, det = det, gsel = gsel, feat = feat, ROWS = ROWS }
+  return { screen = screen, status = status, list = list, det = det, gsel = gsel, feat = feat, ROWS = ROWS,
+           upd = upd, meta = meta, override = override }
 end

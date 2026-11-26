@@ -29,6 +29,10 @@ search for *Verse Codex* and install.
   the page-turn keys turn pages.
 - `<` at the top left goes back a screen; on the home screen it closes Verse Codex. The Back key
   does the same on devices that have one.
+- **Guide**: how flight works (master modes, quantum travel, landing, decoupled, scanning, power)
+  and every default PC keybind of the current game build, drawn as keycaps.
+- **About → Updates → Check** downloads a newer version from this repo (only the changed files)
+  and asks to restart KOReader when needed.
 - The star in an entry's header saves it; saved entries are under **Saved** on the home screen
   (stored in KOReader's `settings/versecodex/`).
 

@@ -1,0 +1,46 @@
+0	Master modes: SCM and NAV	The two ways every ship flies	How it works	0			
+1	Operator modes	What the left mouse button does right now	How it works	0			
+2	Quantum travel	Crossing a star system	How it works	0			
+3	Landing and docking	Getting a pad, gear down, autoland	How it works	0			
+4	Coupled and decoupled flight	Plane-like or Newtonian movement	How it works	0			
+5	Throttle, cruise and limiters	Speed control	How it works	0			
+6	Boost	Short bursts of extra thrust	How it works	0			
+7	Scanning and radar ping	Finding and identifying contacts	How it works	0			
+8	Power	Weapons, engines and shields	How it works	0			
+9	Countermeasures	Decoys and noise against missiles	How it works	0			
+a	Targeting	Locking and pinning targets	How it works	0			
+b	Enhanced Stick Precision (ESP)	Aim help near the target	How it works	0			
+c	IFCS, the flight computer	Why ships fly the way they do	How it works	0			
+d	Flight	34 default keys	Keybinds	0		34 keys	
+e	Quantum travel	1 default key	Keybinds	0		1 keys	
+f	Docking	2 default keys	Keybinds	0		2 keys	
+g	Cockpit	3 default keys	Keybinds	0		3 keys	
+h	Seats and operator modes	8 default keys	Keybinds	0		8 keys	
+i	Ship view	9 default keys	Keybinds	0		9 keys	
+j	HUD, mobiGlas and map	4 default keys	Keybinds	0		4 keys	
+k	Power	21 default keys	Keybinds	0		21 keys	
+l	Targeting	10 default keys	Keybinds	0		10 keys	
+m	Target cycling	12 default keys	Keybinds	0		12 keys	
+n	Hailing	1 default key	Keybinds	0		1 keys	
+o	Radar ping	1 default key	Keybinds	0		1 keys	
+p	Scanning	3 default keys	Keybinds	0		3 keys	
+q	Ship weapons	5 default keys	Keybinds	0		5 keys	
+r	Missiles	6 default keys	Keybinds	0		6 keys	
+s	Countermeasures	4 default keys	Keybinds	0		4 keys	
+t	Mining	8 default keys	Keybinds	0		8 keys	
+u	Salvage and tractor beam	16 default keys	Keybinds	0		16 keys	
+v	Multi-function displays	2 default keys	Keybinds	0		2 keys	
+w	Turrets	8 default keys	Keybinds	0		8 keys	
+x	Turrets, advanced	3 default keys	Keybinds	0		3 keys	
+y	Lights	1 default key	Keybinds	0		1 keys	
+z	Ground vehicles	12 default keys	Keybinds	0		12 keys	
+10	Ground vehicle driving	8 default keys	Keybinds	0		8 keys	
+11	On foot	65 default keys	Keybinds	0		65 keys	
+12	EVA (zero-g)	13 default keys	Keybinds	0		13 keys	
+13	EVA traversal	4 default keys	Keybinds	0		4 keys	
+14	Interactions and quick keys	23 default keys	Keybinds	0		23 keys	
+15	Emotes	6 default keys	Keybinds	0		6 keys	
+16	Social and chat	7 default keys	Keybinds	0		7 keys	
+17	Invites	3 default keys	Keybinds	0		3 keys	
+18	Voice, face and head tracking	10 default keys	Keybinds	0		10 keys	
+19	Advanced camera	32 default keys	Keybinds	0		32 keys	

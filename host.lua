@@ -237,8 +237,181 @@ function Host:makeCtx()
         invalidate = function() host:refresh() end,
         gc = function() collectgarbage() end,
         host_quit = function() host:onClose() end,
+        host_update = function() host:checkUpdate() end,
     }
     return ctx
+end
+
+------------------------------------------------------------------ updates from the public repo
+-- update.tsv (tools/manifest.py) lists every file of the plugin with its size and SHA-1. The plugin
+-- downloads the files that differ, checks them, then swaps them in.
+
+local REPO_RAW = "https://raw.githubusercontent.com/DanZ0RR/versecodex.koplugin/main/"
+
+local function parse_manifest(s)
+    local m = { files = {}, order = {} }
+    for line in (s or ""):gmatch("[^\n]+") do
+        local f = {}
+        for v in (line .. "\t"):gmatch("([^\t]*)\t") do f[#f + 1] = v end
+        if f[1] == "V" and f[2] == "app" then m.app = f[3]
+        elseif f[1] == "V" and f[2] == "data" then m.stamp, m.game = f[3] or "", f[4] or ""
+        elseif f[1] == "F" and f[2] then
+            m.files[f[2]] = { size = tonumber(f[3]) or -1, sha1 = f[4] or "" }
+            m.order[#m.order + 1] = f[2]
+        end
+    end
+    return m
+end
+
+local function newer(a, b)
+    local x, y = {}, {}
+    for v in tostring(a or "0"):gmatch("%d+") do x[#x + 1] = tonumber(v) end
+    for v in tostring(b or "0"):gmatch("%d+") do y[#y + 1] = tonumber(v) end
+    for i = 1, max(#x, #y) do
+        if (x[i] or 0) ~= (y[i] or 0) then return (x[i] or 0) > (y[i] or 0) end
+    end
+    return false
+end
+
+local function http_get(url)
+    local http = require("socket.http")
+    local ltn12 = require("ltn12")
+    local socket = require("socket")
+    local socketutil = require("socketutil")
+    socketutil:set_timeout(socketutil.FILE_BLOCK_TIMEOUT, socketutil.FILE_TOTAL_TIMEOUT)
+    local sink = {}
+    local code = socket.skip(1, http.request{ url = url, method = "GET", sink = ltn12.sink.table(sink) })
+    socketutil:reset_timeout()
+    if code ~= 200 then return nil, "HTTP " .. tostring(code) end
+    return table.concat(sink)
+end
+
+local function read_file(path)
+    local fh = io.open(path, "rb")
+    if not fh then return nil end
+    local s = fh:read("*a")
+    fh:close()
+    return s
+end
+
+local function write_file(path, s)
+    local fh = io.open(path, "wb")
+    if not fh then return false end
+    fh:write(s)
+    fh:close()
+    return true
+end
+
+local function size_text(n)
+    if n < 1e6 then return math.max(1, round(n / 1000)) .. " KB" end
+    return string.format("%.1f MB", n / 1e6)
+end
+
+function Host:info(text, timeout)
+    local InfoMessage = require("ui/widget/infomessage")
+    if self.info_box then UIManager:close(self.info_box) end
+    self.info_box = InfoMessage:new{ text = text, timeout = timeout }
+    UIManager:show(self.info_box)
+    UIManager:forceRePaint()
+end
+
+function Host:checkUpdate()
+    local NetworkMgr = require("ui/network/manager")
+    NetworkMgr:runWhenOnline(function() self:doCheckUpdate() end)
+end
+
+function Host:doCheckUpdate()
+    self:info(_("Checking for updates…"))
+    local body, err = http_get(REPO_RAW .. "update.tsv")
+    if not body then
+        self:info(_("Could not reach the update server") .. " (" .. tostring(err) .. ").", 5)
+        return
+    end
+    local remote = parse_manifest(body)
+    local here = parse_manifest(read_file(self.root .. "/update.tsv"))
+    if not remote.app or not remote.stamp then
+        self:info(_("The update list could not be read."), 5)
+        return
+    end
+    local todo, bytes = {}, 0
+    for _k, path in ipairs(remote.order) do
+        local f = remote.files[path]
+        local have = here.files[path]
+        if not have or have.sha1 ~= f.sha1 then
+            todo[#todo + 1] = { path = path, size = f.size, sha1 = f.sha1 }
+            bytes = bytes + max(0, f.size)
+        end
+    end
+    if #todo == 0 or not (newer(remote.app, here.app) or (remote.stamp or "") > (here.stamp or "")) then
+        self:info(string.format(_("Verse Codex %s is up to date (catalog for Star Citizen %s)."),
+            here.app or "?", here.game or "?"), 5)
+        return
+    end
+    if self.info_box then UIManager:close(self.info_box); self.info_box = nil end
+    local ConfirmBox = require("ui/widget/confirmbox")
+    UIManager:show(ConfirmBox:new{
+        text = string.format(_("Verse Codex %s is available (catalog for Star Citizen %s).\n\nDownload %d files (%s)?"),
+            remote.app, remote.game, #todo, size_text(bytes)),
+        ok_text = _("Download"),
+        ok_callback = function() self:doUpdate(body, remote, here, todo) end,
+    })
+end
+
+function Host:doUpdate(manifest_text, remote, here, todo)
+    local sha1 = require("ffi/sha2").sha1
+    local tmp = self.root .. "/.update"
+    local function cleanup()
+        for _k, t in ipairs(todo) do os.remove(tmp .. "/" .. t.path) end
+        os.remove(tmp .. "/app"); os.remove(tmp .. "/data"); os.remove(tmp)
+    end
+    for _k, d in ipairs({ tmp, tmp .. "/app", tmp .. "/data" }) do
+        if lfs.attributes(d, "mode") ~= "directory" then lfs.mkdir(d) end
+    end
+    for i, t in ipairs(todo) do
+        self:info(string.format(_("Downloading Verse Codex… %d / %d"), i, #todo))
+        local body, err = http_get(REPO_RAW .. t.path)
+        if not body or (t.size >= 0 and #body ~= t.size) or sha1(body) ~= t.sha1 then
+            cleanup()
+            self:info(_("The download failed or arrived damaged. Nothing was changed.") ..
+                (err and (" (" .. err .. ")") or ""), 6)
+            return
+        end
+        if not write_file(tmp .. "/" .. t.path, body) then
+            cleanup()
+            self:info(_("Could not save the update (storage full?). Nothing was changed."), 6)
+            return
+        end
+    end
+    -- everything arrived intact: swap the files in, drop files the new version no longer has
+    local needs_restart = false
+    for _k, t in ipairs(todo) do
+        local dest = self.root .. "/" .. t.path
+        local dir = dest:match("^(.*)/[^/]+$")
+        if dir and lfs.attributes(dir, "mode") ~= "directory" then lfs.mkdir(dir) end
+        os.remove(dest)
+        os.rename(tmp .. "/" .. t.path, dest)
+        if t.path == "main.lua" or t.path == "_meta.lua" then needs_restart = true end
+    end
+    for _k, path in ipairs(here.order) do
+        if not remote.files[path] and path:match("^data/") then os.remove(self.root .. "/" .. path) end
+    end
+    write_file(self.root .. "/update.tsv", manifest_text)
+    cleanup()
+    if self.info_box then UIManager:close(self.info_box); self.info_box = nil end
+    self:onClose()
+    if needs_restart then
+        local ConfirmBox = require("ui/widget/confirmbox")
+        UIManager:show(ConfirmBox:new{
+            text = string.format(_("Verse Codex was updated to %s. Restart KOReader now to finish?"), remote.app),
+            ok_text = _("Restart"),
+            ok_callback = function() UIManager:restartKOReader() end,
+        })
+    else
+        local InfoMessage = require("ui/widget/infomessage")
+        UIManager:show(InfoMessage:new{
+            text = string.format(_("Verse Codex was updated to %s. Open it again to use the new version."), remote.app),
+        })
+    end
 end
 
 function Host:decodeImage(bytes)
