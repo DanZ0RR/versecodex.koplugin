@@ -1,0 +1,375 @@
+0	5CA 'Akura'	Behring Applied Technology	Shields	0	0	S3	100k HP
+1	5MA 'Chimalli'	Behring Applied Technology	Shields	0	0	S2	10k HP
+2	5SA 'Rhada'	Behring Applied Technology	Shields	0	0	S1	3,000 HP
+3	6CA 'Bila'	Behring Applied Technology	Shields	0		S3	100k HP
+4	6MA 'Kozane'	Behring Applied Technology	Shields	0	0	S2	10k HP
+5	6SA 'Arbiter'	Behring Applied Technology	Shields	0	0	S1	3,000 HP
+6	7CA 'Nargun'	Behring Applied Technology	Shields	0	0	S3	100k HP
+7	7MA 'Lorica'	Behring Applied Technology	Shields	0	0	S2	10k HP
+8	7SA 'Concord'	Behring Applied Technology	Shields	0	0	S1	3,000 HP
+9	890 Jump Module	Unknown	Jump drives	0		S4	
+a	Abetti	WillsOp	Radars	0		S1	35.2k aUEC
+b	AbsoluteZero	ACOM	Coolers	0		S2	46 cooling
+c	Agni	Juno Starwerk	Quantum drives	0	0	S3	585.7 Mm/s
+d	Agrippa	WillsOp	Radars	0		S2	70.4k aUEC
+e	Agure	Groupe Nouveau Paradigme	Radars	0		S0	11k aUEC
+f	Aither	Roberts Space Industries	Quantum drives	0	0	S2	275.9 Mm/s
+g	Algid	Unknown	Coolers	0		S4	69 cooling
+h	Allegro	Unknown	Quantum drives	0		S4	1,263 Mm/s
+i	AllStop	Gorgon Defender Industries	Shields	0	0	S1	3,168 HP
+j	AllStop	Gorgon Defender Industries	Shields	0	0	S1	3,168 HP
+k	Anysta	WillsOp	Radars	0		S3	141k aUEC
+l	Arctic	Aegis Dynamics	Coolers	0	0	S2	46 cooling
+m	ArcticStorm	Lightning Power Ltd.	Coolers	0	0	S1	26 cooling
+n	Armada	Basilisk	Shields	0	0	S2	7,200 HP
+o	ARMOR	Seal Corporation	Shields	0	0	S3	72k HP
+p	Aspis	Basilisk	Shields	0	0	S2	7,200 HP
+q	Atlas	Roberts Space Industries	Quantum drives	0	0	S1	259.1 Mm/s
+r	Aufeis	Wen-Cassel Propulsion	Coolers	0	0	S2	39 cooling
+s	Avalanche	Aegis Dynamics	Coolers	0	0	S2	50 cooling
+t	Backlund	WillsOp	Radars	0		S1	17.6k aUEC
+u	Balandin	Wei-Tek	Quantum drives	0	0	S3	431.3 Mm/s
+v	Bamoty	Yorm	Shields	0	0	S2	6,400 HP
+w	Barbican	Basilisk	Shields	0	0	S3	72k HP
+x	Battani	WillsOp	Radars	0		S2	35.2k aUEC
+y	Beacon	Wei-Tek	Quantum drives	0		S1	161.4 Mm/s
+z	Berian	Wen-Cassel Propulsion	Coolers	0	0	S1	26 cooling
+10	BlastChill	Lightning Power Ltd.	Coolers	0	0	S1	23 cooling
+11	Blizzard	Aegis Dynamics	Coolers	0		S3	60 cooling
+12	BLOC	Seal Corporation	Shields	0	0	S2	7,200 HP
+13	Bolide	Aegis Dynamics	Power plants	0		S2	20 power
+14	Bolon	Juno Starwerk	Quantum drives	0	0	S2	275.9 Mm/s
+15	Bolt	RAMP Corporation	Quantum drives	0	0	S2	231.8 Mm/s
+16	Boreal	Aegis Dynamics	Coolers	0	0	S2	41 cooling
+17	Bracer	Aegis Dynamics	Coolers	0	0	S1	34 cooling
+18	Breton	Juno Starwerk	Power plants	0	0	S1	16 power
+19	BriskAir IC-10	Roberts Space Industries	Coolers	0	0	S1	22 cooling
+1a	BriskAir IC-20	Roberts Space Industries	Coolers	0	0	S2	28.6 cooling
+1b	BriskAir IC-30	Roberts Space Industries	Coolers	0	0	S3	35.2 cooling
+1c	BroadSpec	Chimera Communications	Radars	0		S2	96k aUEC
+1d	BroadSpec	Chimera Communications	Radars	0		S3	
+1e	BroadSpec-Go	Chimera Communications	Radars	0		S0	24k aUEC
+1f	BroadSpec-Max	Chimera Communications	Radars	0		S4	
+1g	Bulwark	Basilisk	Shields	0	0	S1	2,160 HP
+1h	Burke QD	Wei-Tek	Quantum interdiction	0		S1	
+1i	Burst	ArcCorp	Quantum drives	0	0	S1	230.2 Mm/s
+1j	Capston	WillsOp	Radars	0		S1	8,160 aUEC
+1k	Capsulo	WillsOp	Radars	0		S3	70.4k aUEC
+1l	Captor QD	Roberts Space Industries	Quantum interdiction	0		S3	
+1m	Cascade	ArcCorp	Quantum drives	0	1	S2	237.1 Mm/s
+1n	Cassandra	Blue Triangle Inc.	Radars	0		S2	224k aUEC
+1o	Castra	Basilisk	Shields	0		S0	720 HP
+1p	Celestial	Sakura Sun	Power plants	0	1	S3	22 power
+1q	Centurion	Aegis Dynamics	Power plants	0	1	S3	24 power
+1r	Charger	Aegis Dynamics	Power plants	0	1	S1	16 power
+1s	Chernykh	WillsOp	Radars	0		S2	17.6k aUEC
+1t	Chill-Max	Juno Starwerk	Coolers	0		S3	58 cooling
+1u	Cirrus	Tyler Design & Tech	Power plants	0	1	S2	17 power
+1v	Citadel	Basilisk	Shields	0	1	S2	7,200 HP
+1w	Cloak	Ascension Astro	Shields	0	1	S1	2,244 HP
+1x	ColdSnap	Lightning Power Ltd.	Coolers	0	1	S2	34 cooling
+1y	ColdSurge	Lightning Power Ltd.	Coolers	0		S3	41 cooling
+1z	Colossus	Juno Starwerk	Quantum drives	0	1	S1	241.1 Mm/s
+20	ComfortAir	Tyler Design & Tech	Life support	0		S1	
+21	ComfortAir Lite	Tyler Design & Tech	Life support	0		S0	
+22	ComfortAir Max	Tyler Design & Tech	Life support	0		S3	
+23	ComfortAir Plus	Tyler Design & Tech	Life support	0		S2	
+24	CoolCore	Juno Starwerk	Coolers	0	1	S2	41 cooling
+25	CoverAll	Gorgon Defender Industries	Shields	0	1	S2	10.6k HP
+26	Crossfield	Wei-Tek	Quantum drives	0	1	S2	203.2 Mm/s
+27	Cryo-Star	J-Span	Coolers	0	1	S1	26 cooling
+28	Cryo-Star EX	J-Span	Coolers	0		S2	34 cooling
+29	Cryo-Star SL	J-Span	Coolers	0		S0	16 cooling
+2a	Cryo-Star XL	J-Span	Coolers	0		S3	45 cooling
+2b	DayBreak	Sakura Sun	Power plants	0	1	S2	18 power
+2c	Defiant	Juno Starwerk	Power plants	0	1	S0	11 power
+2d	Delphi RS-10	Roberts Space Industries	Radars	0	1	S1	
+2e	Delphi RS-20	Roberts Space Industries	Radars	0	1	S2	
+2f	Delphi RS-30	Unknown	Radars	0	1	S3	
+2g	DeltaMax	Tyler Design & Tech	Power plants	0	1	S1	13 power
+2h	Denning	WillsOp	Radars	0	1	S0	4,400 aUEC
+2i	Deterrent	Roberts Space Industries	Shields	0		S4	648k HP
+2j	Devoue	Groupe Nouveau Paradigme	Radars	0		S3	352k aUEC
+2k	Diligence	Juno Starwerk	Power plants	0	1	S2	19 power
+2l	Drassik	Aegis Dynamics	Power plants	0		S3	24 power
+2m	Draug	Wen-Cassel Propulsion	Coolers	0		S3	49 cooling
+2n	Drift	RAMP Corporation	Quantum drives	0	1	S1	167.4 Mm/s
+2o	Drifter	Tarsus	Quantum drives	0	1	S3	413.9 Mm/s
+2p	DuraJet	Lightning Power Ltd.	Power plants	0	1	S0	10 power
+2q	Durango	Juno Starwerk	Power plants	0	1	S3	24 power
+2r	DynaFlux	Amon & Reese Co.	Power plants	0	1	S1	16 power
+2s	Echo	ArcCorp	Quantum drives	0	1	S3	457.4 Mm/s
+2t	Eclipse	Tyler Design & Tech	Power plants	0	1	S2	18 power
+2u	Eco-Flow	Juno Starwerk	Coolers	0	1	S1	32 cooling
+2v	Ecouter	Groupe Nouveau Paradigme	Radars	0		S1	
+2w	Ecouter	Groupe Nouveau Paradigme	Radars	0		S1	44k aUEC
+2x	Elsen	Aegis Dynamics	Coolers	0		S3	49 cooling
+2y	Endo	Wen-Cassel Propulsion	Coolers	0	1	S1	26 cooling
+2z	Endurance	Juno Starwerk	Power plants	0	1	S1	15 power
+30	Eos	Roberts Space Industries	Quantum drives	0	1	S1	199.3 Mm/s
+31	Epier	Groupe Nouveau Paradigme	Radars	0		S2	88k aUEC
+32	Erebos	Roberts Space Industries	Quantum drives	0	1	S3	629.3 Mm/s
+33	Excelsior	Tarsus	Jump drives	0		S2	8,000 aUEC
+34	Exfiltrate	Unknown	Jump drives	0		S4	
+35	Exodus	Tarsus	Jump drives	0		S3	16k aUEC
+36	ExoGen	Amon & Reese Co.	Power plants	0		S2	20 power
+37	Exotherm	Unknown	Coolers	0		S4	102 cooling
+38	Expedition	Tarsus	Quantum drives	0	1	S1	189.3 Mm/s
+39	Explorer	Tarsus	Jump drives	0		S1	4,000 aUEC
+3a	Fabian	WillsOp	Radars	0		S0	17.6k aUEC
+3b	Falco	Yorm	Shields	0	1	S1	1,920 HP
+3c	Fawad	WillsOp	Radars	0		S2	8,800 aUEC
+3d	Fidele	Groupe Nouveau Paradigme	Radars	0		S3	88k aUEC
+3e	Fierell Cascade	Aegis Dynamics	Power plants	0	1	S1	16 power
+3f	Fissure	ArcCorp	Quantum drives	0	1	S3	508.3 Mm/s
+3g	Flash	ArcCorp	Quantum drives	0	1	S2	289.7 Mm/s
+3h	FlashFreeze	Lightning Power Ltd.	Coolers	0	1	S1	26 cooling
+3i	Fleming	WillsOp	Radars	0		S1	4,400 aUEC
+3j	Flood	ArcCorp	Quantum drives	0	1	S1	188.3 Mm/s
+3k	ForceWall	Gorgon Defender Industries	Shields	0	2	S1	3,168 HP
+3l	Fortitude	Juno Starwerk	Power plants	0	2	S1	15 power
+3m	FoxFire	Ace Astrogation	Quantum drives	0	2	S1	263 Mm/s
+3n	FR-66	Gorgon Defender Industries	Shields	0	2	S1	3,168 HP
+3o	FR-76	Gorgon Defender Industries	Shields	0	2	S2	10.6k HP
+3p	FR-86	Gorgon Defender Industries	Shields	0	2	S3	106k HP
+3q	Fridan	Wen-Cassel Propulsion	Coolers	0	2	S0	16 cooling
+3r	Frost-Star	J-Span	Coolers	0	2	S1	26 cooling
+3s	Frost-Star EX	J-Span	Coolers	0	2	S2	34 cooling
+3t	Frost-Star SL	J-Span	Coolers	0	2	S0	16 cooling
+3u	Frost-Star XL	J-Span	Coolers	0		S3	45 cooling
+3v	FrostBite	Lightning Power Ltd.	Coolers	0		S3	45 cooling
+3w	FrostBurn	Lightning Power Ltd.	Coolers	0		S3	45 cooling
+3x	Fulgur	Aegis Dynamics	Power plants	0	2	S3	24 power
+3y	FullBlock	Gorgon Defender Industries	Shields	0	2	S3	106k HP
+3z	FullForce	Lightning Power Ltd.	Power plants	0	2	S2	18 power
+40	FullForce Pro	Lightning Power Ltd.	Power plants	0	2	S3	22 power
+41	FullFrost	Lightning Power Ltd.	Coolers	0	2	S2	34 cooling
+42	FullSpec	Chimera Communications	Radars	0		S2	192k aUEC
+43	FullSpec-Go	Chimera Communications	Radars	0		S0	48k aUEC
+44	FullSpec-Max	Chimera Communications	Radars	0		S3	384k aUEC
+45	FullStop	Gorgon Defender Industries	Shields	0	2	S2	10.6k HP
+46	Galinstan	Aegis Dynamics	Coolers	0		S3	50 cooling
+47	GammaMax	Tyler Design & Tech	Power plants	0	2	S2	17 power
+48	Gelid	Wen-Cassel Propulsion	Coolers	0	2	S1	29 cooling
+49	Genoa	Juno Starwerk	Power plants	0	2	S2	20 power
+4a	Ginzel	Juno Starwerk	Power plants	0	2	S3	23 power
+4b	Glacier	Aegis Dynamics	Coolers	0	2	S1	38 cooling
+4c	Glacis	Origin Jumpworks	Shields	0		S4	360k HP
+4d	Goliath	Juno Starwerk	Quantum drives	0	2	S1	219.2 Mm/s
+4e	Graupel	Wen-Cassel Propulsion	Coolers	0		S2	34 cooling
+4f	GUARD	Seal Corporation	Shields	0	2	S3	72k HP
+4g	Guardian	Basilisk	Shields	0	2	S1	2,160 HP
+4h	Haltur	Yorm	Shields	0	2	S2	6,400 HP
+4i	HAVEN	Seal Corporation	Shields	0	2	S3	72k HP
+4j	HeatSafe	Tyler Design & Tech	Coolers	0	2	S1	22 cooling
+4k	HeatSink	Tyler Design & Tech	Coolers	0		S2	32 cooling
+4l	Helios IP-10	Roberts Space Industries	Power plants	0	2	S1	17 power
+4m	Helios IP-20	Roberts Space Industries	Power plants	0	2	S2	21 power
+4n	Helios IP-30	Roberts Space Industries	Power plants	0	2	S3	25 power
+4o	Hemera	Roberts Space Industries	Quantum drives	0	2	S2	326.1 Mm/s
+4p	HEX	Seal Corporation	Shields	0	2	S1	2,160 HP
+4q	Holdstrong	Gorgon Defender Industries	Shields	0		S4	1.1M HP
+4r	Holdstrong	Gorgon Defender Industries	Shields	0		S4	1.1M HP
+4s	Hunter	Blue Triangle Inc.	Radars	0	2	S1	56k aUEC
+4t	Huracan	Juno Starwerk	Quantum drives	0	2	S2	303.5 Mm/s
+4u	Hydrocel	Juno Starwerk	Coolers	0	2	S1	29 cooling
+4v	HydroJet	Juno Starwerk	Coolers	0		S2	38 cooling
+4w	Hydropulse	Juno Starwerk	Coolers	0		S3	48 cooling
+4x	HyperGen	Amon & Reese Co.	Power plants	0	2	S1	16 power
+4y	Hyperion	Roberts Space Industries	Quantum drives	0	2	S1	219.2 Mm/s
+4z	Ice-Flush	Juno Starwerk	Coolers	0		S3	52 cooling
+50	IceBox	Tyler Design & Tech	Coolers	0	2	S2	32 cooling
+51	IceDive	ACOM	Coolers	0		S2	46 cooling
+52	IcePlunge	ACOM	Coolers	0	2	S1	34 cooling
+53	Impulse	ArcCorp	Quantum drives	0	3	S3	559.1 Mm/s
+54	INK	Seal Corporation	Shields	0	3	S1	2,160 HP
+55	IonBurst	Lightning Power Ltd.	Power plants	0	3	S1	14 power
+56	IonSurge	Lightning Power Ltd.	Power plants	0	3	S2	18 power
+57	IonSurge Pro	Lightning Power Ltd.	Power plants	0	3	S3	22 power
+58	IonWave	Lightning Power Ltd.	Power plants	0	3	S0	10 power
+59	Jaghte	Yorm	Shields	0	3	S1	1,920 HP
+5a	Jennet	Juno Starwerk	Power plants	0	3	S0	11 power
+5b	JS-300	Amon & Reese Co.	Power plants	0	3	S1	17 power
+5c	JS-400	Amon & Reese Co.	Power plants	0	3	S2	21 power
+5d	JS-500	Amon & Reese Co.	Power plants	0	3	S3	25 power
+5e	Kama	Juno Starwerk	Quantum drives	0	3	S3	532.5 Mm/s
+5f	Kelvid	Wen-Cassel Propulsion	Coolers	0	3	S0	16 cooling
+5g	Khaos	Roberts Space Industries	Quantum drives	0	3	S2	250.9 Mm/s
+5h	Kragen	Wen-Cassel Propulsion	Coolers	0		S3	49 cooling
+5i	Lephari	WillsOp	Radars	0		S3	35.2k aUEC
+5j	LightBlossom	Sakura Sun	Power plants	0	3	S1	14 power
+5k	LightFire	Ace Astrogation	Quantum drives	0	3	S1	239.1 Mm/s
+5l	Lotus	Sakura Sun	Power plants	0	3	S2	19 power
+5m	LumaCore	ACOM	Power plants	0	3	S1	16 power
+5n	LuxCore	ACOM	Power plants	0	3	S2	20 power
+5o	Maelstrom	Aegis Dynamics	Power plants	0	3	S2	20 power
+5p	MagnaBloom	Sakura Sun	Power plants	0	3	S1	14 power
+5q	Magstrand EMP Generator	Unknown	EMP generators	0		S4	
+5r	Main Powerplant	Aegis Dynamics	Power plants	0		S4	28 power
+5s	Main Powerplant	Aegis Dynamics	Power plants	0		S4	29 power
+5t	Main Powerplant	Roberts Space Industries	Power plants	0		S4	29 power
+5u	Mauler Cooler	Unknown	Coolers	0		S4	100 cooling
+5v	Mauler Power Plant	Vanduul Clans	Power plants	0		S4	100 power
+5w	Mauler Quantum Drive	Unknown	Quantum drives	0		S4	1,143 Mm/s
+5x	Mauler Radar	Unknown	Radars	0		S2	
+5y	Mauler Shield Generator	Gorgon Defender Industries	Shields	0		S4	1.1M HP
+5z	MegaFlux	Amon & Reese Co.	Power plants	0	3	S3	24 power
+60	Mercury	Aegis Dynamics	Coolers	0		S3	56 cooling
+61	Metis	Roberts Space Industries	Quantum drives	0	3	S3	484.1 Mm/s
+62	Mirage	Ascension Astro	Shields	0	3	S1	2,244 HP
+63	NewDawn	Sakura Sun	Power plants	0	3	S3	22 power
+64	NightFall	Tyler Design & Tech	Coolers	0	3	S2	34 cooling
+65	Nova	RAMP Corporation	Quantum drives	0	3	S2	210.7 Mm/s
+66	Obscura	Ascension Astro	Shields	0	3	S2	7,480 HP
+67	Observer	Chimera Communications	Radars	0		S2	24k aUEC
+68	Observer-Go	Chimera Communications	Radars	0		S0	6,000 aUEC
+69	Observer-Lite	Chimera Communications	Radars	0		S1	12k aUEC
+6a	Observer-Max	Chimera Communications	Radars	0		S3	48k aUEC
+6b	Odyssey	Tarsus	Quantum drives	0	3	S2	238.3 Mm/s
+6c	OverDrive	Amon & Reese Co.	Power plants	0	3	S1	16 power
+6d	Palisade	Basilisk	Shields	0	3	S1	2,160 HP
+6e	Parapet	Basilisk	Shields	0	3	S3	72k HP
+6f	Pelerous	Blue Triangle Inc.	Radars	0		S1	112k aUEC
+6g	Permafrost	Aegis Dynamics	Coolers	0		S2	46 cooling
+6h	PIN	Seal Corporation	Shields	0	3	S0	720 HP
+6i	Polar	Aegis Dynamics	Coolers	0	3	S1	34 cooling
+6j	Pontes	Wei-Tek	Quantum drives	0	3	S3	392.1 Mm/s
+6k	PowerBolt	Lightning Power Ltd.	Power plants	0	3	S1	14 power
+6l	Predator	Blue Triangle Inc.	Radars	0		S2	112k aUEC
+6m	Prevenir	Groupe Nouveau Paradigme	Radars	0		S0	22k aUEC
+6n	Prophet	Blue Triangle Inc.	Radars	0		S1	112k aUEC
+6o	QuadraCell	Aegis Dynamics	Power plants	0		S1	17 power
+6p	QuadraCell MT	Aegis Dynamics	Power plants	0		S2	21 power
+6q	QuadraCell MX	Aegis Dynamics	Power plants	0		S3	25 power
+6r	Quest	Tarsus	Quantum drives	0	3	S2	214.5 Mm/s
+6s	QuikCool	ACOM	Coolers	0	3	S1	32 cooling
+6t	Radar	Unknown	Radars	0		S1	
+6u	Radar	Unknown	Radars	0		S2	
+6v	Radiance	Sakura Sun	Power plants	0	3	S2	18 power
+6w	Radix	Lightning Power Ltd.	Power plants	0	4	S0	10 power
+6x	Radix	Lightning Power Ltd.	Power plants	0	4	S0	10 power
+6y	radr_rsi_s04_polaris	Roberts Space Industries	Radars	0		S4	
+6z	Rampart	Basilisk	Shields	0	4	S2	7,200 HP
+70	Ranger	Tarsus	Quantum drives	0		S3	505.8 Mm/s
+71	RapidCool	ACOM	Coolers	0		S2	43 cooling
+72	Regulus	Aegis Dynamics	Power plants	0	4	S1	16 power
+73	Reliance	Juno Starwerk	Power plants	0		S3	23 power
+74	REP-8 EMP Generator	Unknown	EMP generators	0		S4	
+75	REP-VS EMP Generator	Unknown	EMP generators	0		S4	
+76	Resolu	Groupe Nouveau Paradigme	Radars	0		S3	176k aUEC
+77	Reynie QED	Wei-Tek	Quantum interdiction	0		S1	
+78	Roughneck	Juno Starwerk	Power plants	0	4	S1	15 power
+79	RPEL	Seal Corporation	Shields	0	4	S2	7,200 HP
+7a	RS-Barrier	Unknown	Shields	0		S4	194k HP
+7b	Rush	ArcCorp	Quantum drives	0	4	S1	209.2 Mm/s
+7c	Safehab	Tyler Design & Tech	Life support	0		S4	
+7d	Safehab	Tyler Design & Tech	Life support	0		S4	
+7e	Safehab	Tyler Design & Tech	Life support	0		S4	
+7f	Savoir	Groupe Nouveau Paradigme	Radars	0		S2	44k aUEC
+7g	SecureHyde	Gorgon Defender Industries	Shields	0	4	S1	3,168 HP
+7h	SecureScreen	Gorgon Defender Industries	Shields	0	4	S3	106k HP
+7i	SecureShield	Gorgon Defender Industries	Shields	0	4	S2	10.6k HP
+7j	Sedulity	Juno Starwerk	Power plants	0	4	S2	19 power
+7k	Sens	Groupe Nouveau Paradigme	Radars	0		S0	44k aUEC
+7l	Serac	Roberts Space Industries	Coolers	0		S4	65 cooling
+7m	Serac	Unknown	Coolers	0		S4	65 cooling
+7n	Sheut	Ascension Astro	Shields	0	4	S2	7,480 HP
+7o	Shimmer	Ascension Astro	Shields	0	4	S1	2,244 HP
+7p	Shroud	Ascension Astro	Shields	0	4	S2	7,480 HP
+7q	Siren	Wei-Tek	Quantum drives	0	4	S1	177.6 Mm/s
+7r	Slipstream	Tyler Design & Tech	Power plants	0	4	S1	14 power
+7s	SmartGen	Amon & Reese Co.	Power plants	0		S3	24 power
+7t	SnowBlind	Tyler Design & Tech	Coolers	0	4	S1	24 cooling
+7u	Snowfall	Juno Starwerk	Coolers	0		S2	41 cooling
+7v	Snowpack	Juno Starwerk	Coolers	0	4	S2	46 cooling
+7w	SNS-R5x	Nav-E7 Gadgets	Radars	0		S2	22k aUEC
+7x	SNS-R6	Nav-E7 Gadgets	Radars	0		S1	8,800 aUEC
+7y	SNS-R6x	Nav-E7 Gadgets	Radars	0		S2	44k aUEC
+7z	SNS-R7x	Nav-E7 Gadgets	Radars	0		S2	88k aUEC
+80	SNSR5	Nav-E7 Gadgets	Radars	0		S1	11k aUEC
+81	SNSR7	Nav-E7 Gadgets	Radars	0		S1	44k aUEC
+82	Socoria	WillsOp	Radars	0		S3	17.6k aUEC
+83	Sojourn	Tarsus	Quantum drives	0	4	S2	262.1 Mm/s
+84	SolarFlare	ACOM	Power plants	0		S2	20 power
+85	SonicLite	Tyler Design & Tech	Power plants	0	4	S1	13 power
+86	Sovereign IP-10	Roberts Space Industries	Power plants	0	4	S1	16 power
+87	Sovereign IP-20	Roberts Space Industries	Power plants	0	4	S2	20 power
+88	Sovereign IP-30	Roberts Space Industries	Power plants	0	4	S3	24 power
+89	SparkFire	Ace Astrogation	Quantum drives	0	4	S2	301 Mm/s
+8a	SparkJet	Lightning Power Ltd.	Power plants	0	4	S2	18 power
+8b	SparkJet Pro	Lightning Power Ltd.	Power plants	0	4	S3	22 power
+8c	Spectre	RAMP Corporation	Quantum drives	0	4	S1	217.6 Mm/s
+8d	Spicule	RAMP Corporation	Quantum drives	0	4	S2	273.9 Mm/s
+8e	Spyglass	Blue Triangle Inc.	Radars	0		S2	56k aUEC
+8f	StarBurn	ACOM	Power plants	0	4	S2	20 power
+8g	StarHeart	ACOM	Power plants	0	4	S1	16 power
+8h	Steadfast	Juno Starwerk	Power plants	0	4	S0	11 power
+8i	Stellate	Origin Jumpworks	Power plants	0		S4	27 power
+8j	Stellate	Roberts Space Industries	Power plants	0		S4	27 power
+8k	Steward	Basilisk	Shields	0	4	S1	2,160 HP
+8l	STOP	Seal Corporation	Shields	0	4	S2	7,200 HP
+8m	Stronghold	Basilisk	Shields	0	4	S3	72k HP
+8n	Sukoran	Banu Souli	Shields	0		S2	7,680 HP
+8o	Suldrath	Banu Souli	Shields	0		S1	2,304 HP
+8p	SunFire	Ace Astrogation	Quantum drives	0	4	S2	331.1 Mm/s
+8q	SunFlare	ACOM	Power plants	0	4	S1	16 power
+8r	SuperDrive	Amon & Reese Co.	Power plants	0		S3	24 power
+8s	SureStop	Gorgon Defender Industries	Shields	0	4	S3	106k HP
+8t	Surveyor	Chimera Communications	Radars	0		S2	48k aUEC
+8u	Surveyor-Go	Chimera Communications	Radars	0		S0	12k aUEC
+8v	Surveyor-Lite	Chimera Communications	Radars	0		S1	24k aUEC
+8w	Surveyor-Max	Chimera Communications	Radars	0		S3	96k aUEC
+8x	Taiga	Wen-Cassel Propulsion	Coolers	0		S2	34 cooling
+8y	Targa	Yorm	Shields	0	4	S1	1,920 HP
+8z	Tempest	Aegis Dynamics	Coolers	0		S3	56 cooling
+90	Tepilo	Wen-Cassel Propulsion	Coolers	0	4	S0	17 cooling
+91	ThermalCore	Juno Starwerk	Coolers	0		S3	52 cooling
+92	Thermax	Juno Starwerk	Coolers	0	5	S1	32 cooling
+93	Tidelock QD	Roberts Space Industries	Quantum interdiction	0		S3	
+94	Tige	Groupe Nouveau Paradigme	Radars	0		S1	88k aUEC
+95	TigerLilly	Sakura Sun	Power plants	0	5	S3	23 power
+96	Torrent	ArcCorp	Quantum drives	0	5	S2	263.4 Mm/s
+97	Trenta	Yorm	Shields	0	5	S2	6,400 HP
+98	TroMag Burst Generator	MaxOx	EMP generators	0		S2	
+99	TroMag Burst Generator	Tumbril Land Systems	EMP generators	0		S1	
+9a	TroMag Burst Generator	Unknown	EMP generators	0		S2	
+9b	TroMag Burst Generator	Unknown	EMP generators	0		S2	
+9c	Trommel	Juno Starwerk	Power plants	0	5	S2	19 power
+9d	TS-2	Wei-Tek	Quantum drives	0	5	S3	509.7 Mm/s
+9e	Tundra	Aegis Dynamics	Coolers	0	5	S1	32 cooling
+9f	TurboDrive	Amon & Reese Co.	Power plants	0	5	S2	20 power
+9g	Tyche	Roberts Space Industries	Quantum drives	0	5	S3	532.5 Mm/s
+9h	Ultra-Flow	Juno Starwerk	Coolers	0	5	S1	34 cooling
+9i	UltraFlux	Amon & Reese Co.	Power plants	0		S2	20 power
+9j	Umbra	Ascension Astro	Shields	0	5	S2	7,480 HP
+9k	V60-26	Groupe Nouveau Paradigme	Radars	0		S0	88k aUEC
+9l	V801-11	Groupe Nouveau Paradigme	Radars	0		S1	176k aUEC
+9m	V801-12	Groupe Nouveau Paradigme	Radars	0		S2	352k aUEC
+9n	V880	Groupe Nouveau Paradigme	Radars	0		S3	704k aUEC
+9o	VaporBlock	Tyler Design & Tech	Coolers	0	5	S1	22 cooling
+9p	Veil	Ascension Astro	Shields	0	5	S1	2,244 HP
+9q	Vertine QD	Wei-Tek	Quantum interdiction	0		S2	
+9r	Vesta	Juno Starwerk	Quantum drives	0	5	S3	479.2 Mm/s
+9s	Vigilance	Groupe Nouveau Paradigme	Radars	0		S2	176k aUEC
+9t	VK-00	Wei-Tek	Quantum drives	0	5	S1	209.8 Mm/s
+9u	Vogel	WillsOp	Radars	0		S0	8,800 aUEC
+9v	Voir	Groupe Nouveau Paradigme	Radars	0		S1	22k aUEC
+9w	Vortex	Aegis Dynamics	Power plants	0		S2	20 power
+9x	Voyage	Tarsus	Quantum drives	0	5	S1	208.2 Mm/s
+9y	Vulcan	Juno Starwerk	Quantum drives	0	5	S1	197.3 Mm/s
+9z	Wanderer	Tarsus	Quantum drives	0	5	S3	459.9 Mm/s
+a0	Ward	Basilisk	Shields	0	5	S3	72k HP
+a1	Wayfare	Tarsus	Quantum drives	0	5	S1	170.4 Mm/s
+a2	WEB	Seal Corporation	Shields	0	5	S1	2,160 HP
+a3	WhiteOut	Lightning Power Ltd.	Coolers	0		S2	32 cooling
+a4	WhiteRose	Sakura Sun	Power plants	0	5	S1	15 power
+a5	Winter-Star	J-Span	Coolers	0	5	S1	23 cooling
+a6	Winter-Star EX	J-Span	Coolers	0		S2	32 cooling
+a7	Winter-Star SL	J-Span	Coolers	0		S0	14 cooling
+a8	Winter-Star XL	J-Span	Coolers	0		S3	41 cooling
+a9	XL-1	Wei-Tek	Quantum drives	0	5	S2	264.2 Mm/s
+aa	Yaluk	Juno Starwerk	Quantum drives	0	5	S2	248.3 Mm/s
+ab	Yeager	Wei-Tek	Quantum drives	0	5	S2	223.5 Mm/s
+ac	ZapJet	Lightning Power Ltd.	Power plants	0	5	S1	14 power
+ad	Zephyr	RAMP Corporation	Quantum drives	0	5	S1	184.1 Mm/s
+ae	ZeroRush	ACOM	Coolers	0	5	S1	34 cooling

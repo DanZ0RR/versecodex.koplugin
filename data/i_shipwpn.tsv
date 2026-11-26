@@ -1,0 +1,177 @@
+0	'WAR' Cannon	Neutron Cannon · Vanduul Clans	Size 5	0	0	S5	1,890 DPS
+1	'WARLORD' Cannon	Gun · Vanduul Clans	Size 3	0	0	S3	877.5 DPS
+2	'WASP' Repeater	Laser Repeater · Vanduul Clans	Size 2	0	0	S2	519.7 DPS
+3	'WEAK' Repeater	Laser Repeater · Vanduul Clans	Size 1	0		S1	291.7 DPS
+4	'WHIP' Cannon	Gun · Vanduul Clans	Size 2	0		S2	455.2 DPS
+5	'WRATH' Cannon	Plasma Canon · Vanduul Clans	Size 5	0		S5	810 DPS
+6	'WRATH' Cannon	Plasma Canon · Vanduul Clans	Size 5	0		S5	808.3 DPS
+7	10-Series Greatsword Cannon	Ballistic Cannon · KnightBridge Arms	Size 2	0	0	S2	304.1 DPS
+8	11-Series Broadsword Cannon	Ballistic Cannon · KnightBridge Arms	Size 3	0	0	S3	455.3 DPS
+9	9-Series Longsword Cannon	Ballistic Cannon · KnightBridge Arms	Size 1	0	0	S1	202.5 DPS
+a	Absolution Distortion Scattergun	Distortion Scattergun · Preacher Armament	Size 5	0	0	S5	720 DPS
+b	AD4B Ballistic Gatling	Ballistic Gatling · Behring Applied Technology	Size 4	0		S4	1,266 DPS
+c	AD5B Ballistic Gatling	Ballistic Gatling · Behring Applied Technology	Size 5	0		S5	1,538 DPS
+d	AD6B Ballistic Gatling	Ballistic Gatling · Behring Applied Technology	Size 6	0		S6	2,848 DPS
+e	Ardor-1 Salvaged Repeater	Laser Repeater · Hurston Dynamics	Size 1	0		S1	210 DPS
+f	Ardor-2 Salvaged Repeater	Laser Repeater · Hurston Dynamics	Size 2	0	0	S2	344.2 DPS
+g	Ardor-3 Salvaged Repeater	Laser Repeater · Hurston Dynamics	Size 3	0	0	S3	536.7 DPS
+h	Attrition-1 Repeater	Laser Repeater · Hurston Dynamics	Size 1	0	0	S1	198.3 DPS
+i	Attrition-2 Repeater	Laser Repeater · Hurston Dynamics	Size 2	0	0	S2	320.8 DPS
+j	Attrition-3 Repeater	Laser Repeater · Hurston Dynamics	Size 3	0	0	S3	501.7 DPS
+k	Attrition-4 Repeater	Laser Repeater · Hurston Dynamics	Size 4	0	0	S4	583.3 DPS
+l	Attrition-5 Repeater	Laser Repeater · Hurston Dynamics	Size 5	0	0	S5	875 DPS
+m	Attrition-6 Repeater	Laser Repeater · Hurston Dynamics	Size 6	0	0	S6	2,948 DPS
+n	ATVS Repeater	Distortion Repeater · Behring Applied Technology	Size 2	0	0	S2	225 DPS
+o	Axiom L-22 Repeater	Laser Repeater · Kruger Intergalactic	Size 4	0	0	S4	1,062 DPS
+p	Breakneck S4 Gatling	Ballistic Gatling · Grey's Market	Size 4	0		S4	953.3 DPS
+q	BRVS Repeater	Ballistic Repeater · Behring Applied Technology	Size 2	0	0	S2	450 DPS
+r	C-07T Cannon	Ballistic Cannon · Behring Applied Technology	Size 7	0	0	S7	2,683 DPS
+s	C-788 Cannon	Ballistic Cannon · Behring Applied Technology	Size 4	0	0	S4	812.5 DPS
+t	CF-117 Bulldog "Hazard-Zone" Repeater	Laser Repeater · Klaus & Werner	Size 1	0		S1	218.7 DPS
+u	CF-117 Bulldog Repeater	Laser Repeater · Klaus & Werner	Size 1	0	0	S1	218.7 DPS
+v	CF-227 Badger "Hazard-Zone" Repeater	Laser Repeater · Klaus & Werner	Size 2	0		S2	328.1 DPS
+w	CF-227 Badger Repeater	Laser Repeater · Klaus & Werner	Size 2	0	0	S2	328.1 DPS
+x	CF-227 Badger Repeater	Laser Repeater · Klaus & Werner	Size 2	0	0	S2	328.1 DPS
+y	CF-337 Panther "Hazard-Zone" Repeater	Laser Repeater · Klaus & Werner	Size 3	0		S3	545.6 DPS
+z	CF-337 Panther Repeater	Laser Repeater · Klaus & Werner	Size 3	0	0	S3	545.6 DPS
+10	CF-447 Rhino Repeater	Laser Repeater · Klaus & Werner	Size 4	0	0	S4	817.9 DPS
+11	CF-557 Galdereen Repeater	Laser Repeater · Klaus & Werner	Size 5	0	0	S5	9,375 DPS
+12	CF-557 Galdereen Repeater	Laser Repeater · Klaus & Werner	Size 5	0	0	S5	1,227 DPS
+13	CF-667 Mammoth Repeater	Laser Repeater · Klaus & Werner	Size 6	0	0	S6	1,842 DPS
+14	CF-999 "Akuma" Repeater	Plasma Repeater · Unknown	Size 1	0		S1	100 DPS
+15	Condemnation Distortion Scattergun	Distortion Scattergun · Preacher Armament	Size 6	0	0	S6	1,040 DPS
+16	Conqueror-7	Ballistic Cannon Turret · Behring Applied Technology	Size 7	0		S7	3,333 DPS
+17	CVSA Cannon	Ballistic Cannon · Behring Applied Technology	Size 2	0	0	S2	405 DPS
+18	Deadbolt I Cannon	Ballistic Cannon · Esperia	Size 1	0	0	S1	200 DPS
+19	Deadbolt II Cannon	Ballistic Cannon · Esperia	Size 2	0		S2	233.3 DPS
+1a	Deadbolt III Cannon	Ballistic Cannon · Esperia	Size 3	0		S3	375.7 DPS
+1b	Deadbolt IV Cannon	Ballistic Cannon · Esperia	Size 4	0	0	S4	1,017 DPS
+1c	Deadbolt V Cannon	Ballistic Cannon · Esperia	Size 5	0		S5	1,583 DPS
+1d	Deadbolt VI Cannon	Ballistic Cannon · Esperia	Size 6	0		S6	2,562 DPS
+1e	Deathroll S2 Gatling	Gun · Grey's Market	Size 2	0		S2	373.3 DPS
+1f	Destroyer Mass Driver Cannon	Mass Driver Cannon · Klaus & Werner	Size 10	0	0	S10	9,611 DPS
+1g	Dominance-1 Scattergun	Laser Scattergun · Hurston Dynamics	Size 1	0	0	S1	420 DPS
+1h	Dominance-2 Scattergun	Laser Scattergun · Hurston Dynamics	Size 2	0	0	S2	660 DPS
+1i	Dominance-3 Scattergun	Laser Scattergun · Hurston Dynamics	Size 3	0	0	S3	930 DPS
+1j	DR Model-XJ1 Repeater	Distortion Repeater · Associated Sciences & Development	Size 1	0	0	S1	171.3 DPS
+1k	DR Model-XJ2 Repeater	Distortion Repeater · Associated Sciences & Development	Size 2	0	0	S2	256.7 DPS
+1l	DR Model-XJ3 Repeater	Distortion Repeater · Associated Sciences & Development	Size 3	0	0	S3	386 DPS
+1m	Draugar Gatling	Ballistic Gatling · Apocalypse Arms	Size 6	0		S6	2,848 DPS
+1n	Echion Repeater	Laser Repeater · Roberts Space Industries	Size 5	0	0	S5	1,267 DPS
+1o	EVSD Cannon	Distortion Cannon · Behring Applied Technology	Size 2	0	0	S2	202.5 DPS
+1p	Exodus-10 Laser Beam	Gun · Hurston Dynamics	Size 10	0	0	S10	
+1q	FL-11 Cannon	Laser Cannon · Kroneg	Size 1	0	0	S1	205.2 DPS
+1r	FL-22 Cannon	Laser Cannon · Kroneg	Size 2	0	0	S2	308.5 DPS
+1s	FL-33 Cannon	Laser Cannon · Kroneg	Size 3	0	0	S3	461.7 DPS
+1t	GVSR Repeater	Laser Repeater · Behring Applied Technology	Size 10	0	0	S10	145,833 DPS
+1u	GVSR Repeater	Laser Repeater · Behring Applied Technology	Size 2	0		S2	581.7 DPS
+1v	Havoc Scattergun	Ballistic Scattergun · Apocalypse Arms	Size 1	0	0	S1	374.4 DPS
+1w	Havoc Scattergun Sharkmouth Edition	Ballistic Scattergun · Apocalypse Arms	Size 1	0	0	S1	374.4 DPS
+1x	Hellion Scattergun Sharkmouth Edition	Ballistic Scattergun · Apocalypse Arms	Size 2	0		S2	560 DPS
+1y	Hellion Scattergun	Ballistic Scattergun · Apocalypse Arms	Size 2	0		S2	560 DPS
+1z	Jericho	Rocket Pod · Hurston Dynamics	Size 1	0	0	S1	150 DPS
+20	Jericho X	Rocket Pod · Hurston Dynamics	Size 2	0	0	S2	150 DPS
+21	Jericho XL	Rocket Pod · FireStorm Kinetics	Size 3	0	0	S3	150 DPS
+22	Jericho XL	Rocket Pod · Hurston Dynamics	Size 3	0	0	S3	150 DPS
+23	Leonids Cannon	Ballistic Cannon · Roberts Space Industries	Size 5	0	0	S5	1,333 DPS
+24	Liberator	Rocket Pod · Thermyte Concern	Size 1	0	0	S1	150 DPS
+25	Liberator Prime	Rocket Pod · Thermyte Concern	Size 2	0	0	S2	150 DPS
+26	Liberator Ultra	Rocket Pod · Thermyte Concern	Size 3	0	0	S3	150 DPS
+27	Lightstrike I Cannon	Laser Cannon · Esperia	Size 1	0	0	S1	205.2 DPS
+28	Lightstrike II Cannon	Laser Cannon · Esperia	Size 2	0	0	S2	308.5 DPS
+29	Lightstrike III Cannon	Laser Cannon · Esperia	Size 3	0	0	S3	461.7 DPS
+2a	Lightstrike IV Cannon	Laser Cannon · Esperia	Size 4	0		S4	692.6 DPS
+2b	Lightstrike V Cannon	Laser Cannon · Esperia	Size 5	0		S5	1,036 DPS
+2c	Lightstrike VI Cannon	Laser Cannon · Esperia	Size 6	0		S6	1,559 DPS
+2d	M2C "Swarm"	Laser Turret · Behring Applied Technology	Size 1	0	1	S1	166.7 DPS
+2e	M3A Cannon	Laser Cannon · Behring Applied Technology	Size 1	0	1	S1	303.8 DPS
+2f	M3A Cannon Defense Division	Laser Cannon · Behring Applied Technology	Size 1	0	1	S1	303.8 DPS
+2g	M3A Cannon Raider Camo	Laser Cannon · Behring Applied Technology	Size 1	0		S1	303.8 DPS
+2h	M4A Cannon	Laser Cannon · Behring Applied Technology	Size 2	0	1	S2	455.6 DPS
+2i	M4A Cannon Defense Division	Laser Cannon · Behring Applied Technology	Size 2	0	1	S2	455.6 DPS
+2j	M4A Cannon Raider Camo	Laser Cannon · Behring Applied Technology	Size 2	0		S2	455.6 DPS
+2k	M5A Cannon	Laser Cannon · Behring Applied Technology	Size 3	0	1	S3	683.6 DPS
+2l	M5A Cannon Defense Division	Laser Cannon · Behring Applied Technology	Size 3	0	1	S3	683.6 DPS
+2m	M5A Cannon Raider Camo	Laser Cannon · Behring Applied Technology	Size 3	0		S3	683.6 DPS
+2n	M6A Cannon	Laser Cannon · Behring Applied Technology	Size 4	0	1	S4	1,026 DPS
+2o	M7A Cannon	Laser Cannon · Behring Applied Technology	Size 5	0	1	S5	1,536 DPS
+2p	M8A Cannon	Laser Cannon · Behring Applied Technology	Size 6	0		S6	2,306 DPS
+2q	M9A Cannon	Laser Cannon · Behring Applied Technology	Size 12	0		S12	33,333 DPS
+2r	M9A Cannon	Laser Cannon · Behring Applied Technology	Size 7	0	1	S7	3,844 DPS
+2s	M9A Cannon	Laser Cannon · Behring Applied Technology	Size 7	0		S7	3,460 DPS
+2t	M9A Cannon	Laser Cannon · Behring Applied Technology	Size 8	0		S8	5,189 DPS
+2u	M9A Cannon	Laser Cannon · Behring Applied Technology	Size 9	0		S9	7,784 DPS
+2v	M9A Cannon	Laser Cannon · Behring Applied Technology	Size 7	0	1	S7	11,250 DPS
+2w	Mantis GT-220 Gatling	Ballistic Gatling · Gallenson Tactical Systems	Size 3	0	1	S3	853.3 DPS
+2x	Maris Cannon	Ballistic Cannon · Roberts Space Industries	Size 6	0		S6	2,833 DPS
+2y	MRX "Torrent"	Ballistic Gatling Turret · Behring Applied Technology	Size 1	0	1	S1	360 DPS
+2z	MVSA Cannon	Laser Cannon · Behring Applied Technology	Size 2	0	1	S2	455 DPS
+30	NDB-26 Repeater	Neutron Repeater · MaxOx	Size 1	0	1	S1	316.5 DPS
+31	NDB-28 Repeater	Neutron Repeater · MaxOx	Size 2	0	1	S2	474.8 DPS
+32	NDB-30 Repeater	Neutron Repeater · MaxOx	Size 3	0	1	S3	712.5 DPS
+33	NN-13 Cannon	Neutron Cannon · MaxOx	Size 1	0	1	S1	253 DPS
+34	NN-14 Cannon	Neutron Cannon · MaxOx	Size 2	0	1	S2	382 DPS
+35	NN-15 Cannon	Neutron Cannon · MaxOx	Size 3	0	1	S3	551.8 DPS
+36	NV57 Ballistic Gatling	Ballistic Gatling Gun · Behring Applied Technology	Size 5	0	1	S5	3,250 DPS
+37	Omnisky III Cannon	Laser Cannon · Amon & Reese Co.	Size 1	0	1	S1	243 DPS
+38	Omnisky IX Cannon	Laser Cannon · Amon & Reese Co.	Size 3	0	1	S3	546.8 DPS
+39	Omnisky VI Cannon	Laser Cannon · Amon & Reese Co.	Size 2	0	1	S2	364.5 DPS
+3a	Omnisky XII Cannon	Laser Cannon · Amon & Reese Co.	Size 4	0	1	S4	819.7 DPS
+3b	Omnisky XV Cannon	Laser Cannon · Amon & Reese Co.	Size 5	0	1	S5	1,230 DPS
+3c	Omnisky XVIII Cannon	Laser Cannon · Amon & Reese Co.	Size 6	0	1	S6	1,846 DPS
+3d	Predator Scattergun	Ballistic Scattergun · Apocalypse Arms	Size 3	0	1	S3	840 DPS
+3e	Predator Scattergun Sharkmouth Edition	Ballistic Scattergun · Apocalypse Arms	Size 3	0		S3	840 DPS
+3f	PyroBurst Scattergun	Plasma Scattergun · Amon & Reese Co.	Size 3	0	1	S3	277.3 DPS
+3g	PyroBurst Scattergun	Plasma Scattergun · Amon & Reese Co.	Size 3	0	1	S3	462 DPS
+3h	Quarreler Cannon	Laser Cannon · Kruger Intergalactic	Size 3	0	1	S3	546.8 DPS
+3i	Reign-3 Repeater	Laser Repeater · Hurston Dynamics	Size 3	0		S3	2,042 DPS
+3j	Relentless L-21 Gatling	Ballistic Gatling · Kruger Intergalactic	Size 4	0	1	S4	997.5 DPS
+3k	Revenant Gatling	Ballistic Gatling · Anvil Aerospace	Size 3	0	1	S3	1,054 DPS
+3l	Revenant Gatling	Ballistic Gatling · Apocalypse Arms	Size 4	0	1	S4	1,266 DPS
+3m	Revenant Gatling	Ballistic Gatling · Behring Applied Technology	Size 6	0		S6	2,848 DPS
+3n	RSI Medusa Cannon	Ballistic Cannon · Roberts Space Industries	Size 8	0		S8	4,500 DPS
+3o	Salvation Distortion Scattergun	Distortion Scattergun · Preacher Armament	Size 4	0	1	S4	480 DPS
+3p	Scorpion GT-215 Gatling	Ballistic Gatling · Gallenson Tactical Systems	Size 2	0	1	S2	338.7 DPS
+3q	SF7B Gatling	Ballistic Gatling · Behring Applied Technology	Size 7	0	1	S7	4,320 DPS
+3r	SF7B Gatling	Ballistic Gatling · Behring Applied Technology	Size 7	0	1	S7	4,320 DPS
+3s	SF7E Cannon	Laser Cannon · Behring Applied Technology	Size 7	0	1	S7	4,721 DPS
+3t	SF7E Cannon	Laser Cannon · Behring Applied Technology	Size 7	0	1	S7	4,721 DPS
+3u	Singe Cannon (S1)	Tachyon Cannon · Banu Souli	Size 1	0	1	S1	202.5 DPS
+3v	Singe Cannon (S2)	Tachyon Cannon · Banu Souli	Size 2	0	1	S2	270.1 DPS
+3w	Singe Cannon (S3)	Tachyon Cannon · Banu Souli	Size 3	0	1	S3	405 DPS
+3x	Slayer Cannon	Ballistic Cannon · Hurston Dynamics	Size 5	0	1	S5	6,400 DPS
+3y	Slayer Cannon	Ballistic Cannon · Roberts Space Industries	Size 5	0	1	S5	3,700 DPS
+3z	Sledge I Mass Driver Cannon	Mass Driver Cannon · Klaus & Werner	Size 1	0	1	S1	225 DPS
+40	Sledge II Mass Driver Cannon	Mass Driver Cannon · Klaus & Werner	Size 2	0	1	S2	350 DPS
+41	Sledge III Mass Driver Cannon	Mass Driver Cannon · Klaus & Werner	Size 3	0	1	S3	450 DPS
+42	Snapper S2 Repeater	Gun · Grey's Market	Size 2	0		S2	350 DPS
+43	Strife Mass Driver Cannon	Mass Driver Cannon · Apocalypse Arms	Size 2	0	1	S2	210 DPS
+44	Suckerpunch Cannon	Distortion Cannon · Joker Engineering	Size 1	0	1	S1	135 DPS
+45	Suckerpunch-L Cannon	Distortion Cannon · Joker Engineering	Size 2	0	1	S2	202.5 DPS
+46	Suckerpunch-XL Cannon	Distortion Cannon · Joker Engineering	Size 3	0	1	S3	304.2 DPS
+47	Supremacy-10T Laser Beam	Gun · Hurston Dynamics	Size 10	0	1	S10	
+48	SureGrip TH2 Tractor Beam	Tractor Beam · Greycat Industrial	Size 2	0		S2	
+49	SW16BR1 “Buzzsaw” Repeater	Ballistic Repeater · Behring Applied Technology	Size 1	0		S1	150 DPS
+4a	SW16BR2 “Sawbuck” Repeater	Ballistic Repeater · Behring Applied Technology	Size 2	0		S2	200 DPS
+4b	SW16BR3 “Shredder” Repeater	Ballistic Repeater · Behring Applied Technology	Size 3	0		S3	375 DPS
+4c	Tarantula GT-870 Mark 1 Cannon	Ballistic Cannon · Gallenson Tactical Systems	Size 1	0	1	S1	202.5 DPS
+4d	Tarantula GT-870 Mark 2 Cannon	Ballistic Cannon · Gallenson Tactical Systems	Size 2	0	1	S2	304.2 DPS
+4e	Tarantula GT-870 Mark 3 Cannon	Ballistic Cannon · Gallenson Tactical Systems	Size 7	0	1	S7	4,271 DPS
+4f	Tarantula GT-870 Mark 3 Cannon	Ballistic Cannon · Gallenson Tactical Systems	Size 3	0	1	S3	455.4 DPS
+4g	Tarantula GT-870 Mark 3 Cannon	Ballistic Cannon · Gallenson Tactical Systems	Size 8	0	1	S8	6,407 DPS
+4h	Thlilye Laser Gatling	Laser Gatling · Aopoa	Size 2	0		S2	313.5 DPS
+4i	Tigerstrike T-19P	Ballistic Gatling · Kruger Intergalactic	Size 2	0	1	S2	450 DPS
+4j	TMSB-5 Gatling	Ballistic Gatling (x2) · Behring Applied Technology	Size 4	0		S4	922.3 DPS
+4k	Tormenter S3 Repeater	Laser Repeater · Grey's Market	Size 3	0		S3	493.8 DPS
+4l	Vanduul Mauler 'ANNIHILATOR' Cannon	Tachyon Cannon · Unknown	Size 10	0		S10	
+4m	Vanduul Mauler 'ERADICATOR' Cannon	Tachyon Cannon · Unknown	Size 7	0		S7	125 DPS
+4n	Vanduul Mauler 'IGNITER' Beam	Laser Beam · Unknown	Size 9	0		S9	
+4o	Vanduul Mauler 'RAGE' Cannon	Plasma Cannon · Unknown	Size 8	0		S8	4,671 DPS
+4p	Vanduul Mauler 'STRIKER' Repeater	Laser Repeater · Unknown	Size 6	0		S6	3,125 DPS
+4q	Whiptail STR-E2 Repeater	Laser Repeater · Kruger Intergalactic	Size 2	0	1	S2	90 DPS
+4r	Yebira I	Rocket Pod · FireStorm Kinetics	Size 1	0	1	S1	150 DPS
+4s	Yebira II	Rocket Pod · FireStorm Kinetics	Size 2	0	1	S2	150 DPS
+4t	YellowJacket GT-210 Gatling	Ballistic Gatling · Gallenson Tactical Systems	Size 1	0	2	S1	201.6 DPS
+4u	YellowJacket GT-210 Gatling	Ballistic Gatling · Gallenson Tactical Systems	Size 1	0	2	S1	201.6 DPS
+4v	YellowJacket GT-210 Gatling	Ballistic Gatling · Gallenson Tactical Systems	Size 1	0	2	S1	201.6 DPS
+4w	Yeng’tu Repeater	Laser Repeater · Aopoa	Size 3	0		S3	512.5 DPS

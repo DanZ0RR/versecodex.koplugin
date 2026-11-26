@@ -1,0 +1,42 @@
+# Verse Codex for KOReader
+
+An offline field guide to Star Citizen ships, ground vehicles, ship and personal weapons,
+missiles, armor and ship components, with a picture of each entry, big headline numbers and bars
+that compare each entry with similar ones. It runs on any device with KOReader: jailbroken
+Kindles, Kobo, PocketBook, Android, and others.
+
+## Install
+
+**With the KOReader App Store plugin** ([appstore.koplugin](https://github.com/omer-faruq/appstore.koplugin)):
+search for *Verse Codex* and install.
+
+**By hand:**
+
+1. Download `versecodex.koplugin.zip` from the
+   [latest release](https://github.com/DanZ0RR/versecodex.koplugin/releases/latest) and unzip it. You get a folder named `versecodex.koplugin`.
+2. Connect the reader by USB and copy that folder into KOReader's `plugins` folder:
+   - Kindle: `koreader/plugins/`
+   - Kobo: `.adds/koreader/plugins/`
+   - PocketBook: `applications/koreader/plugins/`
+   - Android: `koreader/plugins/` in the device's storage
+3. Restart KOReader.
+4. Open it from **Tools (wrench icon) → More tools → Verse Codex**. You can also give it a gesture:
+   **Settings → Taps and gestures → Gesture manager**, pick a gesture, **General → Verse Codex**.
+
+## Use
+
+- Tap a category, then an entry. Prev/Next, a swipe, a tap on the left or right of a page, or
+  the page-turn keys turn pages.
+- `<` at the top left goes back a screen; on the home screen it closes Verse Codex. The Back key
+  does the same on devices that have one.
+- The star in an entry's header saves it; saved entries are under **Saved** on the home screen
+  (stored in KOReader's `settings/versecodex/`).
+
+## About
+
+Data: [Star Citizen Wiki](https://starcitizen.tools) (CC BY-SA 4.0, see
+[DATA-LICENSE.md](DATA-LICENSE.md)). Pictures are Cloud Imperium
+game art from the wiki. Unofficial fan-made app, not affiliated with or endorsed by Cloud Imperium
+Games. Star Citizen® is a trademark of Cloud Imperium Rights LLC.
+
+The same app also runs on the Xteink X4 Pro e-reader; this plugin draws it on KOReader's screen.

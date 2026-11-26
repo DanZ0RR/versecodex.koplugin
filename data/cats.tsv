@@ -1,0 +1,103 @@
+M	game	4.10.3
+M	date	2026-11-26
+C	ships	Ships	258
+G	ships	Combat	122
+G	ships	Competition	11
+G	ships	Destroyer	1
+G	ships	Exploration	32
+G	ships	Generalist	1
+G	ships	Gunship	1
+G	ships	Industrial	17
+G	ships	Multi-Role	16
+G	ships	Snub Fighter	1
+G	ships	Starter	2
+G	ships	Support	14
+G	ships	Transport	1
+G	ships	Transporter	39
+C	ground	Ground vehicles	49
+G	ground	Anvil Aerospace	5
+G	ground	Aopoa	3
+G	ground	Argo Astronautics	6
+G	ground	Banu Souli	3
+G	ground	Consolidated Outland	1
+G	ground	Drake Interplanetary	4
+G	ground	Greycat Industrial	7
+G	ground	Mirai	2
+G	ground	Origin Jumpworks	3
+G	ground	Roberts Space Industries	5
+G	ground	Tumbril Land Systems	9
+G	ground	Unknown	1
+C	shipwpn	Ship weapons	177
+G	shipwpn	Size 1	33
+G	shipwpn	Size 2	43
+G	shipwpn	Size 3	35
+G	shipwpn	Size 4	14
+G	shipwpn	Size 5	17
+G	shipwpn	Size 6	12
+G	shipwpn	Size 7	11
+G	shipwpn	Size 8	4
+G	shipwpn	Size 9	2
+G	shipwpn	Size 10	5
+G	shipwpn	Size 12	1
+C	missiles	Missiles	68
+G	missiles	Bombs	3
+G	missiles	Ground vehicle missiles	21
+G	missiles	Missiles	22
+G	missiles	Rockets	1
+G	missiles	Torpedoes	21
+C	comps	Components	375
+G	comps	Coolers	77
+G	comps	EMP generators	7
+G	comps	Jump drives	5
+G	comps	Life support	7
+G	comps	Power plants	84
+G	comps	Quantum drives	57
+G	comps	Quantum interdiction	5
+G	comps	Radars	66
+G	comps	Shields	67
+C	mining	Mining & salvage	80
+G	mining	Mining gadgets	6
+G	mining	Mining lasers	21
+G	mining	Mining modules	31
+G	mining	Salvage heads	6
+G	mining	Salvage modifiers	6
+G	mining	Tractor beams	10
+C	fpswpn	Personal weapons	442
+G	fpswpn	Assault Rifle	69
+G	fpswpn	Crossbow	6
+G	fpswpn	Fire Extinguisher	2
+G	fpswpn	Frag Pistol	3
+G	fpswpn	Gadget	6
+G	fpswpn	Grenade	10
+G	fpswpn	Grenade Launcher	6
+G	fpswpn	HMG	8
+G	fpswpn	Knife	25
+G	fpswpn	Laser Mine	3
+G	fpswpn	Launcher	4
+G	fpswpn	LMG	33
+G	fpswpn	Medical Device	9
+G	fpswpn	Medium Weapon	1
+G	fpswpn	Missile Launcher	2
+G	fpswpn	Pistol	57
+G	fpswpn	Railgun	5
+G	fpswpn	Rifle	16
+G	fpswpn	Shotgun	44
+G	fpswpn	SMG	60
+G	fpswpn	Sniper Rifle	39
+G	fpswpn	Toy Pistol	5
+G	fpswpn	Tractor Beam	5
+G	fpswpn	Utility	24
+C	armor	Armor	2475
+G	armor	Arms	467
+G	armor	Backpacks	157
+G	armor	Core	482
+G	armor	Helmets	680
+G	armor	Legs	475
+G	armor	Undersuits	214
+C	attach	Attachments	169
+G	attach	Barrel Attachment	35
+G	attach	Bottom Attachment	11
+G	attach	Iron Sight	55
+G	attach	Magazine	62
+G	attach	Missile	1
+G	attach	Utility	5
