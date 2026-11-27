@@ -751,6 +751,36 @@ local function draw_tabs(g, active)
   end
 end
 
+-- tile labels: whole words, or a word hyphenated where it reads well when the device font is wide
+local HYPHENS = { Components = { 'Compo-', 'nents' }, Attachments = { 'Attach-', 'ments' },
+                  Personal = { 'Perso-', 'nal' }, vehicles = { 'vehi-', 'cles' }, weapons = { 'wea-', 'pons' },
+                  salvage = { 'sal-', 'vage' }, Missiles = { 'Mis-', 'siles' } }
+local function tile_lines(label, maxw)
+  local words = {}
+  for wd in label:gmatch('[^ ]+') do
+    local h = HYPHENS[wd]
+    if h and width('small', wd) + 1 > maxw then
+      words[#words + 1] = { h[1], glue = true }
+      words[#words + 1] = { h[2] }
+    else
+      words[#words + 1] = { wd }
+    end
+  end
+  local lines, cur, prev_glue = {}, nil, false
+  for _k, wd in ipairs(words) do
+    local cand = cur and (cur .. (prev_glue and '' or ' ') .. wd[1]) or wd[1]
+    if cur and width('small', cand) + 1 > maxw then
+      lines[#lines + 1] = cur
+      cur = wd[1]
+    else
+      cur = cand
+    end
+    prev_glue = wd.glue or false
+  end
+  if cur then lines[#lines + 1] = cur end
+  return lines
+end
+
 local function draw_home(g)
   local tx = M
   if can_quit() then chevron_left(g, M, 22, 10); tx = M + 22 end
@@ -784,7 +814,7 @@ local function draw_home(g)
     if k > 9 then break end
     local x, y, w, h = tile_rect(k)
     rrect(g, x, y, w, h, 12, { lw = 2 })
-    local ll = wrap(c.label, 'small', w - 20)
+    local ll = tile_lines(c.label, w - 20)
     local nl = math.min(2, #ll)
     -- one-line labels leave room for the icon lower down; two-line labels push it up
     if ICONS[c.key] then ICONS[c.key](g, x + 12, y + (nl == 2 and 8 or 14)) end
