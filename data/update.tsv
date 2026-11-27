@@ -1,6 +1,6 @@
-V	app	1.3.0
-V	data	2026-11-27T16:53:17Z	4.10.3	2
-F	data/cats.tsv	2434	d52bbeebb87368052404b9934da031c605460b05
+V	app	1.4.0
+V	data	2026-11-27T17:27:21Z	4.10.3	2
+F	data/cats.tsv	2434	ec42b0e417ad14a5fae4ae450851e57f0685d81f
 F	data/d_armor_0.tsv	199674	56f9dd2c0ba40516179286c810a37e38ec31a236
 F	data/d_armor_1.tsv	199462	0907e6d5203e92cfa7885a761cbf10db58d2fbe0
 F	data/d_armor_2.tsv	199473	8511545d94e1029271ce1c1665575544f49693c7
@@ -15,12 +15,13 @@ F	data/d_attach_0.tsv	65473	56052944b99ba74caf0ce7befd33953c2367546e
 F	data/d_comps_0.tsv	180409	204628c1d50ddb5e7970f19824511f418a4f6c09
 F	data/d_fpswpn_0.tsv	199452	83b75eae680b81c3c76824eb27e36dd2ba6adba4
 F	data/d_fpswpn_1.tsv	147957	c23e82ff712e2d78d7f6ba7395aea7b2e7104d47
-F	data/d_ground_0.tsv	36859	3f3723b27c6807ff2b7d1f5fd35d4fb8d4102064
+F	data/d_ground_0.tsv	45680	87b5a3e0451bd57a5a0e58eb47ec3a640fdeda60
 F	data/d_guide_0.tsv	24432	b22412336fa10c9b83041541e5e229f1b9751bc2
 F	data/d_mining_0.tsv	46061	f3c72464e96e10930bdd0fdc7c569df164b56a99
 F	data/d_missiles_0.tsv	43923	642c546f938843ef642ea414d5f9abfae4a7216c
-F	data/d_ships_0.tsv	199823	0e1b78cda9557043d267c73fcf3fe49200ff4798
-F	data/d_ships_1.tsv	104337	865d4f6cfda396ab0313116dcccb663ef4089320
+F	data/d_ships_0.tsv	199329	81e8a62c38c88d80fb197232f09375a80dfe0a1b
+F	data/d_ships_1.tsv	198208	fe0dec3c7c0da3c397ddb2ce76a2479b9e76203e
+F	data/d_ships_2.tsv	21224	31ae499c5eb88af4d7a7f1c25421dd7ab2c1dddf
 F	data/d_shipwpn_0.tsv	130457	3b897acc5a7ba5f7256d90e3278721202b33c23a
 F	data/i_armor.tsv	203266	194f4524221595ae3a4eb096b30d42ae21c94d45
 F	data/i_attach.tsv	13809	0f2128d1958832ba78989b46e1ebc07ad6aeff29
@@ -30,7 +31,7 @@ F	data/i_ground.tsv	3362	59d9ff0e709170923613313ea5f6cd2428403791
 F	data/i_guide.tsv	2608	0c162a8670247f5b13122e591df4aedbed5379db
 F	data/i_mining.tsv	7240	df5b49af58348886730c59d4f90b7f335c47132e
 F	data/i_missiles.tsv	6182	6af600cc3efe8481da65e321fb20e78a08f384b7
-F	data/i_ships.tsv	21372	e791e1f36f4baa40d434056fd8f10e0c8f8917a8
+F	data/i_ships.tsv	21372	7ff4fc925a42354c2c2cda8e486831efb907262d
 F	data/i_shipwpn.tsv	14759	fcfaf6642ac986e4b1f3f0d81ffa34eecd639a7d
 F	data/m_armor_0.tsv	238797	f58dd44f0642ae93eab2111489ca9c37f8264bdc
 F	data/m_armor_1.tsv	237129	46f78ab8ce8ad3b8fc9e0f8e650ae354b5ee7f1c

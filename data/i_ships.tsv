@@ -121,54 +121,54 @@ z	Avenger Titan	Aegis Dynamics · Light Freight	Transporter	0	0	Small	262 m/s
 3c	Guardian MX	Mirai · Heavy Fighter	Combat	0		Small	208 m/s
 3d	Guardian MX Wikelo War Special	Mirai · Heavy Fighter	Combat	0		Small	208 m/s
 3e	Guardian QI	Mirai · Interdiction	Combat	0	2	Small	210 m/s
-3f	Guardian QI Wikelo Special	Mirai · Interdiction	Combat	0		Small	210 m/s
-3g	Guardian Wikelo War Special	Mirai · Heavy Fighter	Combat	0		Small	213 m/s
-3h	Hammerhead	Aegis Dynamics · Heavy Gunship	Combat	0	2	Large	160 m/s
-3i	Hawk	Anvil Aerospace · Light Fighter	Combat	0	3	Small	225 m/s
-3j	Herald	Drake Interplanetary · Medium Data	Transporter	0	3	Small	245 m/s
-3k	Hermes	Roberts Space Industries · Medium Freight	Transporter	0	3	Large	180 m/s
-3l	Hornet F7A Mk II PYAM Exec	Anvil Aerospace · Medium Fighter	Combat	0		Small	220 m/s
-3m	Hornet F7A Mk II PYAM Exec	Anvil Aerospace · Medium Fighter	Combat	0		Small	220 m/s
-3n	Hurricane	Anvil Aerospace · Heavy Fighter	Combat	0	3	Small	214 m/s
-3o	Hyun	Gatac Manufacture · Generalist	Generalist	0		Large	160 m/s
-3p	Idris-M	Aegis Dynamics · Frigate	Combat	0	3	Capital	110 m/s
-3q	Idris-P	Aegis Dynamics · Frigate	Combat	0	3	Capital	110 m/s
-3r	Idris-P	Aegis Dynamics · Frigate	Combat	0		Capital	110 m/s
-3s	Idris-P	Aegis Dynamics · Frigate	Combat	0	3	Capital	110 m/s
-3t	Idris-P Wikelo War Special	Aegis Dynamics · Frigate	Combat	0		Capital	110 m/s
-3u	Intrepid	Crusader Industries · Starter / Light Freight	Starter	0	3	Small	227 m/s
-3v	Intrepid Wikelo Work Special	Crusader Industries · Starter / Light Freight	Starter	0		Small	227 m/s
-3w	Ironclad	Drake Interplanetary · Heavy Freight	Transporter	0	3	Large	110 m/s
-3x	Ironclad Assault	Drake Interplanetary · Heavy Dropship	Combat	0	3	Large	130 m/s
-3y	Javelin	Aegis Dynamics · Destroyer	Destroyer	0	3	Capital	50 m/s
-3z	Khartu-al	Aopoa · Light Fighter	Combat	0		Medium	224 m/s
-40	L-21 Wolf	Kruger Intergalactic · Light Fighter	Combat	0		Small	230 m/s
-41	L-21 Wolf Wikelo Sneak Special	Kruger Intergalactic · Light Fighter	Combat	0		Small	230 m/s
-42	L-21 Wolf Wikelo War Special	Kruger Intergalactic · Light Fighter	Combat	0		Small	230 m/s
-43	L-22 Alpha Wolf	Kruger Intergalactic · Light Fighter	Combat	0		Small	225 m/s
-44	L-22 Alpha Wolf Wikelo War Special	Kruger Intergalactic · Light Fighter	Combat	0		Small	225 m/s
-45	Liberator	Anvil Aerospace · Light Carrier	Transporter	0		Capital	115 m/s
-46	M2 Hercules Starlifter	Crusader Industries · Medium Freight	Transporter	0		Large	160 m/s
-47	M50 Interceptor	Origin Jumpworks · Racing	Competition	0	3	Snub	280 m/s
-48	M80	Origin Jumpworks · Heavy Fighter	Combat	0	3	Small	225 m/s
-49	Mantis	Roberts Space Industries · Interdiction	Combat	0	3	Small	236 m/s
-4a	Marauder	Drake Interplanetary · Medium Fighter	Combat	0		Small	223 m/s
-4b	Mauler Destroyer	Vanduul Clans · Destroyer	Combat	0		Capital	140 m/s
-4c	Mercury Star Runner	Crusader Industries · Medium Freight	Transporter	0		Large	217 m/s
-4d	Meteor	Roberts Space Industries · Medium Fighter	Combat	0	3	Small	229 m/s
-4e	Meteor PYAM Exec	Roberts Space Industries · Medium Fighter	Combat	0		Small	229 m/s
-4f	Meteor Wikelo Sneak Special	Roberts Space Industries · Medium Fighter	Combat	0		Small	229 m/s
-4g	MISC Fortune	Musashi Industrial and Starflight Concern · Light Salvage	Industrial	0		Small	143 m/s
-4h	MISC Fortune Wikelo Special	Musashi Industrial and Starflight Concern · Light Salvage	Industrial	0		Small	143 m/s
-4i	MISC Freelancer	Musashi Industrial and Starflight Concern · Light Freight	Transporter	0	3	Medium	197 m/s
-4j	MISC Freelancer DUR	Musashi Industrial and Starflight Concern · Expedition	Exploration	0	3	Medium	200 m/s
-4k	MISC Freelancer MAX	Musashi Industrial and Starflight Concern · Medium Freight	Transporter	0	3	Medium	195 m/s
-4l	MISC Freelancer MIS	Musashi Industrial and Starflight Concern · Gunship	Combat	0	3	Medium	204 m/s
-4m	MISC Hull A	Musashi Industrial and Starflight Concern · Light Freight	Transporter	0	3	Small	185 m/s
-4n	MISC Hull B	Musashi Industrial and Starflight Concern · Medium Freight	Transporter	0	3	Large	145 m/s
-4o	MISC Hull C	Musashi Industrial and Starflight Concern · Heavy Freight	Transporter	0	3	Large	110 m/s
-4p	MISC Prospector	Musashi Industrial and Starflight Concern · Light Mining	Industrial	0	3	Small	156 m/s
-4q	MISC Prospector Alliance	Musashi Industrial and Starflight Concern · Light Mining	Industrial	0		Small	156 m/s
+3f	Guardian QI Wikelo Special	Mirai · Interdiction	Combat	1		Small	210 m/s
+3g	Guardian Wikelo War Special	Mirai · Heavy Fighter	Combat	1		Small	213 m/s
+3h	Hammerhead	Aegis Dynamics · Heavy Gunship	Combat	1	2	Large	160 m/s
+3i	Hawk	Anvil Aerospace · Light Fighter	Combat	1	3	Small	225 m/s
+3j	Herald	Drake Interplanetary · Medium Data	Transporter	1	3	Small	245 m/s
+3k	Hermes	Roberts Space Industries · Medium Freight	Transporter	1	3	Large	180 m/s
+3l	Hornet F7A Mk II PYAM Exec	Anvil Aerospace · Medium Fighter	Combat	1		Small	220 m/s
+3m	Hornet F7A Mk II PYAM Exec	Anvil Aerospace · Medium Fighter	Combat	1		Small	220 m/s
+3n	Hurricane	Anvil Aerospace · Heavy Fighter	Combat	1	3	Small	214 m/s
+3o	Hyun	Gatac Manufacture · Generalist	Generalist	1		Large	160 m/s
+3p	Idris-M	Aegis Dynamics · Frigate	Combat	1	3	Capital	110 m/s
+3q	Idris-P	Aegis Dynamics · Frigate	Combat	1	3	Capital	110 m/s
+3r	Idris-P	Aegis Dynamics · Frigate	Combat	1		Capital	110 m/s
+3s	Idris-P	Aegis Dynamics · Frigate	Combat	1	3	Capital	110 m/s
+3t	Idris-P Wikelo War Special	Aegis Dynamics · Frigate	Combat	1		Capital	110 m/s
+3u	Intrepid	Crusader Industries · Starter / Light Freight	Starter	1	3	Small	227 m/s
+3v	Intrepid Wikelo Work Special	Crusader Industries · Starter / Light Freight	Starter	1		Small	227 m/s
+3w	Ironclad	Drake Interplanetary · Heavy Freight	Transporter	1	3	Large	110 m/s
+3x	Ironclad Assault	Drake Interplanetary · Heavy Dropship	Combat	1	3	Large	130 m/s
+3y	Javelin	Aegis Dynamics · Destroyer	Destroyer	1	3	Capital	50 m/s
+3z	Khartu-al	Aopoa · Light Fighter	Combat	1		Medium	224 m/s
+40	L-21 Wolf	Kruger Intergalactic · Light Fighter	Combat	1		Small	230 m/s
+41	L-21 Wolf Wikelo Sneak Special	Kruger Intergalactic · Light Fighter	Combat	1		Small	230 m/s
+42	L-21 Wolf Wikelo War Special	Kruger Intergalactic · Light Fighter	Combat	1		Small	230 m/s
+43	L-22 Alpha Wolf	Kruger Intergalactic · Light Fighter	Combat	1		Small	225 m/s
+44	L-22 Alpha Wolf Wikelo War Special	Kruger Intergalactic · Light Fighter	Combat	1		Small	225 m/s
+45	Liberator	Anvil Aerospace · Light Carrier	Transporter	1		Capital	115 m/s
+46	M2 Hercules Starlifter	Crusader Industries · Medium Freight	Transporter	1		Large	160 m/s
+47	M50 Interceptor	Origin Jumpworks · Racing	Competition	1	3	Snub	280 m/s
+48	M80	Origin Jumpworks · Heavy Fighter	Combat	1	3	Small	225 m/s
+49	Mantis	Roberts Space Industries · Interdiction	Combat	1	3	Small	236 m/s
+4a	Marauder	Drake Interplanetary · Medium Fighter	Combat	1		Small	223 m/s
+4b	Mauler Destroyer	Vanduul Clans · Destroyer	Combat	1		Capital	140 m/s
+4c	Mercury Star Runner	Crusader Industries · Medium Freight	Transporter	1		Large	217 m/s
+4d	Meteor	Roberts Space Industries · Medium Fighter	Combat	1	3	Small	229 m/s
+4e	Meteor PYAM Exec	Roberts Space Industries · Medium Fighter	Combat	1		Small	229 m/s
+4f	Meteor Wikelo Sneak Special	Roberts Space Industries · Medium Fighter	Combat	1		Small	229 m/s
+4g	MISC Fortune	Musashi Industrial and Starflight Concern · Light Salvage	Industrial	1		Small	143 m/s
+4h	MISC Fortune Wikelo Special	Musashi Industrial and Starflight Concern · Light Salvage	Industrial	1		Small	143 m/s
+4i	MISC Freelancer	Musashi Industrial and Starflight Concern · Light Freight	Transporter	1	3	Medium	197 m/s
+4j	MISC Freelancer DUR	Musashi Industrial and Starflight Concern · Expedition	Exploration	1	3	Medium	200 m/s
+4k	MISC Freelancer MAX	Musashi Industrial and Starflight Concern · Medium Freight	Transporter	1	3	Medium	195 m/s
+4l	MISC Freelancer MIS	Musashi Industrial and Starflight Concern · Gunship	Combat	1	3	Medium	204 m/s
+4m	MISC Hull A	Musashi Industrial and Starflight Concern · Light Freight	Transporter	1	3	Small	185 m/s
+4n	MISC Hull B	Musashi Industrial and Starflight Concern · Medium Freight	Transporter	1	3	Large	145 m/s
+4o	MISC Hull C	Musashi Industrial and Starflight Concern · Heavy Freight	Transporter	1	3	Large	110 m/s
+4p	MISC Prospector	Musashi Industrial and Starflight Concern · Light Mining	Industrial	1	3	Small	156 m/s
+4q	MISC Prospector Alliance	Musashi Industrial and Starflight Concern · Light Mining	Industrial	1		Small	156 m/s
 4r	MISC Prospector Wikelo Work Special	Musashi Industrial and Starflight Concern · Light Mining	Industrial	1		Small	156 m/s
 4s	MISC Reliant Kore	Musashi Industrial and Starflight Concern · Starter / Light Freight	Transporter	1	3	Medium	218 m/s
 4t	MISC Reliant Mako	Musashi Industrial and Starflight Concern · Reporting	Support	1	3	Medium	220 m/s
@@ -244,15 +244,15 @@ z	Avenger Titan	Aegis Dynamics · Light Freight	Transporter	0	0	Small	262 m/s
 6r	Terrapin Medic Wikelo Savior Special	Anvil Aerospace · Medical	Support	1		Small	200 m/s
 6s	Tiburon	Aegis Dynamics · Heavy Gunship	Combat	1	5	Large	150 m/s
 6t	Tyilui	Gatac Manufacture · Snub Carrier	Transporter	1		Large	165 m/s
-6u	Valkyrie	Anvil Aerospace · Dropship	Combat	1	5	Large	207 m/s
-6v	Valkyrie	Anvil Aerospace · Dropship	Combat	1	5	Large	207 m/s
-6w	Vanduul Scythe	Esperia · Medium Fighter	Combat	1		Medium	222 m/s
-6x	Vanguard Harbinger	Aegis Dynamics · Heavy Fighter / Bomber	Combat	1	5	Medium	212 m/s
-6y	Vanguard Hoplite	Aegis Dynamics · Dropship	Combat	1	6	Medium	209 m/s
-6z	Vanguard Sentinel	Aegis Dynamics · Heavy Fighter / Bomber	Combat	1	6	Medium	217 m/s
-70	Vanguard Warden	Aegis Dynamics · Heavy Fighter	Combat	1	6	Medium	210 m/s
-71	Vulture	Drake Interplanetary · Light Salvage	Industrial	1		Small	200 m/s
-72	Zeus Mk II CL	Roberts Space Industries · Medium Freight	Transporter	1	6	Medium	200 m/s
-73	Zeus Mk II CL	Roberts Space Industries · Medium Freight	Transporter	1	6	Medium	200 m/s
-74	Zeus Mk II ES	Roberts Space Industries · Expedition	Exploration	1	6	Medium	205 m/s
-75	Zeus Mk II ES Wikelo Work Special	Roberts Space Industries · Expedition	Exploration	1		Medium	205 m/s
+6u	Valkyrie	Anvil Aerospace · Dropship	Combat	2	5	Large	207 m/s
+6v	Valkyrie	Anvil Aerospace · Dropship	Combat	2	5	Large	207 m/s
+6w	Vanduul Scythe	Esperia · Medium Fighter	Combat	2		Medium	222 m/s
+6x	Vanguard Harbinger	Aegis Dynamics · Heavy Fighter / Bomber	Combat	2	5	Medium	212 m/s
+6y	Vanguard Hoplite	Aegis Dynamics · Dropship	Combat	2	6	Medium	209 m/s
+6z	Vanguard Sentinel	Aegis Dynamics · Heavy Fighter / Bomber	Combat	2	6	Medium	217 m/s
+70	Vanguard Warden	Aegis Dynamics · Heavy Fighter	Combat	2	6	Medium	210 m/s
+71	Vulture	Drake Interplanetary · Light Salvage	Industrial	2		Small	200 m/s
+72	Zeus Mk II CL	Roberts Space Industries · Medium Freight	Transporter	2	6	Medium	200 m/s
+73	Zeus Mk II CL	Roberts Space Industries · Medium Freight	Transporter	2	6	Medium	200 m/s
+74	Zeus Mk II ES	Roberts Space Industries · Expedition	Exploration	2	6	Medium	205 m/s
+75	Zeus Mk II ES Wikelo Work Special	Roberts Space Industries · Expedition	Exploration	2		Medium	205 m/s

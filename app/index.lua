@@ -608,6 +608,7 @@ local function detail_blocks(raw, title, sub, img)
   add({ k = 'title', lines = tl, h = #tl * 32 + 2 })
   if sub ~= '' then add({ k = 'sub', t = sub, h = 28 }) end
   local tags, heroes, bars, peers, rest = {}, {}, {}, nil, {}
+  local lo_f = {}
   for _k, field in ipairs(split(raw, '\t')) do
     local c = field:sub(1, 1)
     if c == '@' then
@@ -619,6 +620,8 @@ local function detail_blocks(raw, title, sub, img)
     elseif c == '%' then
       local f = split(field:sub(2), '=')
       bars[#bars + 1] = { l = f[1], v = f[2] or '', r = (tonumber(f[3]) or 0) / 1000 }
+    elseif c == '$' then
+      lo_f[#lo_f + 1] = field
     elseif c == '^' then
       peers = field:sub(2)
     else
@@ -638,6 +641,15 @@ local function detail_blocks(raw, title, sub, img)
     add({ k = 'tags', rows = rows, h = #rows * 38 + 6 })
   end
   if #heroes > 0 then add({ k = 'heroes', list = heroes, h = 96 }) end
+  if #lo_f > 0 then
+    -- the Loadout button, with the loadout's big numbers as its summary
+    local bits = {}
+    for _k, f in ipairs(lo_f) do
+      local eq = f:find('=', 3, true)
+      if f:sub(2, 2) == 'H' and eq then bits[#bits + 1] = f:sub(eq + 1) .. ' ' .. f:sub(3, eq - 1) end
+    end
+    add({ k = 'lobtn', h = 58, summary = table.concat(bits, ' · ') })
+  end
   if #bars > 0 then
     add({ k = 'peers', t = 'Compared with ' .. (peers or 'similar items'), h = 34 })
     for _k, b in ipairs(bars) do add({ k = 'bar', l = b.l, v = b.v, r = b.r, h = 50 }) end
@@ -662,6 +674,7 @@ local function detail_blocks(raw, title, sub, img)
       end
     end
   end
+  blocks.loadout = lo_f
   return blocks
 end
 
@@ -697,7 +710,9 @@ local function open_entry(r)
   det.sub = r.own_sub or r.sub
   det.cat = cat_by_key[r.key] and cat_by_key[r.key].label or ''
   det.img = load_picture(r.key, r.id, r.img)
+  det.row = r
   det.blocks = detail_blocks(raw, det.title, det.sub, det.img)
+  det.loadout = det.blocks.loadout
   det.pages = paginate(det.blocks)
   det.page = 1
   go('detail')
@@ -1233,6 +1248,166 @@ local function draw_groups(g)
   footer(g, 'Pick a group to narrow the list')
 end
 
+------------------------------------------------------------------ loadout
+-- A ship's default equipment: the "$" fields of its detail line (tools/build_data.py lo_fields):
+--   $H<label>=<value>                         a big number (Pilot DPS, Turret DPS, Missiles)
+--   $C<kind>|<slot>|<item>|<size>|<key:id>    a card; key:id links to the item's own entry
+
+local lo = { row = nil, title = '', heroes = {}, cards = {}, page = 1, ship_page = 1 }
+local LO_TOP, LO_CARD_H, LO_GAP = 178, 70, 8
+
+local function lo_per_page() return 2 * idiv((PAGER_Y - 8 - LO_TOP), (LO_CARD_H + LO_GAP)) end
+local function lo_pages() return math.max(1, idiv(#lo.cards + lo_per_page() - 1, lo_per_page())) end
+
+local LO_ICONS = {
+  gun = function(g, x, y)
+    g:circle(x + 13, y + 13, 11, { line_width = 2 })
+    g:circle(x + 13, y + 13, 3, { fill = true })
+  end,
+  missile = function(g, x, y)
+    g:polygon({ x + 2, y + 24, x + 20, y + 6, x + 26, y, x + 24, y + 8, x + 6, y + 26 }, { fill = true })
+  end,
+  shield = function(g, x, y)
+    g:polygon({ x + 13, y + 1, x + 25, y + 6, x + 23, y + 17, x + 13, y + 26, x + 3, y + 17, x + 1, y + 6 }, {})
+    g:polyline({ x + 13, y + 1, x + 25, y + 6, x + 23, y + 17, x + 13, y + 26, x + 3, y + 17, x + 1, y + 6, x + 13, y + 1 })
+  end,
+  power = function(g, x, y)
+    g:polygon({ x + 16, y, x + 4, y + 15, x + 12, y + 15, x + 9, y + 27, x + 22, y + 10, x + 14, y + 10 }, { fill = true })
+  end,
+  cool = function(g, x, y)
+    g:line(x + 13, y, x + 13, y + 26); g:line(x + 14, y, x + 14, y + 26)
+    g:line(x, y + 13, x + 26, y + 13); g:line(x, y + 14, x + 26, y + 14)
+    g:line(x + 4, y + 4, x + 22, y + 22); g:line(x + 22, y + 4, x + 4, y + 22)
+  end,
+  qd = function(g, x, y)
+    g:circle(x + 13, y + 13, 8, { line_width = 2 })
+    g:rect(x - 1, y + 12, 28, 3, { fill = true })
+  end,
+  radar = function(g, x, y)
+    g:circle(x + 6, y + 20, 4, { fill = true })
+    g:polyline({ x + 10, y + 8, x + 16, y + 14, x + 18, y + 22 })
+    g:polyline({ x + 10, y + 2, x + 22, y + 10, x + 25, y + 24 })
+  end,
+  cm = function(g, x, y)
+    g:circle(x + 6, y + 20, 4, { fill = true }); g:circle(x + 14, y + 12, 4, { fill = true }); g:circle(x + 22, y + 4, 4, { fill = true })
+  end,
+  mining = function(g, x, y)
+    g:polygon({ x + 6, y + 2, x + 20, y + 2, x + 26, y + 10, x + 13, y + 26, x, y + 10 }, {})
+    g:polyline({ x + 6, y + 2, x + 20, y + 2, x + 26, y + 10, x + 13, y + 26, x, y + 10, x + 6, y + 2 })
+  end,
+  other = function(g, x, y)
+    g:rect(x + 2, y + 2, 22, 22, { radius = 4, line_width = 2 })
+    g:rect(x + 9, y + 9, 8, 8, { fill = true })
+  end,
+}
+
+-- the "Loadout" button on a ship's entry (a block from detail_blocks)
+local function draw_lobtn(g, b, y)
+  rrect(g, M, y + 6, CW, 44, 12, { lw = 2 })
+  LO_ICONS.gun(g, M + 12, y + 15)
+  bold(g, M + 48, y + 16, 'Loadout', 'medium')
+  local sx = M + 48 + width('medium', 'Loadout') + 14
+  if b.summary ~= '' then text(g, sx, y + 19, fit(b.summary, 'small', W - M - 34 - sx), 'small') end
+  chevron_right(g, W - M - 18, y + 20, 7)
+end
+
+local function open_loadout()
+  local fields = det.loadout
+  if not fields or #fields == 0 then return end
+  lo.row, lo.title, lo.ship_page = det.row, det.title, det.page
+  lo.heroes, lo.cards, lo.page = {}, {}, 1
+  for _k, f in ipairs(fields) do
+    local t = f:sub(2, 2)
+    if t == 'H' then
+      local eq = f:find('=', 3, true)
+      if eq then lo.heroes[#lo.heroes + 1] = { l = f:sub(3, eq - 1), v = f:sub(eq + 1) } end
+    elseif t == 'C' then
+      local p = split(f:sub(3), '|')
+      lo.cards[#lo.cards + 1] = { kind = p[1] or 'other', slot = p[2] or '', item = p[3] or '', size = p[4] or '', link = p[5] or '' }
+    end
+  end
+  go('loadout')
+end
+
+local function draw_loadout(g)
+  header(g, 'Loadout', fit(lo.title, 'small', 200), true)
+  local n = #lo.heroes
+  if n > 0 then
+    local y, cw = 76, idiv(CW, n)
+    for j, hd in ipairs(lo.heroes) do
+      local x = M + (j - 1) * cw
+      if j > 1 then g:line(x, y + 8, x, y + 78) end
+      local tx = x + (j > 1 and 12 or 0)
+      local big = (width(40, hd.v) > cw - 20) and 30 or 40
+      bold(g, tx, y + 4, hd.v, big)
+      text(g, tx, y + 56, fit(hd.l, 'small', cw - 14), 'small')
+    end
+    hrule(g, M, y + 90, CW, 1)
+  else
+    text(g, M, 96, 'No weapons fitted by default.', 'small')
+  end
+  local per = lo_per_page()
+  local first = (lo.page - 1) * per + 1
+  local cw = idiv((CW - 10), 2)
+  for i = first, math.min(#lo.cards, first + per - 1) do
+    local c = lo.cards[i]
+    local k = i - first
+    local x = M + (k % 2) * (cw + 10)
+    local y = LO_TOP + idiv(k, 2) * (LO_CARD_H + LO_GAP)
+    rrect(g, x, y, cw, LO_CARD_H, 10, { lw = 2 })
+    local icon = LO_ICONS[c.kind] or LO_ICONS.other
+    icon(g, x + 10, y + 21)
+    local sw = (c.size ~= '') and (width('small', c.size) + 6) or 0
+    text(g, x + 46, y + 6, fit(c.slot, 'small', cw - 58 - sw), 'small')
+    if c.size ~= '' then bold_r(g, x + cw - 10, y + 6, c.size, 'small') end
+    -- the item name on up to two lines
+    local iw = cw - 58 - (c.link ~= '' and 12 or 0)
+    local il = wrap(c.item, 'small', iw)
+    for j = 1, math.min(2, #il) do
+      local l = il[j]
+      if j == 2 and #il > 2 then l = fit(l .. ' ' .. table.concat(il, ' ', 3), 'small', iw) end
+      bold(g, x + 46, y + 26 + (j - 1) * 20, l, 'small')
+    end
+    if c.link ~= '' then chevron_right(g, x + cw - 14, y + 40, 5) end
+  end
+  if #lo.cards == 0 then text(g, M, LO_TOP + 10, 'No default equipment listed for this vehicle.', 'small') end
+  if status then text(g, M, PAGER_Y - 30, fit(status, 'small', CW), 'small') end
+  pager(g, lo.page, lo_pages())
+  footer(g, 'Tap a card to open the item')
+end
+
+local function row_by_id(key, id)
+  local s = pkg_read('i_' .. key .. '.tsv')
+  if not s then return nil end
+  local off = nil
+  if s:sub(1, #id + 1) == id .. '\t' then off = 1 else
+    local a = s:find('\n' .. id .. '\t', 1, true)
+    if a then off = a + 1 end
+  end
+  return off and parse_row(key, s, off) or nil
+end
+
+local function tap_loadout(x, y)
+  if y < LO_TOP then return end
+  local cw = idiv((CW - 10), 2)
+  local col = (x >= M + cw + 5) and 1 or 0
+  local rowi = idiv((y - LO_TOP), (LO_CARD_H + LO_GAP))
+  local i = (lo.page - 1) * lo_per_page() + rowi * 2 + col + 1
+  local c = lo.cards[i]
+  if not c or rowi >= idiv(lo_per_page(), 2) then return end
+  local key, id = c.link:match('^(%w+):(%w+)$')
+  local r = key and row_by_id(key, id)
+  if r then open_entry(r) else status = c.item .. ' has no entry in the catalog' end
+end
+
+-- back from the loadout: the ship's entry again (an item opened from the loadout replaced it)
+local function restore_detail(r, pg)
+  local n = #stack
+  open_entry(r)
+  while #stack > n do table.remove(stack) end
+  screen = 'detail'
+  det.page = math.max(1, math.min(pg or 1, #det.pages))
+end
 ------------------------------------------------------------------ detail screen
 
 local function draw_block(g, b, y)
@@ -1278,6 +1453,8 @@ local function draw_block(g, b, y)
     dashed(g, M, y + b.h - 3, CW)
   elseif b.k == 'p' then
     text(g, M, y + 2, b.t, 'small')
+  elseif b.k == 'lobtn' then
+    draw_lobtn(g, b, y)
   elseif b.k == 'key' then
     local dy
     if b.inline then
@@ -1309,8 +1486,10 @@ local function draw_detail(g)
     end
   end
   local y = BODY_TOP
+  det.hits = {}
   for _k, i in ipairs(det.pages[det.page] or {}) do
     local b = det.blocks[i]
+    if b.k == 'lobtn' then det.hits[#det.hits + 1] = { y = y + 6, h = 44, act = 'loadout' } end
     draw_block(g, b, y)
     y = y + b.h
   end
@@ -1560,7 +1739,8 @@ function on_draw(c, g)
     elseif screen == 'detail' then draw_detail(g)
     elseif screen == 'about' then draw_about(g)
     elseif screen == 'sorts' then draw_sorts(g)
-    elseif screen == 'compare' then draw_compare(g) end
+    elseif screen == 'compare' then draw_compare(g)
+    elseif screen == 'loadout' then draw_loadout(g) end
   end)
   if not ok then pcall(function() g:text(8, H - 100, fit('Error: ' .. tostring(e), 'small', W - 16)) end) end
 end
@@ -1583,6 +1763,8 @@ local function page(delta)
     ssel.top = math.max(1, math.min(last, ssel.top + delta * ROWS))
   elseif screen == 'compare' then
     cmp.page = math.max(1, math.min(cmp_pages(), cmp.page + delta))
+  elseif screen == 'loadout' then
+    lo.page = math.max(1, math.min(lo_pages(), lo.page + delta))
   end
 end
 
@@ -1605,7 +1787,11 @@ end
 local function go_back()
   if screen == 'detail' then release(det.img); det.img = nil; gc() end
   if screen == 'compare' then cmp_release() end
+  local leaving = screen
   back()
+  if leaving == 'loadout' and screen == 'detail' and lo.row and det.id ~= lo.row.id then
+    restore_detail(lo.row, lo.ship_page)
+  end
   refresh_saved()
   if screen == 'compare' then cmp_pictures() end
   if screen == 'home' then drop_stats(); load_featured() end
@@ -1660,7 +1846,11 @@ local function tap(x, y)
   if y >= PAGER_Y - 6 then return end
   if screen == 'sorts' then tap_sorts(x, y); return end
   if screen == 'compare' then tap_compare(x, y); return end
+  if screen == 'loadout' then tap_loadout(x, y); return end
   if screen == 'detail' then
+    for _k, h in ipairs(det.hits or {}) do
+      if y >= h.y and y < h.y + h.h then open_loadout(); return end
+    end
     page(x < idiv(W, 3) and -1 or 1)
     return
   end
@@ -1748,5 +1938,5 @@ end
 -- state for tools/test_app.py (the offline test); the host never calls it
 function _codex_state()
   return { screen = screen, status = status, list = list, det = det, gsel = gsel, feat = feat, ROWS = ROWS,
-           upd = upd, meta = meta, override = override, cmp = cmp, ssel = ssel, stats = stats }
+           upd = upd, meta = meta, override = override, cmp = cmp, ssel = ssel, stats = stats, lo = lo }
 end
