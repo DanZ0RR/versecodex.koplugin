@@ -1,4 +1,4 @@
-M	stamp	2026-11-27T17:27:21Z
+M	stamp	2026-11-27T18:00:14Z
 M	game	4.10.3
 M	date	2026-11-27
 C	ships	Ships	258
@@ -106,3 +106,29 @@ M	keys	4.10.2
 C	guide	Guide	46
 G	guide	How it works	13
 G	guide	Keybinds	33
+C	atlas	Atlas	1532
+G	atlas	Stanton	676
+G	atlas	Pyro	362
+G	atlas	Nyx	494
+Y	Nyx	0
+A	Nyx	1	Nyx I	1	P
+A	Nyx	2	Nyx II	2	P
+A	Nyx	3	Nyx III	3	P
+A	Nyx	5	Pyro Gateway	0	G
+A	Nyx	6	Stanton Gateway	0	G
+Y	Pyro	dq
+A	Pyro	dr	Pyro I	1	P
+A	Pyro	ds	Monox	2	P
+A	Pyro	dt	Bloom	3	P
+A	Pyro	dv	Pyro V	5	P
+A	Pyro	dw	Terminus	6	P
+A	Pyro	e8	Nyx Gateway	0	G
+A	Pyro	e9	Stanton Gateway	0	G
+Y	Stanton	ns
+A	Stanton	nt	Hurston	1	P
+A	Stanton	nu	Crusader	2	P
+A	Stanton	nv	ArcCorp	3	P
+A	Stanton	nw	microTech	4	P
+A	Stanton	od	Nyx Gateway	0	G
+A	Stanton	oe	Pyro Gateway	0	G
+A	Stanton	of	Terra Gateway	0	G

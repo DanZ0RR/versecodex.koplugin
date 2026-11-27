@@ -47,6 +47,10 @@ local gsel = { rows = {}, top = 1 }
 local det = { blocks = {}, pages = {}, page = 1, key = nil, id = nil, title = '', sub = '', cat = '', img = nil }
 local feat = { rows = {}, pick = 1, img = nil, row = nil, heroes = nil }
 local apply_sort = nil          -- set in 35_compare_sort.lua (called by apply_group)
+local load_entry = nil          -- set in 20_detail_layout.lua (back() restores an earlier entry)
+local det_hist = {}             -- the entry shown under each 'detail' in the stack
+local atlas_cat = nil
+local atlas_sys = {}            -- star systems for the Atlas: { name, star, bodies = { {id, name, ring, kind} } }
 
 ------------------------------------------------------------------ helpers
 
@@ -154,7 +158,7 @@ end
 ------------------------------------------------------------------ data
 
 local function load_cats()
-  cats, cat_by_key, groups_of, meta, guide_cat = {}, {}, {}, {}, nil
+  cats, cat_by_key, groups_of, meta, guide_cat, atlas_cat, atlas_sys = {}, {}, {}, {}, nil, nil, {}
   local s = pkg_read('cats.tsv')
   if not s then status = 'Catalog data missing'; return end
   for line in s:gmatch('[^\n]+') do
@@ -162,7 +166,9 @@ local function load_cats()
     if f[1] == 'C' then
       local c = { key = f[2], label = f[3], count = tonumber(f[4]) or 0 }
       -- the Guide (keybinds, how things work) has its own tab instead of a tile on the grid
-      if c.key == 'guide' then guide_cat = c else cats[#cats + 1] = c end
+      if c.key == 'guide' then guide_cat = c
+      elseif c.key == 'atlas' then atlas_cat = c
+      else cats[#cats + 1] = c end
       cat_by_key[c.key] = c
       groups_of[c.key] = {}
     elseif f[1] == 'G' and groups_of[f[2]] then
@@ -170,6 +176,12 @@ local function load_cats()
       gr[#gr + 1] = { name = f[3], count = tonumber(f[4]) or 0 }
     elseif f[1] == 'M' then
       meta[f[2]] = f[3]
+    elseif f[1] == 'Y' then
+      atlas_sys[#atlas_sys + 1] = { name = f[2], star = f[3], bodies = {} }
+    elseif f[1] == 'A' then
+      for _k, sy in ipairs(atlas_sys) do
+        if sy.name == f[2] then sy.bodies[#sy.bodies + 1] = { id = f[3], name = f[4], ring = tonumber(f[5]) or 0, kind = f[6] } end
+      end
     end
   end
 end
@@ -367,6 +379,10 @@ local ICONS = {
   end,
 }
 local TAB_ICONS = {
+  atlas = function(g, x, y)   -- a ringed planet
+    g:circle(x + 14, y + 15, 9, { line_width = 3 })
+    g:rect(x, y + 14, 28, 3, { fill = true })
+  end,
   guide = function(g, x, y)   -- a keyboard
     g:rect(x, y + 5, 30, 20, { radius = 4, line_width = 3 })
     for i = 0, 3 do g:rect(x + 5 + i * 6, y + 10, 3, 3, { fill = true }) end
@@ -419,8 +435,10 @@ end
 
 ------------------------------------------------------------------ navigation
 
-local function go(to)
+-- snap: the entry being left when going from one entry to another (open_entry passes it)
+local function go(to, snap)
   stack[#stack + 1] = screen
+  if screen == 'detail' then det_hist[#det_hist + 1] = snap or { row = det.row, page = det.page } end
   screen = to
   status = nil
 end
@@ -428,6 +446,14 @@ local function back()
   status = nil
   if #stack == 0 then screen = 'home'; return false end
   screen = table.remove(stack)
+  if screen == 'detail' then
+    -- back onto an entry: show the one that was there (a link may have replaced it)
+    local h = table.remove(det_hist)
+    if h and h.row and load_entry and (not det.row or det.row.key ~= h.row.key or det.row.id ~= h.row.id) then
+      load_entry(h.row)
+    end
+    if h then det.page = math.max(1, math.min(h.page or 1, #det.pages)) end
+  end
   return true
 end
 
@@ -494,6 +520,7 @@ local function search(q)
   local where = {}
   for _k, c in ipairs(cats) do where[#where + 1] = c end
   if guide_cat then where[#where + 1] = guide_cat end
+  if atlas_cat then where[#where + 1] = atlas_cat end
   for _k, c in ipairs(where) do
     local s = pkg_read('i_' .. c.key .. '.tsv') or ''
     for line in s:gmatch('[^\n]+') do
@@ -609,6 +636,7 @@ local function detail_blocks(raw, title, sub, img)
   if sub ~= '' then add({ k = 'sub', t = sub, h = 28 }) end
   local tags, heroes, bars, peers, rest = {}, {}, {}, nil, {}
   local lo_f = {}
+  local shops = {}
   for _k, field in ipairs(split(raw, '\t')) do
     local c = field:sub(1, 1)
     if c == '@' then
@@ -664,6 +692,29 @@ local function detail_blocks(raw, title, sub, img)
       add({ k = 'gap', h = 8 })
     elseif c == '&' then
       add(key_block(field:sub(2)))
+    elseif c == '*' then
+      -- a row of tags under a small heading (Atlas: mining resources, creatures)
+      local eq = field:find('=', 1, true)
+      if eq then
+        local rows, x, row = {}, 0, {}
+        for _j, t in ipairs(split(field:sub(eq + 1), '|')) do
+          local w = pill_w(t)
+          if x > 0 and x + w > CW then rows[#rows + 1] = row; row = {}; x = 0 end
+          row[#row + 1] = { t = t }
+          x = x + w + 8
+        end
+        rows[#rows + 1] = row
+        add({ k = 'chips', label = field:sub(2, eq - 1), rows = rows, h = 30 + #rows * 38 })
+      end
+    elseif c == '>' or c == '+' then
+      -- a link row: >Name=Sub=key:id (another entry or list:<id>:<type>), +Shop=Sub=items
+      local f = split(field:sub(2), '=')
+      local target = f[3] or ''
+      if c == '+' then
+        shops[#shops + 1] = { name = f[1] or 'Shop', sub = f[2] or '', items = target }
+        target = 'shop:' .. #shops
+      end
+      add({ k = 'link', name = f[1] or '', sub = f[2] or '', target = target, h = 64 })
     else
       local eq = field:find('=', 1, true)
       if eq then
@@ -675,6 +726,7 @@ local function detail_blocks(raw, title, sub, img)
     end
   end
   blocks.loadout = lo_f
+  blocks.shops = shops
   return blocks
 end
 
@@ -695,17 +747,17 @@ local function paginate(blocks)
   return pages
 end
 
-local function open_entry(r)
+load_entry = function(r)
   if r.fav then
     r = find_saved(r)
-    if not r then status = 'This entry is no longer in the catalog'; return end
+    if not r then status = 'This entry is no longer in the catalog'; return false end
   end
   leave_home()
   release(det.img); det.img = nil
   gc()
   local raw = shard_line('d_' .. r.key .. '_' .. r.shard .. '.tsv', r.id)
   gc()
-  if not raw then status = 'Entry not found'; return end
+  if not raw then status = 'Entry not found'; return false end
   det.key, det.id, det.title = r.key, r.id, r.name
   det.sub = r.own_sub or r.sub
   det.cat = cat_by_key[r.key] and cat_by_key[r.key].label or ''
@@ -713,9 +765,14 @@ local function open_entry(r)
   det.row = r
   det.blocks = detail_blocks(raw, det.title, det.sub, det.img)
   det.loadout = det.blocks.loadout
+  det.shops = det.blocks.shops
   det.pages = paginate(det.blocks)
   det.page = 1
-  go('detail')
+  return true
+end
+local function open_entry(r)
+  local snap = (screen == 'detail') and { row = det.row, page = det.page } or nil
+  if load_entry(r) then go('detail', snap) end
 end
 
 ------------------------------------------------------------------ home
@@ -753,7 +810,7 @@ local function tile_rect(k)
   local col, row = (k - 1) % 3, idiv((k - 1), 3)
   return M + col * (tw + GAP), GRID_Y + row * (TILE_H + GAP), tw, TILE_H
 end
-local TABS = { { 'home', 'Home' }, { 'search', 'Search' }, { 'guide', 'Guide' }, { 'saved', 'Saved' }, { 'about', 'About' } }
+local TABS = { { 'home', 'Home' }, { 'search', 'Search' }, { 'guide', 'Guide' }, { 'atlas', 'Atlas' }, { 'saved', 'Saved' }, { 'about', 'About' } }
 
 local function draw_tabs(g, active)
   hrule(g, 0, TAB_Y, W, 2)
@@ -1185,6 +1242,8 @@ local function draw_list(g)
   elseif list.kind == 'search' then
     cx = cx + pill(g, cx, 78, '"' .. fit(list.query or '', 'small', 220) .. '"', true) + 10
     pill(g, cx, 78, 'New search', false)
+  elseif list.kind == 'shop' or list.kind == 'places' then
+    pill(g, cx, 78, fit(list.query or list.title, 'small', CW - 30), true)
   else
     pill(g, cx, 78, 'Saved entries', true)
   end
@@ -1252,12 +1311,14 @@ end
 -- A ship's default equipment: the "$" fields of its detail line (tools/build_data.py lo_fields):
 --   $H<label>=<value>                         a big number (Pilot DPS, Turret DPS, Missiles)
 --   $C<kind>|<slot>|<item>|<size>|<key:id>    a card; key:id links to the item's own entry
+local lo, lo_pages, draw_lobtn, open_loadout, draw_loadout, tap_loadout, row_by_id
+do
 
-local lo = { row = nil, title = '', heroes = {}, cards = {}, page = 1, ship_page = 1 }
+lo = { row = nil, title = '', heroes = {}, cards = {}, page = 1, ship_page = 1 }
 local LO_TOP, LO_CARD_H, LO_GAP = 178, 70, 8
 
 local function lo_per_page() return 2 * idiv((PAGER_Y - 8 - LO_TOP), (LO_CARD_H + LO_GAP)) end
-local function lo_pages() return math.max(1, idiv(#lo.cards + lo_per_page() - 1, lo_per_page())) end
+lo_pages = function() return math.max(1, idiv(#lo.cards + lo_per_page() - 1, lo_per_page())) end
 
 local LO_ICONS = {
   gun = function(g, x, y)
@@ -1302,7 +1363,7 @@ local LO_ICONS = {
 }
 
 -- the "Loadout" button on a ship's entry (a block from detail_blocks)
-local function draw_lobtn(g, b, y)
+draw_lobtn = function(g, b, y)
   rrect(g, M, y + 6, CW, 44, 12, { lw = 2 })
   LO_ICONS.gun(g, M + 12, y + 15)
   bold(g, M + 48, y + 16, 'Loadout', 'medium')
@@ -1311,7 +1372,7 @@ local function draw_lobtn(g, b, y)
   chevron_right(g, W - M - 18, y + 20, 7)
 end
 
-local function open_loadout()
+open_loadout = function()
   local fields = det.loadout
   if not fields or #fields == 0 then return end
   lo.row, lo.title, lo.ship_page = det.row, det.title, det.page
@@ -1329,7 +1390,7 @@ local function open_loadout()
   go('loadout')
 end
 
-local function draw_loadout(g)
+draw_loadout = function(g)
   header(g, 'Loadout', fit(lo.title, 'small', 200), true)
   local n = #lo.heroes
   if n > 0 then
@@ -1376,7 +1437,7 @@ local function draw_loadout(g)
   footer(g, 'Tap a card to open the item')
 end
 
-local function row_by_id(key, id)
+row_by_id = function(key, id)
   local s = pkg_read('i_' .. key .. '.tsv')
   if not s then return nil end
   local off = nil
@@ -1387,7 +1448,7 @@ local function row_by_id(key, id)
   return off and parse_row(key, s, off) or nil
 end
 
-local function tap_loadout(x, y)
+tap_loadout = function(x, y)
   if y < LO_TOP then return end
   local cw = idiv((CW - 10), 2)
   local col = (x >= M + cw + 5) and 1 or 0
@@ -1407,6 +1468,223 @@ local function restore_detail(r, pg)
   while #stack > n do table.remove(stack) end
   screen = 'detail'
   det.page = math.max(1, math.min(pg or 1, #det.pages))
+end
+end
+------------------------------------------------------------------ atlas
+-- Star systems with an orbit diagram; places are entries of the hidden category "atlas"
+-- (tools/build_atlas.py). A place's links (>) open other places or lists; shops (+) open the
+-- items they sell as a list.
+local sysv, sys_pages, open_system, draw_system, tap_system, follow_link
+do
+
+sysv = { i = 1, rows = {}, page = 1, nodes = {}, chips = {} }
+local SYS_ORDER = { Stanton = 1, Pyro = 2, Nyx = 3 }
+local SYS_ROWS_FIRST, SYS_ROWS = 4, 8
+local SYS_LIST_Y = 404
+
+local function commas(n)
+  local s = string.format('%.0f', n)
+  local out = s:reverse():gsub('(%d%d%d)', '%1,'):reverse()
+  if out:sub(1, 1) == ',' then out = out:sub(2) end
+  return out
+end
+
+local function sorted_systems()
+  table.sort(atlas_sys, function(a, b) return (SYS_ORDER[a.name] or 9) < (SYS_ORDER[b.name] or 9) end)
+  return atlas_sys
+end
+
+sys_pages = function()
+  return 1 + math.max(0, idiv(#sysv.rows - SYS_ROWS_FIRST + SYS_ROWS - 1, SYS_ROWS))
+end
+
+-- the link rows (>) of a place's detail line
+local function place_links(id)
+  local r = row_by_id('atlas', id)
+  if not r then return {} end
+  local raw = shard_line('d_atlas_' .. r.shard .. '.tsv', id) or ''
+  local rows, in_places = {}, false
+  for _k, f in ipairs(split(raw, '\t')) do
+    local c = f:sub(1, 1)
+    if c == '#' then in_places = (f == '#Places') end
+    if c == '>' and in_places then
+      local p = split(f:sub(2), '=')
+      rows[#rows + 1] = { name = p[1] or '', sub = p[2] or '', target = p[3] or '' }
+    end
+  end
+  return rows
+end
+
+open_system = function(i)
+  local list_ = sorted_systems()
+  local sy = list_[i]
+  if not sy then status = 'No Atlas data in this build'; return end
+  leave_home()
+  sysv.i, sysv.page = i, 1
+  sysv.rows = place_links(sy.star)
+  gc()
+  if screen ~= 'system' then go('system') end
+end
+
+local function sys_row(g, y, r)
+  bold(g, M, y + 6, fit(r.name, 'medium', CW - 30), 'medium')
+  text(g, M, y + 36, fit(r.sub, 'small', CW - 30), 'small')
+  chevron_right(g, W - M - 10, y + 24, 7)
+  hrule(g, M, y + ROW_H - 2, CW, 1)
+end
+
+draw_system = function(g)
+  local sy = atlas_sys[sysv.i]
+  header(g, sy and sy.name or 'Atlas', 'Star system', true)
+  -- system chips
+  sysv.chips = {}
+  local x = M
+  for k, s in ipairs(atlas_sys) do
+    local w = pill(g, x, 76, s.name, k == sysv.i)
+    sysv.chips[#sysv.chips + 1] = { x = x, w = w, i = k }
+    x = x + w + 8
+  end
+  sysv.nodes = {}
+  if sysv.page == 1 and sy then
+    -- orbit diagram: the star, planets on rings in order (not to scale), gateways at the edge
+    local cx, cy, maxr = idiv(W, 2), 256, 128
+    g:circle(cx, cy, 9, { fill = true })
+    local planets, gates = {}, {}
+    for _k, b in ipairs(sy.bodies) do
+      if b.kind == 'P' then planets[#planets + 1] = b else gates[#gates + 1] = b end
+    end
+    table.sort(planets, function(a, b) return a.ring < b.ring end)
+    local n = #planets
+    for k, b in ipairs(planets) do
+      local r = 26 + idiv(k * (maxr - 26), math.max(1, n))
+      g:circle(cx, cy, r, { line_width = 1 })
+      local a = math.rad((k * 137.5 + 25) % 360)
+      local px, py = cx + math.floor(r * math.cos(a) + 0.5), cy + math.floor(r * math.sin(a) + 0.5)
+      g:circle(px, py, 7, { fill = true })
+      local lw = width('small', b.name) + 2
+      local lx = (px + 12 + lw > W - 4) and (px - 12 - lw) or (px + 12)
+      bold(g, lx, py - 11, b.name, 'small')
+      sysv.nodes[#sysv.nodes + 1] = { x = px, y = py, id = b.id }
+    end
+    for k, b in ipairs(gates) do
+      -- gateways in the corners, outside the outer ring
+      local corner = ({ { -1, -1 }, { 1, -1 }, { 1, 1 }, { -1, 1 } })[(k - 1) % 4 + 1]
+      local px, py = cx + corner[1] * (maxr + 34), cy + corner[2] * (maxr - 10)
+      g:polygon({ px, py - 8, px + 8, py, px, py + 8, px - 8, py }, {})
+      g:polyline({ px, py - 8, px + 8, py, px, py + 8, px - 8, py, px, py - 8 })
+      local short = b.name:gsub(' Gateway', '')
+      local lw = width('small', short) + 2
+      local lx = (px + 12 + lw > W - 4) and (px - 12 - lw) or (px + 12)
+      text(g, lx, py - 10, short, 'small')
+      sysv.nodes[#sysv.nodes + 1] = { x = px, y = py, id = b.id }
+    end
+    for k = 1, math.min(SYS_ROWS_FIRST, #sysv.rows) do sys_row(g, SYS_LIST_Y + (k - 1) * ROW_H, sysv.rows[k]) end
+  else
+    local first = SYS_ROWS_FIRST + (sysv.page - 2) * SYS_ROWS + 1
+    for k = first, math.min(#sysv.rows, first + SYS_ROWS - 1) do sys_row(g, LIST_TOP + (k - first) * ROW_H, sysv.rows[k]) end
+  end
+  if status then text(g, M, PAGER_Y - 30, fit(status, 'small', CW), 'small') end
+  pager(g, sysv.page, sys_pages())
+  footer(g, sysv.page == 1 and 'Orbit order, not to scale · tap a planet' or 'Tap a place to open it')
+end
+
+
+tap_system = function(x, y)
+  if y >= 74 and y < 112 then
+    for _k, c in ipairs(sysv.chips) do
+      if x >= c.x - 4 and x < c.x + c.w + 4 then open_system(c.i); return end
+    end
+    return
+  end
+  local rows_y, idx0, per
+  if sysv.page == 1 then
+    local best, bd = nil, 30 * 30
+    for _k, nd in ipairs(sysv.nodes) do
+      local d = (nd.x - x) * (nd.x - x) + (nd.y - y) * (nd.y - y)
+      if d < bd then best, bd = nd, d end
+    end
+    if best and y < SYS_LIST_Y then
+      local r = row_by_id('atlas', best.id)
+      if r then open_entry(r) end
+      return
+    end
+    rows_y, idx0, per = SYS_LIST_Y, 1, SYS_ROWS_FIRST
+  else
+    rows_y, idx0, per = LIST_TOP, SYS_ROWS_FIRST + (sysv.page - 2) * SYS_ROWS + 1, SYS_ROWS
+  end
+  if y < rows_y then return end
+  local k = idiv(y - rows_y, ROW_H)
+  local r = k < per and sysv.rows[idx0 + k]
+  if r then follow_link(r.target) end
+end
+
+-- a shop's items as a list, with the price on the right
+local function open_shop(n)
+  local sh = det.shops and det.shops[n]
+  if not sh then return end
+  local want = {}
+  for _k, it in ipairs(split(sh.items, ',')) do
+    local key, id, price = it:match('^(%w+):(%w+)~(.+)$')
+    if key then
+      want[key] = want[key] or {}
+      want[key][id] = tonumber(price)
+    end
+  end
+  local rows = {}
+  for key, ids in pairs(want) do
+    local s = pkg_read('i_' .. key .. '.tsv') or ''
+    local label = cat_by_key[key] and cat_by_key[key].label or key
+    for _k, off in ipairs(line_offsets(s)) do
+      local id = s:match('^([^\t]*)', off)
+      local price = ids[id]
+      if price then
+        local r = parse_row(key, s, off)
+        r.own_sub = r.sub
+        r.sub = label .. ' · ' .. r.sub
+        r.stat = commas(price) .. ' aUEC'
+        r.badge = ''
+        rows[#rows + 1] = r
+      end
+    end
+    s = nil
+    gc()
+  end
+  table.sort(rows, function(a, b) return lower(a.name) < lower(b.name) end)
+  set_items(rows)
+  list.kind, list.key, list.group, list.top, list.sort = 'shop', nil, nil, 1, nil
+  list.title = sh.name
+  list.query = (sh.sub ~= '' and sh.sub) or (#rows .. ' items')
+  go('list')
+end
+
+-- the places of one type inside a place (list:<id>:<type>), e.g. a planet's outposts
+local function open_place_list(pid, kind)
+  local s = pkg_read('i_atlas.tsv') or ''
+  local rows = {}
+  for _k, off in ipairs(line_offsets(s)) do
+    local e = s:find('\n', off, true) or (#s + 1)
+    local f = split(s:sub(off, e - 1), '\t')
+    if f[7] == kind and f[9] == pid then rows[#rows + 1] = row_from('atlas', s:sub(off, e - 1)) end
+  end
+  s = nil
+  gc()
+  set_items(rows)
+  list.kind, list.key, list.group, list.top, list.sort = 'places', nil, nil, 1, nil
+  list.title = kind == 'Outpost' and 'Outposts' or (kind .. 's')
+  list.query = det.title ~= '' and ('In ' .. det.title) or list.title
+  go('list')
+end
+
+follow_link = function(target)
+  if not target or target == '' then return end
+  local n = target:match('^shop:(%d+)$')
+  if n then open_shop(tonumber(n)); return end
+  local pid, kind = target:match('^list:([^:]+):(.+)$')
+  if pid then open_place_list(pid, kind); return end
+  local key, id = target:match('^(%w+):(%w+)$')
+  local r = key and row_by_id(key, id)
+  if r then open_entry(r) else status = 'Not in this catalog' end
+end
 end
 ------------------------------------------------------------------ detail screen
 
@@ -1455,6 +1733,17 @@ local function draw_block(g, b, y)
     text(g, M, y + 2, b.t, 'small')
   elseif b.k == 'lobtn' then
     draw_lobtn(g, b, y)
+  elseif b.k == 'chips' then
+    bold(g, M, y + 4, b.label, 'small')
+    for j, row in ipairs(b.rows) do
+      local x = M
+      for _i, t in ipairs(row) do x = x + pill(g, x, y + 28 + (j - 1) * 38, t.t, false) + 8 end
+    end
+  elseif b.k == 'link' then
+    bold(g, M, y + 6, fit(b.name, 'medium', CW - 30), 'medium')
+    text(g, M, y + 36, fit(b.sub, 'small', CW - 30), 'small')
+    chevron_right(g, W - M - 10, y + 24, 7)
+    hrule(g, M, y + b.h - 2, CW, 1)
   elseif b.k == 'key' then
     local dy
     if b.inline then
@@ -1476,7 +1765,7 @@ local function draw_detail(g)
   local saved = fav_index(det.key, det.title) ~= nil
   header(g, det.cat, nil, true)
   star(g, W - M - 14, 34, 14, saved)
-  if det.key ~= 'guide' then draw_cmp_icon(g, W - M - 82, 19, cmp_index(det.key, det.title) ~= nil) end
+  if det.key ~= 'guide' and det.key ~= 'atlas' then draw_cmp_icon(g, W - M - 82, 19, cmp_index(det.key, det.title) ~= nil) end
   -- page segments under the rule
   local n = #det.pages
   if n > 1 then
@@ -1490,6 +1779,7 @@ local function draw_detail(g)
   for _k, i in ipairs(det.pages[det.page] or {}) do
     local b = det.blocks[i]
     if b.k == 'lobtn' then det.hits[#det.hits + 1] = { y = y + 6, h = 44, act = 'loadout' } end
+    if b.k == 'link' then det.hits[#det.hits + 1] = { y = y, h = b.h, act = 'link', target = b.target } end
     draw_block(g, b, y)
     y = y + b.h
   end
@@ -1503,12 +1793,14 @@ end
 -- On the X4 Pro (net permission) the app downloads the changed data files into its own storage and
 -- reads them in place of the package's; the app's code itself is updated by the store. A host that
 -- can update the whole app (the KOReader plugin: ctx.host_update) does it its own way.
+local upd, can_update, load_overrides, check_update, download_update
+do
 
 local UPDATE_URL = 'https://raw.githubusercontent.com/DanZ0RR/versecodex.koplugin/main/'
 local DATA_FORMAT = 2
-local upd = { state = 'idle', text = nil, btn = nil }
+upd = { state = 'idle', text = nil, btn = nil }
 
-local function can_update()
+can_update = function()
   local ok, f = pcall(function() return ctx.host_update end)
   if ok and type(f) == 'function' then return 'host' end
   local ok2, n = pcall(function() return ctx.net end)
@@ -1540,7 +1832,7 @@ local function newer(a, b)   -- version a > version b ("1.10.0" > "1.9.2")
 end
 
 -- which downloaded files to use; a package at least as new as the download (a store update) wins
-local function load_overrides()
+load_overrides = function()
   override, override_sha, override_stamp, override_gen = {}, {}, nil, nil
   local s = store_read('active.tsv')
   if not s then return end
@@ -1585,7 +1877,7 @@ end
 
 local function upd_fail(msg) upd.state, upd.text = 'error', msg; refresh() end
 
-local function check_update()
+check_update = function()
   if can_update() == 'host' then pcall(function() ctx:host_update() end); return end
   upd.state, upd.text = 'checking', 'Checking for a new catalog...'
   refresh()
@@ -1648,7 +1940,7 @@ local function finish_update(remote, got, gen)
   refresh()
 end
 
-local function download_update()
+download_update = function()
   local todo, remote = upd.todo or {}, upd.remote
   if not remote then return end
   local gen = 'u' .. (remote.stamp:gsub('%D', '')):sub(3, 14)   -- a fresh prefix per update
@@ -1680,7 +1972,7 @@ local function download_update()
   end
   step()
 end
-
+end
 ------------------------------------------------------------------ about
 
 local function draw_about(g)
@@ -1740,7 +2032,8 @@ function on_draw(c, g)
     elseif screen == 'about' then draw_about(g)
     elseif screen == 'sorts' then draw_sorts(g)
     elseif screen == 'compare' then draw_compare(g)
-    elseif screen == 'loadout' then draw_loadout(g) end
+    elseif screen == 'loadout' then draw_loadout(g)
+    elseif screen == 'system' then draw_system(g) end
   end)
   if not ok then pcall(function() g:text(8, H - 100, fit('Error: ' .. tostring(e), 'small', W - 16)) end) end
 end
@@ -1765,6 +2058,8 @@ local function page(delta)
     cmp.page = math.max(1, math.min(cmp_pages(), cmp.page + delta))
   elseif screen == 'loadout' then
     lo.page = math.max(1, math.min(lo_pages(), lo.page + delta))
+  elseif screen == 'system' then
+    sysv.page = math.max(1, math.min(sys_pages(), sysv.page + delta))
   end
 end
 
@@ -1787,11 +2082,7 @@ end
 local function go_back()
   if screen == 'detail' then release(det.img); det.img = nil; gc() end
   if screen == 'compare' then cmp_release() end
-  local leaving = screen
   back()
-  if leaving == 'loadout' and screen == 'detail' and lo.row and det.id ~= lo.row.id then
-    restore_detail(lo.row, lo.ship_page)
-  end
   refresh_saved()
   if screen == 'compare' then cmp_pictures() end
   if screen == 'home' then drop_stats(); load_featured() end
@@ -1804,6 +2095,7 @@ local function tap_home(x, y)
     local t = TABS[k] and TABS[k][1]
     if t == 'search' then ask_search()
     elseif t == 'guide' then if guide_cat then open_cat(guide_cat) end
+    elseif t == 'atlas' then open_system(1)
     elseif t == 'saved' then open_saved()
     elseif t == 'about' then leave_home(); go('about') end
     return
@@ -1829,7 +2121,7 @@ local function tap(x, y)
   -- header: back on the left, the star on the right of an entry
   if y < RULE_Y + 4 then
     if screen == 'detail' and x > W - 62 then toggle_fav()
-    elseif screen == 'detail' and x > W - 122 and det.key ~= 'guide' then cmp_toggle()
+    elseif screen == 'detail' and x > W - 122 and det.key ~= 'guide' and det.key ~= 'atlas' then cmp_toggle()
     elseif screen == 'compare' and x > W - 110 then cmp_clear(); go_back()
     elseif x < idiv(W, 2) then go_back() end
     return
@@ -1847,9 +2139,13 @@ local function tap(x, y)
   if screen == 'sorts' then tap_sorts(x, y); return end
   if screen == 'compare' then tap_compare(x, y); return end
   if screen == 'loadout' then tap_loadout(x, y); return end
+  if screen == 'system' then tap_system(x, y); return end
   if screen == 'detail' then
     for _k, h in ipairs(det.hits or {}) do
-      if y >= h.y and y < h.y + h.h then open_loadout(); return end
+      if y >= h.y and y < h.y + h.h then
+        if h.act == 'loadout' then open_loadout() else follow_link(h.target) end
+        return
+      end
     end
     page(x < idiv(W, 3) and -1 or 1)
     return
@@ -1938,5 +2234,6 @@ end
 -- state for tools/test_app.py (the offline test); the host never calls it
 function _codex_state()
   return { screen = screen, status = status, list = list, det = det, gsel = gsel, feat = feat, ROWS = ROWS,
-           upd = upd, meta = meta, override = override, cmp = cmp, ssel = ssel, stats = stats, lo = lo }
+           upd = upd, meta = meta, override = override, cmp = cmp, ssel = ssel, stats = stats, lo = lo,
+           sysv = sysv, atlas_sys = atlas_sys, det_hist = det_hist, stack = stack }
 end

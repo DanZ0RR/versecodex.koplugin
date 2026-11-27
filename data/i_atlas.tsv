@@ -1,0 +1,1532 @@
+0	Nyx	Star system · 472 places	Nyx	0		System	472 places	
+1	Nyx I	Manfred I · Planet	Nyx	0		Planet		0
+2	Nyx II	Manfred II · Planet	Nyx	0		Planet		0
+3	Nyx III	Manfred III · Planet	Nyx	0		Planet		0
+4	Delamar	Moon · Nyx	Nyx	0		Moon	11 places	0
+5	Pyro Gateway	Gateway · Nyx	Nyx	0		Gateway	2 places	0
+6	Stanton Gateway	Gateway · Nyx	Nyx	0		Gateway	2 places	0
+7	Levski	Station · Nyx	Nyx	0		Station	1 place	0
+8	People's Service Station Alpha	Station · Nyx	Nyx	0		Station	1 place	0
+9	People's Service Station Delta	Station · Nyx	Nyx	0		Station	1 place	0
+a	People's Service Station Lambda	Station · Nyx	Nyx	0		Station	1 place	0
+b	People's Service Station Theta	Station · Nyx	Nyx	0		Station	1 place	0
+c	QV Breaker Station BRK-127	Station · Nyx	Nyx	0		Station		0
+d	QV Breaker Station BRK-184	Station · Nyx	Nyx	0		Station		0
+e	QV Breaker Station BRK-204	Station · Nyx	Nyx	0		Station		0
+f	QV Breaker Station BRK-204	Station · Nyx	Nyx	0		Station		0
+g	QV Breaker Station BRK-235	Station · Nyx	Nyx	0		Station		0
+h	QV Breaker Station BRK-267	Station · Nyx	Nyx	0		Station		0
+i	QV Breaker Station BRK-284	Station · Nyx	Nyx	0		Station		0
+j	QV Breaker Station BRK-304	Station · Nyx	Nyx	0		Station		0
+k	QV Breaker Station BRK-320	Station · Nyx	Nyx	0		Station		0
+l	QV Breaker Station BRK-425	Station · Nyx	Nyx	0		Station		0
+m	QV Breaker Station BRK-437	Station · Nyx	Nyx	0		Station		0
+n	QV Breaker Station BRK-521	Station · Nyx	Nyx	0		Station		0
+o	QV Breaker Station BRK-542	Station · Nyx	Nyx	0		Station		0
+p	QV Breaker Station BRK-546	Station · Nyx	Nyx	0		Station		0
+q	QV Breaker Station BRK-563	Station · Nyx	Nyx	0		Station		0
+r	QV Breaker Station BRK-608	Station · Nyx	Nyx	0		Station		0
+s	QV Breaker Station BRK-711	Station · Nyx	Nyx	0		Station		0
+t	QV Breaker Station BRK-782	Station · Nyx	Nyx	0		Station		0
+u	QV Breaker Station BRK-879	Station · Nyx	Nyx	0		Station		0
+v	QV Breaker Station BRK-970	Station · Nyx	Nyx	0		Station		0
+w	QV Breaker Station BRK-985	Station · Nyx	Nyx	0		Station		0
+x	Transit Point Glaciem Alpha	Station · Nyx	Nyx	0		Station		0
+y	Transit Point Glaciem Bravo	Station · Nyx	Nyx	0		Station		0
+z	Transit Point Glaciem Charlie	Station · Nyx	Nyx	0		Station		0
+10	Nyx - Bremen Jump Point	Anomaly · Nyx	Nyx	0		Anomaly		0
+11	Nyx - Castra Jump Point	Anomaly · Stanton Gateway	Nyx	0		Anomaly		6
+12	Nyx - Odin Jump Point	Anomaly · Nyx	Nyx	0		Anomaly		0
+13	Nyx - Pyro Jump Point	Anomaly · Pyro Gateway	Nyx	0		Anomaly		5
+14	Nyx - Tohil Jump Point	Anomaly · Nyx	Nyx	0		Anomaly		0
+15	Nyx - Virgil Jump Point	Anomaly · Nyx	Nyx	0		Anomaly		0
+16	Mercy Hospital	Outpost · Asteroid Cluster Base Nyx Social G 001	Nyx	0		Outpost		9z
+17	Mercy Hospital	Outpost · Levski	Nyx	0		Outpost		7
+18	PSS Alpha Clinic	Outpost · People's Service Station Alpha	Nyx	0		Outpost		8
+19	PSS Delta Clinic	Outpost · People's Service Station Delta	Nyx	0		Outpost		9
+1a	PSS Lambda Clinic	Outpost · People's Service Station Lambda	Nyx	0		Outpost		a
+1b	PSS Theta Clinic	Outpost · People's Service Station Theta	Nyx	0		Outpost		b
+9s	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+9r	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+9q	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+9p	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+9o	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+9n	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+9m	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+1j	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+1k	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+1l	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+1m	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+1n	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+1o	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+1p	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+1q	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+1r	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+1s	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+1t	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+1u	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+1v	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+1w	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+1x	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+1y	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+1z	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+20	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+21	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+22	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+23	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+24	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+25	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+26	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+27	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+28	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+29	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+2a	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+2b	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+2c	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+2d	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+2e	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+2f	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+2g	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+2h	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+2i	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+2j	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+2k	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+2l	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+2m	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+2n	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+2o	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+2p	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+2q	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+2r	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+2s	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+2t	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+2u	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+2v	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+2w	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+2x	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+2y	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+2z	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+30	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+31	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+32	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+33	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+34	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+35	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+36	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+37	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+38	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+39	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+3a	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+3b	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+3c	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+3d	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+3e	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+3f	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+3g	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+3h	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+3i	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+3j	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+3k	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+3l	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+3m	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+3n	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+3o	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+3p	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+3q	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+3r	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+3s	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+3t	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+3u	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+3v	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+3w	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+3x	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+3y	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+3z	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+40	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+41	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+42	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+43	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+44	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+45	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+46	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+47	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+48	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+49	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+4a	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+4b	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+4c	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+4d	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+4e	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+4f	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+4g	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+4h	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+4i	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+4j	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+4k	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+4l	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+4m	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+4n	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+4o	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+4p	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+4q	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+4r	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+4s	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+4t	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+4u	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+4v	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+4w	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+4x	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+4y	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+4z	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+50	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+51	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+52	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+53	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+54	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+55	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+56	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+57	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+58	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+59	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+5a	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+5b	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+5c	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+5d	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+5e	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+5f	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+5g	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+5h	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+5i	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+5j	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+5k	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+5l	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+5m	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+5n	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+5o	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+5p	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+5q	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+5r	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+5s	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+5t	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+5u	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+5v	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+5w	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+5x	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+5y	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+5z	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+60	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+61	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+62	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+63	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+64	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+65	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+66	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+67	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+68	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+69	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+6a	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+6b	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+6c	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+6d	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+6e	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+6f	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+6g	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+6h	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+6i	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+6j	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+6k	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+6l	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+6m	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+6n	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+6o	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+6p	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+6q	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+6r	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+6s	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+6t	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+6u	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+6v	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+6w	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+6x	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+6y	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+6z	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+70	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+71	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+72	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+73	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+74	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+75	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+76	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+77	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+78	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+79	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+7a	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+7b	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+7c	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+7d	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+7e	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+7f	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+7g	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+7h	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+7i	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+7j	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+7k	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+7l	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+7m	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+7n	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+7o	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+7p	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+7q	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+7r	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+7s	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+7t	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+7u	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+7v	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+7w	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+7x	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+7y	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+7z	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+80	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+81	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+82	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+83	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+84	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+85	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+86	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+87	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+88	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+89	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+8a	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+8b	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+8c	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+8d	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+8e	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+8f	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+8g	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+8h	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+8i	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+8j	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+8k	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+8l	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+8m	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+8n	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+8o	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+8p	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+8q	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+8r	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+8s	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+8t	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+8u	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+8v	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+8w	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+8x	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+8y	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+8z	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+90	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+91	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+92	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+93	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+94	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+95	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+96	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+97	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+98	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+99	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+9a	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+9b	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+9c	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+9d	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+9e	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+9f	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+9g	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+9h	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+9i	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+9j	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+9k	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+9l	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+9m	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+9n	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+9o	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+9p	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+9q	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+9r	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+9s	QV Logistics Station	Outpost · Nyx	Nyx	0		Outpost		0
+9t	Terra Gateway Clinic	Outpost · Stanton Gateway	Nyx	0		Outpost		6
+9u	Terra Gateway Clinic	Outpost · Pyro Gateway	Nyx	0		Outpost		5
+9v	Asteroid Base	Asteroid field · Nyx	Nyx	0		Asteroid field		0
+9w	Asteroid Cluster	Asteroid field · Nyx	Nyx	0		Asteroid field		0
+9x	Asteroid Cluster	Asteroid field · Nyx	Nyx	0		Asteroid field		0
+9y	Asteroid Cluster Base Nyx Social	Asteroid field · Nyx	Nyx	0		Asteroid field		0
+9z	Asteroid Cluster Base Nyx Social G 001	Asteroid field · Nyx	Nyx	0		Asteroid field	1 place	0
+a0	Asteroid Cluster Delamar 100Km	Asteroid field · Delamar	Nyx	0		Asteroid field		4
+a1	Asteroid Cluster Delamar 150Km	Asteroid field · Delamar	Nyx	0		Asteroid field		4
+a2	Asteroid Cluster Delamar 55Km	Asteroid field · Delamar	Nyx	0		Asteroid field		4
+a3	Asteroid Mining Base	Asteroid field · Nyx	Nyx	0		Asteroid field		0
+a4	Asteroid Mining Base	Asteroid field · Nyx	Nyx	0		Asteroid field		0
+a5	Asteroid Mining Base	Asteroid field · Nyx	Nyx	0		Asteroid field		0
+a6	Glaciem 001	Asteroid field · Nyx	Nyx	0		Asteroid field		0
+a7	Glaciem Ring	Asteroid field · Nyx	Nyx	0		Asteroid field		0
+a8	Keeger 001	Asteroid field · Nyx	Nyx	0		Asteroid field		0
+a9	Keeger Belt	Asteroid field · Nyx	Nyx	0		Asteroid field		0
+aa	Keeger Belt Cluster	Asteroid field · Nyx	Nyx	0		Asteroid field		0
+ab	Mining Claim #8PB-H2A	Asteroid field · Delamar	Nyx	0		Asteroid field		4
+ac	Mining Claim #A2J-2LQ	Asteroid field · Delamar	Nyx	0		Asteroid field		4
+ad	Mining Claim #JK7-L0L	Asteroid field · Delamar	Nyx	0		Asteroid field		4
+ae	Mining Claim #N0S-4R2	Asteroid field · Delamar	Nyx	0		Asteroid field		4
+af	Mining Claim #N4I-FN8	Asteroid field · Delamar	Nyx	0		Asteroid field		4
+ag	Mining Claim #R2D-C3P	Asteroid field · Delamar	Nyx	0		Asteroid field		4
+ah	Mining Claim #TWU-19T	Asteroid field · Delamar	Nyx	0		Asteroid field		4
+ai	Mining Claim #Y55-06R	Asteroid field · Delamar	Nyx	0		Asteroid field		4
+aj	Moraine Base	Asteroid field · Nyx	Nyx	0		Asteroid field		0
+ak	Moraine Base	Asteroid field · Nyx	Nyx	0		Asteroid field		0
+al	QV Breaker Station	Asteroid field · Nyx	Nyx	0		Asteroid field		0
+am	QV Breaker Station	Asteroid field · Nyx	Nyx	0		Asteroid field		0
+an	QV Breaker Station	Asteroid field · Nyx	Nyx	0		Asteroid field		0
+ao	QV Breaker Station	Asteroid field · Nyx	Nyx	0		Asteroid field		0
+ap	QV Breaker Station	Asteroid field · Nyx	Nyx	0		Asteroid field		0
+aq	QV Breaker Station	Asteroid field · Nyx	Nyx	0		Asteroid field		0
+ar	QV Breaker Station	Asteroid field · Nyx	Nyx	0		Asteroid field		0
+as	QV Breaker Station	Asteroid field · Nyx	Nyx	0		Asteroid field		0
+at	QV Breaker Station	Asteroid field · Nyx	Nyx	0		Asteroid field		0
+au	QV Breaker Station	Asteroid field · Nyx	Nyx	0		Asteroid field		0
+av	QV Breaker Station	Asteroid field · Nyx	Nyx	0		Asteroid field		0
+aw	QV Breaker Station	Asteroid field · Nyx	Nyx	0		Asteroid field		0
+ax	QV Breaker Station	Asteroid field · Nyx	Nyx	0		Asteroid field		0
+ay	QV Breaker Station	Asteroid field · Nyx	Nyx	0		Asteroid field		0
+az	QV Breaker Station	Asteroid field · Nyx	Nyx	0		Asteroid field		0
+b0	QV Breaker Station	Asteroid field · Nyx	Nyx	0		Asteroid field		0
+b1	QV Breaker Station	Asteroid field · Nyx	Nyx	0		Asteroid field		0
+b2	QV Breaker Station	Asteroid field · Nyx	Nyx	0		Asteroid field		0
+b3	QV Breaker Station	Asteroid field · Nyx	Nyx	0		Asteroid field		0
+b4	QV Breaker Station	Asteroid field · Nyx	Nyx	0		Asteroid field		0
+b5	QV Breaker Station	Asteroid field · Nyx	Nyx	0		Asteroid field		0
+b6	QV Breaker Station	Asteroid field · Nyx	Nyx	0		Asteroid field		0
+b7	QV Breaker Station	Asteroid field · Nyx	Nyx	0		Asteroid field		0
+b8	QV Breaker Station	Asteroid field · Nyx	Nyx	0		Asteroid field		0
+b9	QV Breaker Station	Asteroid field · Nyx	Nyx	0		Asteroid field		0
+ba	QV Breaker Station	Asteroid field · Nyx	Nyx	0		Asteroid field		0
+bb	QV Breaker Station	Asteroid field · Nyx	Nyx	0		Asteroid field		0
+bc	QV Breaker Station	Asteroid field · Nyx	Nyx	0		Asteroid field		0
+bd	QV Breaker Station	Asteroid field · Nyx	Nyx	0		Asteroid field		0
+be	QV Breaker Station	Asteroid field · Nyx	Nyx	0		Asteroid field		0
+bf	QV Breaker Station	Asteroid field · Nyx	Nyx	0		Asteroid field		0
+bg	QV Breaker Station	Asteroid field · Nyx	Nyx	0		Asteroid field		0
+bh	QV Breaker Station	Asteroid field · Nyx	Nyx	0		Asteroid field		0
+bi	QV Breaker Station	Asteroid field · Nyx	Nyx	0		Asteroid field		0
+bj	QV Breaker Station	Asteroid field · Nyx	Nyx	0		Asteroid field		0
+bk	QV Breaker Station	Asteroid field · Nyx	Nyx	0		Asteroid field		0
+bl	QV Breaker Station	Asteroid field · Nyx	Nyx	0		Asteroid field		0
+bm	QV Breaker Station	Asteroid field · Nyx	Nyx	0		Asteroid field		0
+bn	QV Breaker Station	Asteroid field · Nyx	Nyx	0		Asteroid field		0
+bo	QV Breaker Station	Asteroid field · Nyx	Nyx	0		Asteroid field		0
+bp	QV Breaker Station	Asteroid field · Nyx	Nyx	0		Asteroid field		0
+bq	QV Breaker Station	Asteroid field · Nyx	Nyx	0		Asteroid field		0
+br	QV Breaker Station	Asteroid field · Nyx	Nyx	0		Asteroid field		0
+bs	QV Breaker Station	Asteroid field · Nyx	Nyx	0		Asteroid field		0
+bt	QV Breaker Station	Asteroid field · Nyx	Nyx	0		Asteroid field		0
+bu	QV Breaker Station	Asteroid field · Nyx	Nyx	0		Asteroid field		0
+bv	QV Breaker Station	Asteroid field · Nyx	Nyx	0		Asteroid field		0
+bw	QV Breaker Station	Asteroid field · Nyx	Nyx	0		Asteroid field		0
+bx	QV Breaker Station	Asteroid field · Nyx	Nyx	0		Asteroid field		0
+by	QV Breaker Station	Asteroid field · Nyx	Nyx	0		Asteroid field		0
+bz	QV Breaker Station	Asteroid field · Nyx	Nyx	0		Asteroid field		0
+c0	QV Breaker Station	Asteroid field · Nyx	Nyx	0		Asteroid field		0
+c1	QV Breaker Station	Asteroid field · Nyx	Nyx	0		Asteroid field		0
+c2	QV Breaker Station	Asteroid field · Nyx	Nyx	0		Asteroid field		0
+c3	QV Breaker Station	Asteroid field · Nyx	Nyx	0		Asteroid field		0
+c4	QV Breaker Station	Asteroid field · Nyx	Nyx	0		Asteroid field		0
+c5	QV Breaker Station	Asteroid field · Nyx	Nyx	0		Asteroid field		0
+c6	QV Breaker Station	Asteroid field · Nyx	Nyx	0		Asteroid field		0
+c7	QV Breaker Station	Asteroid field · Nyx	Nyx	0		Asteroid field		0
+c8	QV Breaker Station	Asteroid field · Nyx	Nyx	0		Asteroid field		0
+c9	QV Breaker Station	Asteroid field · Nyx	Nyx	0		Asteroid field		0
+ca	QV Extraction Station	Asteroid field · Nyx	Nyx	0		Asteroid field		0
+cb	QV Extraction Station	Asteroid field · Nyx	Nyx	0		Asteroid field		0
+cc	QV Extraction Station	Asteroid field · Nyx	Nyx	0		Asteroid field		0
+cd	QV Extraction Station	Asteroid field · Nyx	Nyx	0		Asteroid field		0
+ce	QV Extraction Station	Asteroid field · Nyx	Nyx	0		Asteroid field		0
+cf	QV Extraction Station	Asteroid field · Nyx	Nyx	0		Asteroid field		0
+cg	QV Extraction Station	Asteroid field · Nyx	Nyx	0		Asteroid field		0
+ch	QV Extraction Station	Asteroid field · Nyx	Nyx	0		Asteroid field		0
+ci	QV Extraction Station	Asteroid field · Nyx	Nyx	0		Asteroid field		0
+cj	QV Extraction Station	Asteroid field · Nyx	Nyx	0		Asteroid field		0
+ck	QV Extraction Station	Asteroid field · Nyx	Nyx	0		Asteroid field		0
+cl	QV Extraction Station	Asteroid field · Nyx	Nyx	0		Asteroid field		0
+cm	QV Extraction Station	Asteroid field · Nyx	Nyx	0		Asteroid field		0
+cn	QV Extraction Station	Asteroid field · Nyx	Nyx	0		Asteroid field		0
+co	QV Extraction Station	Asteroid field · Nyx	Nyx	0		Asteroid field		0
+cp	QV Extraction Station	Asteroid field · Nyx	Nyx	0		Asteroid field		0
+cq	QV Extraction Station	Asteroid field · Nyx	Nyx	0		Asteroid field		0
+cr	QV Extraction Station	Asteroid field · Nyx	Nyx	0		Asteroid field		0
+cs	QV Extraction Station	Asteroid field · Nyx	Nyx	0		Asteroid field		0
+ct	QV Extraction Station	Asteroid field · Nyx	Nyx	0		Asteroid field		0
+cu	QV Extraction Station	Asteroid field · Nyx	Nyx	0		Asteroid field		0
+cv	QV Extraction Station	Asteroid field · Nyx	Nyx	0		Asteroid field		0
+cw	QV Extraction Station	Asteroid field · Nyx	Nyx	0		Asteroid field		0
+cx	QV Extraction Station	Asteroid field · Nyx	Nyx	0		Asteroid field		0
+cy	QV Extraction Station	Asteroid field · Nyx	Nyx	0		Asteroid field		0
+cz	QV Extraction Station	Asteroid field · Nyx	Nyx	0		Asteroid field		0
+d0	QV Extraction Station	Asteroid field · Nyx	Nyx	0		Asteroid field		0
+d1	QV Extraction Station	Asteroid field · Nyx	Nyx	0		Asteroid field		0
+d2	QV Extraction Station	Asteroid field · Nyx	Nyx	0		Asteroid field		0
+d3	QV Extraction Station	Asteroid field · Nyx	Nyx	0		Asteroid field		0
+d4	QV Extraction Station	Asteroid field · Nyx	Nyx	0		Asteroid field		0
+d5	QV Extraction Station	Asteroid field · Nyx	Nyx	0		Asteroid field		0
+d6	QV Extraction Station	Asteroid field · Nyx	Nyx	0		Asteroid field		0
+d7	QV Extraction Station	Asteroid field · Nyx	Nyx	0		Asteroid field		0
+d8	QV Extraction Station	Asteroid field · Nyx	Nyx	0		Asteroid field		0
+d9	QV Extraction Station	Asteroid field · Nyx	Nyx	0		Asteroid field		0
+da	QV Extraction Station	Asteroid field · Nyx	Nyx	0		Asteroid field		0
+db	QV Extraction Station	Asteroid field · Nyx	Nyx	0		Asteroid field		0
+dc	QV Extraction Station	Asteroid field · Nyx	Nyx	0		Asteroid field		0
+dd	QV Extraction Station	Asteroid field · Nyx	Nyx	0		Asteroid field		0
+de	QV Extraction Station	Asteroid field · Nyx	Nyx	0		Asteroid field		0
+df	QV Extraction Station	Asteroid field · Nyx	Nyx	0		Asteroid field		0
+dg	QV Extraction Station	Asteroid field · Nyx	Nyx	0		Asteroid field		0
+dh	QV Extraction Station	Asteroid field · Nyx	Nyx	0		Asteroid field		0
+di	QV Extraction Station	Asteroid field · Nyx	Nyx	0		Asteroid field		0
+dj	QV Extraction Station	Asteroid field · Nyx	Nyx	0		Asteroid field		0
+dk	QV Extraction Station	Asteroid field · Nyx	Nyx	0		Asteroid field		0
+dl	QV Extraction Station	Asteroid field · Nyx	Nyx	0		Asteroid field		0
+dm	QV Extraction Station	Asteroid field · Nyx	Nyx	0		Asteroid field		0
+dn	QV Extraction Station	Asteroid field · Nyx	Nyx	0		Asteroid field		0
+dp	QV Logistics Station	Asteroid field · Nyx	Nyx	0		Asteroid field		0
+dp	QV Logistics Station	Asteroid field · Nyx	Nyx	0		Asteroid field		0
+dq	Pyro	Star system · 213 places	Pyro	0		System	213 places	
+dr	Pyro I	Planet · Pyro	Pyro	0		Planet	18 places	dq
+ds	Monox	Pyro II · Planet	Pyro	0		Planet	20 places	dq
+dt	Bloom	Pyro III · Planet	Pyro	0		Planet	22 places	dq
+du	Pyro IV	Planet · Pyro V	Pyro	0		Planet	18 places	dv
+dv	Pyro V	Planet · Pyro	Pyro	0		Planet	13 places	dq
+dw	Terminus	Pyro VI · Planet	Pyro	0		Planet	15 places	dq
+dx	Adir	Moon · Pyro V	Pyro	0		Moon	2 places	dv
+dy	Fairo	Moon · Pyro V	Pyro	0		Moon	2 places	dv
+dz	Fuego	Moon · Pyro V	Pyro	0		Moon	1 place	dv
+e0	Ignis	Moon · Pyro V	Pyro	0		Moon	4 places	dv
+e1	Vatra	Moon · Pyro V	Pyro	0		Moon	2 places	dv
+e2	Vuur	Moon · Pyro V	Pyro	0		Moon	1 place	dv
+e3	Contested Zone	City · Orbituary	Pyro	0		City		ef
+e4	Contested Zone	City · Checkmate	Pyro	0		City		ea
+e5	Contested Zone	City · Orbituary	Pyro	0		City		ef
+e6	Contested Zone	City · Checkmate	Pyro	0		City		ea
+e7	Ghost Arena	City · Ruin Station	Pyro	0		City		ev
+e8	Nyx Gateway	Gateway · Pyro	Pyro	0		Gateway	1 place	dq
+e9	Stanton Gateway	Gateway · Pyro	Pyro	0		Gateway	2 places	dq
+ea	Checkmate	Station · Pyro	Pyro	0		Station	3 places	dq
+eb	Dudley & Daughters	Station · Pyro	Pyro	0		Station	1 place	dq
+ec	Endgame	Station · Pyro	Pyro	0		Station	1 place	dq
+ed	Gaslight	Station · Pyro	Pyro	0		Station	1 place	dq
+ee	Megumi Refueling	Station · Pyro	Pyro	0		Station	1 place	dq
+ef	Orbituary	Station · Bloom	Pyro	0		Station	3 places	dt
+eg	Patch City	Station · Pyro	Pyro	0		Station	1 place	dq
+eh	PYAM-FARSTAT-1-2	Station · Pyro	Pyro	0		Station	1 place	dq
+ei	PYAM-FARSTAT-1-3	Station · Pyro	Pyro	0		Station	1 place	dq
+ej	PYAM-FARSTAT-1-5	Station · Pyro	Pyro	0		Station	1 place	dq
+ek	PYAM-FARSTAT-2-0	Station · Monox	Pyro	0		Station	1 place	ds
+el	PYAM-FARSTAT-2-3	Station · Pyro	Pyro	0		Station	1 place	dq
+em	PYAM-FARSTAT-3-5	Station · Pyro	Pyro	0		Station	1 place	dq
+en	PYAM-FARSTAT-5-1	Station · Pyro	Pyro	0		Station	1 place	dq
+eo	PYAM-FARSTAT-5-3	Station · Pyro	Pyro	0		Station		dq
+ep	PYAM-FARSTAT-6-2	Station · Pyro	Pyro	0		Station	1 place	dq
+eq	R R P1 L4	Station · Pyro	Pyro	0		Station		dq
+er	R R P3 L2	Station · Pyro	Pyro	0		Station	1 place	dq
+es	R R P6 L1	Station · Pyro	Pyro	0		Station	2 places	dq
+et	Rat's Nest	Station · Pyro	Pyro	0		Station	1 place	dq
+eu	Rod's Fuel 'N Supplies	Station · Pyro	Pyro	0		Station	1 place	dq
+ev	Ruin Station	Station · Terminus	Pyro	0		Station	2 places	dw
+ew	Starlight Service Station	Station · Pyro	Pyro	0		Station	1 place	dq
+ex	Jump Point Pyro Castra	Anomaly · Pyro	Pyro	0		Anomaly		dq
+ey	Pyro - Cano Jump Point	Anomaly · Pyro	Pyro	0		Anomaly		dq
+ez	Pyro - Hadrian Jump Point	Anomaly · Pyro	Pyro	0		Anomaly		dq
+f0	Pyro - Nyx Jump Point	Anomaly · Pyro	Pyro	0		Anomaly		dq
+f1	Pyro - Oso Jump Point	Anomaly · Pyro	Pyro	0		Anomaly		dq
+f2	Pyro - Terra Jump Point	Anomaly · Pyro	Pyro	0		Anomaly		dq
+f3	Pyro-Stanton Jump Point	Anomaly · Stanton Gateway	Pyro	0		Anomaly		e9
+f4	Arid Reach	Outpost · Monox	Pyro	0		Outpost	2 shops	ds
+f5	Ashland	Outpost · Ignis	Pyro	0		Outpost	2 shops	e0
+f6	Blackrock Exchange	Outpost · Terminus	Pyro	0		Outpost	2 shops	dw
+f7	Bueno Ravine	Outpost · Bloom	Pyro	0		Outpost	1 shop	dt
+f8	Bullock's Reach	Outpost · Terminus	Pyro	0		Outpost	2 shops	dw
+f9	Canard View	Outpost · Terminus	Pyro	1		Outpost	2 shops	dw
+fa	Carver's Ridge	Outpost · Bloom	Pyro	1		Outpost	1 shop	dt
+fb	Chawla's Beach	Outpost · Pyro IV	Pyro	1		Outpost	2 shops	du
+fc	Checkmate Clinic	Outpost · Checkmate	Pyro	1		Outpost		ea
+fd	Derelict Outpost	Outpost · Fuego	Pyro	1		Outpost		dz
+fe	Derelict Outpost	Outpost · Terminus	Pyro	1		Outpost		dw
+ff	Derelict Outpost	Outpost · Vuur	Pyro	1		Outpost		e2
+fg	Derelict Outpost	Outpost · Vatra	Pyro	1		Outpost		e1
+fh	Derelict Outpost	Outpost · Adir	Pyro	1		Outpost		dx
+fi	Derelict Outpost	Outpost · Fairo	Pyro	1		Outpost		dy
+fj	Derelict Outpost	Outpost · Ignis	Pyro	1		Outpost		e0
+fk	Derelict Outpost	Outpost · Monox	Pyro	1		Outpost		ds
+fl	Derelict Outpost	Outpost · Monox	Pyro	1		Outpost		ds
+fm	Derelict Outpost	Outpost · Monox	Pyro	1		Outpost		ds
+fn	Derelict Outpost	Outpost · Pyro I	Pyro	1		Outpost		dr
+fo	Derelict Outpost	Outpost · Bloom	Pyro	1		Outpost		dt
+fp	Derelict Outpost	Outpost · Monox	Pyro	1		Outpost		ds
+fq	Derelict Outpost	Outpost · Monox	Pyro	1		Outpost		ds
+fr	Derelict Outpost	Outpost · Pyro IV	Pyro	1		Outpost		du
+fs	Derelict Outpost	Outpost · Pyro IV	Pyro	1		Outpost		du
+ft	Derelict Outpost	Outpost · Pyro I	Pyro	1		Outpost		dr
+fu	Derelict Outpost	Outpost · Monox	Pyro	1		Outpost		ds
+fv	Derelict Outpost	Outpost · Terminus	Pyro	1		Outpost		dw
+fw	Derelict Outpost	Outpost · Bloom	Pyro	1		Outpost		dt
+fx	Derelict Outpost	Outpost · Monox	Pyro	1		Outpost		ds
+fy	Derelict Outpost	Outpost · Monox	Pyro	1		Outpost		ds
+fz	Derelict Outpost	Outpost · Bloom	Pyro	1		Outpost		dt
+g0	Derelict Outpost	Outpost · Terminus	Pyro	1		Outpost		dw
+g1	Derelict Outpost	Outpost · Bloom	Pyro	1		Outpost		dt
+g2	Derelict Outpost	Outpost · Bloom	Pyro	1		Outpost		dt
+g3	Derelict Outpost	Outpost · Terminus	Pyro	1		Outpost		dw
+g4	Derelict Outpost	Outpost · Monox	Pyro	1		Outpost		ds
+g5	Dinger's Depot	Outpost · Pyro IV	Pyro	1		Outpost		du
+g6	Dudley Clinic	Outpost · Dudley & Daughters	Pyro	1		Outpost		eb
+g7	Endgame Clinic	Outpost · Endgame	Pyro	1		Outpost		ec
+g8	Fallow Field	Outpost · Pyro IV	Pyro	1		Outpost	2 shops	du
+g9	Farro Data Center I	Outpost · Pyro IV	Pyro	1		Outpost		du
+ga	Farro Data Center II	Outpost · Pyro IV	Pyro	1		Outpost		du
+gb	Farro Data Center III	Outpost · Pyro IV	Pyro	1		Outpost		du
+gc	Farro Data Center IV	Outpost · Pyro IV	Pyro	1		Outpost		du
+gd	Farro Data Center IX	Outpost · Pyro IV	Pyro	1		Outpost		du
+ge	Farro Data Center V	Outpost · Pyro IV	Pyro	1		Outpost		du
+gf	Farro Data Center VI	Outpost · Pyro IV	Pyro	1		Outpost		du
+gg	Farro Data Center VII	Outpost · Pyro IV	Pyro	1		Outpost		du
+gh	Farro Data Center VIII	Outpost · Pyro IV	Pyro	1		Outpost		du
+gi	Farro Data Center X	Outpost · Pyro IV	Pyro	1		Outpost		du
+gj	Feo Canyon Depot	Outpost · Fairo	Pyro	1		Outpost		dy
+gk	Frigid Knot	Outpost · Bloom	Pyro	1		Outpost	2 shops	dt
+gl	Gaslight Clinic	Outpost · Gaslight	Pyro	1		Outpost		ed
+gm	Goner's Deal	Outpost · Pyro IV	Pyro	1		Outpost	2 shops	du
+gn	Gray Gardens Depot	Outpost · Pyro I	Pyro	1		Outpost		dr
+go	Hangar 01	Outpost · Pyro	Pyro	1		Outpost		dq
+gp	Hangar 02	Outpost · Pyro	Pyro	1		Outpost		dq
+gq	Hangar 03	Outpost · Pyro	Pyro	1		Outpost		dq
+gr	Jackson's Swap	Outpost · Monox	Pyro	1		Outpost	2 shops	ds
+gs	Kabir's Post	Outpost · Ignis	Pyro	1		Outpost	2 shops	e0
+gt	Kel-To Rx Clinic	Outpost · Stanton Gateway	Pyro	1		Outpost		e9
+gu	Kinder Plots	Outpost · Terminus	Pyro	1		Outpost	1 shop	dw
+gv	Last Ditch	Outpost · Monox	Pyro	1		Outpost		ds
+gw	Last Landings	Outpost · Terminus	Pyro	1		Outpost	2 shops	dw
+gx	Lazarus Complex Phoenix-I	Outpost · Pyro I	Pyro	1		Outpost		dr
+gy	Lazarus Complex Phoenix-II	Outpost · Pyro I	Pyro	1		Outpost		dr
+gz	Lazarus Complex Phoenix-III	Outpost · Pyro I	Pyro	1		Outpost		dr
+h0	Lazarus Complex Tithonus-I	Outpost · Pyro I	Pyro	1		Outpost		dr
+h1	Lazarus Complex Tithonus-II	Outpost · Pyro I	Pyro	1		Outpost		dr
+h2	Lazarus Complex Tithonus-III	Outpost · Pyro I	Pyro	1		Outpost		dr
+h3	Lazarus Transport Hub Phoenix-I	Outpost · Pyro I	Pyro	1		Outpost		dr
+h4	Lazarus Transport Hub Phoenix-II	Outpost · Pyro I	Pyro	1		Outpost		dr
+h5	Lazarus Transport Hub Phoenix-III	Outpost · Pyro I	Pyro	1		Outpost		dr
+h6	Lazarus Transport Hub Tithonus-I	Outpost · Pyro I	Pyro	1		Outpost		dr
+h7	Lazarus Transport Hub Tithonus-II	Outpost · Pyro I	Pyro	1		Outpost		dr
+h8	Lazarus Transport Hub Tithonus-III	Outpost · Pyro I	Pyro	1		Outpost		dr
+h9	Megumi Clinic	Outpost · Megumi Refueling	Pyro	1		Outpost		ee
+ha	Narena's Rest	Outpost · Bloom	Pyro	1		Outpost	2 shops	dt
+hb	Nyx Gateway Clinic	Outpost · Nyx Gateway	Pyro	1		Outpost		e8
+hc	Orbituary Clinic	Outpost · Orbituary	Pyro	1		Outpost		ef
+hd	Ostler's Claim	Outpost · Monox	Pyro	1		Outpost	1 shop	ds
+he	P6 L1_Clinic	Outpost · R R P6 L1	Pyro	1		Outpost		es
+hf	Patch City Clinic	Outpost · Patch City	Pyro	1		Outpost		eg
+hg	Prophet's Peak	Outpost · Adir	Pyro	1		Outpost	2 shops	dx
+hh	Prospect Depot	Outpost · Bloom	Pyro	1		Outpost		dt
+hi	Pyro1 Outpost Col M Mng Otlw 001	Outpost · Pyro I	Pyro	1		Outpost		dr
+hj	Pyro2 M Scrpyrd 01	Outpost · Monox	Pyro	1		Outpost		ds
+hk	Pyro2 M Trdp 01	Outpost · Ignis	Pyro	1		Outpost		e0
+hl	Pyro2 Outpost Col M Mng Otlw 001	Outpost · Monox	Pyro	1		Outpost		ds
+hm	Pyro3 M Hmstd 01	Outpost · Bloom	Pyro	1		Outpost		dt
+hn	Pyro3 Outpost Col M Mng Otlw 001	Outpost · Bloom	Pyro	1		Outpost		dt
+ho	Pyro3 Outpost Col M Scrp Indy 001	Outpost · Bloom	Pyro	1		Outpost		dt
+hp	Pyro3 Outpost Col M Scrp Otlw 005	Outpost · Bloom	Pyro	1		Outpost		dt
+hq	Pyro3 Outpost Col M Trdpst Indy 001	Outpost · Bloom	Pyro	1		Outpost		dt
+hr	Pyro3 Outpost Col S Frm Otlw 001	Outpost · Bloom	Pyro	1		Outpost		dt
+hs	Pyro4 Outpost Col Mcr Test Indy 001	Outpost · Pyro IV	Pyro	1		Outpost		du
+ht	R R P1 L2 C L I N I C	Outpost · PYAM-FARSTAT-1-2	Pyro	1		Outpost		eh
+hu	R R P1 L3 C L I N I C	Outpost · PYAM-FARSTAT-1-3	Pyro	1		Outpost		ei
+hv	R R P1 L5 C L I N I C	Outpost · PYAM-FARSTAT-1-5	Pyro	1		Outpost		ej
+hw	R R P2 L E O C L I N I C	Outpost · PYAM-FARSTAT-2-0	Pyro	1		Outpost		ek
+hx	R R P2 L3 C L I N I C	Outpost · PYAM-FARSTAT-2-3	Pyro	1		Outpost		el
+hy	R R P3 L2 C L I N I C	Outpost · R R P3 L2	Pyro	1		Outpost		er
+hz	R R P3 L5 C L I N I C	Outpost · PYAM-FARSTAT-3-5	Pyro	1		Outpost		em
+i0	R R P5 L1 C L I N I C	Outpost · PYAM-FARSTAT-5-1	Pyro	1		Outpost		en
+i1	R R P6 L2 C L I N I C	Outpost · PYAM-FARSTAT-6-2	Pyro	1		Outpost		ep
+i2	Rat's Nest Clinic	Outpost · Rat's Nest	Pyro	1		Outpost		et
+i3	Rod's Clinic	Outpost · Rod's Fuel 'N Supplies	Pyro	1		Outpost		eu
+i4	Rough Landing	Outpost · Terminus	Pyro	1		Outpost	2 shops	dw
+i5	Ruin Clinic	Outpost · Ruin Station	Pyro	1		Outpost		ev
+i6	Rustville	Outpost · Pyro I	Pyro	1		Outpost	2 shops	dr
+i7	Sacren's Plot	Outpost · Pyro IV	Pyro	1		Outpost	2 shops	du
+i8	Scarper's Turn	Outpost · Terminus	Pyro	1		Outpost		dw
+i9	Seer's Canyon	Outpost · Vatra	Pyro	1		Outpost	2 shops	e1
+ia	Shadowfall	Outpost · Bloom	Pyro	1		Outpost		dt
+ib	Shepherd's Rest	Outpost · Bloom	Pyro	1		Outpost	2 shops	dt
+ic	Slowburn Depot	Outpost · Monox	Pyro	1		Outpost		ds
+id	Slowburn Depot	Outpost · Monox	Pyro	1		Outpost		ds
+ie	Stag's Rut	Outpost · Pyro I	Pyro	1		Outpost	1 shop	dr
+if	Starlight Clinic	Outpost · Starlight Service Station	Pyro	1		Outpost		ew
+ig	Stonetree	Outpost · Terminus	Pyro	1		Outpost		dw
+ih	Sunset Mesa	Outpost · Monox	Pyro	1		Outpost	2 shops	ds
+ii	Supply Gap	Outpost · Terminus	Pyro	1		Outpost		dw
+ij	The Golden Riviera	Outpost · Bloom	Pyro	1		Outpost		dt
+ik	The Yard	Outpost · Bloom	Pyro	1		Outpost	1 shop	dt
+il	Watcher's Depot	Outpost · Terminus	Pyro	1		Outpost		dw
+im	Windfall	Outpost · Bloom	Pyro	1		Outpost	1 shop	dt
+in	Yang's Place	Outpost · Monox	Pyro	1		Outpost	1 shop	ds
+io	Akiro Cluster	Asteroid field · Pyro	Pyro	1		Asteroid field		dq
+ip	Asteroid Cluster Base Nyx	Asteroid field · Pyro	Pyro	1		Asteroid field		dq
+iq	Asteroid Cluster Base Pyro	Asteroid field · Pyro	Pyro	1		Asteroid field		dq
+ir	Asteroid Cluster Base Pyro Dungeon	Asteroid field · Pyro	Pyro	1		Asteroid field		dq
+is	Asteroid Cluster Base Pyro Dungeon Executive	Asteroid field · Pyro	Pyro	1		Asteroid field		dq
+it	Asteroid Cluster Base Pyro Encounter	Asteroid field · Pyro	Pyro	1		Asteroid field		dq
+iu	Asteroid Cluster Base Pyro Encounter Region A	Asteroid field · Pyro	Pyro	1		Asteroid field		dq
+iv	Asteroid Cluster Base Pyro Encounter Region Aand B	Asteroid field · Pyro	Pyro	1		Asteroid field		dq
+iw	Asteroid Cluster Base Pyro Encounter Region Aand C	Asteroid field · Pyro	Pyro	1		Asteroid field		dq
+ix	Asteroid Cluster Base Pyro Encounter Region B	Asteroid field · Pyro	Pyro	1		Asteroid field		dq
+iy	Asteroid Cluster Base Pyro Encounter Region Band D	Asteroid field · Pyro	Pyro	1		Asteroid field		dq
+iz	Asteroid Cluster Base Pyro Encounter Region C	Asteroid field · Pyro	Pyro	1		Asteroid field		dq
+j0	Asteroid Cluster Base Pyro Encounter Region D	Asteroid field · Pyro	Pyro	1		Asteroid field		dq
+j1	Asteroid Cluster Pyro	Asteroid field · Pyro	Pyro	1		Asteroid field		dq
+j2	Asteroid Mining Base	Asteroid field · Pyro	Pyro	1		Asteroid field		dq
+j3	Asteroid Mining Base	Asteroid field · Pyro	Pyro	1		Asteroid field		dq
+j4	Asteroid Mining Base	Asteroid field · Pyro	Pyro	1		Asteroid field		dq
+j5	Asteroid Mining Base	Asteroid field · Pyro	Pyro	1		Asteroid field		dq
+j6	Asteroid Mining Base	Asteroid field · Pyro	Pyro	1		Asteroid field		dq
+j7	Cluster BGR-560	Asteroid field · Pyro	Pyro	1		Asteroid field		dq
+j8	Cluster CAJ-445	Asteroid field · Pyro	Pyro	1		Asteroid field		dq
+j9	Cluster DLO-486	Asteroid field · Pyro	Pyro	1		Asteroid field		dq
+ja	Cluster EMM-567	Asteroid field · Pyro	Pyro	1		Asteroid field		dq
+jb	Cluster FSN-704	Asteroid field · Pyro V	Pyro	1		Asteroid field		dv
+jc	Cluster GRP-839	Asteroid field · Pyro V	Pyro	1		Asteroid field		dv
+jd	Cluster HJS-232	Asteroid field · Pyro	Pyro	1		Asteroid field		dq
+je	Cluster JWY-925	Asteroid field · Pyro	Pyro	1		Asteroid field		dq
+jf	Cluster KKE-717	Asteroid field · Pyro V	Pyro	1		Asteroid field		dv
+jg	Cluster LHB-976	Asteroid field · Pyro	Pyro	1		Asteroid field		dq
+jh	Cluster MNK-833	Asteroid field · Pyro	Pyro	1		Asteroid field		dq
+ji	Cluster NBD-102	Asteroid field · Pyro	Pyro	1		Asteroid field		dq
+jj	Cluster PQE-291	Asteroid field · Pyro	Pyro	1		Asteroid field		dq
+jk	Cluster RSC-340	Asteroid field · Pyro V	Pyro	1		Asteroid field		dv
+jl	Cluster SGL-693	Asteroid field · Pyro	Pyro	1		Asteroid field		dq
+jm	Cluster SZA-178	Asteroid field · Pyro	Pyro	1		Asteroid field		dq
+jn	Cluster TYS-098	Asteroid field · Pyro	Pyro	1		Asteroid field		dq
+jo	Cluster VUP-613	Asteroid field · Pyro	Pyro	1		Asteroid field		dq
+jp	Cluster WDH-387	Asteroid field · Pyro V	Pyro	1		Asteroid field		dv
+jq	Cluster YKA-011	Asteroid field · Pyro V	Pyro	1		Asteroid field		dv
+jr	P6 L1_Habs	Asteroid field · R R P6 L1	Pyro	1		Asteroid field		es
+js	Private Mining Point Pyro	Asteroid field · Pyro	Pyro	1		Asteroid field		dq
+jt	PYAM-EXHANG-0-1	Asteroid field · Pyro	Pyro	1		Asteroid field		dq
+ju	PYAM-SUPVISR-3-4	Asteroid field · Pyro	Pyro	1		Asteroid field		dq
+jv	PYAM-SUPVISR-3-5	Asteroid field · Pyro	Pyro	1		Asteroid field		dq
+jw	PYR1 L1	Asteroid field · Pyro	Pyro	1		Asteroid field		dq
+jx	PYR1 L2	Asteroid field · Pyro	Pyro	1		Asteroid field		dq
+jy	PYR1 L3	Asteroid field · Pyro	Pyro	1		Asteroid field		dq
+jz	PYR1 L4	Asteroid field · Pyro	Pyro	1		Asteroid field		dq
+k0	PYR1 L5	Asteroid field · Pyro	Pyro	1		Asteroid field		dq
+k1	PYR2 L1	Asteroid field · Pyro	Pyro	1		Asteroid field		dq
+k2	PYR2 L2	Asteroid field · Pyro	Pyro	1		Asteroid field		dq
+k3	PYR2 L3	Asteroid field · Pyro	Pyro	1		Asteroid field		dq
+k4	PYR2 L4	Asteroid field · Pyro	Pyro	1		Asteroid field		dq
+k5	PYR2 L5	Asteroid field · Pyro	Pyro	1		Asteroid field		dq
+k6	PYR3 L1	Asteroid field · Pyro	Pyro	1		Asteroid field		dq
+k7	PYR3 L2	Asteroid field · Pyro	Pyro	1		Asteroid field		dq
+k8	PYR3 L3	Asteroid field · Pyro	Pyro	1		Asteroid field		dq
+k9	PYR3 L4	Asteroid field · Pyro	Pyro	1		Asteroid field		dq
+ka	PYR3 L5	Asteroid field · Pyro	Pyro	1		Asteroid field		dq
+kb	PYR5 L1	Asteroid field · Pyro	Pyro	1		Asteroid field		dq
+kc	PYR5 L2	Asteroid field · Pyro	Pyro	1		Asteroid field		dq
+kd	PYR5 L3	Asteroid field · Pyro	Pyro	1		Asteroid field		dq
+ke	PYR5 L4	Asteroid field · Pyro	Pyro	1		Asteroid field		dq
+kf	PYR5 L5	Asteroid field · Pyro	Pyro	1		Asteroid field		dq
+kg	PYR6 L1	Asteroid field · Pyro	Pyro	1		Asteroid field		dq
+kh	PYR6 L2	Asteroid field · Pyro	Pyro	1		Asteroid field		dq
+ki	PYR6 L3	Asteroid field · Pyro	Pyro	1		Asteroid field		dq
+kj	PYR6 L4	Asteroid field · Pyro	Pyro	1		Asteroid field		dq
+kk	PYR6 L5	Asteroid field · Pyro	Pyro	1		Asteroid field		dq
+kl	RAB-ALPHA	Asteroid field · Pyro	Pyro	1		Asteroid field		dq
+km	RAB-BRAVO	Asteroid field · Pyro	Pyro	1		Asteroid field		dq
+kn	RAB-CHARLIE	Asteroid field · Pyro	Pyro	1		Asteroid field		dq
+ko	RAB-COOK	Asteroid field · Pyro	Pyro	1		Asteroid field		dq
+kp	RAB-DELTA	Asteroid field · Pyro	Pyro	1		Asteroid field		dq
+kq	RAB-ECHO	Asteroid field · Pyro	Pyro	1		Asteroid field		dq
+kr	RAB-FOXTROT	Asteroid field · Pyro	Pyro	1		Asteroid field		dq
+ks	RAB-GULF	Asteroid field · Pyro	Pyro	1		Asteroid field		dq
+kt	RAB-HELIO	Asteroid field · Pyro	Pyro	1		Asteroid field		dq
+ku	RAB-IGNITION	Asteroid field · Pyro	Pyro	1		Asteroid field		dq
+kv	RAB-ION	Asteroid field · Pyro	Pyro	1		Asteroid field		dq
+kw	RAB-JAK	Asteroid field · Pyro	Pyro	1		Asteroid field		dq
+kx	RAB-KILO	Asteroid field · Pyro	Pyro	1		Asteroid field		dq
+ky	RAB-LAMDA	Asteroid field · Pyro	Pyro	1		Asteroid field		dq
+kz	RAB-LYNX	Asteroid field · Pyro	Pyro	1		Asteroid field		dq
+l0	RAB-MAT	Asteroid field · Pyro	Pyro	1		Asteroid field		dq
+l1	RAB-NOVEMBER	Asteroid field · Pyro	Pyro	1		Asteroid field		dq
+l2	RAB-OVER	Asteroid field · Pyro	Pyro	1		Asteroid field		dq
+l3	RAB-POINT	Asteroid field · Pyro	Pyro	1		Asteroid field		dq
+l4	RAB-QUAGMIRE	Asteroid field · Pyro	Pyro	1		Asteroid field		dq
+l5	RAB-ROTH	Asteroid field · Pyro	Pyro	1		Asteroid field		dq
+l6	RAB-SIERRA	Asteroid field · Pyro	Pyro	1		Asteroid field		dq
+l7	RAB-TUNG	Asteroid field · Pyro	Pyro	1		Asteroid field		dq
+l8	RAB-ULTRA	Asteroid field · Pyro	Pyro	1		Asteroid field		dq
+l9	RAB-VICTORY	Asteroid field · Pyro	Pyro	1		Asteroid field		dq
+la	RAB-WHISKEY	Asteroid field · Pyro	Pyro	1		Asteroid field		dq
+lb	RAB-XENO	Asteroid field · Pyro	Pyro	1		Asteroid field		dq
+lc	RAB-YORK	Asteroid field · Pyro	Pyro	1		Asteroid field		dq
+ld	RAB-ZETA	Asteroid field · Pyro	Pyro	1		Asteroid field		dq
+le	RMB-ALME	Asteroid field · Pyro	Pyro	1		Asteroid field		dq
+lf	RMB-ARID	Asteroid field · Pyro	Pyro	1		Asteroid field		dq
+lg	RMB-AXIL	Asteroid field · Pyro	Pyro	1		Asteroid field		dq
+lh	RMB-BALE	Asteroid field · Pyro	Pyro	1		Asteroid field		dq
+li	RMB-BALM	Asteroid field · Pyro	Pyro	1		Asteroid field		dq
+lj	RMB-BASK	Asteroid field · Pyro	Pyro	1		Asteroid field		dq
+lk	RMB-BORS	Asteroid field · Pyro	Pyro	1		Asteroid field		dq
+ll	RMB-BUCK	Asteroid field · Pyro	Pyro	1		Asteroid field		dq
+lm	RMB-CEDI	Asteroid field · Pyro	Pyro	1		Asteroid field		dq
+ln	RMB-CHAM	Asteroid field · Pyro	Pyro	1		Asteroid field		dq
+lo	RMB-CRUE	Asteroid field · Pyro	Pyro	1		Asteroid field		dq
+lp	RMB-DARI	Asteroid field · Pyro	Pyro	1		Asteroid field		dq
+lq	RMB-DIRK	Asteroid field · Pyro	Pyro	1		Asteroid field		dq
+lr	RMB-DORY	Asteroid field · Pyro	Pyro	1		Asteroid field		dq
+ls	RMB-DREG	Asteroid field · Pyro	Pyro	1		Asteroid field		dq
+lt	RMB-ELMS	Asteroid field · Pyro	Pyro	1		Asteroid field		dq
+lu	RMB-EVEN	Asteroid field · Pyro	Pyro	1		Asteroid field		dq
+lv	RMB-FLAG	Asteroid field · Pyro	Pyro	1		Asteroid field		dq
+lw	RMB-GADE	Asteroid field · Pyro	Pyro	1		Asteroid field		dq
+lx	RMB-GRAY	Asteroid field · Pyro	Pyro	1		Asteroid field		dq
+ly	RMB-GREX	Asteroid field · Pyro	Pyro	1		Asteroid field		dq
+lz	RMB-HADE	Asteroid field · Pyro	Pyro	1		Asteroid field		dq
+m0	RMB-HARK	Asteroid field · Pyro	Pyro	1		Asteroid field		dq
+m1	RMB-HELM	Asteroid field · Pyro	Pyro	1		Asteroid field		dq
+m2	RMB-HORN	Asteroid field · Pyro	Pyro	1		Asteroid field		dq
+m3	RMB-HOWE	Asteroid field · Pyro	Pyro	1		Asteroid field		dq
+m4	RMB-IKAN	Asteroid field · Pyro	Pyro	1		Asteroid field		dq
+m5	RMB-JADE	Asteroid field · Pyro	Pyro	1		Asteroid field		dq
+m6	RMB-JONG	Asteroid field · Pyro	Pyro	1		Asteroid field		dq
+m7	RMB-JUTE	Asteroid field · Pyro	Pyro	1		Asteroid field		dq
+m8	RMB-KAIN	Asteroid field · Pyro	Pyro	1		Asteroid field		dq
+m9	RMB-KELT	Asteroid field · Pyro	Pyro	1		Asteroid field		dq
+ma	RMB-KIFF	Asteroid field · Pyro	Pyro	1		Asteroid field		dq
+mb	RMB-KNAP	Asteroid field · Pyro	Pyro	1		Asteroid field		dq
+mc	RMB-KYUS	Asteroid field · Pyro	Pyro	1		Asteroid field		dq
+md	RMB-LANX	Asteroid field · Pyro	Pyro	1		Asteroid field		dq
+me	RMB-LAZO	Asteroid field · Pyro	Pyro	1		Asteroid field		dq
+mf	RMB-LEST	Asteroid field · Pyro	Pyro	1		Asteroid field		dq
+mg	RMB-LIRE	Asteroid field · Pyro	Pyro	1		Asteroid field		dq
+mh	RMB-LOWN	Asteroid field · Pyro	Pyro	1		Asteroid field		dq
+mi	RMB-LUNE	Asteroid field · Pyro	Pyro	1		Asteroid field		dq
+mj	RMB-LYES	Asteroid field · Pyro	Pyro	1		Asteroid field		dq
+mk	RMB-MAGE	Asteroid field · Pyro	Pyro	1		Asteroid field		dq
+ml	RMB-MARA	Asteroid field · Pyro	Pyro	1		Asteroid field		dq
+mm	RMB-MEFF	Asteroid field · Pyro	Pyro	1		Asteroid field		dq
+mn	RMB-MOSK	Asteroid field · Pyro	Pyro	1		Asteroid field		dq
+mo	RMB-MUGG	Asteroid field · Pyro	Pyro	1		Asteroid field		dq
+mp	RMB-MURK	Asteroid field · Pyro	Pyro	1		Asteroid field		dq
+mq	RMB-MYAL	Asteroid field · Pyro	Pyro	1		Asteroid field		dq
+mr	RMB-NAIN	Asteroid field · Pyro	Pyro	1		Asteroid field		dq
+ms	RMB-NARY	Asteroid field · Pyro	Pyro	1		Asteroid field		dq
+mt	RMB-NENE	Asteroid field · Pyro	Pyro	1		Asteroid field		dq
+mu	RMB-NIGH	Asteroid field · Pyro	Pyro	1		Asteroid field		dq
+mv	RMB-NONG	Asteroid field · Pyro	Pyro	1		Asteroid field		dq
+mw	RMB-OAKS	Asteroid field · Pyro	Pyro	1		Asteroid field		dq
+mx	RMB-OLLA	Asteroid field · Pyro	Pyro	1		Asteroid field		dq
+my	RMB-ONER	Asteroid field · Pyro	Pyro	1		Asteroid field		dq
+mz	RMB-OXID	Asteroid field · Pyro	Pyro	1		Asteroid field		dq
+n0	RMB-PALL	Asteroid field · Pyro	Pyro	1		Asteroid field		dq
+n1	RMB-PEKE	Asteroid field · Pyro	Pyro	1		Asteroid field		dq
+n2	RMB-PIZE	Asteroid field · Pyro	Pyro	1		Asteroid field		dq
+n3	RMB-PLEX	Asteroid field · Pyro	Pyro	1		Asteroid field		dq
+n4	RMB-PURI	Asteroid field · Pyro	Pyro	1		Asteroid field		dq
+n5	RMB-QINS	Asteroid field · Pyro	Pyro	1		Asteroid field		dq
+n6	RMB-RAIK	Asteroid field · Pyro	Pyro	1		Asteroid field		dq
+n7	RMB-RAWN	Asteroid field · Pyro	Pyro	1		Asteroid field		dq
+n8	RMB-RIGG	Asteroid field · Pyro	Pyro	1		Asteroid field		dq
+n9	RMB-RINE	Asteroid field · Pyro	Pyro	1		Asteroid field		dq
+na	RMB-RODE	Asteroid field · Pyro	Pyro	1		Asteroid field		dq
+nb	RMB-SAIC	Asteroid field · Pyro	Pyro	1		Asteroid field		dq
+nc	RMB-SEER	Asteroid field · Pyro	Pyro	1		Asteroid field		dq
+nd	RMB-SHEW	Asteroid field · Pyro	Pyro	1		Asteroid field		dq
+ne	RMB-SIJO	Asteroid field · Pyro	Pyro	1		Asteroid field		dq
+nf	RMB-SOWL	Asteroid field · Pyro	Pyro	1		Asteroid field		dq
+ng	RMB-SPAW	Asteroid field · Pyro	Pyro	1		Asteroid field		dq
+nh	RMB-SURD	Asteroid field · Pyro	Pyro	1		Asteroid field		dq
+ni	RMB-TACK	Asteroid field · Pyro	Pyro	1		Asteroid field		dq
+nj	RMB-TIAN	Asteroid field · Pyro	Pyro	1		Asteroid field		dq
+nk	RMB-TIGS	Asteroid field · Pyro	Pyro	1		Asteroid field		dq
+nl	RMB-TYRO	Asteroid field · Pyro	Pyro	1		Asteroid field		dq
+nm	RMB-UMUS	Asteroid field · Pyro	Pyro	1		Asteroid field		dq
+nn	RMB-VERD	Asteroid field · Pyro	Pyro	1		Asteroid field		dq
+no	RMB-VOES	Asteroid field · Pyro	Pyro	1		Asteroid field		dq
+np	RMB-WARB	Asteroid field · Pyro	Pyro	1		Asteroid field		dq
+nq	RMB-YEAD	Asteroid field · Pyro	Pyro	1		Asteroid field		dq
+nr	RMB-ZARF	Asteroid field · Pyro	Pyro	1		Asteroid field		dq
+ns	Stanton	Star system · 117 places	Stanton	1		System	117 places	
+nt	Hurston	Stanton I · Planet	Stanton	1		Planet	73 places	ns
+nu	Crusader	Stanton II · Planet	Stanton	1		Planet	12 places	ns
+nv	ArcCorp	Stanton III · Planet	Stanton	1		Planet	12 places	ns
+nw	microTech	Stanton IV · Planet	Stanton	1		Planet	57 places	ns
+nx	Aberdeen	Moon · Hurston	Stanton	1		Moon	37 places	nt
+ny	Arial	Moon · Hurston	Stanton	1		Moon	17 places	nt
+nz	Calliope	Moon · microTech	Stanton	1		Moon	47 places	nw
+o0	Cellin	Moon · Crusader	Stanton	1		Moon	34 places	nu
+o1	Clio	Moon · microTech	Stanton	1		Moon	16 places	nw
+o2	Daymar	Moon · Crusader	Stanton	1		Moon	42 places	nu
+o3	Euterpe	Moon · microTech	Stanton	1		Moon	17 places	nw
+o4	Ita	Moon · Hurston	Stanton	1		Moon	16 places	nt
+o5	Lyria	Moon · ArcCorp	Stanton	1		Moon	47 places	nv
+o6	Magda	Moon · Hurston	Stanton	1		Moon	16 places	nt
+o7	Wala	Moon · ArcCorp	Stanton	1		Moon	37 places	nv
+o8	Yela	Moon · Crusader	Stanton	1		Moon	37 places	nu
+o9	Area18	City · ArcCorp	Stanton	1		City	1 place	nv
+oa	Lorville	City · Hurston	Stanton	1		City	1 place	nt
+ob	New Babbage	City · microTech	Stanton	1		City	1 place	nw
+oc	Orison	City · Crusader	Stanton	1		City	1 place	nu
+od	Nyx Gateway	Gateway · Stanton	Stanton	1		Gateway	2 places	ns
+oe	Pyro Gateway	Gateway · Stanton	Stanton	1		Gateway	2 places	ns
+of	Terra Gateway	Gateway · Stanton	Stanton	1		Gateway	2 places	ns
+og	ARC-L1 Wide Forest Station	Station · Stanton	Stanton	1		Station	1 place	ns
+oh	ARC-L2 Lively Pathway Station	Station · Stanton	Stanton	1		Station	1 place	ns
+oi	ARC-L3 Modern Express Station	Station · Stanton	Stanton	1		Station	1 place	ns
+oj	ARC-L4 Faint Glen Station	Station · Stanton	Stanton	1		Station	1 place	ns
+ok	ARC-L5 Yellow Core Station	Station · Stanton	Stanton	1		Station	1 place	ns
+ol	Baijini Point	Station · ArcCorp	Stanton	1		Station	1 place	nv
+om	Covalex Shipping Hub Gundo	Station · Daymar	Stanton	1		Station		o2
+on	CRU-L1 Ambitious Dream Station	Station · Stanton	Stanton	1		Station	1 place	ns
+oo	CRU-L4 Shallow Fields Station	Station · Stanton	Stanton	1		Station	1 place	ns
+op	CRU-L5 Beautiful Glen Station	Station · Stanton	Stanton	1		Station	1 place	ns
+oq	Cry-Astro Service 042	Station · Crusader	Stanton	1		Station		nu
+or	Distress Beacon	Station · MIC L1	Stanton	1		Station		14n
+os	Everus Harbor	Station · Hurston	Stanton	1		Station	1 place	nt
+ot	Grim HEX	Station · Yela	Stanton	1		Station	1 place	o8
+ou	HUR-L1 Green Glade Station	Station · Stanton	Stanton	1		Station	1 place	ns
+ov	HUR-L2 Faithful Dream Station	Station · Stanton	Stanton	1		Station	1 place	ns
+ow	HUR-L3 Thundering Express Station	Station · Stanton	Stanton	1		Station	1 place	ns
+ox	HUR-L4 Melodic Fields Station	Station · Stanton	Stanton	2		Station	1 place	ns
+oy	HUR-L5 High Course Station	Station · Stanton	Stanton	2		Station	1 place	ns
+oz	ICC Probe 126	Station · Crusader	Stanton	2		Station		nu
+p0	INS Jericho	Station · MIC L1	Stanton	2		Station		14n
+p1	MIC-L1 Shallow Frontier Station	Station · Stanton	Stanton	2		Station	1 place	ns
+p2	MIC-L2 Long Forest Station	Station · Stanton	Stanton	2		Station	1 place	ns
+p3	MIC-L3 Endless Odyssey Station	Station · Stanton	Stanton	2		Station	1 place	ns
+p4	MIC-L4 Red Crossroads Station	Station · Stanton	Stanton	2		Station	1 place	ns
+p5	MIC-L5 Modern Icarus Station	Station · Stanton	Stanton	2		Station	1 place	ns
+p6	Orbital Relay AC-421	Station · ArcCorp	Stanton	2		Station		nv
+p7	Port Tressler	Station · microTech	Stanton	2		Station	1 place	nw
+p8	Security Post Kareah	Station · Cellin	Stanton	2		Station		o0
+p9	Seraphim Station	Station · Crusader	Stanton	2		Station	1 place	nu
+pa	Stanton - Magnus Jump Point	Station · Nyx Gateway	Stanton	2		Station		od
+pb	Stanton - Terra Jump Point	Station · Terra Gateway	Stanton	2		Station		of
+pc	Wikelo Emporium Dasi Station	Station · Stanton	Stanton	2		Station		ns
+pd	Wikelo Emporium Kinga Station	Station · Stanton	Stanton	2		Station		ns
+pe	Wikelo Emporium Selo Station	Station · Stanton	Stanton	2		Station		ns
+pf	WIP Refinery_0001	Station · Stanton	Stanton	2		Station		ns
+pg	INS Jericho	Anomaly · Stanton-Pyro Jump Point	Stanton	2		Anomaly		ph
+ph	Stanton-Pyro Jump Point	Anomaly · Pyro Gateway	Stanton	2		Anomaly	2 places	oe
+pi	Stanton-Pyro Jump Point Wreck Site	Anomaly · Stanton-Pyro Jump Point	Stanton	2		Anomaly		ph
+pj	Comm Array ST1-02	Comm array · Ita	Stanton	2		Comm array		o4
+pk	Comm Array ST1-13	Comm array · Arial	Stanton	2		Comm array		ny
+pl	Comm Array ST1-48	Comm array · Magda	Stanton	2		Comm array		o6
+pm	Comm Array ST1-61	Comm array · Hurston	Stanton	2		Comm array		nt
+pn	Comm Array ST1-92	Comm array · Aberdeen	Stanton	2		Comm array		nx
+po	Comm Array ST2-28	Comm array · Cellin	Stanton	2		Comm array		o0
+pp	Comm Array ST2-47	Comm array · Daymar	Stanton	2		Comm array		o2
+pq	Comm Array ST2-55	Comm array · Crusader	Stanton	2		Comm array		nu
+pr	Comm Array ST2-76	Comm array · Yela	Stanton	2		Comm array		o8
+ps	Comm Array ST3-18	Comm array · Lyria	Stanton	2		Comm array		o5
+pt	Comm Array ST3-35	Comm array · Wala	Stanton	2		Comm array		o7
+pu	Comm Array ST3-90	Comm array · ArcCorp	Stanton	2		Comm array		nv
+pv	Comm Array ST4-22	Comm array · microTech	Stanton	2		Comm array		nw
+pw	Comm Array ST4-31	Comm array · Calliope	Stanton	2		Comm array		nz
+px	Comm Array ST4-59	Comm array · Clio	Stanton	2		Comm array		o1
+py	Comm Array ST4-64	Comm array · Euterpe	Stanton	2		Comm array		o3
+pz	Downded Relay AC-652	Comm array · Hurston	Stanton	2		Comm array		nt
+q0	The Icebreaker	Nav point · Euterpe	Stanton	2		Nav point		o3
+q1	The Sky Scraper	Nav point · ArcCorp	Stanton	2		Nav point		nv
+q2	"The Pit"	Outpost · Lyria	Stanton	2		Outpost		o5
+q3	"Wheeler's"	Outpost · Lyria	Stanton	2		Outpost		o5
+q4	<= PLACEHOLDER =>	Outpost · Magda	Stanton	2		Outpost		o6
+q5	<= PLACEHOLDER =>	Outpost · Lyria	Stanton	2		Outpost		o5
+q6	<= PLACEHOLDER =>	Outpost · Euterpe	Stanton	2		Outpost		o3
+q7	<= PLACEHOLDER =>	Outpost · Wala	Stanton	2		Outpost		o7
+q8	<= PLACEHOLDER =>	Outpost · Calliope	Stanton	2		Outpost		nz
+q9	<= PLACEHOLDER =>	Outpost · Clio	Stanton	2		Outpost		o1
+qa	<= PLACEHOLDER =>	Outpost · Daymar	Stanton	2		Outpost		o2
+qb	<= PLACEHOLDER =>	Outpost · Ita	Stanton	2		Outpost		o4
+qc	<= PLACEHOLDER =>	Outpost · Cellin	Stanton	2		Outpost		o0
+qd	<= PLACEHOLDER =>	Outpost · Arial	Stanton	2		Outpost		ny
+qe	<= PLACEHOLDER =>	Outpost · Aberdeen	Stanton	2		Outpost		nx
+qf	<= PLACEHOLDER =>	Outpost · Yela	Stanton	2		Outpost		o8
+qg	Adair's Retreat	Outpost · Euterpe	Stanton	2		Outpost		o3
+qh	Admin Center	Outpost · <= UNINITIALIZED =>	Stanton	2		Outpost		
+qi	Afterlife	Outpost · Yela	Stanton	2		Outpost		o8
+qj	Ako's Return	Outpost · Wala	Stanton	2		Outpost		o7
+qk	ARC-L1 Wide Forest Clinic	Outpost · ARC-L1 Wide Forest Station	Stanton	2		Outpost		og
+ql	ARC-L2 Lively Pathway Clinic	Outpost · ARC-L2 Lively Pathway Station	Stanton	2		Outpost		oh
+qm	ARC-L3 Modern Express Clinic	Outpost · ARC-L3 Modern Express Station	Stanton	2		Outpost		oi
+qn	ARC-L4 Faint Glen Clinic	Outpost · ARC-L4 Faint Glen Station	Stanton	2		Outpost		oj
+qo	ARC-L5 Yellow Core Clinic	Outpost · ARC-L5 Yellow Core Station	Stanton	2		Outpost		ok
+qp	ArcCorp Mining Area 045	Outpost · Wala	Stanton	2		Outpost		o7
+qq	ArcCorp Mining Area 048	Outpost · Wala	Stanton	2		Outpost		o7
+qr	ArcCorp Mining Area 056	Outpost · Wala	Stanton	2		Outpost		o7
+qs	ArcCorp Mining Area 061	Outpost · Wala	Stanton	2		Outpost		o7
+qt	ArcCorp Mining Area 141	Outpost · Daymar	Stanton	2		Outpost		o2
+qu	ArcCorp Mining Area 157	Outpost · Yela	Stanton	2		Outpost		o8
+qv	ArcCorp Processing Center 115	Outpost · Wala	Stanton	2		Outpost		o7
+qw	ArcCorp Processing Center 123	Outpost · Wala	Stanton	2		Outpost		o7
+qx	ArcCorp Security Post 011	Outpost · Lyria	Stanton	2		Outpost		o5
+qy	ArcCorp Security Post 017	Outpost · Lyria	Stanton	2		Outpost		o5
+qz	ArcCorp Security Post 024	Outpost · Lyria	Stanton	2		Outpost		o5
+r0	ArcCorp Security Post 029	Outpost · Lyria	Stanton	2		Outpost		o5
+r1	ArcCorp Security Post 033	Outpost · Lyria	Stanton	2		Outpost		o5
+r2	ArcCorp Security Post 038	Outpost · Lyria	Stanton	2		Outpost		o5
+r3	ArcCorp Security Post 042	Outpost · Lyria	Stanton	2		Outpost		o5
+r4	ArcCorp Security Post 045	Outpost · Lyria	Stanton	2		Outpost		o5
+r5	ArcCorp Security Post 052	Outpost · Lyria	Stanton	2		Outpost		o5
+r6	ArcCorp Security Post 059	Outpost · Lyria	Stanton	2		Outpost		o5
+r7	ArcCorp Security Post 060	Outpost · Lyria	Stanton	2		Outpost		o5
+r8	ArcCorp Security Post 066	Outpost · Wala	Stanton	2		Outpost		o7
+r9	ArcCorp Security Post 074	Outpost · Wala	Stanton	2		Outpost		o7
+ra	ArcCorp Security Post 078	Outpost · Wala	Stanton	2		Outpost		o7
+rb	ArcCorp Security Post 087	Outpost · Wala	Stanton	2		Outpost		o7
+rc	ArcCorp Security Post 089	Outpost · Wala	Stanton	2		Outpost		o7
+rd	ArcCorp Security Post 092	Outpost · Wala	Stanton	2		Outpost		o7
+re	ArcCorp Security Post 094	Outpost · Wala	Stanton	2		Outpost		o7
+rf	ArcCorp Security Post 101	Outpost · Wala	Stanton	2		Outpost		o7
+rg	ArcCorp Security Post 108	Outpost · Wala	Stanton	2		Outpost		o7
+rh	ArcCorp Security Post 111	Outpost · Wala	Stanton	2		Outpost		o7
+ri	Area04	Outpost · ArcCorp	Stanton	2		Outpost		nv
+rj	Area06	Outpost · ArcCorp	Stanton	2		Outpost		nv
+rk	Area11	Outpost · ArcCorp	Stanton	2		Outpost		nv
+rl	Area17	Outpost · ArcCorp	Stanton	2		Outpost		nv
+rm	Area20	Outpost · ArcCorp	Stanton	2		Outpost		nv
+rn	Ashburn Channel Aid Shelter	Outpost · Cellin	Stanton	2		Outpost		o0
+ro	Aston Ridge Aid Shelter	Outpost · Yela	Stanton	2		Outpost		o8
+rp	Astor's Clearing	Outpost · microTech	Stanton	2		Outpost	2 shops	nw
+rq	Attritus OLP	Outpost · Daymar	Stanton	2		Outpost		o2
+rr	Attritus PAF-I	Outpost · Daymar	Stanton	2		Outpost		o2
+rs	Attritus PAF-II	Outpost · Daymar	Stanton	2		Outpost		o2
+rt	Attritus PAF-III	Outpost · Daymar	Stanton	2		Outpost		o2
+ru	Baijini Point Clinic	Outpost · Baijini Point	Stanton	2		Outpost		ol
+rv	Balto's Blind	Outpost · Lyria	Stanton	2		Outpost		o5
+rw	Barton Flats Aid Shelter	Outpost · Aberdeen	Stanton	2		Outpost		nx
+rx	Benson Mining Outpost	Outpost · Yela	Stanton	2		Outpost		o8
+ry	Blighter's Run	Outpost · Calliope	Stanton	2		Outpost		nz
+rz	Boondoggle	Outpost · Aberdeen	Stanton	2		Outpost		nx
+s0	Bountiful Harvest Hydroponics	Outpost · Daymar	Stanton	2		Outpost		o2
+s1	Brentworth Care Center	Outpost · New Babbage	Stanton	2		Outpost		ob
+s2	Brio's Breaker Yard	Outpost · Daymar	Stanton	2		Outpost		o2
+s3	Broken Patch	Outpost · Hurston	Stanton	2		Outpost		nt
+s4	Brushwood	Outpost · <= UNINITIALIZED =>	Stanton	2		Outpost		
+s5	Buckets	Outpost · Lyria	Stanton	2		Outpost		o5
+s6	Bud's Growery	Outpost · Euterpe	Stanton	2		Outpost		o3
+s7	Burnout	Outpost · Lyria	Stanton	2		Outpost		o5
+s8	Calhoun Pass Emergency Shelter	Outpost · microTech	Stanton	2		Outpost		nw
+s9	Clear View Emergency Shelter	Outpost · microTech	Stanton	2		Outpost		nw
+sa	Cloudrest Retreat	Outpost · Crusader	Stanton	2		Outpost		nu
+sb	Consumption	Outpost · Cellin	Stanton	2		Outpost		o0
+sc	Covalex Distribution Centre S1DC06	Outpost · Hurston	Stanton	2		Outpost		nt
+sd	Covalex Distribution Centre S4DC05	Outpost · microTech	Stanton	2		Outpost		nw
+se	Coven	Outpost · Arial	Stanton	2		Outpost		ny
+sf	CRU-L1 Ambitious Dream Clinic	Outpost · CRU-L1 Ambitious Dream Station	Stanton	2		Outpost		on
+sg	CRU-L4 Shallow Fields Clinic	Outpost · CRU-L4 Shallow Fields Station	Stanton	2		Outpost		oo
+sh	CRU-L5 Beautiful Glen Clinic	Outpost · CRU-L5 Beautiful Glen Station	Stanton	2		Outpost		op
+si	Cry-Astro Processing Plant 19-02	Outpost · microTech	Stanton	2		Outpost		nw
+sj	Cry-Astro Processing Plant 34-12	Outpost · microTech	Stanton	2		Outpost		nw
+sk	Cutter's Rig	Outpost · Hurston	Stanton	2		Outpost		nt
+sl	Deakins Research Outpost	Outpost · Yela	Stanton	2		Outpost		o8
+sm	Devlin Scrap & Salvage	Outpost · Euterpe	Stanton	2		Outpost		o3
+sn	Downlow	Outpost · Lyria	Stanton	2		Outpost		o5
+so	Drifters	Outpost · microTech	Stanton	2		Outpost		nw
+sp	Dunboro	Outpost · microTech	Stanton	2		Outpost	3 shops	nw
+sq	Dunlow Ridge Aid Shelter	Outpost · Daymar	Stanton	2		Outpost		o2
+sr	Dupree Industrial Manufacturing Facility	Outpost · Hurston	Stanton	2		Outpost		nt
+ss	Eager Flats Aid Shelter	Outpost · Daymar	Stanton	2		Outpost		o2
+st	Echo Isle	Outpost · Hurston	Stanton	2		Outpost		nt
+su	Elsewhere	Outpost · Lyria	Stanton	2		Outpost		o5
+sv	Empire Health Services Medstation	Outpost · Area18	Stanton	2		Outpost		o9
+sw	Empyrean Park	Outpost · Crusader	Stanton	2		Outpost		nu
+sx	Everus Harbor Clinic	Outpost · Everus Harbor	Stanton	2		Outpost		os
+sy	Fetch	Outpost · Cellin	Stanton	2		Outpost		o0
+sz	Finn's Folly	Outpost · Hurston	Stanton	2		Outpost		nt
+t0	Flanagan's Ravine Aid Shelter	Outpost · Cellin	Stanton	2		Outpost		o0
+t1	Frostbite	Outpost · microTech	Stanton	2		Outpost	1 shop	nw
+t2	Gallete Family Farms	Outpost · Cellin	Stanton	2		Outpost		o0
+t3	Ghost Hollow	Outpost · microTech	Stanton	2		Outpost		nw
+t4	Gonzo	Outpost · Magda	Stanton	2		Outpost		o6
+t5	Good Times Temple	Outpost · Wala	Stanton	2		Outpost		o7
+t6	Green Imperial Medical	Outpost · Grim HEX	Stanton	2		Outpost		ot
+t7	Greycat Stanton I Production Complex-B	Outpost · Hurston	Stanton	2		Outpost		nt
+t8	Greycat Stanton IV Production Complex-A	Outpost · microTech	Stanton	2		Outpost		nw
+t9	Half Stack	Outpost · Yela	Stanton	2		Outpost		o8
+ta	Hard Knocks	Outpost · Calliope	Stanton	2		Outpost		nz
+tb	Harper's Point	Outpost · microTech	Stanton	2		Outpost		nw
+tc	Hartmoore	Outpost · <= UNINITIALIZED =>	Stanton	2		Outpost		
+td	Hasbin Hall	Outpost · Calliope	Stanton	2		Outpost		nz
+te	HDMS-Anderson	Outpost · Aberdeen	Stanton	2		Outpost		nx
+tf	HDMS-Bezdek	Outpost · Arial	Stanton	2		Outpost		ny
+tg	HDMS-Edmond	Outpost · Hurston	Stanton	2		Outpost		nt
+th	HDMS-Hadley	Outpost · Hurston	Stanton	2		Outpost		nt
+ti	HDMS-Hahn	Outpost · Magda	Stanton	2		Outpost		o6
+tj	HDMS-Lathan	Outpost · Arial	Stanton	2		Outpost		ny
+tk	HDMS-Norgaard	Outpost · Aberdeen	Stanton	2		Outpost		nx
+tl	HDMS-Oparei	Outpost · Hurston	Stanton	2		Outpost		nt
+tm	HDMS-Perlman	Outpost · Magda	Stanton	2		Outpost		o6
+tn	HDMS-Pinewood	Outpost · Hurston	Stanton	2		Outpost		nt
+to	HDMS-Ryder	Outpost · Ita	Stanton	2		Outpost		o4
+tp	HDMS-Stanhope	Outpost · Hurston	Stanton	2		Outpost		nt
+tq	HDMS-Thedus	Outpost · Hurston	Stanton	2		Outpost		nt
+tr	HDMS-Woodruff	Outpost · Ita	Stanton	2		Outpost		o4
+ts	HDOF-Palomar	Outpost · Hurston	Stanton	2		Outpost		nt
+tt	HDPC-Cassillo	Outpost · Hurston	Stanton	2		Outpost		nt
+tu	HDPC-Farnesway	Outpost · Hurston	Stanton	2		Outpost		nt
+tv	HDRSO-Baier	Outpost · Hurston	Stanton	2		Outpost		nt
+tw	HDRSO-Bardie	Outpost · Hurston	Stanton	2		Outpost		nt
+tx	HDRSO-Bersch	Outpost · Hurston	Stanton	2		Outpost		nt
+ty	HDRSO-Bowes	Outpost · Hurston	Stanton	2		Outpost		nt
+tz	HDRSO-Brel	Outpost · Hurston	Stanton	2		Outpost		nt
+u0	HDRSO-Cronshaw	Outpost · Hurston	Stanton	2		Outpost		nt
+u1	HDRSO-Foster	Outpost · Hurston	Stanton	2		Outpost		nt
+u2	HDRSO-Franz	Outpost · Hurston	Stanton	2		Outpost		nt
+u3	HDRSO-Giblin	Outpost · Hurston	Stanton	2		Outpost		nt
+u4	HDRSO-Hosley	Outpost · Hurston	Stanton	2		Outpost		nt
+u5	HDRSO-Malloy	Outpost · Hurston	Stanton	2		Outpost		nt
+u6	HDRSO-Marling	Outpost · Hurston	Stanton	2		Outpost		nt
+u7	HDRSO-McKuen	Outpost · Hurston	Stanton	2		Outpost		nt
+u8	HDRSO-Newman	Outpost · Hurston	Stanton	2		Outpost		nt
+u9	HDRSO-Olliff	Outpost · Hurston	Stanton	2		Outpost		nt
+ua	HDRSO-Pearce	Outpost · Hurston	Stanton	2		Outpost		nt
+ub	HDRSO-Sheppard	Outpost · Hurston	Stanton	2		Outpost		nt
+uc	HDRSO-Sims	Outpost · Hurston	Stanton	2		Outpost		nt
+ud	HDRSO-Stott	Outpost · Hurston	Stanton	2		Outpost		nt
+ue	HDRSO-Tillman	Outpost · Hurston	Stanton	2		Outpost		nt
+uf	HDRSO-Walker	Outpost · Hurston	Stanton	2		Outpost		nt
+ug	HDRSO-Wyatt	Outpost · Hurston	Stanton	2		Outpost		nt
+uh	HDSF-Adlai	Outpost · Hurston	Stanton	2		Outpost		nt
+ui	HDSF-Barnabas	Outpost · Hurston	Stanton	2		Outpost		nt
+uj	HDSF-Breckinridge	Outpost · Hurston	Stanton	2		Outpost		nt
+uk	HDSF-Colfax	Outpost · Hurston	Stanton	2		Outpost		nt
+ul	HDSF-Damaris	Outpost · Hurston	Stanton	2		Outpost		nt
+um	HDSF-Elbridge	Outpost · Hurston	Stanton	2		Outpost		nt
+un	HDSF-Hendricks	Outpost · Hurston	Stanton	2		Outpost		nt
+uo	HDSF-Hiram	Outpost · Hurston	Stanton	2		Outpost		nt
+up	HDSF-Hobart	Outpost · Hurston	Stanton	2		Outpost		nt
+uq	HDSF-Ishmael	Outpost · Hurston	Stanton	2		Outpost		nt
+ur	HDSF-Millerand	Outpost · Hurston	Stanton	2		Outpost		nt
+us	HDSF-Rufus	Outpost · Hurston	Stanton	2		Outpost		nt
+ut	HDSF-Sherman	Outpost · Hurston	Stanton	2		Outpost		nt
+uu	HDSF-Tamar	Outpost · Hurston	Stanton	2		Outpost		nt
+uv	HDSF-Tompkins	Outpost · Hurston	Stanton	2		Outpost		nt
+uw	HDSF-Zacharias	Outpost · Hurston	Stanton	2		Outpost		nt
+ux	Hela's Regret	Outpost · microTech	Stanton	2		Outpost		nw
+uy	Hickes Research Outpost	Outpost · Cellin	Stanton	2		Outpost		o0
+uz	Hospice	Outpost · Daymar	Stanton	2		Outpost		o2
+v0	Humboldt Mines	Outpost · Lyria	Stanton	2		Outpost		o5
+v1	HUR-L1 Green Glade Clinic	Outpost · HUR-L1 Green Glade Station	Stanton	2		Outpost		ou
+v2	HUR-L2 Faithful Dream Clinic	Outpost · HUR-L2 Faithful Dream Station	Stanton	2		Outpost		ov
+v3	HUR-L3 Thundering Express Clinic	Outpost · HUR-L3 Thundering Express Station	Stanton	2		Outpost		ow
+v4	HUR-L4 Melodic Fields Clinic	Outpost · HUR-L4 Melodic Fields Station	Stanton	2		Outpost		ox
+v5	HUR-L5 High Course Clinic	Outpost · HUR-L5 High Course Station	Stanton	2		Outpost		oy
+v6	Julep Ravine Aid Shelter	Outpost · Cellin	Stanton	2		Outpost		o0
+v7	Jumptown	Outpost · Daymar	Stanton	2		Outpost		o2
+v8	Kant's Peak	Outpost · Clio	Stanton	2		Outpost		o1
+v9	Kelo Bottom	Outpost · microTech	Stanton	2		Outpost		nw
+va	Klescher Rehabilitation Facility	Outpost · Aberdeen	Stanton	2		Outpost		nx
+vb	Kosso Basin Aid Shelter	Outpost · Yela	Stanton	2		Outpost		o8
+vc	Kudre Ore	Outpost · Daymar	Stanton	2		Outpost		o2
+vd	Lamina OLP	Outpost · Daymar	Stanton	2		Outpost		o2
+ve	Lamina PAF-I	Outpost · Daymar	Stanton	2		Outpost		o2
+vf	Lamina PAF-II	Outpost · Daymar	Stanton	2		Outpost		o2
+vg	Lamina PAF-III	Outpost · Daymar	Stanton	2		Outpost		o2
+vh	Last Day	Outpost · Lyria	Stanton	2		Outpost		o5
+vi	Launch Pad	Outpost · Lyria	Stanton	2		Outpost		o5
+vj	Lost and Found	Outpost · Wala	Stanton	2		Outpost		o7
+vk	Loveridge Mineral Reserve	Outpost · Lyria	Stanton	2		Outpost		o5
+vl	Lowdown	Outpost · Hurston	Stanton	2		Outpost		nt
+vm	Ludlow	Outpost · Hurston	Stanton	2		Outpost		nt
+vn	Magnus Gateway Clinic	Outpost · Nyx Gateway	Stanton	2		Outpost		od
+vo	Mainline	Outpost · Yela	Stanton	2		Outpost		o8
+vp	Maker's Point	Outpost · Hurston	Stanton	2		Outpost		nt
+vq	Maria Pure of Heart	Outpost · Lorville	Stanton	2		Outpost		oa
+vr	MIC-L1 Shallow Frontier Clinic	Outpost · MIC-L1 Shallow Frontier Station	Stanton	2		Outpost		p1
+vs	MIC-L2 Long Forest Clinic	Outpost · MIC-L2 Long Forest Station	Stanton	2		Outpost		p2
+vt	MIC-L3 Endless Odyssey Clinic	Outpost · MIC-L3 Endless Odyssey Station	Stanton	2		Outpost		p3
+vu	MIC-L4 Red Crossroads Clinic	Outpost · MIC-L4 Red Crossroads Station	Stanton	2		Outpost		p4
+vv	MIC-L5 Modern Icarus Clinic	Outpost · MIC-L5 Modern Icarus Station	Stanton	2		Outpost		p5
+vw	microTech Logistics Depot S4LD01	Outpost · microTech	Stanton	2		Outpost		nw
+vx	microTech Logistics Depot S4LD13	Outpost · microTech	Stanton	2		Outpost		nw
+vy	Minlo Spire	Outpost · Daymar	Stanton	2		Outpost		o2
+vz	Mogote Aid Shelter	Outpost · Cellin	Stanton	2		Outpost		o0
+w0	MT DataCenter 2UB-RB9-5	Outpost · microTech	Stanton	2		Outpost		nw
+w1	MT DataCenter 4HJ-LVE-A	Outpost · microTech	Stanton	2		Outpost		nw
+w2	MT DataCenter 5WQ-R2V-C	Outpost · microTech	Stanton	2		Outpost		nw
+w3	MT DataCenter 8FK-Q2X-K	Outpost · microTech	Stanton	2		Outpost		nw
+w4	MT DataCenter D79-ECG-R	Outpost · microTech	Stanton	2		Outpost		nw
+w5	MT DataCenter E2Q-NSG-Y	Outpost · microTech	Stanton	2		Outpost		nw
+w6	MT DataCenter KH3-AAE-L	Outpost · microTech	Stanton	2		Outpost		nw
+w7	MT DataCenter L8P-JUC-8 (Offline)	Outpost · microTech	Stanton	2		Outpost		nw
+w8	MT DataCenter QVX-J88-J	Outpost · microTech	Stanton	2		Outpost		nw
+w9	MT DataCenter TMG-XEV-2	Outpost · microTech	Stanton	2		Outpost		nw
+wa	MT OpCenter TLI-4	Outpost · microTech	Stanton	2		Outpost		nw
+wb	MT OpCenter TLI-4	Outpost · microTech	Stanton	2		Outpost		nw
+wc	MT OpCenter TLI-4	Outpost · microTech	Stanton	2		Outpost		nw
+wd	MT OpCenter TLI-4	Outpost · microTech	Stanton	2		Outpost		nw
+we	MT OpCenter TLI-4	Outpost · microTech	Stanton	2		Outpost		nw
+wf	MT OpCenter TLI-4	Outpost · microTech	Stanton	2		Outpost		nw
+wg	MT OpCenter TLI-4	Outpost · microTech	Stanton	2		Outpost		nw
+wh	MT OpCenter TLI-4	Outpost · microTech	Stanton	2		Outpost		nw
+wi	MT OpCenter TLI-4	Outpost · microTech	Stanton	2		Outpost		nw
+wj	MT OpCenter TLI-4	Outpost · microTech	Stanton	2		Outpost		nw
+wk	MT OpCenter TLI-4	Outpost · microTech	Stanton	2		Outpost		nw
+wl	MT OpCenter TLI-4	Outpost · microTech	Stanton	2		Outpost		nw
+wm	MT SecurityCenter 4HJ-LVE-A	Outpost · Calliope	Stanton	2		Outpost		nz
+wn	MT SecurityCenter 6EE-GVH-9	Outpost · Calliope	Stanton	2		Outpost		nz
+wo	MT SecurityCenter 9PL-Q42-K	Outpost · Calliope	Stanton	2		Outpost		nz
+wp	MT SecurityCenter 9WB-HV7-P	Outpost · Calliope	Stanton	2		Outpost		nz
+wq	MT SecurityCenter BH5-KEH-6	Outpost · Calliope	Stanton	2		Outpost		nz
+wr	MT SecurityCenter CTB-B3U-1	Outpost · Calliope	Stanton	2		Outpost		nz
+ws	MT SecurityCenter D66-CRW-F	Outpost · Calliope	Stanton	2		Outpost		nz
+wt	MT SecurityCenter DRC-F2S-6	Outpost · Calliope	Stanton	2		Outpost		nz
+wu	MT SecurityCenter DXC-25G-L	Outpost · Calliope	Stanton	2		Outpost		nz
+wv	MT SecurityCenter E6C-BRT-M	Outpost · Calliope	Stanton	2		Outpost		nz
+ww	MT SecurityCenter FQ5-URX-8	Outpost · Calliope	Stanton	2		Outpost		nz
+wx	MT SecurityCenter GSW-NM3-E	Outpost · Calliope	Stanton	2		Outpost		nz
+wy	MT SecurityCenter H36-YBG-R	Outpost · Calliope	Stanton	2		Outpost		nz
+wz	MT SecurityCenter JWB-D9L-4	Outpost · Calliope	Stanton	2		Outpost		nz
+x0	MT SecurityCenter KWS-GPZ-5	Outpost · Calliope	Stanton	2		Outpost		nz
+x1	MT SecurityCenter OEE-5RG-5	Outpost · Calliope	Stanton	2		Outpost		nz
+x2	MT SecurityCenter PLM-9YW-Q	Outpost · Calliope	Stanton	2		Outpost		nz
+x3	MT SecurityCenter SLP-VC3-W	Outpost · Calliope	Stanton	2		Outpost		nz
+x4	MT SecurityCenter UDB-Z4W-2	Outpost · Calliope	Stanton	2		Outpost		nz
+x5	MT SecurityCenter VD9-87R-P	Outpost · Calliope	Stanton	2		Outpost		nz
+x6	MT SecurityCenter XGT-33W-7	Outpost · Calliope	Stanton	2		Outpost		nz
+x7	Nakamura Valley Aid Shelter	Outpost · Yela	Stanton	2		Outpost		o8
+x8	Nevermind	Outpost · Magda	Stanton	2		Outpost		o6
+x9	NT-999-XX	Outpost · Yela	Stanton	2		Outpost		o8
+xa	NT-999-XXII	Outpost · Yela	Stanton	2		Outpost		o8
+xb	Nuen Waste Management	Outpost · Daymar	Stanton	2		Outpost		o2
+xc	Nuiqsut Emergency Shelter	Outpost · microTech	Stanton	2		Outpost		nw
+xd	Onyx Facility S1A1	Outpost · Arial	Stanton	2		Outpost		ny
+xe	Onyx Facility S1A10	Outpost · Arial	Stanton	2		Outpost		ny
+xf	Onyx Facility S1A2	Outpost · Arial	Stanton	2		Outpost		ny
+xg	Onyx Facility S1A3	Outpost · Arial	Stanton	2		Outpost		ny
+xh	Onyx Facility S1A4	Outpost · Arial	Stanton	2		Outpost		ny
+xi	Onyx Facility S1A5	Outpost · Arial	Stanton	2		Outpost		ny
+xj	Onyx Facility S1A6	Outpost · Arial	Stanton	2		Outpost		ny
+xk	Onyx Facility S1A7	Outpost · Arial	Stanton	2		Outpost		ny
+xl	Onyx Facility S1A8	Outpost · Arial	Stanton	2		Outpost		ny
+xm	Onyx Facility S1A9	Outpost · Arial	Stanton	2		Outpost		ny
+xn	Onyx Facility S1B1	Outpost · Aberdeen	Stanton	2		Outpost		nx
+xo	Onyx Facility S1B10	Outpost · Aberdeen	Stanton	2		Outpost		nx
+xp	Onyx Facility S1B2	Outpost · Aberdeen	Stanton	2		Outpost		nx
+xq	Onyx Facility S1B3	Outpost · Aberdeen	Stanton	2		Outpost		nx
+xr	Onyx Facility S1B4	Outpost · Aberdeen	Stanton	2		Outpost		nx
+xs	Onyx Facility S1B5	Outpost · Aberdeen	Stanton	2		Outpost		nx
+xt	Onyx Facility S1B6	Outpost · Aberdeen	Stanton	2		Outpost		nx
+xu	Onyx Facility S1B7	Outpost · Aberdeen	Stanton	2		Outpost		nx
+xv	Onyx Facility S1B8	Outpost · Aberdeen	Stanton	2		Outpost		nx
+xw	Onyx Facility S1B9	Outpost · Aberdeen	Stanton	2		Outpost		nx
+xx	Onyx Facility S1C1	Outpost · Magda	Stanton	2		Outpost		o6
+xy	Onyx Facility S1C10	Outpost · Magda	Stanton	2		Outpost		o6
+xz	Onyx Facility S1C2	Outpost · Magda	Stanton	2		Outpost		o6
+y0	Onyx Facility S1C3	Outpost · Magda	Stanton	2		Outpost		o6
+y1	Onyx Facility S1C4	Outpost · Magda	Stanton	2		Outpost		o6
+y2	Onyx Facility S1C5	Outpost · Magda	Stanton	2		Outpost		o6
+y3	Onyx Facility S1C6	Outpost · Magda	Stanton	2		Outpost		o6
+y4	Onyx Facility S1C7	Outpost · Magda	Stanton	2		Outpost		o6
+y5	Onyx Facility S1C8	Outpost · Magda	Stanton	2		Outpost		o6
+y6	Onyx Facility S1C9	Outpost · Magda	Stanton	2		Outpost		o6
+y7	Onyx Facility S1D1	Outpost · Ita	Stanton	2		Outpost		o4
+y8	Onyx Facility S1D10	Outpost · Ita	Stanton	2		Outpost		o4
+y9	Onyx Facility S1D2	Outpost · Ita	Stanton	2		Outpost		o4
+ya	Onyx Facility S1D3	Outpost · Ita	Stanton	2		Outpost		o4
+yb	Onyx Facility S1D4	Outpost · Ita	Stanton	2		Outpost		o4
+yc	Onyx Facility S1D5	Outpost · Ita	Stanton	2		Outpost		o4
+yd	Onyx Facility S1D6	Outpost · Ita	Stanton	2		Outpost		o4
+ye	Onyx Facility S1D7	Outpost · Ita	Stanton	2		Outpost		o4
+yf	Onyx Facility S1D8	Outpost · Ita	Stanton	2		Outpost		o4
+yg	Onyx Facility S1D9	Outpost · Ita	Stanton	2		Outpost		o4
+yh	Onyx Facility S2A1	Outpost · Cellin	Stanton	2		Outpost		o0
+yi	Onyx Facility S2A10	Outpost · Cellin	Stanton	2		Outpost		o0
+yj	Onyx Facility S2A2	Outpost · Cellin	Stanton	2		Outpost		o0
+yk	Onyx Facility S2A3	Outpost · Cellin	Stanton	2		Outpost		o0
+yl	Onyx Facility S2A4	Outpost · Cellin	Stanton	2		Outpost		o0
+ym	Onyx Facility S2A5	Outpost · Cellin	Stanton	2		Outpost		o0
+yn	Onyx Facility S2A6	Outpost · Cellin	Stanton	2		Outpost		o0
+yo	Onyx Facility S2A7	Outpost · Cellin	Stanton	2		Outpost		o0
+yp	Onyx Facility S2A8	Outpost · Cellin	Stanton	2		Outpost		o0
+yq	Onyx Facility S2A9	Outpost · Cellin	Stanton	2		Outpost		o0
+yr	Onyx Facility S2B1	Outpost · Daymar	Stanton	2		Outpost		o2
+ys	Onyx Facility S2B10	Outpost · Daymar	Stanton	2		Outpost		o2
+yt	Onyx Facility S2B2	Outpost · Daymar	Stanton	2		Outpost		o2
+yu	Onyx Facility S2B3	Outpost · Daymar	Stanton	2		Outpost		o2
+yv	Onyx Facility S2B4	Outpost · Daymar	Stanton	2		Outpost		o2
+yw	Onyx Facility S2B5	Outpost · Daymar	Stanton	2		Outpost		o2
+yx	Onyx Facility S2B6	Outpost · Daymar	Stanton	2		Outpost		o2
+yy	Onyx Facility S2B7	Outpost · Daymar	Stanton	2		Outpost		o2
+yz	Onyx Facility S2B8	Outpost · Daymar	Stanton	2		Outpost		o2
+z0	Onyx Facility S2B9	Outpost · Daymar	Stanton	2		Outpost		o2
+z1	Onyx Facility S2C1	Outpost · Yela	Stanton	2		Outpost		o8
+z2	Onyx Facility S2C10	Outpost · Yela	Stanton	2		Outpost		o8
+z3	Onyx Facility S2C2	Outpost · Yela	Stanton	2		Outpost		o8
+z4	Onyx Facility S2C3	Outpost · Yela	Stanton	2		Outpost		o8
+z5	Onyx Facility S2C4	Outpost · Yela	Stanton	2		Outpost		o8
+z6	Onyx Facility S2C5	Outpost · Yela	Stanton	2		Outpost		o8
+z7	Onyx Facility S2C6	Outpost · Yela	Stanton	2		Outpost		o8
+z8	Onyx Facility S2C7	Outpost · Yela	Stanton	2		Outpost		o8
+z9	Onyx Facility S2C8	Outpost · Yela	Stanton	2		Outpost		o8
+za	Onyx Facility S2C9	Outpost · Yela	Stanton	2		Outpost		o8
+zb	Onyx Facility S3A1	Outpost · Lyria	Stanton	2		Outpost		o5
+zc	Onyx Facility S3A10	Outpost · Lyria	Stanton	2		Outpost		o5
+zd	Onyx Facility S3A2	Outpost · Lyria	Stanton	2		Outpost		o5
+ze	Onyx Facility S3A3	Outpost · Lyria	Stanton	2		Outpost		o5
+zf	Onyx Facility S3A4	Outpost · Lyria	Stanton	2		Outpost		o5
+zg	Onyx Facility S3A5	Outpost · Lyria	Stanton	2		Outpost		o5
+zh	Onyx Facility S3A6	Outpost · Lyria	Stanton	2		Outpost		o5
+zi	Onyx Facility S3A7	Outpost · Lyria	Stanton	2		Outpost		o5
+zj	Onyx Facility S3A8	Outpost · Lyria	Stanton	2		Outpost		o5
+zk	Onyx Facility S3A9	Outpost · Lyria	Stanton	2		Outpost		o5
+zl	Onyx Facility S3B1	Outpost · Wala	Stanton	2		Outpost		o7
+zm	Onyx Facility S3B10	Outpost · Wala	Stanton	2		Outpost		o7
+zn	Onyx Facility S3B2	Outpost · Wala	Stanton	2		Outpost		o7
+zo	Onyx Facility S3B3	Outpost · Wala	Stanton	2		Outpost		o7
+zp	Onyx Facility S3B4	Outpost · Wala	Stanton	2		Outpost		o7
+zq	Onyx Facility S3B5	Outpost · Wala	Stanton	2		Outpost		o7
+zr	Onyx Facility S3B6	Outpost · Wala	Stanton	2		Outpost		o7
+zs	Onyx Facility S3B7	Outpost · Wala	Stanton	2		Outpost		o7
+zt	Onyx Facility S3B8	Outpost · Wala	Stanton	2		Outpost		o7
+zu	Onyx Facility S3B9	Outpost · Wala	Stanton	2		Outpost		o7
+zv	Onyx Facility S4A1	Outpost · Calliope	Stanton	2		Outpost		nz
+zw	Onyx Facility S4A10	Outpost · Calliope	Stanton	2		Outpost		nz
+zx	Onyx Facility S4A2	Outpost · Calliope	Stanton	2		Outpost		nz
+zy	Onyx Facility S4A3	Outpost · Calliope	Stanton	2		Outpost		nz
+zz	Onyx Facility S4A4	Outpost · Calliope	Stanton	2		Outpost		nz
+100	Onyx Facility S4A5	Outpost · Calliope	Stanton	2		Outpost		nz
+101	Onyx Facility S4A6	Outpost · Calliope	Stanton	2		Outpost		nz
+102	Onyx Facility S4A7	Outpost · Calliope	Stanton	2		Outpost		nz
+103	Onyx Facility S4A8	Outpost · Calliope	Stanton	2		Outpost		nz
+104	Onyx Facility S4A9	Outpost · Calliope	Stanton	2		Outpost		nz
+105	Onyx Facility S4B1	Outpost · Clio	Stanton	2		Outpost		o1
+106	Onyx Facility S4B10	Outpost · Clio	Stanton	2		Outpost		o1
+107	Onyx Facility S4B2	Outpost · Clio	Stanton	2		Outpost		o1
+108	Onyx Facility S4B3	Outpost · Clio	Stanton	2		Outpost		o1
+109	Onyx Facility S4B4	Outpost · Clio	Stanton	2		Outpost		o1
+10a	Onyx Facility S4B5	Outpost · Clio	Stanton	2		Outpost		o1
+10b	Onyx Facility S4B6	Outpost · Clio	Stanton	2		Outpost		o1
+10c	Onyx Facility S4B7	Outpost · Clio	Stanton	2		Outpost		o1
+10d	Onyx Facility S4B8	Outpost · Clio	Stanton	2		Outpost		o1
+10e	Onyx Facility S4B9	Outpost · Clio	Stanton	2		Outpost		o1
+10f	Onyx Facility S4C1	Outpost · Euterpe	Stanton	2		Outpost		o3
+10g	Onyx Facility S4C10	Outpost · Euterpe	Stanton	2		Outpost		o3
+10h	Onyx Facility S4C2	Outpost · Euterpe	Stanton	2		Outpost		o3
+10i	Onyx Facility S4C3	Outpost · Euterpe	Stanton	2		Outpost		o3
+10j	Onyx Facility S4C4	Outpost · Euterpe	Stanton	2		Outpost		o3
+10k	Onyx Facility S4C5	Outpost · Euterpe	Stanton	2		Outpost		o3
+10l	Onyx Facility S4C6	Outpost · Euterpe	Stanton	2		Outpost		o3
+10m	Onyx Facility S4C7	Outpost · Euterpe	Stanton	2		Outpost		o3
+10n	Onyx Facility S4C8	Outpost · Euterpe	Stanton	2		Outpost		o3
+10o	Onyx Facility S4C9	Outpost · Euterpe	Stanton	2		Outpost		o3
+10p	Operations Depot Lyria-1	Outpost · Lyria	Stanton	2		Outpost		o5
+10q	Orison General	Outpost · Orison	Stanton	2		Outpost		oc
+10r	Outpost 54	Outpost · Aberdeen	Stanton	2		Outpost		nx
+10s	Outpost 54	Outpost · Aberdeen	Stanton	2		Outpost		nx
+10t	Outpost 54	Outpost · Aberdeen	Stanton	2		Outpost		nx
+10u	Outpost 54	Outpost · microTech	Stanton	2		Outpost		nw
+10v	Paradise Cove	Outpost · Wala	Stanton	2		Outpost		o7
+10w	Picker's Field	Outpost · Hurston	Stanton	2		Outpost	1 shop	nt
+10x	Point Wain Emergency Shelter	Outpost · microTech	Stanton	2		Outpost		nw
+10y	Port Tressler Clinic	Outpost · Port Tressler	Stanton	2		Outpost		p7
+10z	PRIVATE PROPERTY	Outpost · Cellin	Stanton	2		Outpost		o0
+110	Prospect Point	Outpost · Crusader	Stanton	2		Outpost		nu
+111	Prospect Point	Outpost · Crusader	Stanton	2		Outpost		nu
+112	Pyro Gateway Clinic	Outpost · Pyro Gateway	Stanton	2		Outpost		oe
+113	Rappel	Outpost · Hurston	Stanton	2		Outpost	1 shop	nt
+114	Raven's Roost	Outpost · microTech	Stanton	2		Outpost		nw
+115	Rayari Anvik Research Outpost	Outpost · Calliope	Stanton	2		Outpost		nz
+116	Rayari Cantwell Research Outpost	Outpost · Clio	Stanton	2		Outpost		o1
+117	Rayari Deltana Research Outpost	Outpost · microTech	Stanton	2		Outpost		nw
+118	Rayari Kaltag Research Outpost	Outpost · Calliope	Stanton	2		Outpost		nz
+119	Rayari McGrath Research Outpost	Outpost · Clio	Stanton	2		Outpost		o1
+11a	Reclamation & Disposal Orinth	Outpost · Hurston	Stanton	2		Outpost		nt
+11b	Regiment Downs	Outpost · Calliope	Stanton	2		Outpost		nz
+11c	Reyes Mining Compound-A	Outpost · Aberdeen	Stanton	2		Outpost		nx
+11d	Reyes Mining Compound-B	Outpost · Aberdeen	Stanton	2		Outpost		nx
+11e	Reyes Mining Compound-C	Outpost · Aberdeen	Stanton	2		Outpost		nx
+11f	Reyes Mining Compound-D	Outpost · Aberdeen	Stanton	2		Outpost		nx
+11g	Rico's Remains	Outpost · Hurston	Stanton	2		Outpost		nt
+11h	Rock Bottom	Outpost · Lyria	Stanton	2		Outpost		o5
+11i	Rolo's Crater	Outpost · Yela	Stanton	2		Outpost		o8
+11j	Ruptura OLP	Outpost · Aberdeen	Stanton	2		Outpost		nx
+11k	Ruptura PAF-I	Outpost · Aberdeen	Stanton	2		Outpost		nx
+11l	Ruptura PAF-II	Outpost · Aberdeen	Stanton	2		Outpost		nx
+11m	Ruptura PAF-III	Outpost · Aberdeen	Stanton	2		Outpost		nx
+11n	Sakura Sun Goldenrod Workcenter	Outpost · microTech	Stanton	2		Outpost		nw
+11o	Sakura Sun Magnolia Workcenter	Outpost · Hurston	Stanton	2		Outpost		nt
+11p	Samson & Son's Salvage Center	Outpost · Wala	Stanton	2		Outpost		o7
+11q	Scuttle	Outpost · Wala	Stanton	2		Outpost		o7
+11r	Security Post Awala	Outpost · Cellin	Stanton	2		Outpost		o0
+11s	Security Post Birbari	Outpost · Cellin	Stanton	2		Outpost		o0
+11t	Security Post Chilad	Outpost · Cellin	Stanton	2		Outpost		o0
+11u	Security Post Dawu	Outpost · Daymar	Stanton	2		Outpost		o2
+11v	Security Post Erden	Outpost · Daymar	Stanton	2		Outpost		o2
+11w	Security Post Gandan	Outpost · Cellin	Stanton	2		Outpost		o0
+11x	Security Post Hasik	Outpost · Yela	Stanton	2		Outpost		o8
+11y	Security Post Iteke	Outpost · Yela	Stanton	2		Outpost		o8
+11z	Security Post Klipra	Outpost · Yela	Stanton	2		Outpost		o8
+120	Security Post Kota	Outpost · Cellin	Stanton	2		Outpost		o0
+121	Security Post Menian	Outpost · Daymar	Stanton	2		Outpost		o2
+122	Security Post Moka	Outpost · Yela	Stanton	2		Outpost		o8
+123	Security Post Opal	Outpost · Yela	Stanton	2		Outpost		o8
+124	Security Post Pakote	Outpost · Cellin	Stanton	2		Outpost		o0
+125	Security Post Peska	Outpost · Yela	Stanton	2		Outpost		o8
+126	Security Post Reawick	Outpost · Daymar	Stanton	2		Outpost		o2
+127	Security Post Saktigar	Outpost · Cellin	Stanton	2		Outpost		o0
+128	Security Post Sharga	Outpost · Cellin	Stanton	2		Outpost		o0
+129	Security Post Tavan	Outpost · Daymar	Stanton	2		Outpost		o2
+12a	Security Post Triolet	Outpost · Yela	Stanton	2		Outpost		o8
+12b	Security Post Ulaga	Outpost · Daymar	Stanton	2		Outpost		o2
+12c	Security Post Walvis	Outpost · Yela	Stanton	2		Outpost		o8
+12d	Security Post Wan	Outpost · Yela	Stanton	2		Outpost		o8
+12e	Security Post Yafa	Outpost · Daymar	Stanton	2		Outpost		o2
+12f	Seraphim Clinic	Outpost · Seraphim Station	Stanton	2		Outpost		p9
+12g	Shady Glen Farms	Outpost · Wala	Stanton	2		Outpost		o7
+12h	Shanks	Outpost · Euterpe	Stanton	2		Outpost		o3
+12i	Shubin Mining Facility SAL-2	Outpost · Lyria	Stanton	2		Outpost		o5
+12j	Shubin Mining Facility SAL-5	Outpost · Lyria	Stanton	2		Outpost		o5
+12k	Shubin Mining Facility SCD-1	Outpost · Daymar	Stanton	2		Outpost		o2
+12l	Shubin Mining Facility SM0-10	Outpost · microTech	Stanton	2		Outpost		nw
+12m	Shubin Mining Facility SM0-13	Outpost · microTech	Stanton	2		Outpost		nw
+12n	Shubin Mining Facility SM0-18	Outpost · microTech	Stanton	2		Outpost		nw
+12o	Shubin Mining Facility SM0-22	Outpost · microTech	Stanton	2		Outpost		nw
+12p	Shubin Mining Facility SMCa-6	Outpost · Calliope	Stanton	2		Outpost		nz
+12q	Shubin Mining Facility SMCa-8	Outpost · Calliope	Stanton	2		Outpost		nz
+12r	Shubin Processing Facility SPAL-12	Outpost · Lyria	Stanton	2		Outpost		o5
+12s	Shubin Processing Facility SPAL-16	Outpost · Lyria	Stanton	2		Outpost		o5
+12t	Shubin Processing Facility SPAL-21	Outpost · Lyria	Stanton	2		Outpost		o5
+12u	Shubin Processing Facility SPAL-3	Outpost · Lyria	Stanton	2		Outpost		o5
+12v	Shubin Processing Facility SPAL-7	Outpost · Lyria	Stanton	2		Outpost		o5
+12w	Shubin Processing Facility SPAL-9	Outpost · Lyria	Stanton	2		Outpost		o5
+12x	Shubin Processing Facility SPMC-1	Outpost · Calliope	Stanton	2		Outpost		nz
+12y	Shubin Processing Facility SPMC-10	Outpost · Calliope	Stanton	2		Outpost		nz
+12z	Shubin Processing Facility SPMC-11	Outpost · Calliope	Stanton	2		Outpost		nz
+130	Shubin Processing Facility SPMC-14	Outpost · Calliope	Stanton	2		Outpost		nz
+131	Shubin Processing Facility SPMC-3	Outpost · Calliope	Stanton	2		Outpost		nz
+132	Shubin Processing Facility SPMC-5	Outpost · Calliope	Stanton	2		Outpost		nz
+133	Sloane Mining Compound-A	Outpost · Aberdeen	Stanton	2		Outpost		nx
+134	Sloane Mining Compound-B	Outpost · Aberdeen	Stanton	2		Outpost		nx
+135	Sloane Mining Compound-C	Outpost · Aberdeen	Stanton	2		Outpost		nx
+136	Sloane Mining Compound-D	Outpost · Aberdeen	Stanton	2		Outpost		nx
+137	Smokestack	Outpost · Arial	Stanton	2		Outpost		ny
+138	Solanki	Outpost · <= UNINITIALIZED =>	Stanton	2		Outpost		
+139	Stanton4 U G F Industrial Greycat	Outpost · microTech	Stanton	2		Outpost		nw
+13a	Stone's Throw	Outpost · Cellin	Stanton	2		Outpost		o0
+13b	Talarine Divide Aid Shelter	Outpost · Yela	Stanton	2		Outpost		o8
+13c	Tamdon Plains Aid Shelter	Outpost · Daymar	Stanton	2		Outpost		o2
+13d	Teddy's Playhouse	Outpost · Lyria	Stanton	2		Outpost		o5
+13e	Terra Gateway Clinic	Outpost · Terra Gateway	Stanton	2		Outpost		of
+13f	Terra Mills HydroFarm	Outpost · Cellin	Stanton	2		Outpost		o0
+13g	The Barrens	Outpost · microTech	Stanton	2		Outpost		nw
+13h	The Dregs	Outpost · Arial	Stanton	2		Outpost		ny
+13i	The Grove	Outpost · Aberdeen	Stanton	2		Outpost		nx
+13j	The Hollows	Outpost · Cellin	Stanton	2		Outpost		o0
+13k	The Necropolis	Outpost · microTech	Stanton	2		Outpost		nw
+13l	The Orphanage	Outpost · Lyria	Stanton	2		Outpost		o5
+13m	The Shades	Outpost · Ita	Stanton	2		Outpost		o4
+13n	Thimblerig	Outpost · Ita	Stanton	2		Outpost		o4
+13o	Tram & Myers Mining	Outpost · Cellin	Stanton	2		Outpost		o0
+13p	Tremonte	Outpost · Clio	Stanton	2		Outpost		o1
+13q	Trilo	Outpost · Hurston	Stanton	2		Outpost		nt
+13r	Utopia	Outpost · Yela	Stanton	2		Outpost		o8
+13s	Vivere OLP	Outpost · Aberdeen	Stanton	2		Outpost		nx
+13t	Vivere PAF-I	Outpost · Aberdeen	Stanton	2		Outpost		nx
+13u	Vivere PAF-II	Outpost · Aberdeen	Stanton	2		Outpost		nx
+13v	Vivere PAF-III	Outpost · Aberdeen	Stanton	2		Outpost		nx
+13w	Wailing Rock	Outpost · Daymar	Stanton	2		Outpost		o2
+13x	Washout	Outpost · Wala	Stanton	2		Outpost		o7
+13y	Weeping Cove	Outpost · Hurston	Stanton	2		Outpost		nt
+13z	Wiley Flats	Outpost · Wala	Stanton	2		Outpost		o7
+140	Wolf Point Aid Shelter	Outpost · Daymar	Stanton	2		Outpost		o2
+141	World's End	Outpost · Lyria	Stanton	2		Outpost		o5
+142	Zephyr	Outpost · Hurston	Stanton	2		Outpost	2 shops	nt
+143	ARC L1	Asteroid field · Stanton	Stanton	2		Asteroid field		ns
+144	ARC L2	Asteroid field · Stanton	Stanton	2		Asteroid field		ns
+145	ARC L3	Asteroid field · Stanton	Stanton	2		Asteroid field		ns
+146	ARC L4	Asteroid field · Stanton	Stanton	2		Asteroid field		ns
+147	ARC L5	Asteroid field · Stanton	Stanton	2		Asteroid field		ns
+148	Asteroid Mining Base	Asteroid field · Stanton	Stanton	2		Asteroid field		ns
+149	Asteroid Mining Base	Asteroid field · Stanton	Stanton	2		Asteroid field		ns
+14a	Asteroid Mining Base	Asteroid field · Stanton	Stanton	2		Asteroid field		ns
+14b	Asteroid Mining Base	Asteroid field · Stanton	Stanton	2		Asteroid field		ns
+14c	Asteroid Mining Base	Asteroid field · Stanton	Stanton	2		Asteroid field		ns
+14d	CRU L1	Asteroid field · Stanton	Stanton	2		Asteroid field		ns
+14e	CRU L2	Asteroid field · Stanton	Stanton	2		Asteroid field		ns
+14f	CRU L3	Asteroid field · Stanton	Stanton	2		Asteroid field		ns
+14g	CRU L4	Asteroid field · Stanton	Stanton	2		Asteroid field		ns
+14h	CRU L5	Asteroid field · Stanton	Stanton	2		Asteroid field		ns
+14i	HUR L1	Asteroid field · Stanton	Stanton	2		Asteroid field		ns
+14j	HUR L2	Asteroid field · Stanton	Stanton	2		Asteroid field		ns
+14k	HUR L3	Asteroid field · Stanton	Stanton	2		Asteroid field		ns
+14l	HUR L4	Asteroid field · Stanton	Stanton	2		Asteroid field		ns
+14m	HUR L5	Asteroid field · Stanton	Stanton	2		Asteroid field		ns
+14n	MIC L1	Asteroid field · Stanton	Stanton	2		Asteroid field	2 places	ns
+14o	MIC L2	Asteroid field · Stanton	Stanton	2		Asteroid field		ns
+14p	MIC L3	Asteroid field · Stanton	Stanton	2		Asteroid field		ns
+14q	MIC L4	Asteroid field · Stanton	Stanton	2		Asteroid field		ns
+14r	MIC L5	Asteroid field · Stanton	Stanton	2		Asteroid field		ns
+14s	Miner's Lament	Asteroid field · Yela	Stanton	2		Asteroid field		o8
+14t	Mining Base #01K-I43	Asteroid field · Stanton	Stanton	2		Asteroid field		ns
+14u	Mining Base #0YX-O7Z	Asteroid field · Stanton	Stanton	2		Asteroid field		ns
+14v	Mining Base #0Z9-SVV	Asteroid field · Stanton	Stanton	2		Asteroid field		ns
+14w	Mining Base #1XA-3GI	Asteroid field · Stanton	Stanton	2		Asteroid field		ns
+14x	Mining Base #365-YNZ	Asteroid field · Stanton	Stanton	2		Asteroid field		ns
+14y	Mining Base #4PI-3YY	Asteroid field · Stanton	Stanton	2		Asteroid field		ns
+14z	Mining Base #4R0-NVX	Asteroid field · Stanton	Stanton	2		Asteroid field		ns
+150	Mining Base #51F-OGH	Asteroid field · Stanton	Stanton	2		Asteroid field		ns
+151	Mining Base #5U5-TLC	Asteroid field · Stanton	Stanton	2		Asteroid field		ns
+152	Mining Base #6IN-P02	Asteroid field · Stanton	Stanton	2		Asteroid field		ns
+153	Mining Base #6RU-55R	Asteroid field · Stanton	Stanton	2		Asteroid field		ns
+154	Mining Base #734-A26	Asteroid field · Stanton	Stanton	2		Asteroid field		ns
+155	Mining Base #734-A26	Asteroid field · Stanton	Stanton	2		Asteroid field		ns
+156	Mining Base #74H-2DO	Asteroid field · Stanton	Stanton	2		Asteroid field		ns
+157	Mining Base #7IQ-29Q	Asteroid field · Stanton	Stanton	2		Asteroid field		ns
+158	Mining Base #7LI-0OA	Asteroid field · Stanton	Stanton	2		Asteroid field		ns
+159	Mining Base #7YH-JX7	Asteroid field · Stanton	Stanton	2		Asteroid field		ns
+15a	Mining Base #851-81H	Asteroid field · Stanton	Stanton	2		Asteroid field		ns
+15b	Mining Base #8CG-OSA	Asteroid field · Stanton	Stanton	2		Asteroid field		ns
+15c	Mining Base #8PV-WNE	Asteroid field · Stanton	Stanton	2		Asteroid field		ns
+15d	Mining Base #90O-0HA	Asteroid field · Stanton	Stanton	2		Asteroid field		ns
+15e	Mining Base #A73-HTJ	Asteroid field · Stanton	Stanton	2		Asteroid field		ns
+15f	Mining Base #AL5-XPD	Asteroid field · Stanton	Stanton	2		Asteroid field		ns
+15g	Mining Base #BBR-4JQ	Asteroid field · Stanton	Stanton	2		Asteroid field		ns
+15h	Mining Base #BRE-582	Asteroid field · Stanton	Stanton	2		Asteroid field		ns
+15i	Mining Base #BSK-IJ5	Asteroid field · Stanton	Stanton	2		Asteroid field		ns
+15j	Mining Base #C6P-3KJ	Asteroid field · Stanton	Stanton	2		Asteroid field		ns
+15k	Mining Base #CVF-T6H	Asteroid field · Stanton	Stanton	2		Asteroid field		ns
+15l	Mining Base #CZW-RRY	Asteroid field · Stanton	Stanton	2		Asteroid field		ns
+15m	Mining Base #DU4-XBU	Asteroid field · Stanton	Stanton	2		Asteroid field		ns
+15n	Mining Base #E38-S5G	Asteroid field · Stanton	Stanton	2		Asteroid field		ns
+15o	Mining Base #GO4-CH0	Asteroid field · Stanton	Stanton	2		Asteroid field		ns
+15p	Mining Base #IGB-FXW	Asteroid field · Stanton	Stanton	2		Asteroid field		ns
+15q	Mining Base #IO3-H1F	Asteroid field · Stanton	Stanton	2		Asteroid field		ns
+15r	Mining Base #JUG-0KZ	Asteroid field · Stanton	Stanton	2		Asteroid field		ns
+15s	Mining Base #LBP-UN5	Asteroid field · Stanton	Stanton	2		Asteroid field		ns
+15t	Mining Base #N6J-XKH	Asteroid field · Stanton	Stanton	2		Asteroid field		ns
+15u	Mining Base #ODD-E9B	Asteroid field · Stanton	Stanton	2		Asteroid field		ns
+15v	Mining Base #OYV-JKE	Asteroid field · Stanton	Stanton	2		Asteroid field		ns
+15w	Mining Base #PHB-DYC	Asteroid field · Stanton	Stanton	2		Asteroid field		ns
+15x	Mining Base #Q4U-I20	Asteroid field · Stanton	Stanton	2		Asteroid field		ns
+15y	Mining Base #Q9Q-090	Asteroid field · Stanton	Stanton	2		Asteroid field		ns
+15z	Mining Base #QXS-NBS	Asteroid field · Stanton	Stanton	2		Asteroid field		ns
+160	Mining Base #R08-Y3K	Asteroid field · Stanton	Stanton	2		Asteroid field		ns
+161	Mining Base #R75-5PZ	Asteroid field · Stanton	Stanton	2		Asteroid field		ns
+162	Mining Base #R7J-WJ7	Asteroid field · Stanton	Stanton	2		Asteroid field		ns
+163	Mining Base #RCD-OB3	Asteroid field · Stanton	Stanton	2		Asteroid field		ns
+164	Mining Base #RSV-8HL	Asteroid field · Stanton	Stanton	2		Asteroid field		ns
+165	Mining Base #SAG-2UN	Asteroid field · Stanton	Stanton	2		Asteroid field		ns
+166	Mining Base #TP1-N76	Asteroid field · Stanton	Stanton	2		Asteroid field		ns
+167	Mining Base #U5X-NGQ	Asteroid field · Stanton	Stanton	2		Asteroid field		ns
+168	Mining Base #UDK-IJX	Asteroid field · Stanton	Stanton	2		Asteroid field		ns
+169	Mining Base #URB-H3V	Asteroid field · Stanton	Stanton	2		Asteroid field		ns
+16a	Mining Base #UU6-1EI	Asteroid field · Stanton	Stanton	2		Asteroid field		ns
+16b	Mining Base #W79-2H7	Asteroid field · Stanton	Stanton	2		Asteroid field		ns
+16c	Mining Base #WUO-ZRU	Asteroid field · Stanton	Stanton	2		Asteroid field		ns
+16d	Mining Base #X92-IVA	Asteroid field · Stanton	Stanton	2		Asteroid field		ns
+16e	Mining Base #XJZ-JR2	Asteroid field · Stanton	Stanton	2		Asteroid field		ns
+16f	Mining Base #XJZ-JR2	Asteroid field · Stanton	Stanton	2		Asteroid field		ns
+16g	Mining Base #YTO-GLQ	Asteroid field · Stanton	Stanton	2		Asteroid field		ns
+16h	Mining Base #Z48-013	Asteroid field · Stanton	Stanton	2		Asteroid field		ns
+16i	Mining Base #ZHY-77G	Asteroid field · Stanton	Stanton	2		Asteroid field		ns
+16j	Mining Base #ZHY-77G	Asteroid field · Stanton	Stanton	2		Asteroid field		ns
