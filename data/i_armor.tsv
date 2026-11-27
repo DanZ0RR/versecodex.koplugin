@@ -255,18 +255,18 @@ z	ADP Core Dark Red	Heavy Armor · Clark Defense Systems	Core	0	0	Heavy	40%
 72	Artimex Arms (Modified)	Medium Armor · Quirinus Tech	Arms	0		Medium	30%
 73	Artimex Arms Akuma	Medium Armor · Quirinus Tech	Arms	0	3	Medium	30%
 74	Artimex Arms Canuto	Medium Armor · Quirinus Tech	Arms	0	3	Medium	30%
-75	Artimex Arms Chairman's Club	Medium Armor · Quirinus Tech	Arms	1	3	Medium	30%
-76	Artimex Arms Elysium	Medium Armor · Quirinus Tech	Arms	1	3	Medium	30%
-77	Artimex Arms Hurston Dynamics Executive Security	Medium Armor · Quirinus Tech	Arms	1	3	Medium	30%
-78	Artimex Arms Lodestone	Medium Armor · Quirinus Tech	Arms	1	4	Medium	30%
-79	Artimex Arms Red Alert	Medium Armor · Quirinus Tech	Arms	1	4	Medium	30%
-7a	Artimex Arms Starchaser	Medium Armor · Quirinus Tech	Arms	1	4	Medium	30%
-7b	Artimex Arms Wildwood	Medium Armor · Quirinus Tech	Arms	1	4	Medium	30%
-7c	Artimex Core	Medium Armor · Quirinus Tech	Core	1	4	Medium	30%
-7d	Artimex Core (Modified)	Medium Armor · Quirinus Tech	Core	1		Medium	30%
-7e	Artimex Core Akuma	Medium Armor · Quirinus Tech	Core	1	4	Medium	30%
-7f	Artimex Core Canuto	Medium Armor · Quirinus Tech	Core	1	4	Medium	30%
-7g	Artimex Core Chairman's Club	Medium Armor · Quirinus Tech	Core	1	4	Medium	30%
+75	Artimex Arms Chairman's Club	Medium Armor · Quirinus Tech	Arms	0	3	Medium	30%
+76	Artimex Arms Elysium	Medium Armor · Quirinus Tech	Arms	0	3	Medium	30%
+77	Artimex Arms Hurston Dynamics Executive Security	Medium Armor · Quirinus Tech	Arms	0	3	Medium	30%
+78	Artimex Arms Lodestone	Medium Armor · Quirinus Tech	Arms	0	4	Medium	30%
+79	Artimex Arms Red Alert	Medium Armor · Quirinus Tech	Arms	0	4	Medium	30%
+7a	Artimex Arms Starchaser	Medium Armor · Quirinus Tech	Arms	0	4	Medium	30%
+7b	Artimex Arms Wildwood	Medium Armor · Quirinus Tech	Arms	0	4	Medium	30%
+7c	Artimex Core	Medium Armor · Quirinus Tech	Core	0	4	Medium	30%
+7d	Artimex Core (Modified)	Medium Armor · Quirinus Tech	Core	0		Medium	30%
+7e	Artimex Core Akuma	Medium Armor · Quirinus Tech	Core	0	4	Medium	30%
+7f	Artimex Core Canuto	Medium Armor · Quirinus Tech	Core	0	4	Medium	30%
+7g	Artimex Core Chairman's Club	Medium Armor · Quirinus Tech	Core	0	4	Medium	30%
 7h	Artimex Core Elysium	Medium Armor · Quirinus Tech	Core	1	4	Medium	30%
 7i	Artimex Core Hurston Dynamics Executive Security	Medium Armor · Quirinus Tech	Core	1	4	Medium	30%
 7j	Artimex Core Lodestone	Medium Armor · Quirinus Tech	Core	1	4	Medium	30%
@@ -534,28 +534,28 @@ es	Citadel Core Ignitor	Heavy Armor · Kastak Arms	Core	1	8	Heavy	40%
 et	Citadel Core Outcrop	Heavy Armor · Kastak Arms	Core	1	8	Heavy	40%
 eu	Citadel Core Roughshod	Heavy Armor · Kastak Arms	Core	1	8	Heavy	40%
 ev	Citadel Legs Base	Heavy Armor · Kastak Arms	Legs	1	8	Heavy	40%
-ew	Citadel Legs Brimstone	Heavy Armor · Kastak Arms	Legs	2	8	Heavy	40%
-ex	Citadel Legs Dark Red	Heavy Armor · Kastak Arms	Legs	2	8	Heavy	40%
-ey	Citadel Legs Earthwork	Heavy Armor · Kastak Arms	Legs	2	8	Heavy	40%
-ez	Citadel Legs Icefall	Heavy Armor · Kastak Arms	Legs	2	8	Heavy	40%
-f0	Citadel Legs Ignitor	Heavy Armor · Kastak Arms	Legs	2	8	Heavy	40%
-f1	Citadel Legs Outcrop	Heavy Armor · Kastak Arms	Legs	2	8	Heavy	40%
-f2	Citadel Legs Roughshod	Heavy Armor · Kastak Arms	Legs	2	8	Heavy	40%
-f3	Citadel-SE Arms Dark Green	Heavy Armor · Kastak Arms	Arms	2	9	Heavy	40%
-f4	Citadel-SE Arms Maroon	Heavy Armor · Kastak Arms	Arms	2	9	Heavy	40%
-f5	Citadel-SE Arms White	Heavy Armor · Kastak Arms	Arms	2	9	Heavy	40%
-f6	Citadel-SE Core Dark Green	Heavy Armor · Kastak Arms	Core	2	9	Heavy	40%
-f7	Citadel-SE Core Maroon	Heavy Armor · Kastak Arms	Core	2	9	Heavy	40%
-f8	Citadel-SE Core White	Heavy Armor · Kastak Arms	Core	2	9	Heavy	40%
-f9	Citadel-SE Legs Dark Green	Heavy Armor · Kastak Arms	Legs	2	9	Heavy	40%
-fa	Citadel-SE Legs Maroon	Heavy Armor · Kastak Arms	Legs	2	9	Heavy	40%
-fb	Citadel-SE Legs White	Heavy Armor · Kastak Arms	Legs	2	9	Heavy	40%
-fc	Clash Arms	Medium Armor · Doomsday	Arms	2	9	Medium	30%
-fd	Clash Core	Medium Armor · Doomsday	Core	2	9	Medium	30%
-fe	Clash Legs	Medium Armor · Doomsday	Legs	2	9	Medium	30%
-ff	Corbel Arms Crush	Heavy Armor · Clark Defense Systems	Arms	2	9	Heavy	40%
-fg	Corbel Arms Halcyon	Heavy Armor · Clark Defense Systems	Arms	2	9	Heavy	40%
-fh	Corbel Arms Mire	Heavy Armor · Clark Defense Systems	Arms	2	9	Heavy	40%
+ew	Citadel Legs Brimstone	Heavy Armor · Kastak Arms	Legs	1	8	Heavy	40%
+ex	Citadel Legs Dark Red	Heavy Armor · Kastak Arms	Legs	1	8	Heavy	40%
+ey	Citadel Legs Earthwork	Heavy Armor · Kastak Arms	Legs	1	8	Heavy	40%
+ez	Citadel Legs Icefall	Heavy Armor · Kastak Arms	Legs	1	8	Heavy	40%
+f0	Citadel Legs Ignitor	Heavy Armor · Kastak Arms	Legs	1	8	Heavy	40%
+f1	Citadel Legs Outcrop	Heavy Armor · Kastak Arms	Legs	1	8	Heavy	40%
+f2	Citadel Legs Roughshod	Heavy Armor · Kastak Arms	Legs	1	8	Heavy	40%
+f3	Citadel-SE Arms Dark Green	Heavy Armor · Kastak Arms	Arms	1	9	Heavy	40%
+f4	Citadel-SE Arms Maroon	Heavy Armor · Kastak Arms	Arms	1	9	Heavy	40%
+f5	Citadel-SE Arms White	Heavy Armor · Kastak Arms	Arms	1	9	Heavy	40%
+f6	Citadel-SE Core Dark Green	Heavy Armor · Kastak Arms	Core	1	9	Heavy	40%
+f7	Citadel-SE Core Maroon	Heavy Armor · Kastak Arms	Core	1	9	Heavy	40%
+f8	Citadel-SE Core White	Heavy Armor · Kastak Arms	Core	1	9	Heavy	40%
+f9	Citadel-SE Legs Dark Green	Heavy Armor · Kastak Arms	Legs	1	9	Heavy	40%
+fa	Citadel-SE Legs Maroon	Heavy Armor · Kastak Arms	Legs	1	9	Heavy	40%
+fb	Citadel-SE Legs White	Heavy Armor · Kastak Arms	Legs	1	9	Heavy	40%
+fc	Clash Arms	Medium Armor · Doomsday	Arms	1	9	Medium	30%
+fd	Clash Core	Medium Armor · Doomsday	Core	1	9	Medium	30%
+fe	Clash Legs	Medium Armor · Doomsday	Legs	1	9	Medium	30%
+ff	Corbel Arms Crush	Heavy Armor · Clark Defense Systems	Arms	1	9	Heavy	40%
+fg	Corbel Arms Halcyon	Heavy Armor · Clark Defense Systems	Arms	1	9	Heavy	40%
+fh	Corbel Arms Mire	Heavy Armor · Clark Defense Systems	Arms	1	9	Heavy	40%
 fi	Corbel Arms Patina	Heavy Armor · Clark Defense Systems	Arms	2	9	Heavy	40%
 fj	Corbel Arms Raider Camo	Heavy Armor · Clark Defense Systems	Arms	2		Heavy	40%
 fk	Corbel Arms Smolder	Heavy Armor · Clark Defense Systems	Arms	2	9	Heavy	40%
@@ -804,36 +804,36 @@ ma	Geist Armor Arms ASD Edition	Light Armor · Kilgore and Poole	Arms	2	13	Light
 mb	Geist Armor Arms Desert	Light Armor · Kilgore and Poole	Arms	2	13	Light	20%
 mc	Geist Armor Arms Epoque	Light Armor · Kilgore and Poole	Arms	2	13	Light	20%
 md	Geist Armor Arms Epoque II	Light Armor · Kilgore and Poole	Arms	2		Light	20%
-me	Geist Armor Arms Forest	Light Armor · Kilgore and Poole	Arms	3	13	Light	20%
-mf	Geist Armor Arms Golden Blossom	Light Armor · Kilgore and Poole	Arms	3	13	Light	20%
-mg	Geist Armor Arms Rogue	Light Armor · Kilgore and Poole	Arms	3	13	Light	20%
-mh	Geist Armor Arms Snow Camo	Light Armor · Kilgore and Poole	Arms	3	13	Light	20%
-mi	Geist Armor Arms Stronghold	Light Armor · Kilgore and Poole	Arms	3	13	Light	20%
-mj	Geist Armor Arms Whiteout	Light Armor · Kilgore and Poole	Arms	3	13	Light	20%
-mk	Geist Armor Core	Light Armor · Kilgore and Poole	Core	3	13	Light	20%
-ml	Geist Armor Core ASD Edition	Light Armor · Kilgore and Poole	Core	3	13	Light	20%
-mm	Geist Armor Core Desert	Light Armor · Kilgore and Poole	Core	3	13	Light	20%
-mn	Geist Armor Core Epoque	Light Armor · Kilgore and Poole	Core	3	13	Light	20%
-mo	Geist Armor Core Epoque II	Light Armor · Kilgore and Poole	Core	3		Light	20%
-mp	Geist Armor Core Forest	Light Armor · Kilgore and Poole	Core	3	13	Light	20%
-mq	Geist Armor Core Golden Blossom	Light Armor · Kilgore and Poole	Core	3	13	Light	20%
-mr	Geist Armor Core Rogue	Light Armor · Kilgore and Poole	Core	3	13	Light	20%
-ms	Geist Armor Core Snow Camo	Light Armor · Kilgore and Poole	Core	3	13	Light	20%
-mt	Geist Armor Core Stronghold	Light Armor · Kilgore and Poole	Core	3	13	Light	20%
-mu	Geist Armor Core Whiteout	Light Armor · Kilgore and Poole	Core	3	13	Light	20%
-mv	Geist Armor Helmet	Light Armor · Unknown	Helmets	3	13	Light	20%
-mw	Geist Armor Helmet ASD Edition	Light Armor · Unknown	Helmets	3	13	Light	20%
-mx	Geist Armor Helmet Desert	Light Armor · Unknown	Helmets	3	13	Light	20%
-my	Geist Armor Helmet Epoque	Light Armor · Unknown	Helmets	3		Light	20%
-mz	Geist Armor Helmet Forest	Light Armor · Unknown	Helmets	3	13	Light	20%
-n0	Geist Armor Helmet Golden Blossom	Light Armor · Kilgore and Poole	Helmets	3	13	Light	20%
-n1	Geist Armor Helmet Rogue	Light Armor · Unknown	Helmets	3	13	Light	20%
-n2	Geist Armor Helmet Snow Camo	Light Armor · Unknown	Helmets	3	14	Light	20%
-n3	Geist Armor Helmet Whiteout	Light Armor · Unknown	Helmets	3	14	Light	20%
-n4	Geist Armor Legs	Light Armor · Kilgore and Poole	Legs	3	14	Light	20%
-n5	Geist Armor Legs ASD Edition	Light Armor · Kilgore and Poole	Legs	3	14	Light	20%
-n6	Geist Armor Legs Desert	Light Armor · Kilgore and Poole	Legs	3	14	Light	20%
-n7	Geist Armor Legs Epoque	Light Armor · Kilgore and Poole	Legs	3	14	Light	20%
+me	Geist Armor Arms Forest	Light Armor · Kilgore and Poole	Arms	2	13	Light	20%
+mf	Geist Armor Arms Golden Blossom	Light Armor · Kilgore and Poole	Arms	2	13	Light	20%
+mg	Geist Armor Arms Rogue	Light Armor · Kilgore and Poole	Arms	2	13	Light	20%
+mh	Geist Armor Arms Snow Camo	Light Armor · Kilgore and Poole	Arms	2	13	Light	20%
+mi	Geist Armor Arms Stronghold	Light Armor · Kilgore and Poole	Arms	2	13	Light	20%
+mj	Geist Armor Arms Whiteout	Light Armor · Kilgore and Poole	Arms	2	13	Light	20%
+mk	Geist Armor Core	Light Armor · Kilgore and Poole	Core	2	13	Light	20%
+ml	Geist Armor Core ASD Edition	Light Armor · Kilgore and Poole	Core	2	13	Light	20%
+mm	Geist Armor Core Desert	Light Armor · Kilgore and Poole	Core	2	13	Light	20%
+mn	Geist Armor Core Epoque	Light Armor · Kilgore and Poole	Core	2	13	Light	20%
+mo	Geist Armor Core Epoque II	Light Armor · Kilgore and Poole	Core	2		Light	20%
+mp	Geist Armor Core Forest	Light Armor · Kilgore and Poole	Core	2	13	Light	20%
+mq	Geist Armor Core Golden Blossom	Light Armor · Kilgore and Poole	Core	2	13	Light	20%
+mr	Geist Armor Core Rogue	Light Armor · Kilgore and Poole	Core	2	13	Light	20%
+ms	Geist Armor Core Snow Camo	Light Armor · Kilgore and Poole	Core	2	13	Light	20%
+mt	Geist Armor Core Stronghold	Light Armor · Kilgore and Poole	Core	2	13	Light	20%
+mu	Geist Armor Core Whiteout	Light Armor · Kilgore and Poole	Core	2	13	Light	20%
+mv	Geist Armor Helmet	Light Armor · Unknown	Helmets	2	13	Light	20%
+mw	Geist Armor Helmet ASD Edition	Light Armor · Unknown	Helmets	2	13	Light	20%
+mx	Geist Armor Helmet Desert	Light Armor · Unknown	Helmets	2	13	Light	20%
+my	Geist Armor Helmet Epoque	Light Armor · Unknown	Helmets	2		Light	20%
+mz	Geist Armor Helmet Forest	Light Armor · Unknown	Helmets	2	13	Light	20%
+n0	Geist Armor Helmet Golden Blossom	Light Armor · Kilgore and Poole	Helmets	2	13	Light	20%
+n1	Geist Armor Helmet Rogue	Light Armor · Unknown	Helmets	2	13	Light	20%
+n2	Geist Armor Helmet Snow Camo	Light Armor · Unknown	Helmets	2	14	Light	20%
+n3	Geist Armor Helmet Whiteout	Light Armor · Unknown	Helmets	2	14	Light	20%
+n4	Geist Armor Legs	Light Armor · Kilgore and Poole	Legs	2	14	Light	20%
+n5	Geist Armor Legs ASD Edition	Light Armor · Kilgore and Poole	Legs	2	14	Light	20%
+n6	Geist Armor Legs Desert	Light Armor · Kilgore and Poole	Legs	2	14	Light	20%
+n7	Geist Armor Legs Epoque	Light Armor · Kilgore and Poole	Legs	2	14	Light	20%
 n8	Geist Armor Legs Epoque II	Light Armor · Kilgore and Poole	Legs	3		Light	20%
 n9	Geist Armor Legs Forest	Light Armor · Kilgore and Poole	Legs	3	14	Light	20%
 na	Geist Armor Legs Golden Blossom	Light Armor · Kilgore and Poole	Legs	3	14	Light	20%
@@ -1087,57 +1087,57 @@ u5	Lynx Legs Red	Light Armor · Kastak Arms	Legs	3	17	Light	20%
 u6	Lynx Legs Sandstorm	Light Armor · Kastak Arms	Legs	3	17	Light	20%
 u7	Lynx Legs Seagreen	Light Armor · Kastak Arms	Legs	3	17	Light	20%
 u8	Lynx Legs Sienna	Light Armor · Kastak Arms	Legs	3	17	Light	20%
-u9	Lynx Legs Tan	Light Armor · Kastak Arms	Legs	4	18	Light	20%
-ua	Lynx Legs Twilight	Light Armor · Kastak Arms	Legs	4	18	Light	20%
-ub	Lynx Legs Violet	Light Armor · Kastak Arms	Legs	4	18	Light	20%
-uc	Lynx Legs White	Light Armor · Kastak Arms	Legs	4	18	Light	20%
-ud	Lynx Legs Yellow	Light Armor · Kastak Arms	Legs	4	18	Light	20%
-ue	Lynx Legs	Light Armor · Kastak Arms	Legs	4		Light	20%
-uf	MacFlex "Rucksack" Backpack	Light Backpack · Roberts Space Industries	Backpacks	4	18	Personal	660 aUEC
-ug	MacFlex Arms	Light Armor · Roberts Space Industries	Arms	4	18	Light	20%
-uh	MacFlex Arms "Rust Society"	Light Armor · Roberts Space Industries	Arms	4	18	Light	20%
-ui	MacFlex Arms Aqua	Light Armor · Roberts Space Industries	Arms	4	18	Light	20%
-uj	MacFlex Arms Black	Light Armor · Roberts Space Industries	Arms	4	18	Light	20%
-uk	MacFlex Arms Blue	Light Armor · Roberts Space Industries	Arms	4	18	Light	20%
-ul	MacFlex Arms Dark Green	Light Armor · Roberts Space Industries	Arms	4	18	Light	20%
-um	MacFlex Arms Dark Red	Light Armor · Roberts Space Industries	Arms	4	18	Light	20%
-un	MacFlex Arms Green	Light Armor · Roberts Space Industries	Arms	4	18	Light	20%
-uo	MacFlex Arms Grey	Light Armor · Roberts Space Industries	Arms	4	18	Light	20%
-up	MacFlex Arms Imperial	Light Armor · Roberts Space Industries	Arms	4	18	Light	20%
-uq	MacFlex Arms Olive	Light Armor · Roberts Space Industries	Arms	4	18	Light	20%
-ur	MacFlex Arms Orange	Light Armor · Roberts Space Industries	Arms	4	18	Light	20%
-us	MacFlex Arms Purple	Light Armor · Roberts Space Industries	Arms	4	18	Light	20%
-ut	MacFlex Arms Red	Light Armor · Roberts Space Industries	Arms	4	18	Light	20%
-uu	MacFlex Arms Seagreen	Light Armor · Roberts Space Industries	Arms	4	18	Light	20%
-uv	MacFlex Arms Sienna	Light Armor · Roberts Space Industries	Arms	4	18	Light	20%
-uw	MacFlex Arms Tan	Light Armor · Roberts Space Industries	Arms	4	18	Light	20%
-ux	MacFlex Arms Twilight	Light Armor · Roberts Space Industries	Arms	4	18	Light	20%
-uy	MacFlex Arms Violet	Light Armor · Roberts Space Industries	Arms	4	18	Light	20%
-uz	MacFlex Arms White	Light Armor · Roberts Space Industries	Arms	4	18	Light	20%
-v0	MacFlex Arms Yellow	Light Armor · Roberts Space Industries	Arms	4	18	Light	20%
-v1	MacFlex Backpack Canary Yellow	Light Backpack · Roberts Space Industries	Backpacks	4	18	Personal	1,254 aUEC
-v2	MacFlex Backpack Granite Red	Light Backpack · Roberts Space Industries	Backpacks	4	18	Personal	1,254 aUEC
-v3	MacFlex Backpack Grey	Light Backpack · Roberts Space Industries	Backpacks	4	18	Personal	1,254 aUEC
-v4	MacFlex Backpack Orange	Light Backpack · Roberts Space Industries	Backpacks	4	18	Personal	1,254 aUEC
-v5	MacFlex Backpack White	Light Backpack · Roberts Space Industries	Backpacks	4	18	Personal	1,188 aUEC
-v6	MacFlex Core	Light Armor · Roberts Space Industries	Core	4	18	Light	20%
-v7	MacFlex Core	Torso · Roberts Space Industries	Core	4	18	Light	890 aUEC
-v8	MacFlex Core "Rucksack"	Light Armor · Roberts Space Industries	Core	4	18	Light	20%
-v9	MacFlex Core "Rust Society"	Light Armor · Roberts Space Industries	Core	4	18	Light	20%
-va	MacFlex Core Aqua	Light Armor · Roberts Space Industries	Core	4	18	Light	20%
-vb	MacFlex Core Black	Light Armor · Roberts Space Industries	Core	4	18	Light	20%
-vc	MacFlex Core Blue	Light Armor · Roberts Space Industries	Core	4	18	Light	20%
-vd	MacFlex Core Dark Green	Light Armor · Roberts Space Industries	Core	4	18	Light	20%
-ve	MacFlex Core Dark Red	Light Armor · Roberts Space Industries	Core	4	18	Light	20%
-vf	MacFlex Core Green	Light Armor · Roberts Space Industries	Core	4	18	Light	20%
-vg	MacFlex Core Grey	Light Armor · Roberts Space Industries	Core	4	18	Light	20%
-vh	MacFlex Core Imperial	Light Armor · Roberts Space Industries	Core	4	18	Light	20%
-vi	MacFlex Core Olive	Light Armor · Roberts Space Industries	Core	4	18	Light	20%
-vj	MacFlex Core Orange	Light Armor · Roberts Space Industries	Core	4	18	Light	20%
-vk	MacFlex Core Purple	Light Armor · Roberts Space Industries	Core	4	18	Light	20%
-vl	MacFlex Core Red	Light Armor · Roberts Space Industries	Core	4	18	Light	20%
-vm	MacFlex Core Seagreen	Light Armor · Roberts Space Industries	Core	4	18	Light	20%
-vn	MacFlex Core Sienna	Light Armor · Roberts Space Industries	Core	4	18	Light	20%
+u9	Lynx Legs Tan	Light Armor · Kastak Arms	Legs	3	18	Light	20%
+ua	Lynx Legs Twilight	Light Armor · Kastak Arms	Legs	3	18	Light	20%
+ub	Lynx Legs Violet	Light Armor · Kastak Arms	Legs	3	18	Light	20%
+uc	Lynx Legs White	Light Armor · Kastak Arms	Legs	3	18	Light	20%
+ud	Lynx Legs Yellow	Light Armor · Kastak Arms	Legs	3	18	Light	20%
+ue	Lynx Legs	Light Armor · Kastak Arms	Legs	3		Light	20%
+uf	MacFlex "Rucksack" Backpack	Light Backpack · Roberts Space Industries	Backpacks	3	18	Personal	660 aUEC
+ug	MacFlex Arms	Light Armor · Roberts Space Industries	Arms	3	18	Light	20%
+uh	MacFlex Arms "Rust Society"	Light Armor · Roberts Space Industries	Arms	3	18	Light	20%
+ui	MacFlex Arms Aqua	Light Armor · Roberts Space Industries	Arms	3	18	Light	20%
+uj	MacFlex Arms Black	Light Armor · Roberts Space Industries	Arms	3	18	Light	20%
+uk	MacFlex Arms Blue	Light Armor · Roberts Space Industries	Arms	3	18	Light	20%
+ul	MacFlex Arms Dark Green	Light Armor · Roberts Space Industries	Arms	3	18	Light	20%
+um	MacFlex Arms Dark Red	Light Armor · Roberts Space Industries	Arms	3	18	Light	20%
+un	MacFlex Arms Green	Light Armor · Roberts Space Industries	Arms	3	18	Light	20%
+uo	MacFlex Arms Grey	Light Armor · Roberts Space Industries	Arms	3	18	Light	20%
+up	MacFlex Arms Imperial	Light Armor · Roberts Space Industries	Arms	3	18	Light	20%
+uq	MacFlex Arms Olive	Light Armor · Roberts Space Industries	Arms	3	18	Light	20%
+ur	MacFlex Arms Orange	Light Armor · Roberts Space Industries	Arms	3	18	Light	20%
+us	MacFlex Arms Purple	Light Armor · Roberts Space Industries	Arms	3	18	Light	20%
+ut	MacFlex Arms Red	Light Armor · Roberts Space Industries	Arms	3	18	Light	20%
+uu	MacFlex Arms Seagreen	Light Armor · Roberts Space Industries	Arms	3	18	Light	20%
+uv	MacFlex Arms Sienna	Light Armor · Roberts Space Industries	Arms	3	18	Light	20%
+uw	MacFlex Arms Tan	Light Armor · Roberts Space Industries	Arms	3	18	Light	20%
+ux	MacFlex Arms Twilight	Light Armor · Roberts Space Industries	Arms	3	18	Light	20%
+uy	MacFlex Arms Violet	Light Armor · Roberts Space Industries	Arms	3	18	Light	20%
+uz	MacFlex Arms White	Light Armor · Roberts Space Industries	Arms	3	18	Light	20%
+v0	MacFlex Arms Yellow	Light Armor · Roberts Space Industries	Arms	3	18	Light	20%
+v1	MacFlex Backpack Canary Yellow	Light Backpack · Roberts Space Industries	Backpacks	3	18	Personal	1,254 aUEC
+v2	MacFlex Backpack Granite Red	Light Backpack · Roberts Space Industries	Backpacks	3	18	Personal	1,254 aUEC
+v3	MacFlex Backpack Grey	Light Backpack · Roberts Space Industries	Backpacks	3	18	Personal	1,254 aUEC
+v4	MacFlex Backpack Orange	Light Backpack · Roberts Space Industries	Backpacks	3	18	Personal	1,254 aUEC
+v5	MacFlex Backpack White	Light Backpack · Roberts Space Industries	Backpacks	3	18	Personal	1,188 aUEC
+v6	MacFlex Core	Light Armor · Roberts Space Industries	Core	3	18	Light	20%
+v7	MacFlex Core	Torso · Roberts Space Industries	Core	3	18	Light	890 aUEC
+v8	MacFlex Core "Rucksack"	Light Armor · Roberts Space Industries	Core	3	18	Light	20%
+v9	MacFlex Core "Rust Society"	Light Armor · Roberts Space Industries	Core	3	18	Light	20%
+va	MacFlex Core Aqua	Light Armor · Roberts Space Industries	Core	3	18	Light	20%
+vb	MacFlex Core Black	Light Armor · Roberts Space Industries	Core	3	18	Light	20%
+vc	MacFlex Core Blue	Light Armor · Roberts Space Industries	Core	3	18	Light	20%
+vd	MacFlex Core Dark Green	Light Armor · Roberts Space Industries	Core	3	18	Light	20%
+ve	MacFlex Core Dark Red	Light Armor · Roberts Space Industries	Core	3	18	Light	20%
+vf	MacFlex Core Green	Light Armor · Roberts Space Industries	Core	3	18	Light	20%
+vg	MacFlex Core Grey	Light Armor · Roberts Space Industries	Core	3	18	Light	20%
+vh	MacFlex Core Imperial	Light Armor · Roberts Space Industries	Core	3	18	Light	20%
+vi	MacFlex Core Olive	Light Armor · Roberts Space Industries	Core	3	18	Light	20%
+vj	MacFlex Core Orange	Light Armor · Roberts Space Industries	Core	3	18	Light	20%
+vk	MacFlex Core Purple	Light Armor · Roberts Space Industries	Core	3	18	Light	20%
+vl	MacFlex Core Red	Light Armor · Roberts Space Industries	Core	3	18	Light	20%
+vm	MacFlex Core Seagreen	Light Armor · Roberts Space Industries	Core	3	18	Light	20%
+vn	MacFlex Core Sienna	Light Armor · Roberts Space Industries	Core	3	18	Light	20%
 vo	MacFlex Core Tan	Light Armor · Roberts Space Industries	Core	4	19	Light	20%
 vp	MacFlex Core Twilight	Light Armor · Roberts Space Industries	Core	4	19	Light	20%
 vq	MacFlex Core Violet	Light Armor · Roberts Space Industries	Core	4	19	Light	20%
@@ -1373,61 +1373,61 @@ zz	Morningstar Helmet Black	Medium Armor · Kastak Arms	Helmets	4	21	Medium	30%
 124	Morozov-SH Helmet Red Alert	Heavy Armor · Roussimoff Rehabilitation Systems	Helmets	4	23	Heavy	40%
 125	Morozov-SH Helmet Redshift	Heavy Armor · Roussimoff Rehabilitation Systems	Helmets	4	23	Heavy	40%
 126	Morozov-SH Helmet Scorched-X	Heavy Armor · Roussimoff Rehabilitation Systems	Helmets	4	23	Heavy	40%
-127	Morozov-SH Helmet Smokescreen	Heavy Armor · Roussimoff Rehabilitation Systems	Helmets	5	23	Heavy	40%
-128	Morozov-SH Helmet Snowdrift	Heavy Armor · Roussimoff Rehabilitation Systems	Helmets	5	23	Heavy	40%
-129	Morozov-SH Helmet Spite	Heavy Armor · Roussimoff Rehabilitation Systems	Helmets	5	23	Heavy	40%
-12a	Morozov-SH Helmet Spitfire	Heavy Armor · Roussimoff Rehabilitation Systems	Helmets	5	23	Heavy	40%
-12b	Morozov-SH Helmet Terracotta	Heavy Armor · Roussimoff Rehabilitation Systems	Helmets	5	23	Heavy	40%
-12c	Morozov-SH Helmet Terrene	Heavy Armor · Roussimoff Rehabilitation Systems	Helmets	5	23	Heavy	40%
-12d	Morozov-SH Helmet Thule	Heavy Armor · Roussimoff Rehabilitation Systems	Helmets	5	23	Heavy	40%
-12e	Morozov-SH Helmet Vesper	Heavy Armor · Roussimoff Rehabilitation Systems	Helmets	5	23	Heavy	40%
-12f	Morozov-SH Legs	Heavy Armor · Roussimoff Rehabilitation Systems	Legs	5	23	Heavy	40%
-12g	Morozov-SH Legs (Modified)	Heavy Armor · Roussimoff Rehabilitation Systems	Legs	5		Heavy	40%
-12h	Morozov-SH Legs Aftershock	Heavy Armor · Roussimoff Rehabilitation Systems	Legs	5	23	Heavy	40%
-12i	Morozov-SH Legs Brushdrift	Heavy Armor · Roussimoff Rehabilitation Systems	Legs	5	23	Heavy	40%
-12j	Morozov-SH Legs Crusader Edition	Heavy Armor · Roussimoff Rehabilitation Systems	Legs	5	23	Heavy	40%
-12k	Morozov-SH Legs Iceflow	Heavy Armor · Roussimoff Rehabilitation Systems	Legs	5	23	Heavy	40%
-12l	Morozov-SH Legs Red Alert	Heavy Armor · Roussimoff Rehabilitation Systems	Legs	5	23	Heavy	40%
-12m	Morozov-SH Legs Redshift	Heavy Armor · Roussimoff Rehabilitation Systems	Legs	5	23	Heavy	40%
-12n	Morozov-SH Legs Scorched	Heavy Armor · Roussimoff Rehabilitation Systems	Legs	5	23	Heavy	40%
-12o	Morozov-SH Legs Smokescreen	Heavy Armor · Roussimoff Rehabilitation Systems	Legs	5	23	Heavy	40%
-12p	Morozov-SH Legs Snowdrift	Heavy Armor · Roussimoff Rehabilitation Systems	Legs	5	23	Heavy	40%
-12q	Morozov-SH Legs Spite	Heavy Armor · Roussimoff Rehabilitation Systems	Legs	5	23	Heavy	40%
-12r	Morozov-SH Legs Spitfire	Heavy Armor · Roussimoff Rehabilitation Systems	Legs	5	23	Heavy	40%
-12s	Morozov-SH Legs Terracotta	Heavy Armor · Roussimoff Rehabilitation Systems	Legs	5	23	Heavy	40%
-12t	Morozov-SH Legs Terrene	Heavy Armor · Roussimoff Rehabilitation Systems	Legs	5	23	Heavy	40%
-12u	Morozov-SH Legs Thule	Heavy Armor · Roussimoff Rehabilitation Systems	Legs	5	23	Heavy	40%
-12v	Morozov-SH Legs Vesper	Heavy Armor · Roussimoff Rehabilitation Systems	Legs	5	23	Heavy	40%
-12w	Morozov-SH-C Helmet Brushdrift	Heavy Armor · Roussimoff Rehabilitation Systems	Helmets	5		Heavy	40%
-12x	Morozov-SH-C Helmet Iceflow	Heavy Armor · Roussimoff Rehabilitation Systems	Helmets	5	23	Heavy	40%
-12y	Morozov-SH-C Helmet Smokescreen	Heavy Armor · Roussimoff Rehabilitation Systems	Helmets	5	23	Heavy	40%
-12z	Morozov-SH-C Helmet Spite	Heavy Armor · Roussimoff Rehabilitation Systems	Helmets	5	23	Heavy	40%
-130	Morozov-SH-C Helmet Spitfire	Heavy Armor · Roussimoff Rehabilitation Systems	Helmets	5	23	Heavy	40%
-131	Morozov-SH-C Helmet Terrene	Heavy Armor · Roussimoff Rehabilitation Systems	Helmets	5	23	Heavy	40%
-132	Morozov-SH-C Helmet Vesper	Heavy Armor · Roussimoff Rehabilitation Systems	Helmets	5	23	Heavy	40%
-133	Morozov-SH-I Arms Gideon	Heavy Armor · Roussimoff Rehabilitation Systems	Arms	5	23	Heavy	40%
-134	Morozov-SH-I Arms Lifeforce	Heavy Armor · Roussimoff Rehabilitation Systems	Arms	5	23	Heavy	40%
-135	Morozov-SH-I Arms Pyrotechnic	Heavy Armor · Roussimoff Rehabilitation Systems	Arms	5	23	Heavy	40%
-136	Morozov-SH-I Arms Pyrotechnic Horizon	Heavy Armor · Roussimoff Rehabilitation Systems	Arms	5	23	Heavy	40%
-137	Morozov-SH-I Arms Stronghold	Heavy Armor · Roussimoff Rehabilitation Systems	Arms	5	23	Heavy	40%
-138	Morozov-SH-I Core Gideon	Heavy Armor · Roussimoff Rehabilitation Systems	Core	5	23	Heavy	40%
-139	Morozov-SH-I Core Lifeforce	Heavy Armor · Roussimoff Rehabilitation Systems	Core	5	23	Heavy	40%
-13a	Morozov-SH-I Core Pyrotechnic	Heavy Armor · Roussimoff Rehabilitation Systems	Core	5	23	Heavy	40%
-13b	Morozov-SH-I Core Pyrotechnic Horizon	Heavy Armor · Roussimoff Rehabilitation Systems	Core	5	23	Heavy	40%
-13c	Morozov-SH-I Core Stronghold	Heavy Armor · Unknown	Core	5	23	Heavy	40%
-13d	Morozov-SH-I Helmet Gideon	Heavy Armor · Roussimoff Rehabilitation Systems	Helmets	5	23	Heavy	40%
-13e	Morozov-SH-I Helmet Lifeforce	Heavy Armor · Roussimoff Rehabilitation Systems	Helmets	5	23	Heavy	40%
-13f	Morozov-SH-I Helmet Pyrotechnic	Heavy Armor · Roussimoff Rehabilitation Systems	Helmets	5	23	Heavy	40%
-13g	Morozov-SH-I Helmet Pyrotechnic Horizon	Heavy Armor · Roussimoff Rehabilitation Systems	Helmets	5	23	Heavy	40%
-13h	Morozov-SH-I Helmet Pyrotechnic Iceflow	Heavy Armor · Roussimoff Rehabilitation Systems	Helmets	5	24	Heavy	40%
-13i	Morozov-SH-I Helmet Pyrotechnic Smokescreen	Heavy Armor · Roussimoff Rehabilitation Systems	Helmets	5	24	Heavy	40%
-13j	Morozov-SH-I Helmet Pyrotechnic Spite	Heavy Armor · Roussimoff Rehabilitation Systems	Helmets	5	24	Heavy	40%
-13k	Morozov-SH-I Helmet Pyrotechnic Spitfire	Heavy Armor · Roussimoff Rehabilitation Systems	Helmets	5	24	Heavy	40%
-13l	Morozov-SH-I Helmet Pyrotechnic Terrene	Heavy Armor · Roussimoff Rehabilitation Systems	Helmets	5	24	Heavy	40%
-13m	Morozov-SH-I Helmet Pyrotechnic Vesper	Heavy Armor · Roussimoff Rehabilitation Systems	Helmets	5	24	Heavy	40%
-13n	Morozov-SH-I Legs Gideon	Heavy Armor · Roussimoff Rehabilitation Systems	Legs	5	24	Heavy	40%
-13o	Morozov-SH-I Legs Lifeforce	Heavy Armor · Roussimoff Rehabilitation Systems	Legs	5	24	Heavy	40%
-13p	Morozov-SH-I Legs Pyrotechnic	Heavy Armor · Roussimoff Rehabilitation Systems	Legs	5	24	Heavy	40%
+127	Morozov-SH Helmet Smokescreen	Heavy Armor · Roussimoff Rehabilitation Systems	Helmets	4	23	Heavy	40%
+128	Morozov-SH Helmet Snowdrift	Heavy Armor · Roussimoff Rehabilitation Systems	Helmets	4	23	Heavy	40%
+129	Morozov-SH Helmet Spite	Heavy Armor · Roussimoff Rehabilitation Systems	Helmets	4	23	Heavy	40%
+12a	Morozov-SH Helmet Spitfire	Heavy Armor · Roussimoff Rehabilitation Systems	Helmets	4	23	Heavy	40%
+12b	Morozov-SH Helmet Terracotta	Heavy Armor · Roussimoff Rehabilitation Systems	Helmets	4	23	Heavy	40%
+12c	Morozov-SH Helmet Terrene	Heavy Armor · Roussimoff Rehabilitation Systems	Helmets	4	23	Heavy	40%
+12d	Morozov-SH Helmet Thule	Heavy Armor · Roussimoff Rehabilitation Systems	Helmets	4	23	Heavy	40%
+12e	Morozov-SH Helmet Vesper	Heavy Armor · Roussimoff Rehabilitation Systems	Helmets	4	23	Heavy	40%
+12f	Morozov-SH Legs	Heavy Armor · Roussimoff Rehabilitation Systems	Legs	4	23	Heavy	40%
+12g	Morozov-SH Legs (Modified)	Heavy Armor · Roussimoff Rehabilitation Systems	Legs	4		Heavy	40%
+12h	Morozov-SH Legs Aftershock	Heavy Armor · Roussimoff Rehabilitation Systems	Legs	4	23	Heavy	40%
+12i	Morozov-SH Legs Brushdrift	Heavy Armor · Roussimoff Rehabilitation Systems	Legs	4	23	Heavy	40%
+12j	Morozov-SH Legs Crusader Edition	Heavy Armor · Roussimoff Rehabilitation Systems	Legs	4	23	Heavy	40%
+12k	Morozov-SH Legs Iceflow	Heavy Armor · Roussimoff Rehabilitation Systems	Legs	4	23	Heavy	40%
+12l	Morozov-SH Legs Red Alert	Heavy Armor · Roussimoff Rehabilitation Systems	Legs	4	23	Heavy	40%
+12m	Morozov-SH Legs Redshift	Heavy Armor · Roussimoff Rehabilitation Systems	Legs	4	23	Heavy	40%
+12n	Morozov-SH Legs Scorched	Heavy Armor · Roussimoff Rehabilitation Systems	Legs	4	23	Heavy	40%
+12o	Morozov-SH Legs Smokescreen	Heavy Armor · Roussimoff Rehabilitation Systems	Legs	4	23	Heavy	40%
+12p	Morozov-SH Legs Snowdrift	Heavy Armor · Roussimoff Rehabilitation Systems	Legs	4	23	Heavy	40%
+12q	Morozov-SH Legs Spite	Heavy Armor · Roussimoff Rehabilitation Systems	Legs	4	23	Heavy	40%
+12r	Morozov-SH Legs Spitfire	Heavy Armor · Roussimoff Rehabilitation Systems	Legs	4	23	Heavy	40%
+12s	Morozov-SH Legs Terracotta	Heavy Armor · Roussimoff Rehabilitation Systems	Legs	4	23	Heavy	40%
+12t	Morozov-SH Legs Terrene	Heavy Armor · Roussimoff Rehabilitation Systems	Legs	4	23	Heavy	40%
+12u	Morozov-SH Legs Thule	Heavy Armor · Roussimoff Rehabilitation Systems	Legs	4	23	Heavy	40%
+12v	Morozov-SH Legs Vesper	Heavy Armor · Roussimoff Rehabilitation Systems	Legs	4	23	Heavy	40%
+12w	Morozov-SH-C Helmet Brushdrift	Heavy Armor · Roussimoff Rehabilitation Systems	Helmets	4		Heavy	40%
+12x	Morozov-SH-C Helmet Iceflow	Heavy Armor · Roussimoff Rehabilitation Systems	Helmets	4	23	Heavy	40%
+12y	Morozov-SH-C Helmet Smokescreen	Heavy Armor · Roussimoff Rehabilitation Systems	Helmets	4	23	Heavy	40%
+12z	Morozov-SH-C Helmet Spite	Heavy Armor · Roussimoff Rehabilitation Systems	Helmets	4	23	Heavy	40%
+130	Morozov-SH-C Helmet Spitfire	Heavy Armor · Roussimoff Rehabilitation Systems	Helmets	4	23	Heavy	40%
+131	Morozov-SH-C Helmet Terrene	Heavy Armor · Roussimoff Rehabilitation Systems	Helmets	4	23	Heavy	40%
+132	Morozov-SH-C Helmet Vesper	Heavy Armor · Roussimoff Rehabilitation Systems	Helmets	4	23	Heavy	40%
+133	Morozov-SH-I Arms Gideon	Heavy Armor · Roussimoff Rehabilitation Systems	Arms	4	23	Heavy	40%
+134	Morozov-SH-I Arms Lifeforce	Heavy Armor · Roussimoff Rehabilitation Systems	Arms	4	23	Heavy	40%
+135	Morozov-SH-I Arms Pyrotechnic	Heavy Armor · Roussimoff Rehabilitation Systems	Arms	4	23	Heavy	40%
+136	Morozov-SH-I Arms Pyrotechnic Horizon	Heavy Armor · Roussimoff Rehabilitation Systems	Arms	4	23	Heavy	40%
+137	Morozov-SH-I Arms Stronghold	Heavy Armor · Roussimoff Rehabilitation Systems	Arms	4	23	Heavy	40%
+138	Morozov-SH-I Core Gideon	Heavy Armor · Roussimoff Rehabilitation Systems	Core	4	23	Heavy	40%
+139	Morozov-SH-I Core Lifeforce	Heavy Armor · Roussimoff Rehabilitation Systems	Core	4	23	Heavy	40%
+13a	Morozov-SH-I Core Pyrotechnic	Heavy Armor · Roussimoff Rehabilitation Systems	Core	4	23	Heavy	40%
+13b	Morozov-SH-I Core Pyrotechnic Horizon	Heavy Armor · Roussimoff Rehabilitation Systems	Core	4	23	Heavy	40%
+13c	Morozov-SH-I Core Stronghold	Heavy Armor · Unknown	Core	4	23	Heavy	40%
+13d	Morozov-SH-I Helmet Gideon	Heavy Armor · Roussimoff Rehabilitation Systems	Helmets	4	23	Heavy	40%
+13e	Morozov-SH-I Helmet Lifeforce	Heavy Armor · Roussimoff Rehabilitation Systems	Helmets	4	23	Heavy	40%
+13f	Morozov-SH-I Helmet Pyrotechnic	Heavy Armor · Roussimoff Rehabilitation Systems	Helmets	4	23	Heavy	40%
+13g	Morozov-SH-I Helmet Pyrotechnic Horizon	Heavy Armor · Roussimoff Rehabilitation Systems	Helmets	4	23	Heavy	40%
+13h	Morozov-SH-I Helmet Pyrotechnic Iceflow	Heavy Armor · Roussimoff Rehabilitation Systems	Helmets	4	24	Heavy	40%
+13i	Morozov-SH-I Helmet Pyrotechnic Smokescreen	Heavy Armor · Roussimoff Rehabilitation Systems	Helmets	4	24	Heavy	40%
+13j	Morozov-SH-I Helmet Pyrotechnic Spite	Heavy Armor · Roussimoff Rehabilitation Systems	Helmets	4	24	Heavy	40%
+13k	Morozov-SH-I Helmet Pyrotechnic Spitfire	Heavy Armor · Roussimoff Rehabilitation Systems	Helmets	4	24	Heavy	40%
+13l	Morozov-SH-I Helmet Pyrotechnic Terrene	Heavy Armor · Roussimoff Rehabilitation Systems	Helmets	4	24	Heavy	40%
+13m	Morozov-SH-I Helmet Pyrotechnic Vesper	Heavy Armor · Roussimoff Rehabilitation Systems	Helmets	4	24	Heavy	40%
+13n	Morozov-SH-I Legs Gideon	Heavy Armor · Roussimoff Rehabilitation Systems	Legs	4	24	Heavy	40%
+13o	Morozov-SH-I Legs Lifeforce	Heavy Armor · Roussimoff Rehabilitation Systems	Legs	4	24	Heavy	40%
+13p	Morozov-SH-I Legs Pyrotechnic	Heavy Armor · Roussimoff Rehabilitation Systems	Legs	4	24	Heavy	40%
 13q	Morozov-SH-I Legs Pyrotechnic Horizon	Heavy Armor · Roussimoff Rehabilitation Systems	Legs	5	24	Heavy	40%
 13r	Morozov-SH-I Legs Stronghold	Heavy Armor · Roussimoff Rehabilitation Systems	Legs	5	24	Heavy	40%
 13s	Morozov-SH-S Helmet Crusader Edition	Heavy Armor · Roussimoff Rehabilitation Systems	Helmets	5		Heavy	40%
@@ -1646,90 +1646,90 @@ zz	Morningstar Helmet Black	Medium Armor · Kastak Arms	Helmets	4	21	Medium	30%
 19p	ORC-mkV Legs Scorched	Medium Armor · Clark Defense Systems	Legs	5	26	Medium	30%
 19q	ORC-mkV Legs Seagreen	Medium Armor · Clark Defense Systems	Legs	5	26	Medium	30%
 19r	ORC-mkV Legs Sienna	Medium Armor · Clark Defense Systems	Legs	5	26	Medium	30%
-19s	ORC-mkV Legs Tan	Medium Armor · Clark Defense Systems	Legs	6	27	Medium	30%
-19t	ORC-mkV Legs Twilight	Medium Armor · Clark Defense Systems	Legs	6	27	Medium	30%
-19u	ORC-mkV Legs Violet	Medium Armor · Clark Defense Systems	Legs	6	27	Medium	30%
-19v	ORC-mkV Legs White	Medium Armor · Clark Defense Systems	Legs	6	27	Medium	30%
-19w	ORC-mkV Legs Yellow	Medium Armor · Clark Defense Systems	Legs	6	27	Medium	30%
-19x	ORC-mkX Arms (Modified)	Medium Armor · Clark Defense Systems	Arms	6		Medium	30%
-19y	ORC-mkX Arms (XenoThreat v2)	Medium Armor · Clark Defense Systems	Arms	6	27	Medium	30%
-19z	ORC-mkX Arms (XenoThreat)	Medium Armor · Clark Defense Systems	Arms	6		Medium	30%
-1a0	ORC-mkX Arms Arctic	Medium Armor · Clark Defense Systems	Arms	6	27	Medium	30%
-1a1	ORC-mkX Arms Autumn	Medium Armor · Clark Defense Systems	Arms	6	27	Medium	30%
-1a2	ORC-mkX Arms Desert	Medium Armor · Clark Defense Systems	Arms	6	27	Medium	30%
-1a3	ORC-mkX Arms Iceborn	Medium Armor · Clark Defense Systems	Arms	6	27	Medium	30%
-1a4	ORC-mkX Arms Justified	Medium Armor · Clark Defense Systems	Arms	6	27	Medium	30%
-1a5	ORC-mkX Arms Nightfire	Medium Armor · Clark Defense Systems	Arms	6	27	Medium	30%
-1a6	ORC-mkX Arms Righteous	Medium Armor · Clark Defense Systems	Arms	6	27	Medium	30%
-1a7	ORC-mkX Arms Scorched	Medium Armor · Clark Defense Systems	Arms	6	27	Medium	30%
-1a8	ORC-mkX Arms SecondWind	Medium Armor · Clark Defense Systems	Arms	6	27	Medium	30%
-1a9	ORC-mkX Arms Singularity	Medium Armor · Clark Defense Systems	Arms	6	27	Medium	30%
-1aa	ORC-mkX Arms Twilight	Medium Armor · Clark Defense Systems	Arms	6	27	Medium	30%
-1ab	ORC-mkX Arms Woodland	Medium Armor · Clark Defense Systems	Arms	6	27	Medium	30%
-1ac	ORC-mkX Core (XenoThreat v2)	Medium Armor · Clark Defense Systems	Core	6	27	Medium	30%
-1ad	ORC-mkX Core (XenoThreat)	Medium Armor · Clark Defense Systems	Core	6		Medium	30%
-1ae	ORC-mkX Core Arctic	Medium Armor · Clark Defense Systems	Core	6	27	Medium	30%
-1af	ORC-mkX Core Autumn	Medium Armor · Clark Defense Systems	Core	6	27	Medium	30%
-1ag	ORC-mkX Core Desert	Medium Armor · Clark Defense Systems	Core	6	27	Medium	30%
-1ah	ORC-mkX Core Iceborn	Medium Armor · Clark Defense Systems	Core	6	27	Medium	30%
-1ai	ORC-mkX Core Justified	Medium Armor · Clark Defense Systems	Core	6	27	Medium	30%
-1aj	ORC-mkX Core Nightfire	Medium Armor · Clark Defense Systems	Core	6	27	Medium	30%
-1ak	ORC-mkX Core Righteous	Medium Armor · Clark Defense Systems	Core	6	27	Medium	30%
-1al	ORC-mkX Core SecondWind	Medium Armor · Clark Defense Systems	Core	6	27	Medium	30%
-1am	ORC-mkX Core Singularity	Medium Armor · Clark Defense Systems	Core	6	27	Medium	30%
-1an	ORC-mkX Core Twilight	Medium Armor · Clark Defense Systems	Core	6	27	Medium	30%
-1ao	ORC-mkX Core Woodland	Medium Armor · Clark Defense Systems	Core	6	27	Medium	30%
-1ap	ORC-mkX Helmet (XenoThreat v2)	Medium Armor · Clark Defense Systems	Helmets	6	27	Medium	30%
-1aq	ORC-mkX Helmet (XenoThreat)	Medium Armor · Clark Defense Systems	Helmets	6		Medium	30%
-1ar	ORC-mkX Helmet Arctic	Medium Armor · Clark Defense Systems	Helmets	6	27	Medium	30%
-1as	ORC-mkX Helmet Autumn	Medium Armor · Clark Defense Systems	Helmets	6	27	Medium	30%
-1at	ORC-mkX Helmet Desert	Medium Armor · Clark Defense Systems	Helmets	6	27	Medium	30%
-1au	ORC-mkX Helmet Iceborn	Medium Armor · Clark Defense Systems	Helmets	6	27	Medium	30%
-1av	ORC-mkX Helmet Justified	Medium Armor · Clark Defense Systems	Helmets	6	27	Medium	30%
-1aw	ORC-mkX Helmet Nightfire	Medium Armor · Clark Defense Systems	Helmets	6	27	Medium	30%
-1ax	ORC-mkX Helmet Righteous	Medium Armor · Clark Defense Systems	Helmets	6	27	Medium	30%
-1ay	ORC-mkX Helmet SecondWind	Medium Armor · Clark Defense Systems	Helmets	6	27	Medium	30%
-1az	ORC-mkX Helmet Singularity	Medium Armor · Clark Defense Systems	Helmets	6	27	Medium	30%
-1b0	ORC-mkX Helmet Twilight	Medium Armor · Clark Defense Systems	Helmets	6	27	Medium	30%
-1b1	ORC-mkX Helmet Woodland	Medium Armor · Clark Defense Systems	Helmets	6	27	Medium	30%
-1b2	ORC-mkX Helmet Woodland	Medium Armor · Clark Defense Systems	Helmets	6	27	Medium	30%
-1b3	ORC-mkX Legs (Modified)	Medium Armor · Clark Defense Systems	Legs	6		Medium	30%
-1b4	ORC-mkX Legs (XenoThreat v2)	Medium Armor · Clark Defense Systems	Legs	6	27	Medium	30%
-1b5	ORC-mkX Legs (XenoThreat)	Medium Armor · Clark Defense Systems	Legs	6		Medium	30%
-1b6	ORC-mkX Legs Arctic	Medium Armor · Clark Defense Systems	Legs	6	27	Medium	30%
-1b7	ORC-mkX Legs Autumn	Medium Armor · Clark Defense Systems	Legs	6	27	Medium	30%
-1b8	ORC-mkX Legs Desert	Medium Armor · Clark Defense Systems	Legs	6	27	Medium	30%
-1b9	ORC-mkX Legs Iceborn	Medium Armor · Clark Defense Systems	Legs	6	27	Medium	30%
-1ba	ORC-mkX Legs Justified	Medium Armor · Clark Defense Systems	Legs	6	27	Medium	30%
-1bb	ORC-mkX Legs Nightfire	Medium Armor · Clark Defense Systems	Legs	6	27	Medium	30%
-1bc	ORC-mkX Legs Righteous	Medium Armor · Clark Defense Systems	Legs	6	27	Medium	30%
-1bd	ORC-mkX Legs SecondWind	Medium Armor · Clark Defense Systems	Legs	6	27	Medium	30%
-1be	ORC-mkX Legs Singularity	Medium Armor · Clark Defense Systems	Legs	6	27	Medium	30%
-1bf	ORC-mkX Legs Twilight	Medium Armor · Clark Defense Systems	Legs	6	27	Medium	30%
-1bg	ORC-mkX Legs Woodland	Medium Armor · Clark Defense Systems	Legs	6	27	Medium	30%
-1bh	Origin 350r Racing Flight Suit	Racing Flight Suit · Origin Jumpworks	Undersuits	6	27		5%
-1bi	Origin 350r Racing Helmet	Racing Helmet · Origin Jumpworks	Helmets	6	28	Helmet	5%
-1bj	Outback Arms	Light Armor · Unknown	Arms	6	28	Light	20%
-1bk	Outback Arms Grime Blue	Light Armor · Unknown	Arms	6	28	Light	20%
-1bl	Outback Arms Molehill Brown	Light Armor · Unknown	Arms	6	28	Light	20%
-1bm	Outback Arms Molten	Light Armor · Unknown	Arms	6	28	Light	20%
-1bn	Outback Arms Sleet	Light Armor · Unknown	Arms	6	28	Light	20%
-1bo	Outback Core	Light Armor · Unknown	Core	6	28	Light	20%
-1bp	Outback Core Grime Blue	Light Armor · Unknown	Core	6	28	Light	20%
-1bq	Outback Core Molehill Brown	Light Armor · Unknown	Core	6	28	Light	20%
-1br	Outback Core Molten	Light Armor · Unknown	Core	6	28	Light	20%
-1bs	Outback Core Sleet	Light Armor · Unknown	Core	6	28	Light	20%
-1bt	Outback Helmet	Light Armor · Unknown	Helmets	6	28	Light	20%
-1bu	Outback Helmet Grime Blue	Light Armor · Unknown	Helmets	6	28	Light	20%
-1bv	Outback Helmet Molehill Brown	Light Armor · Unknown	Helmets	6	28	Light	20%
-1bw	Outback Helmet Molten	Light Armor · Unknown	Helmets	6	28	Light	20%
-1bx	Outback Helmet Sleet	Light Armor · Unknown	Helmets	6	28	Light	20%
-1by	Outback Legs	Light Armor · Unknown	Legs	6	28	Light	20%
-1bz	Outback Legs Grime Blue	Light Armor · Unknown	Legs	6	28	Light	20%
-1c0	Outback Legs Molehill Brown	Light Armor · Unknown	Legs	6	28	Light	20%
-1c1	Outback Legs Molten	Light Armor · Unknown	Legs	6	28	Light	20%
-1c2	Outback Legs Sleet	Light Armor · Unknown	Legs	6	28	Light	20%
-1c3	Overlord Arms Cardinal	Heavy Armor · Doomsday	Arms	6	28	Heavy	40%
+19s	ORC-mkV Legs Tan	Medium Armor · Clark Defense Systems	Legs	5	27	Medium	30%
+19t	ORC-mkV Legs Twilight	Medium Armor · Clark Defense Systems	Legs	5	27	Medium	30%
+19u	ORC-mkV Legs Violet	Medium Armor · Clark Defense Systems	Legs	5	27	Medium	30%
+19v	ORC-mkV Legs White	Medium Armor · Clark Defense Systems	Legs	5	27	Medium	30%
+19w	ORC-mkV Legs Yellow	Medium Armor · Clark Defense Systems	Legs	5	27	Medium	30%
+19x	ORC-mkX Arms (Modified)	Medium Armor · Clark Defense Systems	Arms	5		Medium	30%
+19y	ORC-mkX Arms (XenoThreat v2)	Medium Armor · Clark Defense Systems	Arms	5	27	Medium	30%
+19z	ORC-mkX Arms (XenoThreat)	Medium Armor · Clark Defense Systems	Arms	5		Medium	30%
+1a0	ORC-mkX Arms Arctic	Medium Armor · Clark Defense Systems	Arms	5	27	Medium	30%
+1a1	ORC-mkX Arms Autumn	Medium Armor · Clark Defense Systems	Arms	5	27	Medium	30%
+1a2	ORC-mkX Arms Desert	Medium Armor · Clark Defense Systems	Arms	5	27	Medium	30%
+1a3	ORC-mkX Arms Iceborn	Medium Armor · Clark Defense Systems	Arms	5	27	Medium	30%
+1a4	ORC-mkX Arms Justified	Medium Armor · Clark Defense Systems	Arms	5	27	Medium	30%
+1a5	ORC-mkX Arms Nightfire	Medium Armor · Clark Defense Systems	Arms	5	27	Medium	30%
+1a6	ORC-mkX Arms Righteous	Medium Armor · Clark Defense Systems	Arms	5	27	Medium	30%
+1a7	ORC-mkX Arms Scorched	Medium Armor · Clark Defense Systems	Arms	5	27	Medium	30%
+1a8	ORC-mkX Arms SecondWind	Medium Armor · Clark Defense Systems	Arms	5	27	Medium	30%
+1a9	ORC-mkX Arms Singularity	Medium Armor · Clark Defense Systems	Arms	5	27	Medium	30%
+1aa	ORC-mkX Arms Twilight	Medium Armor · Clark Defense Systems	Arms	5	27	Medium	30%
+1ab	ORC-mkX Arms Woodland	Medium Armor · Clark Defense Systems	Arms	5	27	Medium	30%
+1ac	ORC-mkX Core (XenoThreat v2)	Medium Armor · Clark Defense Systems	Core	5	27	Medium	30%
+1ad	ORC-mkX Core (XenoThreat)	Medium Armor · Clark Defense Systems	Core	5		Medium	30%
+1ae	ORC-mkX Core Arctic	Medium Armor · Clark Defense Systems	Core	5	27	Medium	30%
+1af	ORC-mkX Core Autumn	Medium Armor · Clark Defense Systems	Core	5	27	Medium	30%
+1ag	ORC-mkX Core Desert	Medium Armor · Clark Defense Systems	Core	5	27	Medium	30%
+1ah	ORC-mkX Core Iceborn	Medium Armor · Clark Defense Systems	Core	5	27	Medium	30%
+1ai	ORC-mkX Core Justified	Medium Armor · Clark Defense Systems	Core	5	27	Medium	30%
+1aj	ORC-mkX Core Nightfire	Medium Armor · Clark Defense Systems	Core	5	27	Medium	30%
+1ak	ORC-mkX Core Righteous	Medium Armor · Clark Defense Systems	Core	5	27	Medium	30%
+1al	ORC-mkX Core SecondWind	Medium Armor · Clark Defense Systems	Core	5	27	Medium	30%
+1am	ORC-mkX Core Singularity	Medium Armor · Clark Defense Systems	Core	5	27	Medium	30%
+1an	ORC-mkX Core Twilight	Medium Armor · Clark Defense Systems	Core	5	27	Medium	30%
+1ao	ORC-mkX Core Woodland	Medium Armor · Clark Defense Systems	Core	5	27	Medium	30%
+1ap	ORC-mkX Helmet (XenoThreat v2)	Medium Armor · Clark Defense Systems	Helmets	5	27	Medium	30%
+1aq	ORC-mkX Helmet (XenoThreat)	Medium Armor · Clark Defense Systems	Helmets	5		Medium	30%
+1ar	ORC-mkX Helmet Arctic	Medium Armor · Clark Defense Systems	Helmets	5	27	Medium	30%
+1as	ORC-mkX Helmet Autumn	Medium Armor · Clark Defense Systems	Helmets	5	27	Medium	30%
+1at	ORC-mkX Helmet Desert	Medium Armor · Clark Defense Systems	Helmets	5	27	Medium	30%
+1au	ORC-mkX Helmet Iceborn	Medium Armor · Clark Defense Systems	Helmets	5	27	Medium	30%
+1av	ORC-mkX Helmet Justified	Medium Armor · Clark Defense Systems	Helmets	5	27	Medium	30%
+1aw	ORC-mkX Helmet Nightfire	Medium Armor · Clark Defense Systems	Helmets	5	27	Medium	30%
+1ax	ORC-mkX Helmet Righteous	Medium Armor · Clark Defense Systems	Helmets	5	27	Medium	30%
+1ay	ORC-mkX Helmet SecondWind	Medium Armor · Clark Defense Systems	Helmets	5	27	Medium	30%
+1az	ORC-mkX Helmet Singularity	Medium Armor · Clark Defense Systems	Helmets	5	27	Medium	30%
+1b0	ORC-mkX Helmet Twilight	Medium Armor · Clark Defense Systems	Helmets	5	27	Medium	30%
+1b1	ORC-mkX Helmet Woodland	Medium Armor · Clark Defense Systems	Helmets	5	27	Medium	30%
+1b2	ORC-mkX Helmet Woodland	Medium Armor · Clark Defense Systems	Helmets	5	27	Medium	30%
+1b3	ORC-mkX Legs (Modified)	Medium Armor · Clark Defense Systems	Legs	5		Medium	30%
+1b4	ORC-mkX Legs (XenoThreat v2)	Medium Armor · Clark Defense Systems	Legs	5	27	Medium	30%
+1b5	ORC-mkX Legs (XenoThreat)	Medium Armor · Clark Defense Systems	Legs	5		Medium	30%
+1b6	ORC-mkX Legs Arctic	Medium Armor · Clark Defense Systems	Legs	5	27	Medium	30%
+1b7	ORC-mkX Legs Autumn	Medium Armor · Clark Defense Systems	Legs	5	27	Medium	30%
+1b8	ORC-mkX Legs Desert	Medium Armor · Clark Defense Systems	Legs	5	27	Medium	30%
+1b9	ORC-mkX Legs Iceborn	Medium Armor · Clark Defense Systems	Legs	5	27	Medium	30%
+1ba	ORC-mkX Legs Justified	Medium Armor · Clark Defense Systems	Legs	5	27	Medium	30%
+1bb	ORC-mkX Legs Nightfire	Medium Armor · Clark Defense Systems	Legs	5	27	Medium	30%
+1bc	ORC-mkX Legs Righteous	Medium Armor · Clark Defense Systems	Legs	5	27	Medium	30%
+1bd	ORC-mkX Legs SecondWind	Medium Armor · Clark Defense Systems	Legs	5	27	Medium	30%
+1be	ORC-mkX Legs Singularity	Medium Armor · Clark Defense Systems	Legs	5	27	Medium	30%
+1bf	ORC-mkX Legs Twilight	Medium Armor · Clark Defense Systems	Legs	5	27	Medium	30%
+1bg	ORC-mkX Legs Woodland	Medium Armor · Clark Defense Systems	Legs	5	27	Medium	30%
+1bh	Origin 350r Racing Flight Suit	Racing Flight Suit · Origin Jumpworks	Undersuits	5	27		5%
+1bi	Origin 350r Racing Helmet	Racing Helmet · Origin Jumpworks	Helmets	5	28	Helmet	5%
+1bj	Outback Arms	Light Armor · Unknown	Arms	5	28	Light	20%
+1bk	Outback Arms Grime Blue	Light Armor · Unknown	Arms	5	28	Light	20%
+1bl	Outback Arms Molehill Brown	Light Armor · Unknown	Arms	5	28	Light	20%
+1bm	Outback Arms Molten	Light Armor · Unknown	Arms	5	28	Light	20%
+1bn	Outback Arms Sleet	Light Armor · Unknown	Arms	5	28	Light	20%
+1bo	Outback Core	Light Armor · Unknown	Core	5	28	Light	20%
+1bp	Outback Core Grime Blue	Light Armor · Unknown	Core	5	28	Light	20%
+1bq	Outback Core Molehill Brown	Light Armor · Unknown	Core	5	28	Light	20%
+1br	Outback Core Molten	Light Armor · Unknown	Core	5	28	Light	20%
+1bs	Outback Core Sleet	Light Armor · Unknown	Core	5	28	Light	20%
+1bt	Outback Helmet	Light Armor · Unknown	Helmets	5	28	Light	20%
+1bu	Outback Helmet Grime Blue	Light Armor · Unknown	Helmets	5	28	Light	20%
+1bv	Outback Helmet Molehill Brown	Light Armor · Unknown	Helmets	5	28	Light	20%
+1bw	Outback Helmet Molten	Light Armor · Unknown	Helmets	5	28	Light	20%
+1bx	Outback Helmet Sleet	Light Armor · Unknown	Helmets	5	28	Light	20%
+1by	Outback Legs	Light Armor · Unknown	Legs	5	28	Light	20%
+1bz	Outback Legs Grime Blue	Light Armor · Unknown	Legs	5	28	Light	20%
+1c0	Outback Legs Molehill Brown	Light Armor · Unknown	Legs	5	28	Light	20%
+1c1	Outback Legs Molten	Light Armor · Unknown	Legs	5	28	Light	20%
+1c2	Outback Legs Sleet	Light Armor · Unknown	Legs	5	28	Light	20%
+1c3	Overlord Arms Cardinal	Heavy Armor · Doomsday	Arms	5	28	Heavy	40%
 1c4	Overlord Arms Dust Storm	Heavy Armor · Doomsday	Arms	6	28	Heavy	40%
 1c5	Overlord Arms Flashback	Heavy Armor · Doomsday	Arms	6	28	Heavy	40%
 1c6	Overlord Arms Gilded	Heavy Armor · Doomsday	Arms	6	28	Heavy	40%
@@ -1924,94 +1924,94 @@ zz	Morningstar Helmet Black	Medium Armor · Kastak Arms	Helmets	4	21	Medium	30%
 1hf	Pembroke Backpack RSI Sunburst Edition	Heavy Backpack · Caldera	Backpacks	6	31	Personal	
 1hg	Pembroke Exploration Suit	Heavy Utility · Caldera	Undersuits	6	31	Heavy	25%
 1hh	Pembroke Exploration Suit RSI Edition (Modified)	Heavy Utility · Caldera	Undersuits	6		Heavy	25%
-1hi	Pembroke Exploration Suit RSI Graphite Edition	Heavy Utility · Caldera	Undersuits	7	31	Heavy	25%
-1hj	Pembroke Exploration Suit RSI Ivory Edition	Heavy Utility · Caldera	Undersuits	7	31	Heavy	25%
-1hk	Pembroke Exploration Suit RSI Sunburst Edition	Heavy Utility · Caldera	Undersuits	7	31	Heavy	25%
-1hl	Pembroke Exploration Suit Starchaser Edition	Heavy Utility · Caldera	Undersuits	7	32	Heavy	25%
-1hm	Pembroke Helmet	Heavy Utility · Unknown	Helmets	7	32	Helmet	25%
-1hn	Pembroke Helmet RSI Edition (Modified)	Heavy Utility · Unknown	Helmets	7		Helmet	25%
-1ho	Pembroke Helmet RSI Graphite Edition	Heavy Utility · Unknown	Helmets	7	32	Helmet	25%
-1hp	Pembroke Helmet RSI Ivory Edition	Heavy Utility · Unknown	Helmets	7	32	Helmet	25%
-1hq	Pembroke Helmet RSI Sunburst Edition	Heavy Utility · Unknown	Helmets	7	32	Helmet	25%
-1hr	Pembroke Helmet Starchaser Edition	Heavy Utility · Unknown	Helmets	7	32	Helmet	25%
-1hs	PH	Light Armor · Roussimoff Rehabilitation Systems	Helmets	7		Light	20%
-1ht	Piecemeal Armor Arms	Light Armor · Unknown	Arms	7	32	Light	20%
-1hu	Piecemeal Armor Arms Grey	Light Armor · Unknown	Arms	7	32	Light	20%
-1hv	Piecemeal Armor Arms Olive	Light Armor · Unknown	Arms	7	32	Light	20%
-1hw	Piecemeal Armor Core	Light Armor · Unknown	Core	7	32	Light	20%
-1hx	Piecemeal Armor Core Grey	Light Armor · Unknown	Core	7	32	Light	20%
-1hy	Piecemeal Armor Core Olive	Light Armor · Unknown	Core	7	32	Light	20%
-1hz	Piecemeal Armor Legs	Light Armor · Unknown	Legs	7	32	Light	20%
-1i0	Piecemeal Armor Legs Grey	Light Armor · Unknown	Legs	7	32	Light	20%
-1i1	Piecemeal Armor Legs Olive	Light Armor · Unknown	Legs	7	32	Light	20%
-1i2	Renegade Helmet Desert	Light Armor · Kastak Arms	Helmets	7	32	Light	20%
-1i3	Renegade Helmet Tactical	Light Armor · Kastak Arms	Helmets	7	32	Light	20%
-1i4	Sabine Undersuit	Undersuit · Quirinus Tech	Undersuits	7	32		5%
-1i5	Sabine Undersuit Daybreaker	Undersuit · Quirinus Tech	Undersuits	7	32		5%
-1i6	Sabine Undersuit Red Festival	Undersuit · Quirinus Tech	Undersuits	7	32		5%
-1i7	Sabine Undersuit Starchaser	Undersuit · Quirinus Tech	Undersuits	7	32		5%
-1i8	Sabine Undersuit Ultimatum	Undersuit · Quirinus Tech	Undersuits	7	32		5%
-1i9	Sabine Undersuit Year of the Rat	Undersuit · Quirinus Tech	Undersuits	7	32		5%
-1ia	Sangar Helmet	Heavy Armor · Virgil Ltd	Helmets	7	32	Heavy	40%
-1ib	Sangar Helmet (Modified)	Heavy Armor · Virgil Ltd	Helmets	7		Heavy	40%
-1ic	Sangar Helmet Grey/Black	Heavy Armor · Virgil Ltd	Helmets	7	32	Heavy	40%
-1id	Sangar Helmet Orange/Black	Heavy Armor · Virgil Ltd	Helmets	7	32	Heavy	40%
-1ie	Scaleweave Undersuit	Undersuit · Kastak Arms	Undersuits	7	32		5%
-1if	Scaleweave Undersuit Barrens	Undersuit · Kastak Arms	Undersuits	7	32		5%
-1ig	Scaleweave Undersuit Driftwood	Undersuit · Kastak Arms	Undersuits	7	32		5%
-1ih	Scaleweave Undersuit Ironclad	Undersuit · Kastak Arms	Undersuits	7	32		5%
-1ii	Scaleweave Undersuit Quagmire	Undersuit · Kastak Arms	Undersuits	7	32		5%
-1ij	Scaleweave Undersuit Whetstone	Undersuit · Kastak Arms	Undersuits	7	32		5%
-1ik	Second Life Undersuit	Undersuit · Unknown	Undersuits	7	32		5%
-1il	Shogun Kiba Helmet Akuma	Heavy Armor · Quirinus Tech	Helmets	7	32	Heavy	40%
-1im	Shogun Kiba Helmet Stronghold	Heavy Armor · Quirinus Tech	Helmets	7	32	Heavy	40%
-1in	Siebe Helmet	Heavy Utility · Caldera	Helmets	7	32	Helmet	25%
-1io	Siebe Helmet Beachhead	Heavy Utility · Caldera	Helmets	7	32	Helmet	25%
-1ip	Siebe Helmet Thundercloud	Heavy Utility · Caldera	Helmets	7	32	Helmet	25%
-1iq	Siebe Helmet Tidal Wave	Heavy Utility · Caldera	Helmets	7	32	Helmet	25%
-1ir	Sinkhole Backpack	Medium Backpack · Doomsday	Backpacks	7	32	Medium	1,806 aUEC
-1is	Skullcap Helmet	Flight Helmet · Doomsday	Helmets	7	32	Helmet	5%
-1it	Snarling Vanduul Helmet	Flight Helmet · CC's Conversions	Helmets	7	32	Helmet	10%
-1iu	Sol-III Core Aviator	Light Armor · United Empire of Earth Navy	Core	7	32	Light	20%
-1iv	Sol-III Core Bombardier	Light Armor · United Empire of Earth Navy	Core	7	32	Light	20%
-1iw	Sol-III Flight Helmet Aviator	Flight Helmet · Unknown	Helmets	7		Helmet	15%
-1ix	Sol-III Flight Helmet Aviator	Flight Helmet · Unknown	Helmets	7		Helmet	15%
-1iy	Sol-III Flight Suit Aviator	Flight Suit · United Empire of Earth Navy	Undersuits	7	32		15%
-1iz	Sol-III Flight Suit Bombardier	Flight Suit · United Empire of Earth Navy	Undersuits	7	32		15%
-1j0	Star Kitten Damon Helmet	Medium Armor · Sakura Sun	Helmets	7	32	Medium	30%
-1j1	Star Kitten Helmet	Medium Armor · Sakura Sun	Helmets	7	32	Medium	30%
-1j2	Star Kitten Sally Helmet	Medium Armor · Sakura Sun	Helmets	7	32	Medium	30%
-1j3	Stirling Exploration Backpack	Heavy Backpack · Roberts Space Industries	Backpacks	7	32	Personal	9,500 aUEC
-1j4	Stirling Exploration Backpack Alkaline Edition	Heavy Backpack · Roberts Space Industries	Backpacks	7	32	Personal	
-1j5	Stirling Exploration Backpack ASD Edition	Heavy Backpack · Roberts Space Industries	Backpacks	7	32	Personal	
-1j6	Stirling Exploration Backpack Chroma Edition	Heavy Backpack · Roberts Space Industries	Backpacks	7	32	Personal	
-1j7	Stirling Exploration Backpack Granite Edition	Heavy Backpack · Roberts Space Industries	Backpacks	7	33	Personal	
-1j8	Stirling Exploration Backpack Olympian Edition	Heavy Backpack · Roberts Space Industries	Backpacks	7	33	Personal	
-1j9	Stirling Exploration Backpack Sandstorm Edition	Heavy Backpack · Roberts Space Industries	Backpacks	7	33	Personal	
-1ja	Stirling Exploration Backpack Sediment Edition	Heavy Backpack · Roberts Space Industries	Backpacks	7	33	Personal	
-1jb	Stirling Exploration Backpack Transistor Edition	Heavy Backpack · Roberts Space Industries	Backpacks	7	33	Personal	
-1jc	Stirling Exploration Backpack Tungsten Edition	Heavy Backpack · Roberts Space Industries	Backpacks	7	33	Personal	
-1jd	Stirling Exploration Helmet	Heavy Utility · Caldera	Helmets	7	33	Helmet	25%
-1je	Stirling Exploration Helmet Alkaline Edition	Heavy Utility · Caldera	Helmets	7	33	Helmet	25%
-1jf	Stirling Exploration Helmet ASD Edition	Heavy Utility · Caldera	Helmets	7	33	Helmet	25%
-1jg	Stirling Exploration Helmet Chroma Edition	Heavy Utility · Caldera	Helmets	7	33	Helmet	25%
-1jh	Stirling Exploration Helmet Granite Edition	Heavy Utility · Caldera	Helmets	7	33	Helmet	25%
-1ji	Stirling Exploration Helmet Olympian Edition	Heavy Utility · Caldera	Helmets	7	33	Helmet	25%
-1jj	Stirling Exploration Helmet Sandstorm Edition	Heavy Utility · Caldera	Helmets	7	33	Helmet	25%
-1jk	Stirling Exploration Helmet Sediment Edition	Heavy Utility · Caldera	Helmets	7	33	Helmet	25%
-1jl	Stirling Exploration Helmet Transistor Edition	Heavy Utility · Caldera	Helmets	7	33	Helmet	25%
-1jm	Stirling Exploration Helmet Tungsten Edition	Heavy Utility · Caldera	Helmets	7	33	Helmet	25%
-1jn	Stirling Exploration Suit	Heavy Utility · Caldera	Undersuits	7	33	Heavy	25%
-1jo	Stirling Exploration Suit Alkaline Edition	Heavy Utility · Caldera	Undersuits	7	33	Heavy	25%
-1jp	Stirling Exploration Suit ASD Edition	Heavy Utility · Caldera	Undersuits	7	33	Heavy	25%
-1jq	Stirling Exploration Suit Chroma Edition	Heavy Utility · Caldera	Undersuits	7	33	Heavy	25%
-1jr	Stirling Exploration Suit Granite Edition	Heavy Utility · Caldera	Undersuits	7	33	Heavy	25%
-1js	Stirling Exploration Suit Olympian Edition	Heavy Utility · Caldera	Undersuits	7	33	Heavy	25%
-1jt	Stirling Exploration Suit Sandstorm Edition	Heavy Utility · Caldera	Undersuits	7	33	Heavy	25%
-1ju	Stirling Exploration Suit Sediment Edition	Heavy Utility · Caldera	Undersuits	7	33	Heavy	25%
-1jv	Stirling Exploration Suit Transistor Edition	Heavy Utility · Caldera	Undersuits	7	33	Heavy	25%
-1jw	Stirling Exploration Suit Tungsten Edition	Heavy Utility · Caldera	Undersuits	7	33	Heavy	25%
-1jx	Stirling Hazard Backpack	Heavy Backpack · Roberts Space Industries	Backpacks	7	33	Personal	
+1hi	Pembroke Exploration Suit RSI Graphite Edition	Heavy Utility · Caldera	Undersuits	6	31	Heavy	25%
+1hj	Pembroke Exploration Suit RSI Ivory Edition	Heavy Utility · Caldera	Undersuits	6	31	Heavy	25%
+1hk	Pembroke Exploration Suit RSI Sunburst Edition	Heavy Utility · Caldera	Undersuits	6	31	Heavy	25%
+1hl	Pembroke Exploration Suit Starchaser Edition	Heavy Utility · Caldera	Undersuits	6	32	Heavy	25%
+1hm	Pembroke Helmet	Heavy Utility · Unknown	Helmets	6	32	Helmet	25%
+1hn	Pembroke Helmet RSI Edition (Modified)	Heavy Utility · Unknown	Helmets	6		Helmet	25%
+1ho	Pembroke Helmet RSI Graphite Edition	Heavy Utility · Unknown	Helmets	6	32	Helmet	25%
+1hp	Pembroke Helmet RSI Ivory Edition	Heavy Utility · Unknown	Helmets	6	32	Helmet	25%
+1hq	Pembroke Helmet RSI Sunburst Edition	Heavy Utility · Unknown	Helmets	6	32	Helmet	25%
+1hr	Pembroke Helmet Starchaser Edition	Heavy Utility · Unknown	Helmets	6	32	Helmet	25%
+1hs	PH	Light Armor · Roussimoff Rehabilitation Systems	Helmets	6		Light	20%
+1ht	Piecemeal Armor Arms	Light Armor · Unknown	Arms	6	32	Light	20%
+1hu	Piecemeal Armor Arms Grey	Light Armor · Unknown	Arms	6	32	Light	20%
+1hv	Piecemeal Armor Arms Olive	Light Armor · Unknown	Arms	6	32	Light	20%
+1hw	Piecemeal Armor Core	Light Armor · Unknown	Core	6	32	Light	20%
+1hx	Piecemeal Armor Core Grey	Light Armor · Unknown	Core	6	32	Light	20%
+1hy	Piecemeal Armor Core Olive	Light Armor · Unknown	Core	6	32	Light	20%
+1hz	Piecemeal Armor Legs	Light Armor · Unknown	Legs	6	32	Light	20%
+1i0	Piecemeal Armor Legs Grey	Light Armor · Unknown	Legs	6	32	Light	20%
+1i1	Piecemeal Armor Legs Olive	Light Armor · Unknown	Legs	6	32	Light	20%
+1i2	Renegade Helmet Desert	Light Armor · Kastak Arms	Helmets	6	32	Light	20%
+1i3	Renegade Helmet Tactical	Light Armor · Kastak Arms	Helmets	6	32	Light	20%
+1i4	Sabine Undersuit	Undersuit · Quirinus Tech	Undersuits	6	32		5%
+1i5	Sabine Undersuit Daybreaker	Undersuit · Quirinus Tech	Undersuits	6	32		5%
+1i6	Sabine Undersuit Red Festival	Undersuit · Quirinus Tech	Undersuits	6	32		5%
+1i7	Sabine Undersuit Starchaser	Undersuit · Quirinus Tech	Undersuits	6	32		5%
+1i8	Sabine Undersuit Ultimatum	Undersuit · Quirinus Tech	Undersuits	6	32		5%
+1i9	Sabine Undersuit Year of the Rat	Undersuit · Quirinus Tech	Undersuits	6	32		5%
+1ia	Sangar Helmet	Heavy Armor · Virgil Ltd	Helmets	6	32	Heavy	40%
+1ib	Sangar Helmet (Modified)	Heavy Armor · Virgil Ltd	Helmets	6		Heavy	40%
+1ic	Sangar Helmet Grey/Black	Heavy Armor · Virgil Ltd	Helmets	6	32	Heavy	40%
+1id	Sangar Helmet Orange/Black	Heavy Armor · Virgil Ltd	Helmets	6	32	Heavy	40%
+1ie	Scaleweave Undersuit	Undersuit · Kastak Arms	Undersuits	6	32		5%
+1if	Scaleweave Undersuit Barrens	Undersuit · Kastak Arms	Undersuits	6	32		5%
+1ig	Scaleweave Undersuit Driftwood	Undersuit · Kastak Arms	Undersuits	6	32		5%
+1ih	Scaleweave Undersuit Ironclad	Undersuit · Kastak Arms	Undersuits	6	32		5%
+1ii	Scaleweave Undersuit Quagmire	Undersuit · Kastak Arms	Undersuits	6	32		5%
+1ij	Scaleweave Undersuit Whetstone	Undersuit · Kastak Arms	Undersuits	6	32		5%
+1ik	Second Life Undersuit	Undersuit · Unknown	Undersuits	6	32		5%
+1il	Shogun Kiba Helmet Akuma	Heavy Armor · Quirinus Tech	Helmets	6	32	Heavy	40%
+1im	Shogun Kiba Helmet Stronghold	Heavy Armor · Quirinus Tech	Helmets	6	32	Heavy	40%
+1in	Siebe Helmet	Heavy Utility · Caldera	Helmets	6	32	Helmet	25%
+1io	Siebe Helmet Beachhead	Heavy Utility · Caldera	Helmets	6	32	Helmet	25%
+1ip	Siebe Helmet Thundercloud	Heavy Utility · Caldera	Helmets	6	32	Helmet	25%
+1iq	Siebe Helmet Tidal Wave	Heavy Utility · Caldera	Helmets	6	32	Helmet	25%
+1ir	Sinkhole Backpack	Medium Backpack · Doomsday	Backpacks	6	32	Medium	1,806 aUEC
+1is	Skullcap Helmet	Flight Helmet · Doomsday	Helmets	6	32	Helmet	5%
+1it	Snarling Vanduul Helmet	Flight Helmet · CC's Conversions	Helmets	6	32	Helmet	10%
+1iu	Sol-III Core Aviator	Light Armor · United Empire of Earth Navy	Core	6	32	Light	20%
+1iv	Sol-III Core Bombardier	Light Armor · United Empire of Earth Navy	Core	6	32	Light	20%
+1iw	Sol-III Flight Helmet Aviator	Flight Helmet · Unknown	Helmets	6		Helmet	15%
+1ix	Sol-III Flight Helmet Aviator	Flight Helmet · Unknown	Helmets	6		Helmet	15%
+1iy	Sol-III Flight Suit Aviator	Flight Suit · United Empire of Earth Navy	Undersuits	6	32		15%
+1iz	Sol-III Flight Suit Bombardier	Flight Suit · United Empire of Earth Navy	Undersuits	6	32		15%
+1j0	Star Kitten Damon Helmet	Medium Armor · Sakura Sun	Helmets	6	32	Medium	30%
+1j1	Star Kitten Helmet	Medium Armor · Sakura Sun	Helmets	6	32	Medium	30%
+1j2	Star Kitten Sally Helmet	Medium Armor · Sakura Sun	Helmets	6	32	Medium	30%
+1j3	Stirling Exploration Backpack	Heavy Backpack · Roberts Space Industries	Backpacks	6	32	Personal	9,500 aUEC
+1j4	Stirling Exploration Backpack Alkaline Edition	Heavy Backpack · Roberts Space Industries	Backpacks	6	32	Personal	
+1j5	Stirling Exploration Backpack ASD Edition	Heavy Backpack · Roberts Space Industries	Backpacks	6	32	Personal	
+1j6	Stirling Exploration Backpack Chroma Edition	Heavy Backpack · Roberts Space Industries	Backpacks	6	32	Personal	
+1j7	Stirling Exploration Backpack Granite Edition	Heavy Backpack · Roberts Space Industries	Backpacks	6	33	Personal	
+1j8	Stirling Exploration Backpack Olympian Edition	Heavy Backpack · Roberts Space Industries	Backpacks	6	33	Personal	
+1j9	Stirling Exploration Backpack Sandstorm Edition	Heavy Backpack · Roberts Space Industries	Backpacks	6	33	Personal	
+1ja	Stirling Exploration Backpack Sediment Edition	Heavy Backpack · Roberts Space Industries	Backpacks	6	33	Personal	
+1jb	Stirling Exploration Backpack Transistor Edition	Heavy Backpack · Roberts Space Industries	Backpacks	6	33	Personal	
+1jc	Stirling Exploration Backpack Tungsten Edition	Heavy Backpack · Roberts Space Industries	Backpacks	6	33	Personal	
+1jd	Stirling Exploration Helmet	Heavy Utility · Caldera	Helmets	6	33	Helmet	25%
+1je	Stirling Exploration Helmet Alkaline Edition	Heavy Utility · Caldera	Helmets	6	33	Helmet	25%
+1jf	Stirling Exploration Helmet ASD Edition	Heavy Utility · Caldera	Helmets	6	33	Helmet	25%
+1jg	Stirling Exploration Helmet Chroma Edition	Heavy Utility · Caldera	Helmets	6	33	Helmet	25%
+1jh	Stirling Exploration Helmet Granite Edition	Heavy Utility · Caldera	Helmets	6	33	Helmet	25%
+1ji	Stirling Exploration Helmet Olympian Edition	Heavy Utility · Caldera	Helmets	6	33	Helmet	25%
+1jj	Stirling Exploration Helmet Sandstorm Edition	Heavy Utility · Caldera	Helmets	6	33	Helmet	25%
+1jk	Stirling Exploration Helmet Sediment Edition	Heavy Utility · Caldera	Helmets	6	33	Helmet	25%
+1jl	Stirling Exploration Helmet Transistor Edition	Heavy Utility · Caldera	Helmets	6	33	Helmet	25%
+1jm	Stirling Exploration Helmet Tungsten Edition	Heavy Utility · Caldera	Helmets	6	33	Helmet	25%
+1jn	Stirling Exploration Suit	Heavy Utility · Caldera	Undersuits	6	33	Heavy	25%
+1jo	Stirling Exploration Suit Alkaline Edition	Heavy Utility · Caldera	Undersuits	6	33	Heavy	25%
+1jp	Stirling Exploration Suit ASD Edition	Heavy Utility · Caldera	Undersuits	6	33	Heavy	25%
+1jq	Stirling Exploration Suit Chroma Edition	Heavy Utility · Caldera	Undersuits	6	33	Heavy	25%
+1jr	Stirling Exploration Suit Granite Edition	Heavy Utility · Caldera	Undersuits	6	33	Heavy	25%
+1js	Stirling Exploration Suit Olympian Edition	Heavy Utility · Caldera	Undersuits	6	33	Heavy	25%
+1jt	Stirling Exploration Suit Sandstorm Edition	Heavy Utility · Caldera	Undersuits	6	33	Heavy	25%
+1ju	Stirling Exploration Suit Sediment Edition	Heavy Utility · Caldera	Undersuits	6	33	Heavy	25%
+1jv	Stirling Exploration Suit Transistor Edition	Heavy Utility · Caldera	Undersuits	6	33	Heavy	25%
+1jw	Stirling Exploration Suit Tungsten Edition	Heavy Utility · Caldera	Undersuits	6	33	Heavy	25%
+1jx	Stirling Hazard Backpack	Heavy Backpack · Roberts Space Industries	Backpacks	6	33	Personal	
 1jy	Stirling Hazard Helmet	Heavy Utility · Caldera	Helmets	7	33	Helmet	25%
 1jz	Stirling Hazard Suit	Heavy Utility · Caldera	Undersuits	7	33	Heavy	25%
 1k0	Stitcher Arms	Medium Armor · Doomsday	Arms	7	33	Medium	30%
@@ -2177,113 +2177,113 @@ zz	Morningstar Helmet Black	Medium Armor · Kastak Arms	Helmets	4	21	Medium	30%
 1og	Testudo Legs Combustion	Medium Armor · Quirinus Tech	Legs	7	36	Medium	30%
 1oh	Testudo Legs Deathblow	Medium Armor · Quirinus Tech	Legs	7	36	Medium	30%
 1oi	Testudo Legs Disrupt Camo	Medium Armor · Quirinus Tech	Legs	7	36	Medium	30%
-1oj	Testudo Legs Earthshake	Medium Armor · Quirinus Tech	Legs	8	36	Medium	30%
-1ok	Testudo Legs Nightveil	Medium Armor · Quirinus Tech	Legs	8	36	Medium	30%
-1ol	Testudo Legs Purgatory Camo	Medium Armor · Quirinus Tech	Legs	8	36	Medium	30%
-1om	Testudo Legs Turfwar	Medium Armor · Quirinus Tech	Legs	8	36	Medium	30%
-1on	Tetsudo Arms Stronghold	Medium Armor · Quirinus Tech	Arms	8		Medium	30%
-1oo	Tetsudo Legs Stronghold	Medium Armor · Quirinus Tech	Legs	8		Medium	30%
-1op	The Butcher Helmet	Medium Armor · Doomsday	Helmets	8	36	Medium	30%
-1oq	The Butcher Helmet	Medium Armor · Doomsday	Helmets	8	36	Medium	30%
-1or	The Hill Horror Helmet	Flight Helmet · CC's Conversions	Helmets	8	36	Helmet	10%
-1os	The Hill Horror Reborn Helmet	Flight Helmet · CC's Conversions	Helmets	8	36	Helmet	10%
-1ot	TruDef-Pro Legs Scorched	Light Armor · Virgil Ltd	Legs	8	36	Light	20%
-1ou	TrueDef-Pro Arms	Arms · Virgil Ltd	Arms	8	36	Light	555 aUEC
-1ov	TrueDef-Pro Arms	Light Armor · Virgil Ltd	Arms	8	36	Light	20%
-1ow	TrueDef-Pro Arms (Modified)	Light Armor · Virgil Ltd	Arms	8	36	Light	20%
-1ox	TrueDef-Pro Arms Aqua/Black	Light Armor · Virgil Ltd	Arms	8	36	Light	20%
-1oy	TrueDef-Pro Arms Black/Aqua/Silver	Light Armor · Virgil Ltd	Arms	8	36	Light	20%
-1oz	TrueDef-Pro Arms Black/Gold/Silver	Light Armor · Virgil Ltd	Arms	8	36	Light	20%
-1p0	TrueDef-Pro Arms Black/Grey	Light Armor · Virgil Ltd	Arms	8	36	Light	20%
-1p1	TrueDef-Pro Arms Black/Grey/Red	Light Armor · Virgil Ltd	Arms	8	36	Light	20%
-1p2	TrueDef-Pro Arms Black/Pink/Purple	Light Armor · Virgil Ltd	Arms	8	36	Light	20%
-1p3	TrueDef-Pro Arms Black/Silver	Light Armor · Virgil Ltd	Arms	8	36	Light	20%
-1p4	TrueDef-Pro Arms Black/Silver	Light Armor · Virgil Ltd	Arms	8		Light	20%
-1p5	TrueDef-Pro Arms Black/Silver/Blue	Light Armor · Virgil Ltd	Arms	8	36	Light	20%
-1p6	TrueDef-Pro Arms Black/Silver/Green	Light Armor · Virgil Ltd	Arms	8	36	Light	20%
-1p7	TrueDef-Pro Arms Black/Silver/Yellow	Light Armor · Virgil Ltd	Arms	8	36	Light	20%
-1p8	TrueDef-Pro Arms Black/White/Violet	Light Armor · Virgil Ltd	Arms	8	36	Light	20%
-1p9	TrueDef-Pro Arms Gold/Grey/Black	Light Armor · Virgil Ltd	Arms	8	36	Light	20%
-1pa	TrueDef-Pro Arms Grey/Green	Light Armor · Virgil Ltd	Arms	8	37	Light	20%
-1pb	TrueDef-Pro Arms Red/Silver	Light Armor · Virgil Ltd	Arms	8	37	Light	20%
-1pc	TrueDef-Pro Arms Silver/Gold/Grey	Light Armor · Virgil Ltd	Arms	8	37	Light	20%
-1pd	TrueDef-Pro Arms White/Silver/Grey	Light Armor · Virgil Ltd	Arms	8	37	Light	20%
-1pe	TrueDef-Pro Arms Yellow/Black	Light Armor · Virgil Ltd	Arms	8	37	Light	20%
-1pf	TrueDef-Pro Arms Yellow/Grey	Light Armor · Virgil Ltd	Arms	8	37	Light	20%
-1pg	TrueDef-Pro Core (Modified)	Light Armor · Virgil Ltd	Core	8	37	Light	20%
-1ph	TrueDef-Pro Core Aqua/Black	Light Armor · Virgil Ltd	Core	8	37	Light	20%
-1pi	TrueDef-Pro Core Base	Light Armor · Virgil Ltd	Core	8	37	Light	20%
-1pj	TrueDef-Pro Core Base	Light Armor · Virgil Ltd	Core	8	37	Light	20%
-1pk	TrueDef-Pro Core Black/Aqua/Silver	Light Armor · Virgil Ltd	Core	8	37	Light	20%
-1pl	TrueDef-Pro Core Black/Gold/Silver	Light Armor · Virgil Ltd	Core	8	37	Light	20%
-1pm	TrueDef-Pro Core Black/Grey	Light Armor · Virgil Ltd	Core	8	37	Light	20%
-1pn	TrueDef-Pro Core Black/Grey/Red	Light Armor · Virgil Ltd	Core	8	37	Light	20%
-1po	TrueDef-Pro Core Black/Pink/Purple	Light Armor · Virgil Ltd	Core	8	37	Light	20%
-1pp	TrueDef-Pro Core Black/Silver	Light Armor · Virgil Ltd	Core	8	37	Light	20%
-1pq	TrueDef-Pro Core Black/Silver	Light Armor · Virgil Ltd	Core	8	37	Light	20%
-1pr	TrueDef-Pro Core Black/Silver/Blue	Light Armor · Virgil Ltd	Core	8	37	Light	20%
-1ps	TrueDef-Pro Core Black/Silver/Green	Light Armor · Virgil Ltd	Core	8	37	Light	20%
-1pt	TrueDef-Pro Core Black/Silver/Yellow	Light Armor · Virgil Ltd	Core	8	37	Light	20%
-1pu	TrueDef-Pro Core Black/White/Violet	Light Armor · Virgil Ltd	Core	8	37	Light	20%
-1pv	TrueDef-Pro Core CDF	Light Armor · Virgil Ltd	Core	8	37	Light	20%
-1pw	TrueDef-Pro Core Gold/Grey/Black	Light Armor · Virgil Ltd	Core	8	37	Light	20%
-1px	TrueDef-Pro Core Grey/Green	Light Armor · Virgil Ltd	Core	8	37	Light	20%
-1py	TrueDef-Pro Core Red/Silver	Light Armor · Virgil Ltd	Core	8	37	Light	20%
-1pz	TrueDef-Pro Core Silver/Gold/Grey	Light Armor · Virgil Ltd	Core	8	37	Light	20%
-1q0	TrueDef-Pro Core White/Silver/Grey	Light Armor · Virgil Ltd	Core	8	37	Light	20%
-1q1	TrueDef-Pro Core Yellow/Black	Light Armor · Virgil Ltd	Core	8	37	Light	20%
-1q2	TrueDef-Pro Core Yellow/Grey	Light Armor · Virgil Ltd	Core	8	37	Light	20%
-1q3	TrueDef-Pro Legs	Legs · Virgil Ltd	Legs	8	37	Light	
-1q4	TrueDef-Pro Legs	Legs · Virgil Ltd	Legs	8	37	Light	984 aUEC
-1q5	TrueDef-Pro Legs	Light Armor · Virgil Ltd	Legs	8	37	Light	20%
-1q6	TrueDef-Pro Legs Aqua/Black	Light Armor · Virgil Ltd	Legs	8	37	Light	20%
-1q7	TrueDef-Pro Legs Black/Aqua/Silver	Light Armor · Virgil Ltd	Legs	8	37	Light	20%
-1q8	TrueDef-Pro Legs Black/Gold/Silver	Light Armor · Virgil Ltd	Legs	8	37	Light	20%
-1q9	TrueDef-Pro Legs Black/Grey	Light Armor · Virgil Ltd	Legs	8	37	Light	20%
-1qa	TrueDef-Pro Legs Black/Grey/Red	Light Armor · Virgil Ltd	Legs	8	37	Light	20%
-1qb	TrueDef-Pro Legs Black/Pink/Purple	Light Armor · Virgil Ltd	Legs	8	37	Light	20%
-1qc	TrueDef-Pro Legs Black/Silver	Light Armor · Virgil Ltd	Legs	8	37	Light	20%
-1qd	TrueDef-Pro Legs Black/Silver	Light Armor · Virgil Ltd	Legs	8	37	Light	20%
-1qe	TrueDef-Pro Legs Black/Silver/Blue	Light Armor · Virgil Ltd	Legs	8	37	Light	20%
-1qf	TrueDef-Pro Legs Black/Silver/Green	Light Armor · Virgil Ltd	Legs	8	37	Light	20%
-1qg	TrueDef-Pro Legs Black/Silver/Yellow	Light Armor · Virgil Ltd	Legs	8	37	Light	20%
-1qh	TrueDef-Pro Legs Black/White/Violet	Light Armor · Virgil Ltd	Legs	8	37	Light	20%
-1qi	TrueDef-Pro Legs Gold/Grey/Black	Light Armor · Virgil Ltd	Legs	8	38	Light	20%
-1qj	TrueDef-Pro Legs Grey/Green	Light Armor · Virgil Ltd	Legs	8	38	Light	20%
-1qk	TrueDef-Pro Legs Red/Silver	Light Armor · Virgil Ltd	Legs	8	38	Light	20%
-1ql	TrueDef-Pro Legs Silver/Gold/Grey	Light Armor · Virgil Ltd	Legs	8	38	Light	20%
-1qm	TrueDef-Pro Legs White/Silver/Grey	Light Armor · Virgil Ltd	Legs	8	38	Light	20%
-1qn	TrueDef-Pro Legs Yellow/Black	Light Armor · Virgil Ltd	Legs	8	38	Light	20%
-1qo	TrueDef-Pro Legs Yellow/Grey	Light Armor · Virgil Ltd	Legs	8	38	Light	20%
-1qp	Venture Arms	Arms · Roberts Space Industries	Arms	8	38	Light	557 aUEC
-1qq	Venture Arms	Light Armor · Roberts Space Industries	Arms	8	38	Light	20%
-1qr	Venture Arms "Rust Society"	Light Armor · Roberts Space Industries	Arms	8	38	Light	20%
-1qs	Venture Arms Aqua	Light Armor · Roberts Space Industries	Arms	8	38	Light	20%
-1qt	Venture Arms Ascension	Light Armor · Roberts Space Industries	Arms	8	38	Light	20%
-1qu	Venture Arms Black	Light Armor · Roberts Space Industries	Arms	8	38	Light	20%
-1qv	Venture Arms Blue	Light Armor · Roberts Space Industries	Arms	8	38	Light	20%
-1qw	Venture Arms Dark Green	Light Armor · Roberts Space Industries	Arms	8	38	Light	20%
-1qx	Venture Arms Dark Red	Light Armor · Roberts Space Industries	Arms	8	38	Light	20%
-1qy	Venture Arms Envy	Light Armor · Roberts Space Industries	Arms	8	38	Light	20%
-1qz	Venture Arms Executive	Light Armor · Roberts Space Industries	Arms	8	38	Light	20%
-1r0	Venture Arms Green	Light Armor · Roberts Space Industries	Arms	8	38	Light	20%
-1r1	Venture Arms Grey	Light Armor · Roberts Space Industries	Arms	8	38	Light	20%
-1r2	Venture Arms Imperial	Light Armor · Roberts Space Industries	Arms	8	38	Light	20%
-1r3	Venture Arms Infrared	Light Armor · Roberts Space Industries	Arms	8	38	Light	20%
-1r4	Venture Arms Lovestruck	Light Armor · Roberts Space Industries	Arms	8	38	Light	20%
-1r5	Venture Arms Olive	Light Armor · Roberts Space Industries	Arms	8	38	Light	20%
-1r6	Venture Arms Orange	Light Armor · Roberts Space Industries	Arms	8	38	Light	20%
-1r7	Venture Arms Pathfinder	Light Armor · Roberts Space Industries	Arms	8	38	Light	20%
-1r8	Venture Arms Purple	Light Armor · Roberts Space Industries	Arms	8	38	Light	20%
-1r9	Venture Arms Red	Light Armor · Roberts Space Industries	Arms	8	38	Light	20%
-1ra	Venture Arms Seagreen	Light Armor · Roberts Space Industries	Arms	8	38	Light	20%
-1rb	Venture Arms Sienna	Light Armor · Roberts Space Industries	Arms	8	38	Light	20%
-1rc	Venture Arms Starcrossed	Light Armor · Roberts Space Industries	Arms	8	38	Light	20%
-1rd	Venture Arms Starwalker	Light Armor · Roberts Space Industries	Arms	8	38	Light	20%
-1re	Venture Arms Tan	Light Armor · Roberts Space Industries	Arms	8	38	Light	20%
-1rf	Venture Arms Twilight	Light Armor · Roberts Space Industries	Arms	8	38	Light	20%
-1rg	Venture Arms Violet	Light Armor · Roberts Space Industries	Arms	8	38	Light	20%
-1rh	Venture Arms Voyager	Light Armor · Roberts Space Industries	Arms	8	38	Light	20%
+1oj	Testudo Legs Earthshake	Medium Armor · Quirinus Tech	Legs	7	36	Medium	30%
+1ok	Testudo Legs Nightveil	Medium Armor · Quirinus Tech	Legs	7	36	Medium	30%
+1ol	Testudo Legs Purgatory Camo	Medium Armor · Quirinus Tech	Legs	7	36	Medium	30%
+1om	Testudo Legs Turfwar	Medium Armor · Quirinus Tech	Legs	7	36	Medium	30%
+1on	Tetsudo Arms Stronghold	Medium Armor · Quirinus Tech	Arms	7		Medium	30%
+1oo	Tetsudo Legs Stronghold	Medium Armor · Quirinus Tech	Legs	7		Medium	30%
+1op	The Butcher Helmet	Medium Armor · Doomsday	Helmets	7	36	Medium	30%
+1oq	The Butcher Helmet	Medium Armor · Doomsday	Helmets	7	36	Medium	30%
+1or	The Hill Horror Helmet	Flight Helmet · CC's Conversions	Helmets	7	36	Helmet	10%
+1os	The Hill Horror Reborn Helmet	Flight Helmet · CC's Conversions	Helmets	7	36	Helmet	10%
+1ot	TruDef-Pro Legs Scorched	Light Armor · Virgil Ltd	Legs	7	36	Light	20%
+1ou	TrueDef-Pro Arms	Arms · Virgil Ltd	Arms	7	36	Light	555 aUEC
+1ov	TrueDef-Pro Arms	Light Armor · Virgil Ltd	Arms	7	36	Light	20%
+1ow	TrueDef-Pro Arms (Modified)	Light Armor · Virgil Ltd	Arms	7	36	Light	20%
+1ox	TrueDef-Pro Arms Aqua/Black	Light Armor · Virgil Ltd	Arms	7	36	Light	20%
+1oy	TrueDef-Pro Arms Black/Aqua/Silver	Light Armor · Virgil Ltd	Arms	7	36	Light	20%
+1oz	TrueDef-Pro Arms Black/Gold/Silver	Light Armor · Virgil Ltd	Arms	7	36	Light	20%
+1p0	TrueDef-Pro Arms Black/Grey	Light Armor · Virgil Ltd	Arms	7	36	Light	20%
+1p1	TrueDef-Pro Arms Black/Grey/Red	Light Armor · Virgil Ltd	Arms	7	36	Light	20%
+1p2	TrueDef-Pro Arms Black/Pink/Purple	Light Armor · Virgil Ltd	Arms	7	36	Light	20%
+1p3	TrueDef-Pro Arms Black/Silver	Light Armor · Virgil Ltd	Arms	7	36	Light	20%
+1p4	TrueDef-Pro Arms Black/Silver	Light Armor · Virgil Ltd	Arms	7		Light	20%
+1p5	TrueDef-Pro Arms Black/Silver/Blue	Light Armor · Virgil Ltd	Arms	7	36	Light	20%
+1p6	TrueDef-Pro Arms Black/Silver/Green	Light Armor · Virgil Ltd	Arms	7	36	Light	20%
+1p7	TrueDef-Pro Arms Black/Silver/Yellow	Light Armor · Virgil Ltd	Arms	7	36	Light	20%
+1p8	TrueDef-Pro Arms Black/White/Violet	Light Armor · Virgil Ltd	Arms	7	36	Light	20%
+1p9	TrueDef-Pro Arms Gold/Grey/Black	Light Armor · Virgil Ltd	Arms	7	36	Light	20%
+1pa	TrueDef-Pro Arms Grey/Green	Light Armor · Virgil Ltd	Arms	7	37	Light	20%
+1pb	TrueDef-Pro Arms Red/Silver	Light Armor · Virgil Ltd	Arms	7	37	Light	20%
+1pc	TrueDef-Pro Arms Silver/Gold/Grey	Light Armor · Virgil Ltd	Arms	7	37	Light	20%
+1pd	TrueDef-Pro Arms White/Silver/Grey	Light Armor · Virgil Ltd	Arms	7	37	Light	20%
+1pe	TrueDef-Pro Arms Yellow/Black	Light Armor · Virgil Ltd	Arms	7	37	Light	20%
+1pf	TrueDef-Pro Arms Yellow/Grey	Light Armor · Virgil Ltd	Arms	7	37	Light	20%
+1pg	TrueDef-Pro Core (Modified)	Light Armor · Virgil Ltd	Core	7	37	Light	20%
+1ph	TrueDef-Pro Core Aqua/Black	Light Armor · Virgil Ltd	Core	7	37	Light	20%
+1pi	TrueDef-Pro Core Base	Light Armor · Virgil Ltd	Core	7	37	Light	20%
+1pj	TrueDef-Pro Core Base	Light Armor · Virgil Ltd	Core	7	37	Light	20%
+1pk	TrueDef-Pro Core Black/Aqua/Silver	Light Armor · Virgil Ltd	Core	7	37	Light	20%
+1pl	TrueDef-Pro Core Black/Gold/Silver	Light Armor · Virgil Ltd	Core	7	37	Light	20%
+1pm	TrueDef-Pro Core Black/Grey	Light Armor · Virgil Ltd	Core	7	37	Light	20%
+1pn	TrueDef-Pro Core Black/Grey/Red	Light Armor · Virgil Ltd	Core	7	37	Light	20%
+1po	TrueDef-Pro Core Black/Pink/Purple	Light Armor · Virgil Ltd	Core	7	37	Light	20%
+1pp	TrueDef-Pro Core Black/Silver	Light Armor · Virgil Ltd	Core	7	37	Light	20%
+1pq	TrueDef-Pro Core Black/Silver	Light Armor · Virgil Ltd	Core	7	37	Light	20%
+1pr	TrueDef-Pro Core Black/Silver/Blue	Light Armor · Virgil Ltd	Core	7	37	Light	20%
+1ps	TrueDef-Pro Core Black/Silver/Green	Light Armor · Virgil Ltd	Core	7	37	Light	20%
+1pt	TrueDef-Pro Core Black/Silver/Yellow	Light Armor · Virgil Ltd	Core	7	37	Light	20%
+1pu	TrueDef-Pro Core Black/White/Violet	Light Armor · Virgil Ltd	Core	7	37	Light	20%
+1pv	TrueDef-Pro Core CDF	Light Armor · Virgil Ltd	Core	7	37	Light	20%
+1pw	TrueDef-Pro Core Gold/Grey/Black	Light Armor · Virgil Ltd	Core	7	37	Light	20%
+1px	TrueDef-Pro Core Grey/Green	Light Armor · Virgil Ltd	Core	7	37	Light	20%
+1py	TrueDef-Pro Core Red/Silver	Light Armor · Virgil Ltd	Core	7	37	Light	20%
+1pz	TrueDef-Pro Core Silver/Gold/Grey	Light Armor · Virgil Ltd	Core	7	37	Light	20%
+1q0	TrueDef-Pro Core White/Silver/Grey	Light Armor · Virgil Ltd	Core	7	37	Light	20%
+1q1	TrueDef-Pro Core Yellow/Black	Light Armor · Virgil Ltd	Core	7	37	Light	20%
+1q2	TrueDef-Pro Core Yellow/Grey	Light Armor · Virgil Ltd	Core	7	37	Light	20%
+1q3	TrueDef-Pro Legs	Legs · Virgil Ltd	Legs	7	37	Light	
+1q4	TrueDef-Pro Legs	Legs · Virgil Ltd	Legs	7	37	Light	984 aUEC
+1q5	TrueDef-Pro Legs	Light Armor · Virgil Ltd	Legs	7	37	Light	20%
+1q6	TrueDef-Pro Legs Aqua/Black	Light Armor · Virgil Ltd	Legs	7	37	Light	20%
+1q7	TrueDef-Pro Legs Black/Aqua/Silver	Light Armor · Virgil Ltd	Legs	7	37	Light	20%
+1q8	TrueDef-Pro Legs Black/Gold/Silver	Light Armor · Virgil Ltd	Legs	7	37	Light	20%
+1q9	TrueDef-Pro Legs Black/Grey	Light Armor · Virgil Ltd	Legs	7	37	Light	20%
+1qa	TrueDef-Pro Legs Black/Grey/Red	Light Armor · Virgil Ltd	Legs	7	37	Light	20%
+1qb	TrueDef-Pro Legs Black/Pink/Purple	Light Armor · Virgil Ltd	Legs	7	37	Light	20%
+1qc	TrueDef-Pro Legs Black/Silver	Light Armor · Virgil Ltd	Legs	7	37	Light	20%
+1qd	TrueDef-Pro Legs Black/Silver	Light Armor · Virgil Ltd	Legs	7	37	Light	20%
+1qe	TrueDef-Pro Legs Black/Silver/Blue	Light Armor · Virgil Ltd	Legs	7	37	Light	20%
+1qf	TrueDef-Pro Legs Black/Silver/Green	Light Armor · Virgil Ltd	Legs	7	37	Light	20%
+1qg	TrueDef-Pro Legs Black/Silver/Yellow	Light Armor · Virgil Ltd	Legs	7	37	Light	20%
+1qh	TrueDef-Pro Legs Black/White/Violet	Light Armor · Virgil Ltd	Legs	7	37	Light	20%
+1qi	TrueDef-Pro Legs Gold/Grey/Black	Light Armor · Virgil Ltd	Legs	7	38	Light	20%
+1qj	TrueDef-Pro Legs Grey/Green	Light Armor · Virgil Ltd	Legs	7	38	Light	20%
+1qk	TrueDef-Pro Legs Red/Silver	Light Armor · Virgil Ltd	Legs	7	38	Light	20%
+1ql	TrueDef-Pro Legs Silver/Gold/Grey	Light Armor · Virgil Ltd	Legs	7	38	Light	20%
+1qm	TrueDef-Pro Legs White/Silver/Grey	Light Armor · Virgil Ltd	Legs	7	38	Light	20%
+1qn	TrueDef-Pro Legs Yellow/Black	Light Armor · Virgil Ltd	Legs	7	38	Light	20%
+1qo	TrueDef-Pro Legs Yellow/Grey	Light Armor · Virgil Ltd	Legs	7	38	Light	20%
+1qp	Venture Arms	Arms · Roberts Space Industries	Arms	7	38	Light	557 aUEC
+1qq	Venture Arms	Light Armor · Roberts Space Industries	Arms	7	38	Light	20%
+1qr	Venture Arms "Rust Society"	Light Armor · Roberts Space Industries	Arms	7	38	Light	20%
+1qs	Venture Arms Aqua	Light Armor · Roberts Space Industries	Arms	7	38	Light	20%
+1qt	Venture Arms Ascension	Light Armor · Roberts Space Industries	Arms	7	38	Light	20%
+1qu	Venture Arms Black	Light Armor · Roberts Space Industries	Arms	7	38	Light	20%
+1qv	Venture Arms Blue	Light Armor · Roberts Space Industries	Arms	7	38	Light	20%
+1qw	Venture Arms Dark Green	Light Armor · Roberts Space Industries	Arms	7	38	Light	20%
+1qx	Venture Arms Dark Red	Light Armor · Roberts Space Industries	Arms	7	38	Light	20%
+1qy	Venture Arms Envy	Light Armor · Roberts Space Industries	Arms	7	38	Light	20%
+1qz	Venture Arms Executive	Light Armor · Roberts Space Industries	Arms	7	38	Light	20%
+1r0	Venture Arms Green	Light Armor · Roberts Space Industries	Arms	7	38	Light	20%
+1r1	Venture Arms Grey	Light Armor · Roberts Space Industries	Arms	7	38	Light	20%
+1r2	Venture Arms Imperial	Light Armor · Roberts Space Industries	Arms	7	38	Light	20%
+1r3	Venture Arms Infrared	Light Armor · Roberts Space Industries	Arms	7	38	Light	20%
+1r4	Venture Arms Lovestruck	Light Armor · Roberts Space Industries	Arms	7	38	Light	20%
+1r5	Venture Arms Olive	Light Armor · Roberts Space Industries	Arms	7	38	Light	20%
+1r6	Venture Arms Orange	Light Armor · Roberts Space Industries	Arms	7	38	Light	20%
+1r7	Venture Arms Pathfinder	Light Armor · Roberts Space Industries	Arms	7	38	Light	20%
+1r8	Venture Arms Purple	Light Armor · Roberts Space Industries	Arms	7	38	Light	20%
+1r9	Venture Arms Red	Light Armor · Roberts Space Industries	Arms	7	38	Light	20%
+1ra	Venture Arms Seagreen	Light Armor · Roberts Space Industries	Arms	7	38	Light	20%
+1rb	Venture Arms Sienna	Light Armor · Roberts Space Industries	Arms	7	38	Light	20%
+1rc	Venture Arms Starcrossed	Light Armor · Roberts Space Industries	Arms	7	38	Light	20%
+1rd	Venture Arms Starwalker	Light Armor · Roberts Space Industries	Arms	7	38	Light	20%
+1re	Venture Arms Tan	Light Armor · Roberts Space Industries	Arms	7	38	Light	20%
+1rf	Venture Arms Twilight	Light Armor · Roberts Space Industries	Arms	7	38	Light	20%
+1rg	Venture Arms Violet	Light Armor · Roberts Space Industries	Arms	7	38	Light	20%
+1rh	Venture Arms Voyager	Light Armor · Roberts Space Industries	Arms	7	38	Light	20%
 1ri	Venture Arms White	Light Armor · Roberts Space Industries	Arms	8	38	Light	20%
 1rj	Venture Arms Yellow	Light Armor · Roberts Space Industries	Arms	8	38	Light	20%
 1rk	Venture Core	Light Armor · Roberts Space Industries	Core	8	38	Light	20%
@@ -2444,32 +2444,32 @@ zz	Morningstar Helmet Black	Medium Armor · Kastak Arms	Helmets	4	21	Medium	30%
 1vv	Wrecker Legs Ashen	Heavy Armor · Unknown	Legs	8	41	Heavy	40%
 1vw	Wrecker Legs Payback	Heavy Armor · Unknown	Legs	8	41	Heavy	40%
 1vx	Xanthule Ascension Flight Helmet	Flight Helmet · Syang Fabrication	Helmets	8		Helmet	15%
-1vy	Xanthule Ascension Flight Suit	Flight Suit · Syang Fabrication	Undersuits	9	41		15%
-1vz	Xanthule Flight Helmet	Flight Helmet · Syang Fabrication	Helmets	9		Helmet	15%
-1w0	Xanthule Flight Suit	Flight Suit · Syang Fabrication	Undersuits	9	41		15%
-1w1	Xanthule Sehya Flight Helmet	Flight Helmet · Syang Fabrication	Helmets	9		Helmet	15%
-1w2	Xanthule Sehya Flight Suit	Flight Suit · Syang Fabrication	Undersuits	9	41		15%
-1w3	Xanthule Tahn Flight Helmet	Flight Helmet · Syang Fabrication	Helmets	9		Helmet	15%
-1w4	Xanthule Tahn Flight Suit	Flight Suit · Syang Fabrication	Undersuits	9	41		15%
-1w5	Xy'kara Arms	Light Armor · Syang Fabrication	Arms	9	41	Light	20%
-1w6	Xy'kara Core	Light Armor · Syang Fabrication	Core	9	41	Light	20%
-1w7	Xy'kara Helmet	Light Armor · Syang Fabrication	Helmets	9	41	Light	20%
-1w8	Xy'kara Legs	Light Armor · Syang Fabrication	Legs	9	41	Light	20%
-1w9	Zeus Exploration Backpack	Heavy Backpack · Roberts Space Industries	Backpacks	9		Personal	
-1wa	Zeus Exploration Backpack Echo	Heavy Backpack · Roberts Space Industries	Backpacks	9	41	Personal	
-1wb	Zeus Exploration Backpack Glacier	Heavy Backpack · Roberts Space Industries	Backpacks	9	41	Personal	
-1wc	Zeus Exploration Backpack Keelback	Heavy Backpack · Roberts Space Industries	Backpacks	9	41	Personal	
-1wd	Zeus Exploration Backpack Solar	Heavy Backpack · Roberts Space Industries	Backpacks	9		Personal	
-1we	Zeus Exploration Backpack Starscape	Heavy Backpack · Roberts Space Industries	Backpacks	9	41	Personal	
-1wf	Zeus Exploration Helmet	Heavy Armor · Roberts Space Industries	Helmets	9		Heavy	25%
-1wg	Zeus Exploration Helmet Echo	Heavy Armor · Roberts Space Industries	Helmets	9	41	Heavy	25%
-1wh	Zeus Exploration Helmet Glacier	Heavy Armor · Roberts Space Industries	Helmets	9	41	Heavy	25%
-1wi	Zeus Exploration Helmet Keelback	Heavy Armor · Roberts Space Industries	Helmets	9	41	Heavy	25%
-1wj	Zeus Exploration Helmet Solar	Heavy Armor · Roberts Space Industries	Helmets	9		Heavy	25%
-1wk	Zeus Exploration Helmet Starscape	Heavy Armor · Roberts Space Industries	Helmets	9	41	Heavy	25%
-1wl	Zeus Exploration Suit	Heavy Utility · Roberts Space Industries	Undersuits	9	41	Heavy	25%
-1wm	Zeus Exploration Suit Echo	Heavy Utility · Roberts Space Industries	Undersuits	9	41	Heavy	25%
-1wn	Zeus Exploration Suit Glacier	Heavy Utility · Roberts Space Industries	Undersuits	9	41	Heavy	25%
-1wo	Zeus Exploration Suit Keelback	Heavy Utility · Roberts Space Industries	Undersuits	9	41	Heavy	25%
-1wp	Zeus Exploration Suit Solar	Heavy Utility · Roberts Space Industries	Undersuits	9	41	Heavy	25%
-1wq	Zeus Exploration Suit Starscape	Heavy Utility · Roberts Space Industries	Undersuits	9	41	Heavy	25%
+1vy	Xanthule Ascension Flight Suit	Flight Suit · Syang Fabrication	Undersuits	8	41		15%
+1vz	Xanthule Flight Helmet	Flight Helmet · Syang Fabrication	Helmets	8		Helmet	15%
+1w0	Xanthule Flight Suit	Flight Suit · Syang Fabrication	Undersuits	8	41		15%
+1w1	Xanthule Sehya Flight Helmet	Flight Helmet · Syang Fabrication	Helmets	8		Helmet	15%
+1w2	Xanthule Sehya Flight Suit	Flight Suit · Syang Fabrication	Undersuits	8	41		15%
+1w3	Xanthule Tahn Flight Helmet	Flight Helmet · Syang Fabrication	Helmets	8		Helmet	15%
+1w4	Xanthule Tahn Flight Suit	Flight Suit · Syang Fabrication	Undersuits	8	41		15%
+1w5	Xy'kara Arms	Light Armor · Syang Fabrication	Arms	8	41	Light	20%
+1w6	Xy'kara Core	Light Armor · Syang Fabrication	Core	8	41	Light	20%
+1w7	Xy'kara Helmet	Light Armor · Syang Fabrication	Helmets	8	41	Light	20%
+1w8	Xy'kara Legs	Light Armor · Syang Fabrication	Legs	8	41	Light	20%
+1w9	Zeus Exploration Backpack	Heavy Backpack · Roberts Space Industries	Backpacks	8		Personal	
+1wa	Zeus Exploration Backpack Echo	Heavy Backpack · Roberts Space Industries	Backpacks	8	41	Personal	
+1wb	Zeus Exploration Backpack Glacier	Heavy Backpack · Roberts Space Industries	Backpacks	8	41	Personal	
+1wc	Zeus Exploration Backpack Keelback	Heavy Backpack · Roberts Space Industries	Backpacks	8	41	Personal	
+1wd	Zeus Exploration Backpack Solar	Heavy Backpack · Roberts Space Industries	Backpacks	8		Personal	
+1we	Zeus Exploration Backpack Starscape	Heavy Backpack · Roberts Space Industries	Backpacks	8	41	Personal	
+1wf	Zeus Exploration Helmet	Heavy Armor · Roberts Space Industries	Helmets	8		Heavy	25%
+1wg	Zeus Exploration Helmet Echo	Heavy Armor · Roberts Space Industries	Helmets	8	41	Heavy	25%
+1wh	Zeus Exploration Helmet Glacier	Heavy Armor · Roberts Space Industries	Helmets	8	41	Heavy	25%
+1wi	Zeus Exploration Helmet Keelback	Heavy Armor · Roberts Space Industries	Helmets	8	41	Heavy	25%
+1wj	Zeus Exploration Helmet Solar	Heavy Armor · Roberts Space Industries	Helmets	8		Heavy	25%
+1wk	Zeus Exploration Helmet Starscape	Heavy Armor · Roberts Space Industries	Helmets	8	41	Heavy	25%
+1wl	Zeus Exploration Suit	Heavy Utility · Roberts Space Industries	Undersuits	8	41	Heavy	25%
+1wm	Zeus Exploration Suit Echo	Heavy Utility · Roberts Space Industries	Undersuits	8	41	Heavy	25%
+1wn	Zeus Exploration Suit Glacier	Heavy Utility · Roberts Space Industries	Undersuits	8	41	Heavy	25%
+1wo	Zeus Exploration Suit Keelback	Heavy Utility · Roberts Space Industries	Undersuits	8	41	Heavy	25%
+1wp	Zeus Exploration Suit Solar	Heavy Utility · Roberts Space Industries	Undersuits	8	41	Heavy	25%
+1wq	Zeus Exploration Suit Starscape	Heavy Utility · Roberts Space Industries	Undersuits	8	41	Heavy	25%

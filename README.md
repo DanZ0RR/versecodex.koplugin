@@ -35,6 +35,8 @@ search for *Verse Codex* and install.
   and asks to restart KOReader when needed.
 - **Sort** a list by any stat, and **Compare** up to three entries side by side (the bars icon
   in an entry's header pins it; the Compare chip on the list opens the table).
+- **Where to buy**: a button on anything sold in a shop lists every shop, cheapest first, and
+  each shop opens its place in the Atlas.
 - **Loadout**: a ship's default weapons, missiles and systems, each card opening that item.
 - **Atlas**: Stanton, Pyro and Nyx with an orbit diagram; every planet, moon, city, station and
   outpost, what you can mine there, and the shops with what they sell and for how much.

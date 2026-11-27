@@ -12,6 +12,7 @@
 --                       ^peers             what the bars compare against
 --                       %Label=Value=0..1000  a comparison bar
 --                       #Heading, Label=Value, ~paragraph ("\n" written as "\\n")
+--                       ?shops=cheapest    the Where to buy button (the shops are in d_atlas_*)
 --   m_<key>_<n>.tsv   "\n"-led lines: id<TAB>base64 of a 1-bit PNG (pencil-sketch picture)
 -- Saved entries live in the app's own storage as fav.txt ("key<TAB>id<TAB>name<TAB>sub" lines),
 -- owned ships in fleet.txt (the same plus a count; 48_fleet.lua).
@@ -650,6 +651,7 @@ local function detail_blocks(raw, title, sub, img)
   if sub ~= '' then add({ k = 'sub', t = sub, h = 28 }) end
   local tags, heroes, bars, peers, rest = {}, {}, {}, nil, {}
   local lo_f = {}
+  local buy_f = nil
   local shops = {}
   for _k, field in ipairs(split(raw, '\t')) do
     local c = field:sub(1, 1)
@@ -666,6 +668,8 @@ local function detail_blocks(raw, title, sub, img)
       lo_f[#lo_f + 1] = field
     elseif c == '^' then
       peers = field:sub(2)
+    elseif c == '?' then
+      buy_f = field:sub(2)
     else
       rest[#rest + 1] = field
     end
@@ -691,6 +695,16 @@ local function detail_blocks(raw, title, sub, img)
       if f:sub(2, 2) == 'H' and eq then bits[#bits + 1] = f:sub(eq + 1) .. ' ' .. f:sub(3, eq - 1) end
     end
     add({ k = 'lobtn', h = 58, summary = table.concat(bits, ' · ') })
+  end
+  if buy_f then
+    -- Where to buy: how many Atlas shops sell it and the cheapest price
+    local n, low = buy_f:match('^(%d+)=([%d%.]+)')
+    if n then
+      local s, k = tostring(math.floor(tonumber(low) + 0.5)), 0
+      repeat s, k = s:gsub('^(%d+)(%d%d%d)', '%1,%2') until k == 0
+      local summary = n == '1' and ('1 shop · ' .. s .. ' aUEC') or (n .. ' shops · from ' .. s .. ' aUEC')
+      add({ k = 'buybtn', h = 58, summary = summary })
+    end
   end
   if #bars > 0 then
     add({ k = 'peers', t = 'Compared with ' .. (peers or 'similar items'), h = 34 })
@@ -1265,7 +1279,7 @@ local function draw_list(g)
   elseif list.kind == 'search' then
     cx = cx + pill(g, cx, 78, '"' .. fit(list.query or '', 'small', 220) .. '"', true) + 10
     pill(g, cx, 78, 'New search', false)
-  elseif list.kind == 'shop' or list.kind == 'places' then
+  elseif list.kind == 'shop' or list.kind == 'places' or list.kind == 'buy' then
     pill(g, cx, 78, fit(list.query or list.title, 'small', CW - 30), true)
   else
     saved_pills(g)
@@ -1308,7 +1322,8 @@ local function draw_list(g)
   if status then text(g, M, PAGER_Y - 30, fit(status, 'small', CW), 'small') end
   local p, n = page_of(list.top, list.n)
   pager(g, p, n)
-  footer(g, list.kind == 'search' and 'Tap a result to open it' or 'Tap an entry · swipe to turn pages')
+  footer(g, list.kind == 'search' and 'Tap a result to open it' or list.kind == 'buy' and 'Cheapest first · tap a shop for the Atlas'
+    or 'Tap an entry · swipe to turn pages')
 end
 
 local function draw_groups(g)
@@ -1685,6 +1700,65 @@ local function open_shop(n)
   go('list')
 end
 
+-- Where to buy the entry being shown: every Atlas shop whose items include it, cheapest first.
+-- Each row is the shop's place (it opens in the Atlas), the shop's name in its sub line.
+local function open_buy()
+  local link = (det.key or '') .. ':' .. (det.id or '')
+  local pat = '[=,]' .. link .. '~([%d%.]+)'
+  local found, by_pid = {}, {}
+  for n = 0, 31 do
+    local s = pkg_read('d_atlas_' .. n .. '.tsv')
+    if not s then break end
+    for line in s:gmatch('[^\n]+') do
+      if line:find(link .. '~', 1, true) then
+        local pid = line:match('^([^\t]*)')
+        for field in line:gmatch('\t(%+[^\t]*)') do
+          local price = field:match(pat)
+          if price then
+            local sname = field:match('^%+([^=]*)') or 'Shop'
+            found[#found + 1] = { pid = pid, shop = sname, price = tonumber(price) or 0 }
+            by_pid[pid] = true
+          end
+        end
+      end
+    end
+    s = nil
+    gc()
+  end
+  local places = {}
+  local s = pkg_read('i_atlas.tsv') or ''
+  for line in s:gmatch('[^\n]+') do
+    local pid = line:match('^([^\t]*)')
+    if by_pid[pid] then places[pid] = line end
+  end
+  s = nil
+  gc()
+  local rows = {}
+  for _k, f in ipairs(found) do
+    local line = places[f.pid]
+    if line then
+      local r = row_from('atlas', line)
+      r.own_sub = r.sub
+      r.sub = f.shop .. ' · ' .. r.sub
+      r.stat = commas(f.price) .. ' aUEC'
+      r.badge = ''
+      r.price = f.price
+      rows[#rows + 1] = r
+    end
+  end
+  table.sort(rows, function(a, b)
+    if a.price ~= b.price then return a.price < b.price end
+    return lower(a.name) < lower(b.name)
+  end)
+  local title = det.title
+  set_items(rows)
+  list.kind, list.key, list.group, list.top, list.sort = 'buy', nil, nil, 1, nil
+  list.title = 'Where to buy'
+  list.query = title
+  go('list')
+  if #rows == 0 then status = 'No shop in the Atlas sells this' end
+end
+
 -- the places of one type inside a place (list:<id>:<type>), e.g. a planet's outposts
 local function open_place_list(pid, kind)
   local s = pkg_read('i_atlas.tsv') or ''
@@ -1705,6 +1779,7 @@ end
 
 follow_link = function(target)
   if not target or target == '' then return end
+  if target == 'buy' then open_buy(); return end
   local n = target:match('^shop:(%d+)$')
   if n then open_shop(tonumber(n)); return end
   local pid, kind = target:match('^list:([^:]+):(.+)$')
@@ -2008,6 +2083,17 @@ local function draw_block(g, b, y)
     text(g, M, y + 2, b.t, 'small')
   elseif b.k == 'lobtn' then
     draw_lobtn(g, b, y)
+  elseif b.k == 'buybtn' then
+    -- the Where to buy button: a price tag, the label, how many shops and the cheapest price
+    rrect(g, M, y + 6, CW, 44, 12, { lw = 2 })
+    local tx, ty = M + 12, y + 15
+    g:polyline({ tx + 2, ty + 4, tx + 13, ty + 4, tx + 24, ty + 13, tx + 13, ty + 24, tx + 2, ty + 13, tx + 2, ty + 4 })
+    g:polyline({ tx + 3, ty + 5, tx + 13, ty + 5, tx + 23, ty + 13, tx + 13, ty + 23, tx + 3, ty + 13, tx + 3, ty + 5 })
+    g:circle(tx + 8, ty + 10, 2, { fill = true })
+    bold(g, M + 48, y + 16, 'Where to buy', 'medium')
+    local sx = M + 48 + width('medium', 'Where to buy') + 14
+    text(g, sx, y + 19, fit(b.summary, 'small', W - M - 34 - sx), 'small')
+    chevron_right(g, W - M - 18, y + 20, 7)
   elseif b.k == 'chips' then
     bold(g, M, y + 4, b.label, 'small')
     for j, row in ipairs(b.rows) do
@@ -2062,6 +2148,7 @@ local function draw_detail(g)
   for _k, i in ipairs(det.pages[det.page] or {}) do
     local b = det.blocks[i]
     if b.k == 'lobtn' then det.hits[#det.hits + 1] = { y = y + 6, h = 44, act = 'loadout' } end
+    if b.k == 'buybtn' then det.hits[#det.hits + 1] = { y = y + 6, h = 44, act = 'link', target = 'buy' } end
     if b.k == 'link' and b.target ~= '' then det.hits[#det.hits + 1] = { y = y, h = b.h, act = 'link', target = b.target } end
     draw_block(g, b, y)
     y = y + b.h

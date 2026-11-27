@@ -1,4 +1,4 @@
-M	stamp	2026-11-27T20:34:35Z
+M	stamp	2026-11-27T22:46:42Z
 M	game	4.10.3
 M	date	2026-11-27
 C	ships	Ships	258
@@ -102,7 +102,6 @@ G	attach	Iron Sight	55
 G	attach	Magazine	62
 G	attach	Missile	1
 G	attach	Utility	5
-M	keys	4.10.2
 C	trade	Trade & mining	219
 G	trade	Routes in Stanton	30
 G	trade	Routes in Pyro	30
@@ -121,9 +120,6 @@ G	trade	Fuel & ammunition	13
 G	trade	Seasonal	5
 G	trade	Other	1
 M	trade_date	27 Nov 2026
-C	guide	Guide	46
-G	guide	How it works	13
-G	guide	Keybinds	33
 C	atlas	Atlas	1532
 G	atlas	Stanton	676
 G	atlas	Pyro	362
@@ -150,3 +146,7 @@ A	Stanton	nw	microTech	4	P
 A	Stanton	od	Nyx Gateway	0	G
 A	Stanton	oe	Pyro Gateway	0	G
 A	Stanton	of	Terra Gateway	0	G
+M	keys	4.10.2
+C	guide	Guide	46
+G	guide	How it works	13
+G	guide	Keybinds	33
