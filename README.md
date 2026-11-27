@@ -33,6 +33,8 @@ search for *Verse Codex* and install.
   and every default PC keybind of the current game build, drawn as keycaps.
 - **About → Updates → Check** downloads a newer version from this repo (only the changed files)
   and asks to restart KOReader when needed.
+- **Sort** a list by any stat, and **Compare** up to three entries side by side (the bars icon
+  in an entry's header pins it; the Compare chip on the list opens the table).
 - The star in an entry's header saves it; saved entries are under **Saved** on the home screen
   (stored in KOReader's `settings/versecodex/`).
 
