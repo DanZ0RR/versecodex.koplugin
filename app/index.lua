@@ -13,7 +13,8 @@
 --                       %Label=Value=0..1000  a comparison bar
 --                       #Heading, Label=Value, ~paragraph ("\n" written as "\\n")
 --   m_<key>_<n>.tsv   "\n"-led lines: id<TAB>base64 of a 1-bit PNG (pencil-sketch picture)
--- Saved entries live in the app's own storage as fav.txt ("key<TAB>id<TAB>name<TAB>sub" lines).
+-- Saved entries live in the app's own storage as fav.txt ("key<TAB>id<TAB>name<TAB>sub" lines),
+-- owned ships in fleet.txt (the same plus a count; 48_fleet.lua).
 --
 -- Every ctx.* call is a method (colon) call wrapped in pcall. Colours: 0 = white, 15 = black.
 -- Nothing large is filled black (e-ink ghosting); the host draws at most ~1024 commands a frame.
@@ -30,6 +31,7 @@ local FOOT_Y = 756              -- footer rule; hint text below it
 local ROW_H = 64
 local LIST_TOP = 124
 local ROWS = idiv((PAGER_Y - 8 - LIST_TOP), ROW_H)
+local FLEET_ROWS = ROWS - 2     -- My fleet: totals take two rows
 local BODY_TOP = 92             -- detail content starts here (under the page segments)
 local BODY_BOTTOM = PAGER_Y - 8
 local SEARCH_MAX = 150
@@ -51,6 +53,9 @@ local load_entry = nil          -- set in 20_detail_layout.lua (back() restores 
 local det_hist = {}             -- the entry shown under each 'detail' in the stack
 local atlas_cat = nil
 local trade_cat = nil
+local fleet = {}                -- My fleet (48_fleet.lua): { key, id, name, sub, n }
+local fleet_index, fleet_toggle, load_fleet, show_fleet, refresh_fleet, draw_fleet, tap_fleet, draw_hangar
+local function list_rows() return list.kind == 'fleet' and FLEET_ROWS or ROWS end
 local atlas_sys = {}            -- star systems for the Atlas: { name, star, bodies = { {id, name, ring, kind} } }
 
 ------------------------------------------------------------------ helpers
@@ -1222,6 +1227,15 @@ end
 ------------------------------------------------------------------ list screens
 
 
+-- Saved tab: [Saved n] [My fleet n]
+local function saved_pills(g)
+  local nf = 0
+  for _k, v in ipairs(fleet) do nf = nf + v.n end
+  local w1 = pill(g, M, 78, 'Saved  ' .. #favs, list.kind == 'saved')
+  local w2 = pill(g, M + w1 + 8, 78, 'My fleet  ' .. nf, list.kind == 'fleet')
+  list.chips = { { x = M, w = w1, act = 'saved' }, { x = M + w1 + 8, w = w2, act = 'fleet' } }
+end
+
 local function draw_list(g)
   local right = tostring(list.n)
   header(g, list.title, right, true)
@@ -1254,7 +1268,7 @@ local function draw_list(g)
   elseif list.kind == 'shop' or list.kind == 'places' then
     pill(g, cx, 78, fit(list.query or list.title, 'small', CW - 30), true)
   else
-    pill(g, cx, 78, 'Saved entries', true)
+    saved_pills(g)
   end
   for i = 0, ROWS - 1 do
     local r = list_row(list.top + i)
@@ -1700,6 +1714,253 @@ follow_link = function(target)
   if r then open_entry(r) else status = 'Not in this catalog' end
 end
 end
+------------------------------------------------------------------ my fleet
+-- Ships and ground vehicles the reader owns, kept in the app's storage as fleet.txt
+-- ("key<TAB>id<TAB>name<TAB>sub<TAB>count" lines). Entries are matched by name when shown, so a
+-- fleet survives data updates that renumber ids. Shown in the Saved tab ("My fleet"): totals on
+-- top, then one row per ship with - / + for how many are owned.
+do
+
+local FL_BAND = LIST_TOP - 6               -- the totals band
+local FL_TOP = LIST_TOP + 2 * ROW_H        -- first ship row
+-- jobs the fleet can do, found in the ships' roles; the ones nothing covers are named
+local JOBS = { { 'cargo', { 'freight', 'cargo', 'transport' } }, { 'mining', { 'mining' } }, { 'salvage', { 'salvage' } },
+               { 'medical', { 'medical' } }, { 'refuel', { 'refuel' } } }
+local tot = nil
+
+local function save_fleet()
+  local out = {}
+  for _k, v in ipairs(fleet) do out[#out + 1] = table.concat({ v.key, v.id, v.name, v.sub, tostring(v.n) }, '\t') end
+  store_write('fleet.txt', table.concat(out, '\n') .. '\n')
+end
+
+load_fleet = function()
+  for k = #fleet, 1, -1 do fleet[k] = nil end
+  for line in (store_read('fleet.txt') or ''):gmatch('[^\n]+') do
+    local f = split(line, '\t')
+    if #f >= 3 then
+      fleet[#fleet + 1] = { key = f[1], id = f[2], name = f[3], sub = f[4] or '', n = math.max(1, math.floor(tonumber(f[5] or '1') or 1)) }
+    end
+  end
+end
+
+fleet_index = function(key, name)
+  for k, v in ipairs(fleet) do if v.key == key and v.name == name then return k end end
+  return nil
+end
+
+fleet_toggle = function()
+  local k = fleet_index(det.key, det.title)
+  if k then
+    table.remove(fleet, k)
+  else
+    fleet[#fleet + 1] = { key = det.key, id = det.id, name = det.title, sub = det.sub, n = 1 }
+  end
+  save_fleet()
+end
+
+local function commas(n)
+  local s = tostring(math.floor(n + 0.5))
+  local k
+  repeat s, k = s:gsub('^(-?%d+)(%d%d%d)', '%1,%2') until k == 0
+  return s
+end
+
+-- the index row named name in the index file s (the name is the second field)
+local function row_named(key, s, name)
+  local p = 1
+  while true do
+    local a = s:find('\t' .. name .. '\t', p, true)
+    if not a then return nil end
+    local ls = a
+    while ls > 1 and s:sub(ls - 1, ls - 1) ~= '\n' do ls = ls - 1 end
+    local r = parse_row(key, s, ls)
+    if r.name == name then return r end
+    p = a + 1
+  end
+end
+
+-- the fleet as list rows (by name) and its totals
+local function fleet_build()
+  local items = {}
+  tot = { ships = 0, scu = 0, crew = 0, usd = 0, jobs = {} }
+  local keys = {}
+  for _k, v in ipairs(fleet) do if not keys[v.key] then keys[v.key] = true; keys[#keys + 1] = v.key end end
+  for _k, key in ipairs(keys) do
+    local idx = pkg_read('i_' .. key .. '.tsv') or ''
+    local st = pkg_read('s_' .. key .. '.tsv') or ''
+    local col, i = {}, 0
+    for c in ((st:match('^#\t([^\n]*)') or '') .. '\t'):gmatch('([^\t]*)\t') do
+      i = i + 1
+      col[c:match('^([^|]*)')] = i
+    end
+    for _j, v in ipairs(fleet) do
+      if v.key == key then
+        local r = row_named(key, idx, v.name)
+        local it
+        if r then
+          it = r
+          local line = nil
+          local a = st:find('\n' .. r.id .. '\t', 1, true)
+          if a then line = st:sub(a + #r.id + 2, (st:find('\n', a + 1, true) or (#st + 1)) - 1) end
+          local function num(label)
+            if not line or not col[label] then return 0 end
+            return (cell_of(line, col[label])) or 0
+          end
+          local scu, crew, usd = num('Cargo'), num('Crew'), num('Pledge price')
+          tot.scu = tot.scu + scu * v.n
+          tot.crew = tot.crew + crew * v.n
+          tot.usd = tot.usd + usd * v.n
+          it.stat = scu > 0 and (commas(scu) .. ' SCU') or (crew > 0 and (commas(crew) .. ' crew') or '')
+          local role = lower(r.sub .. ' ' .. r.group)
+          for _q, jb in ipairs(JOBS) do
+            for _w, word in ipairs(jb[2]) do if role:find(word, 1, true) then tot.jobs[jb[1]] = true end end
+          end
+        else
+          it = { key = key, id = v.id, name = v.name, sub = 'Not in this data', group = '', shard = '0', img = '', badge = '', stat = '', missing = true }
+        end
+        it.n, it.fleet = v.n, true
+        tot.ships = tot.ships + v.n
+        items[#items + 1] = it
+      end
+    end
+    idx, st = nil, nil
+    gc()
+  end
+  table.sort(items, function(a, b) return lower(a.name) < lower(b.name) end)
+  return items
+end
+
+show_fleet = function()
+  set_items(fleet_build())
+  list.kind, list.key, list.group, list.top, list.query = 'fleet', nil, nil, 1, nil
+  list.title = 'Saved'
+end
+
+refresh_fleet = function()
+  if screen ~= 'list' or list.kind ~= 'fleet' then return end
+  local top = list.top
+  set_items(fleet_build())
+  list.top = top
+  while list.top > 1 and list.top > list.n do list.top = math.max(1, list.top - FLEET_ROWS) end
+end
+
+-- a hangar: an arched roof over a door (filled when the ship is in the fleet)
+draw_hangar = function(g, x, y, on)
+  local pts = {}
+  for k = 0, 8 do
+    local a = math.pi + k * math.pi / 8
+    pts[#pts + 1] = math.floor(x + 15 + 14 * math.cos(a) + 0.5)
+    pts[#pts + 1] = math.floor(y + 16 + 13 * math.sin(a) + 0.5)
+  end
+  g:polyline(pts)
+  for k = 2, #pts, 2 do pts[k] = pts[k] + 1 end
+  g:polyline(pts)
+  g:rect(x, y + 16, 3, 12, { fill = true })
+  g:rect(x + 27, y + 16, 3, 12, { fill = true })
+  g:rect(x - 2, y + 26, 34, 3, { fill = true })
+  if on then
+    g:rect(x + 9, y + 12, 12, 15, { fill = true })
+    g:rect(x - 5, y - 1, 41, 33, { radius = 6, line_width = 3 })
+  else
+    g:rect(x + 9, y + 12, 12, 15, { line_width = 2 })
+  end
+end
+
+local function stepper(g, cx, cy, plus)
+  g:circle(cx, cy, 14, { line_width = 2 })
+  g:rect(cx - 6, cy - 1, 13, 3, { fill = true })
+  if plus then g:rect(cx - 1, cy - 6, 3, 13, { fill = true }) end
+end
+
+local function missing_line()
+  local miss = {}
+  for _q, jb in ipairs(JOBS) do if not tot.jobs[jb[1]] then miss[#miss + 1] = jb[1] end end
+  local s = 'Pledge $' .. commas(tot.usd)
+  if #miss == 0 then return s .. ' · covers cargo to refuel' end
+  local m = miss[1]
+  for k = 2, #miss do m = m .. (k == #miss and ' or ' or ', ') .. miss[k] end
+  return s .. ' · no ' .. m .. ' ship'
+end
+
+draw_fleet = function(g)
+  header(g, 'Saved', nil, true)
+  saved_pills(g)
+  if list.n == 0 then
+    text(g, M, LIST_TOP + 16, 'Your fleet is empty.', 'medium')
+    text(g, M, LIST_TOP + 48, 'Open a ship or vehicle and tap the hangar', 'small')
+    text(g, M, LIST_TOP + 72, 'at the top to add it here.', 'small')
+    footer(g, 'Ships you own, with their totals')
+    return
+  end
+  -- totals: ships, cargo, crew seats, then pledge value and the jobs nothing covers
+  local y = FL_BAND
+  hrule(g, M, y, CW, 1)
+  local cw = idiv(CW, 3)
+  for j, hd in ipairs({ { commas(tot.ships), tot.ships == 1 and 'Ship' or 'Ships' }, { commas(tot.scu), 'SCU cargo' }, { commas(tot.crew), 'Crew seats' } }) do
+    local x = M + (j - 1) * cw
+    if j > 1 then g:line(x, y + 10, x, y + 76) end
+    local tx = x + (j > 1 and 12 or 0)
+    local big = 40
+    if width(big, hd[1]) > cw - 20 then big = 30 end
+    bold(g, tx, y + 8, hd[1], big)
+    text(g, tx, y + 58, hd[2], 'small')
+  end
+  hrule(g, M, y + 86, CW, 1)
+  text(g, M, y + 96, fit(missing_line(), 'small', CW), 'small')
+  -- the ships
+  for i = 0, FLEET_ROWS - 1 do
+    local r = list_row(list.top + i)
+    if not r then break end
+    local ry = FL_TOP + i * ROW_H
+    bold(g, M, ry + 6, fit(r.name, 'medium', CW - 118), 'medium')
+    stepper(g, W - M - 92, ry + 20, false)
+    text_c(g, W - M - 53, ry + 8, tostring(r.n), 'medium')
+    stepper(g, W - M - 14, ry + 20, true)
+    local sw = r.stat ~= '' and (width('small', r.stat) + 12) or 0
+    text(g, M, ry + 36, fit(r.sub, 'small', CW - sw), 'small')
+    if r.stat ~= '' then bold_r(g, W - M, ry + 36, r.stat, 'small') end
+    hrule(g, M, ry + ROW_H - 2, CW, 1)
+  end
+  if status then text(g, M, PAGER_Y - 30, fit(status, 'small', CW), 'small') end
+  pager(g, idiv(list.top - 1, FLEET_ROWS) + 1, math.max(1, idiv(list.n + FLEET_ROWS - 1, FLEET_ROWS)))
+  footer(g, 'Tap a ship to open it · - and + set how many')
+end
+
+tap_fleet = function(x, y)
+  if y < FL_TOP then return end
+  local i = idiv(y - FL_TOP, ROW_H)
+  if i >= FLEET_ROWS then return end
+  local r = list_row(list.top + i)
+  if not r then return end
+  if x >= W - M - 112 and x < W - M - 34 and y < FL_TOP + i * ROW_H + 40 then
+    -- the - and + buttons (and the count between them)
+    local k = fleet_index(r.key, r.name)
+    if not k then return end
+    if x < W - M - 72 then
+      if fleet[k].n <= 1 then
+        table.remove(fleet, k)
+        status = r.name .. ' removed from your fleet'
+      else
+        fleet[k].n = fleet[k].n - 1
+      end
+    else
+      return
+    end
+    save_fleet()
+    refresh_fleet()
+    return
+  end
+  if x >= W - M - 34 and y < FL_TOP + i * ROW_H + 40 then
+    local k = fleet_index(r.key, r.name)
+    if k then fleet[k].n = math.min(99, fleet[k].n + 1); save_fleet(); refresh_fleet() end
+    return
+  end
+  if r.missing then status = 'Not in this catalog'; return end
+  open_entry(r)
+end
+
+end
 ------------------------------------------------------------------ detail screen
 
 local function draw_block(g, b, y)
@@ -1787,6 +2048,7 @@ local function draw_detail(g)
   header(g, det.cat, nil, true)
   star(g, W - M - 14, 34, 14, saved)
   if det.key ~= 'guide' and det.key ~= 'atlas' and det.key ~= 'trade' then draw_cmp_icon(g, W - M - 82, 19, cmp_index(det.key, det.title) ~= nil) end
+  if det.key == 'ships' or det.key == 'ground' then draw_hangar(g, W - M - 150, 20, fleet_index(det.key, det.title) ~= nil) end
   -- page segments under the rule
   local n = #det.pages
   if n > 1 then
@@ -1806,7 +2068,8 @@ local function draw_detail(g)
   end
   if status then text(g, M, PAGER_Y - 30, fit(status, 'small', CW), 'small') end
   pager(g, det.page, math.max(1, n))
-  footer(g, saved and 'Saved · tap the star to remove' or 'Tap the star to save · swipe for more')
+  local owned = (det.key == 'ships' or det.key == 'ground') and fleet_index(det.key, det.title) ~= nil
+  footer(g, owned and 'In My fleet (Saved tab) · hangar to remove' or saved and 'Saved · tap the star to remove' or 'Tap the star to save · swipe for more')
 end
 
 ------------------------------------------------------------------ updates
@@ -2047,7 +2310,7 @@ function on_draw(c, g)
   local ok, e = pcall(function()
     g:clear(WHITE)
     if screen == 'home' then draw_home(g)
-    elseif screen == 'list' then draw_list(g)
+    elseif screen == 'list' then if list.kind == 'fleet' then draw_fleet(g) else draw_list(g) end
     elseif screen == 'groups' then draw_groups(g)
     elseif screen == 'detail' then draw_detail(g)
     elseif screen == 'about' then draw_about(g)
@@ -2063,8 +2326,9 @@ end
 
 local function page(delta)
   if screen == 'list' then
-    local last = math.max(1, list.n - (list.n - 1) % ROWS)
-    list.top = math.max(1, math.min(last, list.top + delta * ROWS))
+    local rows = list_rows()
+    local last = math.max(1, list.n - (list.n - 1) % rows)
+    list.top = math.max(1, math.min(last, list.top + delta * rows))
   elseif screen == 'groups' then
     local n = #gsel.rows
     local last = math.max(1, n - (n - 1) % ROWS)
@@ -2107,6 +2371,7 @@ local function go_back()
   if screen == 'groups' and gsel.landing then back() end    -- Trade's landing: straight home
   back()
   refresh_saved()
+  refresh_fleet()
   if screen == 'compare' then cmp_pictures() end
   if screen == 'home' then drop_stats(); load_featured() end
 end
@@ -2147,6 +2412,7 @@ local function tap(x, y)
   if y < RULE_Y + 4 then
     if screen == 'detail' and x > W - 62 then toggle_fav()
     elseif screen == 'detail' and x > W - 122 and det.key ~= 'guide' and det.key ~= 'atlas' and det.key ~= 'trade' then cmp_toggle()
+    elseif screen == 'detail' and x > W - 190 and (det.key == 'ships' or det.key == 'ground') then fleet_toggle()
     elseif screen == 'compare' and x > W - 110 then cmp_clear(); go_back()
     elseif x < idiv(W, 2) then go_back() end
     return
@@ -2186,9 +2452,18 @@ local function tap(x, y)
         end
       end
       if #(groups_of[list.key] or {}) > 1 then open_groups() end
-    elseif list.kind == 'search' then ask_search() end
+    elseif list.kind == 'search' then ask_search()
+    elseif list.kind == 'saved' or list.kind == 'fleet' then
+      for _k, c in ipairs(list.chips or {}) do
+        if x >= c.x - 4 and x < c.x + c.w + 4 and c.act ~= list.kind then
+          status = nil
+          if c.act == 'fleet' then show_fleet() else set_items(saved_items()); list.kind, list.top = 'saved', 1 end
+        end
+      end
+    end
     return
   end
+  if screen == 'list' and list.kind == 'fleet' then tap_fleet(x, y); return end
   if screen == 'list' and y >= LIST_TOP then
     local i = idiv((y - LIST_TOP), ROW_H)
     if i < ROWS then
@@ -2247,6 +2522,7 @@ function on_load(c)
   cmp_load()
   load_cats()
   load_favs()
+  load_fleet()
   screen = 'home'
   load_featured()
 end
@@ -2260,5 +2536,5 @@ end
 function _codex_state()
   return { screen = screen, status = status, list = list, det = det, gsel = gsel, feat = feat, ROWS = ROWS,
            upd = upd, meta = meta, override = override, cmp = cmp, ssel = ssel, stats = stats, lo = lo,
-           sysv = sysv, atlas_sys = atlas_sys, det_hist = det_hist, stack = stack, trade_cat = trade_cat }
+           sysv = sysv, atlas_sys = atlas_sys, det_hist = det_hist, stack = stack, trade_cat = trade_cat, fleet = fleet }
 end

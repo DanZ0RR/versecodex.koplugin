@@ -43,6 +43,9 @@ search for *Verse Codex* and install.
   where each ore is found, and refining methods. Prices are a dated snapshot from UEX players.
 - The star in an entry's header saves it; saved entries are under **Saved** on the home screen
   (stored in KOReader's `settings/versecodex/`).
+- **My fleet**: the hangar icon on a ship or vehicle page adds it to your fleet, under Saved.
+  It totals your ships, cargo and crew seats and pledge value, names the jobs no ship of yours
+  covers, and - / + set how many of each you own.
 
 ## About
 
