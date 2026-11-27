@@ -37,6 +37,9 @@ search for *Verse Codex* and install.
   in an entry's header pins it; the Compare chip on the list opens the table).
 - **Where to buy**: a button on anything sold in a shop lists every shop, cheapest first, and
   each shop opens its place in the Atlas.
+- **Party haul** and **Split the take** (top of the Trade tab): plan a cargo run for your group
+  from your fleet, budget and friends' ships, with each player's share; then split the takings,
+  costs and an optional ship-owner cut.
 - **Loadout**: a ship's default weapons, missiles and systems, each card opening that item.
 - **Atlas**: Stanton, Pyro and Nyx with an orbit diagram; every planet, moon, city, station and
   outpost, what you can mine there, and the shops with what they sell and for how much.

@@ -56,6 +56,7 @@ local atlas_cat = nil
 local trade_cat = nil
 local fleet = {}                -- My fleet (48_fleet.lua): { key, id, name, sub, n }
 local fleet_index, fleet_toggle, load_fleet, show_fleet, refresh_fleet, draw_fleet, tap_fleet, draw_hangar
+local party = {}                -- 49_party.lua: Party haul and Split the take (state and screens)
 local function list_rows() return list.kind == 'fleet' and FLEET_ROWS or ROWS end
 local atlas_sys = {}            -- star systems for the Atlas: { name, star, bodies = { {id, name, ring, kind} } }
 
@@ -783,12 +784,12 @@ load_entry = function(r)
   leave_home()
   release(det.img); det.img = nil
   gc()
-  local raw = shard_line('d_' .. r.key .. '_' .. r.shard .. '.tsv', r.id)
+  local raw = (r.key == 'party') and party.raw(r) or shard_line('d_' .. r.key .. '_' .. r.shard .. '.tsv', r.id)
   gc()
   if not raw then status = 'Entry not found'; return false end
   det.key, det.id, det.title = r.key, r.id, r.name
   det.sub = r.own_sub or r.sub
-  det.cat = cat_by_key[r.key] and cat_by_key[r.key].label or ''
+  det.cat = r.key == 'party' and 'Party haul' or (cat_by_key[r.key] and cat_by_key[r.key].label or '')
   det.img = load_picture(r.key, r.id, r.img)
   det.row = r
   det.blocks = detail_blocks(raw, det.title, det.sub, det.img)
@@ -938,7 +939,9 @@ end
 
 local function page_of(top, n) return idiv((top - 1), ROWS) + 1, math.max(1, idiv((n + ROWS - 1), ROWS)) end
 
-local stats = { key = nil, cols = nil, src = nil }
+-- sorted: the one column a sorted list shows ("\nid<TAB>value~display" lines), kept in place of the
+-- whole file so a big sorted list (armor) holds less; the file is read again when needed
+local stats = { key = nil, cols = nil, src = nil, sorted = nil }
 
 local function load_stats(key)
   if stats.key == key then return stats.cols ~= nil end
@@ -958,7 +961,7 @@ local function load_stats(key)
 end
 
 local function drop_stats()
-  stats.key, stats.cols, stats.src = nil, nil, nil
+  stats.key, stats.cols, stats.src, stats.sorted = nil, nil, nil, nil
 end
 
 local function cell_of(line, col)
@@ -977,6 +980,7 @@ end
 -- value (number) and display text of stat column col for entry id
 local function stat_cell(id, col)
   local s = stats.src
+  if not s and stats.sorted and stats.sorted.col == col and stats.sorted.key == list.key then s, col = stats.sorted.src, 1 end
   if not s or not id then return nil end
   local a = s:find('\n' .. id .. '\t', 1, true)
   if not a then return nil end
@@ -989,14 +993,22 @@ apply_sort = function()
   list.smax = nil
   if not list.sort or not list.offs or not list.src then return end
   if not load_stats(list.key) then list.sort = nil; return end
-  local col, vals = list.sort.col, {}
+  local col, vals, keep = list.sort.col, {}, {}
+  local cell_pat = '^' .. ('[^\t]*\t'):rep(col - 1) .. '([^\t]*)'
   for line in stats.src:gmatch('[^\n]+') do
     local tab = line:find('\t', 1, true)
     if tab and line:sub(1, 1) ~= '#' then
       local v = cell_of(line:sub(tab + 1), col)
-      if v then vals[line:sub(1, tab - 1)] = v end
+      if v then
+        vals[line:sub(1, tab - 1)] = v
+        keep[#keep + 1] = line:sub(1, tab) .. line:sub(tab + 1):match(cell_pat)
+      end
     end
   end
+  -- keep just this column (the whole file is read again when another view needs it)
+  stats.sorted = { key = list.key, col = col, src = '\n' .. table.concat(keep, '\n') .. '\n' }
+  keep = nil
+  stats.key, stats.cols, stats.src = nil, nil, nil
   local offs, keyv, src = list.offs, {}, list.src
   for k, off in ipairs(offs) do keyv[k] = vals[src:match('^([^\t]*)', off)] end
   vals = nil
@@ -1279,7 +1291,7 @@ local function draw_list(g)
   elseif list.kind == 'search' then
     cx = cx + pill(g, cx, 78, '"' .. fit(list.query or '', 'small', 220) .. '"', true) + 10
     pill(g, cx, 78, 'New search', false)
-  elseif list.kind == 'shop' or list.kind == 'places' or list.kind == 'buy' then
+  elseif list.kind == 'shop' or list.kind == 'places' or list.kind == 'buy' or list.kind == 'party' then
     pill(g, cx, 78, fit(list.query or list.title, 'small', CW - 30), true)
   else
     saved_pills(g)
@@ -1323,6 +1335,7 @@ local function draw_list(g)
   local p, n = page_of(list.top, list.n)
   pager(g, p, n)
   footer(g, list.kind == 'search' and 'Tap a result to open it' or list.kind == 'buy' and 'Cheapest first · tap a shop for the Atlas'
+    or list.kind == 'party' and 'Profit for the group · tap a run for the plan'
     or 'Tap an entry · swipe to turn pages')
 end
 
@@ -1337,6 +1350,13 @@ local function draw_groups(g)
     local r = gsel.rows[gsel.top + i]
     if not r then break end
     local y = LIST_TOP - 40 + i * ROW_H
+    if r.tool then
+      -- Trade's landing: Party haul and Split the take, above the groups
+      rrect(g, M, y + 3, CW, 56, 12, { lw = 2 })
+      bold(g, M + 16, y + 8, r.label, 'medium')
+      text(g, M + 16, y + 34, fit(r.sub, 'small', CW - 60), 'small')
+      chevron_right(g, W - M - 20, y + 22, 7)
+    else
     local on = (r.name == list.group) or (r.all and not list.group)
     g:circle(M + 12, y + idiv(ROW_H, 2), 11, { line_width = 2 })
     if on then g:circle(M + 12, y + idiv(ROW_H, 2), 6, { fill = true }) end
@@ -1344,6 +1364,7 @@ local function draw_groups(g)
     if on then bold(g, M + 36, y + 20, label, 'medium') else text(g, M + 36, y + 20, label, 'medium') end
     text_r(g, W - M, y + 22, tostring(r.count), 'small')
     hrule(g, M, y + ROW_H - 2, CW, 1)
+    end
   end
   local p, n = page_of(gsel.top, #gsel.rows)
   pager(g, p, n)
@@ -1780,6 +1801,7 @@ end
 follow_link = function(target)
   if not target or target == '' then return end
   if target == 'buy' then open_buy(); return end
+  if target == 'split' then party.open_split(det.row and det.row.run); return end
   local n = target:match('^shop:(%d+)$')
   if n then open_shop(tonumber(n)); return end
   local pid, kind = target:match('^list:([^:]+):(.+)$')
@@ -1883,6 +1905,7 @@ local function fleet_build()
             return (cell_of(line, col[label])) or 0
           end
           local scu, crew, usd = num('Cargo'), num('Crew'), num('Pledge price')
+          it.scu, it.crew = scu, crew
           tot.scu = tot.scu + scu * v.n
           tot.crew = tot.crew + crew * v.n
           tot.usd = tot.usd + usd * v.n
@@ -1905,6 +1928,8 @@ local function fleet_build()
   table.sort(items, function(a, b) return lower(a.name) < lower(b.name) end)
   return items
 end
+
+party.fleet_items = fleet_build
 
 show_fleet = function()
   set_items(fleet_build())
@@ -2036,6 +2061,354 @@ tap_fleet = function(x, y)
 end
 
 end
+------------------------------------------------------------------ party haul and split the take
+-- Party haul: the group's players, budget and ships (My fleet ships with cargo, plus friends' SCU),
+-- then the best runs from p_trade.tsv (tools/build_trade.py): per commodity the pair of terminals
+-- with the most profit for the space, the stock and the budget. A run opens as an entry built
+-- here (key 'party'); its "Split this take" link opens the split form filled in.
+-- Split the take: takings minus costs, an optional cut for the ship owner, the rest shared.
+do
+
+for k, v in pairs({ players = 4, budget = 0, extra = 0, sys = 'Stanton', ships = {}, page = 1, loaded = false, chips = {},
+          split = { takings = 0, cargo = 0, fuel = 0, refinery = 0, players = 4, cut = 0 } }) do party[k] = v end
+local sp = party.split
+-- layout and limits (one table: the main chunk is near Lua's 200 locals)
+local K = { SYSTEMS = { 'Any', 'Stanton', 'Pyro', 'Nyx' }, SHIP_TOP = 312, SHIP_ROWS = 4, SHIP_H = 60, CHIP_Y = 562, BTN_Y = 612,
+            RUNS_MAX = 40, AMT_TOP = 80, AMT_H = 52 }
+K.AMOUNTS = { { 'takings', 'Takings', 'What the run sold for' }, { 'cargo', 'Cargo bought', '' },
+              { 'fuel', 'Fuel & repairs', '' }, { 'refinery', 'Refinery fee', '' } }
+K.SP_Y = K.AMT_TOP + #K.AMOUNTS * K.AMT_H + 6
+K.CARD_Y = K.SP_Y + 136
+
+local function commas(n)
+  local s = tostring(math.floor(math.abs(n) + 0.5))
+  local k
+  repeat s, k = s:gsub('^(%d+)(%d%d%d)', '%1,%2') until k == 0
+  return (n < 0 and '-' or '') .. s
+end
+
+-- 864k, 1.2M
+local function short_n(n)
+  local a = math.abs(n)
+  local s
+  if a >= 1e6 then s = (string.format('%.1fM', a / 1e6):gsub('%.0M', 'M'))
+  elseif a >= 1e4 then s = math.floor(a / 1e3 + 0.5) .. 'k'
+  else s = commas(a) end
+  return (n < 0 and '-' or '') .. s
+end
+
+-- "800k", "1.2m", "1,562,616" -> a whole number of aUEC (nil when it is not a number)
+local function parse_amount(t)
+  t = lower(t or ''):gsub('[,%s]', '')
+  local v, suf = t:match('^(%d+%.?%d*)([km]?)')
+  if not v then return nil end
+  v = tonumber(v) * (suf == 'k' and 1000 or (suf == 'm' and 1000000 or 1))
+  return math.floor(v + 0.5)
+end
+
+local function save_party()
+  store_write('party.txt', table.concat({ party.players, party.budget, party.extra, party.sys,
+    sp.takings, sp.cargo, sp.fuel, sp.refinery, sp.players, sp.cut }, '\t') .. '\n')
+end
+local function load_party()
+  if party.loaded then return end
+  party.loaded = true
+  local f = split(((store_read('party.txt') or ''):gsub('\n', '')), '\t')
+  local function n(i, d) return math.floor(tonumber(f[i] or '') or d) end
+  party.players, party.budget, party.extra = math.max(1, n(1, 4)), n(2, 0), n(3, 0)
+  party.sys = f[4] and f[4] ~= '' and f[4] or 'Stanton'
+  sp.takings, sp.cargo, sp.fuel, sp.refinery = n(5, 0), n(6, 0), n(7, 0), n(8, 0)
+  sp.players, sp.cut = math.max(1, n(9, 4)), n(10, 0)
+end
+
+local function ask_number(title, cur, set)
+  local ok = pcall(function()
+    ctx.input:text({ title = title, text = (cur and cur > 0) and tostring(cur) or '' }, function(_c, t)
+      local v = parse_amount(t)
+      if v then set(v); save_party() else status = 'Type a number, like 800k or 1,500,000' end
+      refresh()
+    end)
+  end)
+  if not ok then status = 'Keyboard not available' end
+end
+
+local function party_scu()
+  local t = party.extra
+  for _k, s in ipairs(party.ships) do t = t + s.scu * s.n end
+  return t
+end
+local function ship_pages() return math.max(1, idiv(#party.ships + K.SHIP_ROWS - 1, K.SHIP_ROWS)) end
+
+party.open = function()
+  load_party()
+  party.ships = {}
+  for _k, it in ipairs(party.fleet_items()) do
+    if (it.scu or 0) > 0 then party.ships[#party.ships + 1] = { name = it.name, scu = it.scu, own = it.n, n = it.n } end
+  end
+  gc()
+  party.page = 1
+  go('party')
+end
+
+party.turn = function(delta)
+  party.page = math.max(1, math.min(ship_pages(), party.page + delta))
+end
+
+-- drawing pieces shared by the two forms
+local function stepper_btn(g, cx, cy, plus)
+  g:circle(cx, cy, 14, { line_width = 2 })
+  g:rect(cx - 6, cy - 1, 13, 3, { fill = true })
+  if plus then g:rect(cx - 1, cy - 6, 3, 13, { fill = true }) end
+end
+local function step_row(g, y, label, sub, val)
+  bold(g, M, y + 8, label, 'medium')
+  if sub then text(g, M, y + 36, fit(sub, 'small', CW - 140), 'small') end
+  stepper_btn(g, W - M - 110, y + 22, false)
+  text_c(g, W - M - 62, y + 10, val, 'medium')
+  stepper_btn(g, W - M - 14, y + 22, true)
+  hrule(g, M, y + 62, CW, 1)
+end
+-- which button of a step row a tap is on: -1, 1 or nil
+local function step_hit(x)
+  if x >= W - M - 130 and x < W - M - 86 then return -1 end
+  if x >= W - M - 36 then return 1 end
+  return nil
+end
+local function value_box(g, y, label, sub, val)
+  bold(g, M, y + 8, label, 'medium')
+  if sub then text(g, M, y + 36, fit(sub, 'small', CW - 190), 'small') end
+  rrect(g, W - M - 180, y + 6, 180, 42, 8, { lw = 2 })
+  bold_r(g, W - M - 12, y + 14, fit(val, 'medium', 160), 'medium')
+  hrule(g, M, y + 62, CW, 1)
+end
+
+party.draw = function(g)
+  header(g, 'Party haul', commas(party_scu()) .. ' SCU', true)
+  step_row(g, 80, 'Players', 'The profit is split between them', tostring(party.players))
+  value_box(g, 144, 'Budget', 'aUEC to buy cargo · tap to type', party.budget > 0 and commas(party.budget) or 'No limit')
+  value_box(g, 208, "Friends' ships", 'Cargo SCU not in your fleet', commas(party.extra) .. ' SCU')
+  local np = ship_pages()
+  bold(g, M, K.SHIP_TOP - 32, 'Your ships', 'medium')
+  text_r(g, W - M, K.SHIP_TOP - 28, np > 1 and ('My fleet · ' .. party.page .. ' / ' .. np) or 'My fleet', 'small')
+  hrule(g, M, K.SHIP_TOP - 4, CW, 2)
+  if #party.ships == 0 then
+    text(g, M, K.SHIP_TOP + 10, 'No ship with cargo space in My fleet.', 'small')
+    text(g, M, K.SHIP_TOP + 34, 'Tap the hangar on a ship page to add it,', 'small')
+    text(g, M, K.SHIP_TOP + 58, "or count your ships under Friends' ships.", 'small')
+  end
+  for i = 0, K.SHIP_ROWS - 1 do
+    local s = party.ships[(party.page - 1) * K.SHIP_ROWS + i + 1]
+    if not s then break end
+    local y = K.SHIP_TOP + i * K.SHIP_H
+    bold(g, M, y + 4, fit(s.name, 'medium', CW - 150), 'medium')
+    text(g, M, y + 32, commas(s.scu) .. ' SCU · you own ' .. s.own, 'small')
+    stepper_btn(g, W - M - 110, y + 20, false)
+    text_c(g, W - M - 62, y + 8, tostring(s.n), 'medium')
+    stepper_btn(g, W - M - 14, y + 20, true)
+    hrule(g, M, y + K.SHIP_H - 2, CW, 1)
+  end
+  local x = M
+  party.chips = {}
+  for _k, sname in ipairs(K.SYSTEMS) do
+    local label = sname == 'Any' and 'Any system' or sname
+    local w = pill(g, x, K.CHIP_Y, label, party.sys == sname)
+    party.chips[#party.chips + 1] = { x = x, w = w, sys = sname }
+    x = x + w + 8
+  end
+  rrect(g, M, K.BTN_Y, CW, 48, 14, { lw = 3 })
+  text_c(g, idiv(W, 2), K.BTN_Y + 12, 'Find runs', 'medium')
+  bold(g, idiv(W, 2) - idiv(width('medium', 'Find runs'), 2), K.BTN_Y + 12, 'Find runs', 'medium')
+  if status then text(g, M, K.BTN_Y + 56, fit(status, 'small', CW), 'small') end
+  footer(g, 'Set the group, then Find runs')
+end
+
+-- the best run per commodity for the group, most profit first, as list rows
+local function find_runs()
+  local cap = party_scu()
+  if cap <= 0 then status = 'Add ships or cargo space first'; return end
+  local s = pkg_read('p_trade.tsv')
+  if not s then status = 'No price table in this build'; return end
+  local terms = {}
+  for id, name, wh, sys, pid in s:gmatch('\nT\t([^\t]*)\t([^\t]*)\t([^\t]*)\t([^\t]*)\t([^\t\n]*)') do
+    terms[id] = { name = name, where = wh, sys = sys, pid = pid }
+  end
+  local any = party.sys == 'Any'
+  local runs = {}
+  for name, cid, bl, sl in s:gmatch('\nC\t([^\t]*)\t([^\t]*)\t([^\t]*)\t([^\t\n]*)') do
+    local sells = {}
+    for t, p in sl:gmatch('([^~,]+)~([%d%.]+)') do
+      local ts = terms[t]
+      if ts and (any or ts.sys == party.sys) then sells[#sells + 1] = { t = t, p = tonumber(p), ts = ts } end
+    end
+    local best = nil
+    for t, p, st in bl:gmatch('([^~,]+)~([%d%.]+)~(%d+)') do
+      local tb = terms[t]
+      p, st = tonumber(p), tonumber(st)
+      if tb and p and p > 0 and (any or tb.sys == party.sys) then
+        local scu = math.min(cap, st)
+        if party.budget > 0 then scu = math.min(scu, math.floor(party.budget / p)) end
+        if scu > 0 then
+          for _k, sv in ipairs(sells) do
+            local total = (sv.p - p) * scu
+            if sv.t ~= t and total > 0 and (not best or total > best.total) then
+              best = { name = name, cid = cid, tb = tb, ts = sv.ts, pb = p, ps = sv.p, stock = st, scu = scu, total = total }
+            end
+          end
+        end
+      end
+    end
+    if best then runs[#runs + 1] = best end
+  end
+  s = nil
+  gc()
+  table.sort(runs, function(a, b) return a.total > b.total end)
+  local rows = {}
+  for k = 1, math.min(#runs, K.RUNS_MAX) do
+    local b = runs[k]
+    rows[k] = { key = 'party', id = 'run' .. k, name = b.name, sub = b.tb.name .. ' > ' .. b.ts.name, group = '', shard = '0', img = '',
+                badge = '+' .. short_n(b.total), stat = short_n(b.total / party.players) .. ' each', run = b }
+  end
+  set_items(rows)
+  list.kind, list.key, list.group, list.top, list.sort = 'party', nil, nil, 1, nil
+  list.title = 'Party haul'
+  list.query = party.players .. ' players · ' .. commas(cap) .. ' SCU · ' ..
+    (party.budget > 0 and (short_n(party.budget) .. ' budget') or 'no budget limit') .. ' · ' .. (any and 'any system' or party.sys)
+  go('list')
+  if #rows == 0 then status = 'No profitable run for this group' end
+end
+
+party.tap = function(x, y)
+  if y >= 80 and y < 144 then
+    local d = step_hit(x)
+    if d then party.players = math.max(1, math.min(50, party.players + d)); save_party() end
+  elseif y >= 144 and y < 208 then
+    ask_number('Budget for cargo (aUEC)', party.budget, function(v) party.budget = v end)
+  elseif y >= 208 and y < 272 then
+    ask_number("Friends' cargo space (SCU)", party.extra, function(v) party.extra = math.min(v, 100000) end)
+  elseif y >= K.SHIP_TOP and y < K.SHIP_TOP + K.SHIP_ROWS * K.SHIP_H then
+    local s = party.ships[(party.page - 1) * K.SHIP_ROWS + idiv(y - K.SHIP_TOP, K.SHIP_H) + 1]
+    local d = s and step_hit(x)
+    if d then s.n = math.max(0, math.min(99, s.n + d)) end
+  elseif y >= K.CHIP_Y - 6 and y < K.CHIP_Y + 38 then
+    for _k, c in ipairs(party.chips) do
+      if x >= c.x - 4 and x < c.x + c.w + 4 then party.sys = c.sys; save_party() end
+    end
+  elseif y >= K.BTN_Y and y < K.BTN_Y + 48 then
+    status = nil
+    find_runs()
+  end
+end
+
+-- a run as an entry (load_entry calls this for key 'party')
+party.raw = function(r)
+  local b = r.run
+  if not b then return nil end
+  local np = party.players
+  local f = { '@*Party run', '@' .. (party.sys == 'Any' and 'Any system' or party.sys), '@' .. np .. ' players',
+              '!Profit=+' .. short_n(b.total) .. '=', '!Each of ' .. np .. '=' .. short_n(b.total / np) .. '=',
+              '!Cargo=' .. commas(b.scu) .. '=SCU', '#Route' }
+  f[#f + 1] = '>Buy at ' .. b.tb.name .. '=' .. b.tb.where .. '=' .. (b.tb.pid ~= '' and ('atlas:' .. b.tb.pid) or '') ..
+    '=' .. commas(b.pb) .. '=stock ' .. commas(b.stock) .. ' SCU'
+  f[#f + 1] = '>Sell at ' .. b.ts.name .. '=' .. b.ts.where .. '=' .. (b.ts.pid ~= '' and ('atlas:' .. b.ts.pid) or '') ..
+    '=' .. commas(b.ps) .. '=per SCU'
+  -- who carries what: the biggest holds fill first
+  local units = {}
+  for _k, s in ipairs(party.ships) do
+    for _j = 1, s.n do units[#units + 1] = { name = s.name, scu = s.scu } end
+  end
+  if party.extra > 0 then units[#units + 1] = { name = "Friends' ships", scu = party.extra } end
+  table.sort(units, function(a, c) return a.scu > c.scu end)
+  f[#f + 1] = '#Who carries what'
+  local left = b.scu
+  for k, u in ipairs(units) do
+    if k > 12 then f[#f + 1] = 'More=' .. (#units - 12) .. ' more ships'; break end
+    local take = math.min(u.scu, left)
+    left = left - take
+    f[#f + 1] = u.name .. '=' .. (take == 0 and 'empty: nothing left to buy' or
+      (take == u.scu and (commas(take) .. ' SCU, full') or (commas(take) .. ' of ' .. commas(u.scu) .. ' SCU')))
+  end
+  f[#f + 1] = '#Money'
+  f[#f + 1] = 'Limited by=' .. ((b.scu >= party_scu()) and 'your cargo space' or
+    ((b.scu >= b.stock) and 'the stock at the terminal' or 'your budget'))
+  f[#f + 1] = 'Buy ' .. commas(b.scu) .. ' SCU at ' .. commas(b.pb) .. '=' .. commas(b.scu * b.pb) .. ' aUEC'
+  f[#f + 1] = 'Sell at ' .. commas(b.ps) .. '=' .. commas(b.scu * b.ps) .. ' aUEC'
+  f[#f + 1] = 'Profit=' .. commas(b.total) .. ' aUEC'
+  f[#f + 1] = 'Each of ' .. np .. '=' .. commas(math.floor(b.total / np)) .. ' aUEC'
+  f[#f + 1] = '>Split this take=Takings and cost filled in; add fuel, repairs, a cut=split'
+  f[#f + 1] = '~Prices are a snapshot from UEX players (' .. (meta.trade_date or '?') .. '): check the terminal before you buy. ' ..
+    'The stock is what one stop usually has; the budget and your holds limit the rest.'
+  return table.concat(f, '\t')
+end
+
+------ split the take
+party.open_split = function(run)
+  load_party()
+  if run then
+    sp.takings = math.floor(run.scu * run.ps + 0.5)
+    sp.cargo = math.floor(run.scu * run.pb + 0.5)
+    sp.fuel, sp.refinery = 0, 0
+    sp.players = party.players
+    save_party()
+  end
+  go('split')
+end
+
+local function split_math()
+  local profit = sp.takings - sp.cargo - sp.fuel - sp.refinery
+  local cut = profit > 0 and math.floor(profit * sp.cut / 100) or 0
+  local shared = profit - cut
+  return profit, cut, shared
+end
+
+party.draw_split = function(g)
+  header(g, 'Split the take', nil, true)
+  for k, a in ipairs(K.AMOUNTS) do
+    local y = K.AMT_TOP + (k - 1) * K.AMT_H
+    local v = sp[a[1]]
+    text(g, M, y + 12, a[2], 'medium')
+    rrect(g, W - M - 200, y + 4, 200, 42, 8, { lw = 2 })
+    bold_r(g, W - M - 12, y + 12, (k > 1 and v > 0) and ('- ' .. commas(v)) or commas(v), 'medium')
+  end
+  step_row(g, K.SP_Y, 'Players', 'Everyone shares equally', tostring(sp.players))
+  step_row(g, K.SP_Y + 64, 'Ship owner cut', 'Off the top, for the owner', sp.cut .. '%')
+  local profit, cut, shared = split_math()
+  local y = K.CARD_Y
+  rrect(g, M, y, CW, 170, 14, { lw = 3 })
+  if profit >= 0 then
+    text(g, M + 18, y + 12, 'Each player gets', 'small')
+    local v = commas(math.floor(shared / sp.players))
+    bold(g, M + 18, y + 36, v, 40)
+    text(g, M + 26 + width(40, v), y + 54, 'aUEC', 'small')
+    hrule(g, M + 18, y + 98, CW - 36, 1)
+    text(g, M + 18, y + 108, fit(sp.cut > 0 and ('The ship owner also gets ' .. commas(cut) .. ' as the cut')
+      or 'No cut for the ship owner', 'small', CW - 36), 'small')
+    text(g, M + 18, y + 134, fit('Profit ' .. commas(profit) .. ' · ' .. commas(shared) .. ' shared by ' .. sp.players, 'small', CW - 36), 'small')
+  else
+    text(g, M + 18, y + 12, 'Each player covers', 'small')
+    local v = commas(math.ceil(-profit / sp.players))
+    bold(g, M + 18, y + 36, v, 40)
+    text(g, M + 26 + width(40, v), y + 54, 'aUEC', 'small')
+    hrule(g, M + 18, y + 98, CW - 36, 1)
+    text(g, M + 18, y + 108, 'The run lost ' .. commas(-profit) .. ' aUEC', 'small')
+  end
+  if status then text(g, M, PAGER_Y - 10, fit(status, 'small', CW), 'small') end
+  footer(g, 'Tap an amount to type it')
+end
+
+party.tap_split = function(x, y)
+  if y >= K.AMT_TOP and y < K.AMT_TOP + #K.AMOUNTS * K.AMT_H then
+    local a = K.AMOUNTS[idiv(y - K.AMT_TOP, K.AMT_H) + 1]
+    ask_number(a[2] .. ' (aUEC)', sp[a[1]], function(v) sp[a[1]] = v end)
+  elseif y >= K.SP_Y and y < K.SP_Y + 64 then
+    local d = step_hit(x)
+    if d then sp.players = math.max(1, math.min(50, sp.players + d)); save_party() end
+  elseif y >= K.SP_Y + 64 and y < K.SP_Y + 128 then
+    local d = step_hit(x)
+    if d then sp.cut = math.max(0, math.min(50, sp.cut + 5 * d)); save_party() end
+  end
+end
+
+end
 ------------------------------------------------------------------ detail screen
 
 local function draw_block(g, b, y)
@@ -2132,8 +2505,8 @@ end
 local function draw_detail(g)
   local saved = fav_index(det.key, det.title) ~= nil
   header(g, det.cat, nil, true)
-  star(g, W - M - 14, 34, 14, saved)
-  if det.key ~= 'guide' and det.key ~= 'atlas' and det.key ~= 'trade' then draw_cmp_icon(g, W - M - 82, 19, cmp_index(det.key, det.title) ~= nil) end
+  if det.key ~= 'party' then star(g, W - M - 14, 34, 14, saved) end
+  if det.key ~= 'guide' and det.key ~= 'atlas' and det.key ~= 'trade' and det.key ~= 'party' then draw_cmp_icon(g, W - M - 82, 19, cmp_index(det.key, det.title) ~= nil) end
   if det.key == 'ships' or det.key == 'ground' then draw_hangar(g, W - M - 150, 20, fleet_index(det.key, det.title) ~= nil) end
   -- page segments under the rule
   local n = #det.pages
@@ -2156,7 +2529,8 @@ local function draw_detail(g)
   if status then text(g, M, PAGER_Y - 30, fit(status, 'small', CW), 'small') end
   pager(g, det.page, math.max(1, n))
   local owned = (det.key == 'ships' or det.key == 'ground') and fleet_index(det.key, det.title) ~= nil
-  footer(g, owned and 'In My fleet (Saved tab) · hangar to remove' or saved and 'Saved · tap the star to remove' or 'Tap the star to save · swipe for more')
+  footer(g, det.key == 'party' and 'Tap a terminal for the Atlas · swipe for more'
+    or owned and 'In My fleet (Saved tab) · hangar to remove' or saved and 'Saved · tap the star to remove' or 'Tap the star to save · swipe for more')
 end
 
 ------------------------------------------------------------------ updates
@@ -2399,6 +2773,8 @@ function on_draw(c, g)
     if screen == 'home' then draw_home(g)
     elseif screen == 'list' then if list.kind == 'fleet' then draw_fleet(g) else draw_list(g) end
     elseif screen == 'groups' then draw_groups(g)
+    elseif screen == 'party' then party.draw(g)
+    elseif screen == 'split' then party.draw_split(g)
     elseif screen == 'detail' then draw_detail(g)
     elseif screen == 'about' then draw_about(g)
     elseif screen == 'sorts' then draw_sorts(g)
@@ -2430,6 +2806,8 @@ local function page(delta)
     cmp.page = math.max(1, math.min(cmp_pages(), cmp.page + delta))
   elseif screen == 'loadout' then
     lo.page = math.max(1, math.min(lo_pages(), lo.page + delta))
+  elseif screen == 'party' then
+    party.turn(delta)
   elseif screen == 'system' then
     sysv.page = math.max(1, math.min(sys_pages(), sysv.page + delta))
   end
@@ -2440,6 +2818,10 @@ local function open_groups(landing)
   local total = cat_by_key[list.key] and cat_by_key[list.key].count or list.n
   gsel.rows = { { label = 'All', all = true, count = total } }
   for _k, gr in ipairs(groups_of[list.key] or {}) do gsel.rows[#gsel.rows + 1] = { label = gr.name, name = gr.name, count = gr.count } end
+  if landing and list.key == 'trade' then
+    table.insert(gsel.rows, 1, { tool = 'split', label = 'Split the take', sub = 'Who gets what after a run' })
+    table.insert(gsel.rows, 1, { tool = 'party', label = 'Party haul', sub = 'Plan a cargo run for your group' })
+  end
   gsel.top = 1
   go('groups')
 end
@@ -2497,7 +2879,8 @@ local function tap(x, y)
   if screen == 'home' then tap_home(x, y); return end
   -- header: back on the left, the star on the right of an entry
   if y < RULE_Y + 4 then
-    if screen == 'detail' and x > W - 62 then toggle_fav()
+    if screen == 'detail' and det.key == 'party' then if x < idiv(W, 2) then go_back() end
+    elseif screen == 'detail' and x > W - 62 then toggle_fav()
     elseif screen == 'detail' and x > W - 122 and det.key ~= 'guide' and det.key ~= 'atlas' and det.key ~= 'trade' then cmp_toggle()
     elseif screen == 'detail' and x > W - 190 and (det.key == 'ships' or det.key == 'ground') then fleet_toggle()
     elseif screen == 'compare' and x > W - 110 then cmp_clear(); go_back()
@@ -2518,6 +2901,8 @@ local function tap(x, y)
   if screen == 'compare' then tap_compare(x, y); return end
   if screen == 'loadout' then tap_loadout(x, y); return end
   if screen == 'system' then tap_system(x, y); return end
+  if screen == 'party' then party.tap(x, y); return end
+  if screen == 'split' then party.tap_split(x, y); return end
   if screen == 'detail' then
     for _k, h in ipairs(det.hits or {}) do
       if y >= h.y and y < h.y + h.h then
@@ -2560,7 +2945,9 @@ local function tap(x, y)
   elseif screen == 'groups' and y >= LIST_TOP - 40 then
     local i = idiv((y - (LIST_TOP - 40)), ROW_H)
     local r = i < ROWS and gsel.rows[gsel.top + i]
-    if r then
+    if r and r.tool == 'party' then party.open()
+    elseif r and r.tool == 'split' then party.open_split()
+    elseif r then
       list.group = r.name
       list.top = 1
       apply_group()
@@ -2623,5 +3010,5 @@ end
 function _codex_state()
   return { screen = screen, status = status, list = list, det = det, gsel = gsel, feat = feat, ROWS = ROWS,
            upd = upd, meta = meta, override = override, cmp = cmp, ssel = ssel, stats = stats, lo = lo,
-           sysv = sysv, atlas_sys = atlas_sys, det_hist = det_hist, stack = stack, trade_cat = trade_cat, fleet = fleet }
+           sysv = sysv, atlas_sys = atlas_sys, det_hist = det_hist, stack = stack, trade_cat = trade_cat, fleet = fleet, party = party }
 end
