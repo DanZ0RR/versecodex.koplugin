@@ -1,0 +1,219 @@
+0	Agricium	Metal · buy 6 · sell 39	Mining	0			12,000
+1	Agricultural Supplies	Agricultural · buy 8 · sell 14	Food & agriculture	0			1,600
+2	Altruciatoxin	Drug · buy 2 · sell 18	Vice & drugs	0			6,900
+3	Aluminum	Metal · buy 16 · sell 30	Mining	0			3,800
+4	Amioshi Plague	Natural · buy 1 · sell 9	Food & agriculture	0			27,000
+5	Ammonia	Raw Materials · buy 3 · sell 9	Minerals	0			1,000
+6	Aphorite	Mineral · sell 44	Mining	0			110,000
+7	Argon	Gas · buy 3 · sell 12	Gases	0			490
+8	Aslarite	Mineral · sell 9	Mining	0			5,100
+9	Astatine	Halogen · buy 12 · sell 22	Gases	0			3,900
+a	Atlasium	Metal · buy 2 · sell 11	Metals	0			99,000
+b	Audio-Visual Equipment	Temporary · buy 3 · sell 34	Seasonal	0			39,000
+c	Beradom	Mineral · sell 18	Minerals	0			170,000
+d	Beryl	Mineral · buy 1 · sell 28	Mining	0			22,000
+e	Bexalite	Mineral · buy 6 · sell 23	Mining	0			36,000
+f	Bioplastic	Man-made · buy 4 · sell 25	Manufactured	0			8,600
+g	Borase	Metal · sell 33	Mining	0			33,000
+h	Carbon	Raw Materials · buy 4 · sell 15	Minerals	0			380
+i	Carbon-Silk	Natural · buy 3 · sell 15	Food & agriculture	0			23,000
+j	Chlorine	Halogen · buy 7 · sell 15	Gases	0			1,700
+k	CK13-GID Seed Blend	Seed · buy 1 · sell 1	Food & agriculture	0			7,000
+l	Cobalt	Mineral · buy 10 · sell 11	Minerals	0			22,000
+m	Compboard	Scrap · buy 8 · sell 44	Scrap & salvage	0			37,000
+n	Construction Materials	Scrap · buy 6 · sell 31	Scrap & salvage	0			12,000
+o	Copper	Metal · buy 11 · sell 38	Mining	0			4,500
+p	Corundum	Mineral · buy 8 · sell 30	Mining	0			4,400
+q	DCSR2	Agricultural · sell 1	Food & agriculture	0			1,200
+r	Degnous Root	Natural · buy 3 · sell 20	Food & agriculture	0			69,000
+s	Diamond	Metal · buy 4 · sell 17	Metals	0			7,700
+t	Diamond Laminate	Man-made · buy 1 · sell 9	Manufactured	0			99,000
+u	Distilled Spirits	Vice · buy 7 · sell 52	Vice & drugs	0			1,900
+v	Dolivine	Mineral · sell 62	Mining	0			160,000
+w	Dymantium	Explosive · buy 11 · sell 9	Fuel & ammunition	0			25,000
+x	DynaFlex	Man-Made · buy 4 · sell 11	Manufactured	0			2,000
+y	E'tam	Drug · buy 3 · sell 13	Vice & drugs	0			27,000
+z	Elespo	Man-made · buy 1 · sell 1	Manufactured	0			18,000
+10	Feynmaline	Mineral · sell 22	Mining	0			390,000
+11	Fluorine	Halogen · buy 7 · sell 20	Gases	0			1,500
+12	Fresh Food	Food · buy 4 · sell 23	Food & agriculture	0			27,000
+13	Gasping Weevil Eggs	Natural · buy 1 · sell 6	Food & agriculture	0			85,000
+14	Glacosite	Mineral · sell 22	Mining	0			120,000
+15	Gold	Metal · buy 10 · sell 25	Mining	0			31,000
+16	Golden Medmon	Natural · buy 1 · sell 12	Food & agriculture	0			71,000
+17	Hadanite	Mineral · sell 45	Mining	0			600,000
+18	Heart of the Woods	Natural · sell 7	Food & agriculture	0			38,000
+19	Helium	Gas · buy 3 · sell 14	Gases	0			1,100
+1a	Hephaestanite	Mineral · buy 9 · sell 42	Mining	0			5,400
+1b	HexaPolyMesh Coating	Crafting · sell 1	Manufactured	0			1
+1c	Human Food Bars	Commodity · buy 8 · sell 11	Other	0			580
+1d	Hydrogen	Gas · buy 5 · sell 29	Gases	0			1,200
+1e	Hydrogen Fuel	Fuel · buy 21 · sell 1	Fuel & ammunition	0			740
+1f	Ice (Raw)	Liquid · sell 13	Mining	0			636
+1g	Inert Materials	Other · sell 18	Mining	0			4
+1h	Iodine	Halogen · buy 4 · sell 15	Gases	0			12,000
+1i	Iron	Metal · buy 20 · sell 32	Mining	0			3,900
+1j	Jaclium	Mineral · sell 3	Mining	0			23,000,000
+1k	Janalite	Mineral · sell 17	Mining	0			1,800,000
+1l	Kopion Horn	Medical · sell 9	Medical	0			44,000
+1m	Laranite	Metal · buy 6 · sell 36	Mining	0			9,200
+1n	LifeCure Medsticks	Medical · buy 1 · sell 1	Medical	0			1,400
+1o	Lindinium	Metal · sell 6	Metals	0			51,000
+1p	Luminalia Gift	Temporary · sell 15	Seasonal	0			5,500,000
+1q	Marok Gem	Animal · sell 15	Food & agriculture	0			63,000
+1r	Maze	Drug · sell 10	Vice & drugs	0			230,000
+1s	Medical Supplies	Medical · buy 8 · sell 40	Medical	0			5,500
+1t	Mercury	Metal · buy 3 · sell 9	Metals	0			1,100
+1u	Methane	Gas · buy 9 · sell 16	Gases	0			3,700
+1v	Neograph	Man-made · sell 10	Manufactured	0			100,000
+1w	Neon	Drug · buy 3 · sell 19	Vice & drugs	0			24,000
+1x	Nitrogen	Gas · buy 11 · sell 24	Gases	0			3,500
+1y	Omnapoxy	Man-made · buy 3 · sell 23	Manufactured	0			5,700
+1z	Organics	Organics · buy 2 · sell 9	Food & agriculture	0			14,000
+20	Osoian Hides	Vice · buy 1 · sell 1	Vice & drugs	0			870,000
+21	Ouratite	mineral · sell 7	Mining	0			46,000
+22	Partillium	Gas · buy 1 · sell 9	Gases	0			98,000
+23	Party Favors	Temporary · sell 25	Seasonal	0			5,100
+24	Pitambu	Food · buy 1 · sell 5	Food & agriculture	0			78,000
+25	Potassium	Mineral · buy 3 · sell 12	Minerals	0			700
+26	Pressurized Ice	Raw Materials · buy 3 · sell 29	Minerals	0			5,500
+27	Processed Food	Food · buy 4 · sell 72	Food & agriculture	0			1,500
+28	Prota	Natural · sell 11	Food & agriculture	0			76,000
+29	Quantainium	Mineral · sell 14	Mining	0			170,000
+2a	Quantum Fuel	Fuel · buy 21 · sell 1	Fuel & ammunition	0			1,600
+2b	Quartz	Metal · buy 11 · sell 35	Mining	0			5,500
+2c	Ranta Dung	Agricultural · buy 3 · sell 10	Food & agriculture	0			44,000
+2d	Recycled Material Composite	Scrap · buy 23 · sell 27	Scrap & salvage	0			7,700
+2e	Revenant Pod	Natural · sell 6	Food & agriculture	0			11,000
+2f	Revenant Tree Pollen	Vice · buy 2 · sell 15	Vice & drugs	0			1,400
+2g	Riccite	Metal · sell 23	Mining	0			84,000
+2h	Sadaryx	Mineral · sell 4	Minerals	0			500,000
+2i	Saldynium (Ore)	Mineral · sell 1	Minerals	0			34,000,000
+2j	Savrilium	Metal · sell 9	Mining	0			150,000
+2k	Scrap	Scrap · buy 25 · sell 29	Scrap & salvage	0			3,900
+2l	Ship Ammunition	Ammunition · sell 8	Fuel & ammunition	0			12
+2m	Ship Ammunition - Size 1	Ammunition · buy 22 · sell 0	Fuel & ammunition	0			
+2n	Ship Ammunition - Size 2	Ammunition · buy 22 · sell 0	Fuel & ammunition	0			
+2o	Ship Ammunition - Size 3	Ammunition · buy 22 · sell 0	Fuel & ammunition	0			
+2p	Ship Ammunition - Size 4	Ammunition · buy 22 · sell 0	Fuel & ammunition	0			
+2q	Ship Ammunition - Size 5	Ammunition · buy 22 · sell 0	Fuel & ammunition	0			
+2r	Ship Ammunition - Size 6	Ammunition · buy 22 · sell 0	Fuel & ammunition	0			
+2s	Ship Ammunition - Size 7	Ammunition · buy 22 · sell 0	Fuel & ammunition	0			
+2t	Ship Decoy Countermeasures	Ammunition · buy 22 · sell 0	Fuel & ammunition	0			
+2u	Ship Noise Countermeasures	Ammunition · buy 22 · sell 0	Fuel & ammunition	0			
+2v	Silicon	Raw Materials · buy 3 · sell 20	Mining	0			2,900
+2w	SLAM	Drug · sell 17	Vice & drugs	0			48,000
+2x	Souvenirs	Temporary · sell 11	Seasonal	0			22,000
+2y	Steel	Alloy · buy 2 · sell 12	Metals	0			2,500
+2z	Stileron	Mineral · buy 1 · sell 25	Mining	0			150,000
+30	Stims	Vice · buy 7 · sell 53	Vice & drugs	0			5,900
+31	Sunset Berries	Natural · buy 2 · sell 12	Food & agriculture	0			100,000
+32	Taranite	Mineral · buy 4 · sell 32	Mining	0			28,000
+33	Thermalfoam	Man-made · buy 2 · sell 16	Manufactured	0			7,000
+34	Tin	Metal · buy 1 · sell 33	Mining	0			4,600
+35	Titanium	Metal · buy 7 · sell 36	Mining	0			8,300
+36	Torite	Metal · sell 6	Metals	0			8,500
+37	Tritium	Gas · buy 1 · sell 3	Gases	0			35,000
+38	Tungsten	Metal · buy 7 · sell 30	Mining	0			12,000
+39	Waste	Waste · buy 57 · sell 14	Scrap & salvage	0			450
+3a	WiDoW	Drug · buy 2 · sell 10	Vice & drugs	0			8,600
+3b	Xa'Pyen	Alloy · buy 1 · sell 8	Metals	0			5,800
+3c	Year of the Rat Envelope	Temporary · sell 15	Seasonal	0			2,200,000
+3d	Agricium	ArcCorp Mining Area 141 to ARC-L4 Faint Glen Station	Routes in Stanton	0			+3,108/SCU
+3e	Titanium	HDMS-Lathan to Area18	Routes in Stanton	0			+1,266/SCU
+3f	Astatine	Shubin Mining Facility SM0-22 to CRU-L1 Ambitious Dream Station	Routes in Stanton	0			+1,140/SCU
+3g	Medical Supplies	Rayari Kaltag Research Outpost to New Babbage	Routes in Stanton	0			+2,157/SCU
+3h	Nitrogen	Rayari Anvik Research Outpost to HUR-L2 Faithful Dream Station	Routes in Stanton	0			+1,061/SCU
+3i	Stims	Rayari Cantwell Research Outpost to Rayari Deltana Research Outpost	Routes in Stanton	0			+1,154/SCU
+3j	Quartz	ArcCorp Mining Area 045 to Seraphim Station	Routes in Stanton	0			+895/SCU
+3k	Scrap	MIC-L4 Red Crossroads Station to HDMS-Perlman	Routes in Stanton	0			+839/SCU
+3l	Omnapoxy	Deakins Research Outpost to ARC-L4 Faint Glen Station	Routes in Stanton	0			+1,664/SCU
+3m	Bioplastic	Rayari Kaltag Research Outpost to Rayari McGrath Research Outpost	Routes in Stanton	0			+2,201/SCU
+3n	Hephaestanite	Shubin Mining Facility SAL-5 to New Babbage	Routes in Stanton	0			+1,471/SCU
+3o	Aluminum	Shubin Mining Facility SM0-10 to Area18	Routes in Stanton	0			+842/SCU
+3p	Cobalt	HDMS-Oparei to Shubin Mining Facility SCD-1	Routes in Stanton	0			+2,730/SCU
+3q	Iodine	ArcCorp Mining Area 061 to Rayari Deltana Research Outpost	Routes in Stanton	0			+2,333/SCU
+3r	Laranite	ArcCorp Mining Area 045 to Orison	Routes in Stanton	0			+1,300/SCU
+3s	Iron	Everus Harbor to New Babbage	Routes in Stanton	0			+640/SCU
+3t	Copper	Rayari Deltana Research Outpost to Baijini Point	Routes in Stanton	0			+575/SCU
+3u	Chlorine	Seraphim Station to Rayari McGrath Research Outpost	Routes in Stanton	0			+538/SCU
+3v	Fluorine	Rayari Deltana Research Outpost to Port Tressler	Routes in Stanton	0			+507/SCU
+3w	Corundum	Shubin Mining Facility SCD-1 to Area18	Routes in Stanton	0			+1,060/SCU
+3x	Agricultural Supplies	Terra Gateway to Pyro Gateway	Routes in Stanton	0			+469/SCU
+3y	Methane	CRU-L1 Ambitious Dream Station to Lorville	Routes in Stanton	0			+667/SCU
+3z	Silicon	Baijini Point to Seraphim Station	Routes in Stanton	0			+446/SCU
+40	Thermalfoam	Hickes Research Outpost to CRU-L4 Shallow Fields Station	Routes in Stanton	0			+1,912/SCU
+41	Hydrogen	Terra Gateway to Port Tressler	Routes in Stanton	0			+418/SCU
+42	Fresh Food	Rayari Kaltag Research Outpost to HDMS-Thedus	Routes in Stanton	0			+5,386/SCU
+43	Bexalite	HDMS-Thedus to Area18	Routes in Stanton	0			+5,060/SCU
+44	Revenant Tree Pollen	Terra Mills HydroFarm to New Babbage	Routes in Stanton	0			+393/SCU
+45	Pressurized Ice	Port Tressler to Baijini Point	Routes in Stanton	0			+864/SCU
+46	Tungsten	ArcCorp Mining Area 061 to Nyx Gateway	Routes in Stanton	0			+2,735/SCU
+47	Construction Materials	Seer's Canyon to Megumi Refueling	Routes in Pyro	0			+1,977/SCU
+48	Recycled Material Composite	Jackson's Swap to Rod's Fuel 'N Supplies	Routes in Pyro	0			+1,702/SCU
+49	Bexalite	Fallow Field to Sacren's Plot	Routes in Pyro	0			+12,444/SCU
+4a	Carbon-Silk	Sacren's Plot to Gaslight	Routes in Pyro	0			+5,796/SCU
+4b	Pressurized Ice	Ruin Station to Jackson's Swap	Routes in Pyro	0			+964/SCU
+4c	WiDoW	Megumi Refueling to The Golden Riviera	Routes in Pyro	0			+2,671/SCU
+4d	LifeCure Medsticks	Ashland to Chawla's Beach	Routes in Pyro	0			+826/SCU
+4e	CK13-GID Seed Blend	Ashland to Chawla's Beach	Routes in Pyro	0			+4,500/SCU
+4f	Scrap	Chawla's Beach to Checkmate	Routes in Pyro	0			+791/SCU
+4g	Organics	Rustville to Shepherd's Rest	Routes in Pyro	0			+2,743/SCU
+4h	Bioplastic	The Golden Riviera to Checkmate	Routes in Pyro	0			+2,062/SCU
+4i	Iron	Stanton Gateway to Endgame	Routes in Pyro	0			+1,050/SCU
+4j	Nitrogen	Gaslight to Rod's Fuel 'N Supplies	Routes in Pyro	0			+758/SCU
+4k	Silicon	Ruin Station to Patch City	Routes in Pyro	0			+1,019/SCU
+4l	Distilled Spirits	Gaslight to Stanton Gateway	Routes in Pyro	0			+588/SCU
+4m	Pitambu	Shepherd's Rest to Sacren's Plot	Routes in Pyro	0			+28,886/SCU
+4n	Elespo	Chawla's Beach to Ashland	Routes in Pyro	0			+12,000/SCU
+4o	Golden Medmon	Shepherd's Rest to Fallow Field	Routes in Pyro	0			+19,585/SCU
+4p	Altruciatoxin	The Golden Riviera to Rod's Fuel 'N Supplies	Routes in Pyro	0			+736/SCU
+4q	Audio-Visual Equipment	Seer's Canyon to Shepherd's Rest	Routes in Pyro	0			+13,996/SCU
+4r	Hydrogen	Gaslight to Checkmate	Routes in Pyro	0			+492/SCU
+4s	Degnous Root	Canard View to Jackson's Swap	Routes in Pyro	0			+14,844/SCU
+4t	Agricultural Supplies	Dudley & Daughters to Stanton Gateway	Routes in Pyro	0			+485/SCU
+4u	DynaFlex	Starlight Service Station to Ruin Station	Routes in Pyro	0			+550/SCU
+4v	Copper	Orbituary to Rod's Fuel 'N Supplies	Routes in Pyro	0			+1,607/SCU
+4w	Dymantium	Seer's Canyon to The Golden Riviera	Routes in Pyro	0			+3,242/SCU
+4x	Fresh Food	Shepherd's Rest to Jackson's Swap	Routes in Pyro	0			+4,179/SCU
+4y	Aluminum	Megumi Refueling to Ruin Station	Routes in Pyro	0			+1,016/SCU
+4z	Mercury	Checkmate to Ruin Station	Routes in Pyro	0			+385/SCU
+50	Stims	Starlight Service Station to Nyx Gateway	Routes in Pyro	0			+1,614/SCU
+51	Methane	Stanton Gateway to Levski	Routes in Nyx	0			+388/SCU
+52	Iron	Levski to People's Service Station Lambda	Routes in Nyx	0			+1,151/SCU
+53	Beryl	Levski to People's Service Station Theta	Routes in Nyx	0			+4,610/SCU
+54	Construction Materials	Levski to Pyro Gateway	Routes in Nyx	0			+2,360/SCU
+55	Scrap	Stanton Gateway to Levski	Routes in Nyx	0			+135/SCU
+56	Agricium	Levski to Stanton Gateway	Routes in Nyx	0			+1,621/SCU
+57	Dymantium	People's Service Station Alpha to Levski	Routes in Nyx	0			+4,472/SCU
+58	Construction Materials	Seer's Canyon to Port Tressler	Routes between systems	0			+1,977/SCU
+59	Quartz	ArcCorp Mining Area 045 to Stanton Gateway	Routes between systems	0			+1,795/SCU
+5a	Recycled Material Composite	Jackson's Swap to Terra Mills HydroFarm	Routes between systems	0			+1,402/SCU
+5b	Titanium	HDMS-Lathan to Ruin Station	Routes between systems	0			+1,266/SCU
+5c	Organics	Rustville to People's Service Station Alpha	Routes between systems	0			+4,743/SCU
+5d	Copper	Rayari Deltana Research Outpost to Rod's Fuel 'N Supplies	Routes between systems	0			+1,175/SCU
+5e	Iron	Everus Harbor to Endgame	Routes between systems	0			+1,140/SCU
+5f	Medical Supplies	Rayari Kaltag Research Outpost to Ruin Station	Routes between systems	0			+2,157/SCU
+5g	Nitrogen	Gaslight to HUR-L2 Faithful Dream Station	Routes between systems	0			+1,258/SCU
+5h	Stims	Rayari Cantwell Research Outpost to People's Service Station Alpha	Routes between systems	0			+1,254/SCU
+5i	Cobalt	HDMS-Oparei to Levski	Routes between systems	0			+3,730/SCU
+5j	Silicon	Baijini Point to Patch City	Routes between systems	0			+946/SCU
+5k	Bexalite	HDMS-Thedus to Sacren's Plot	Routes between systems	0			+12,060/SCU
+5l	Altruciatoxin	The Golden Riviera to Samson & Son's Salvage Center	Routes between systems	0			+1,236/SCU
+5m	Astatine	Shubin Mining Facility SM0-22 to Stanton Gateway	Routes between systems	0			+940/SCU
+5n	Scrap	MIC-L4 Red Crossroads Station to Checkmate	Routes between systems	0			+939/SCU
+5o	Laranite	ArcCorp Mining Area 045 to Rod's Fuel 'N Supplies	Routes between systems	0			+1,800/SCU
+5p	Pressurized Ice	Ruin Station to Baijini Point	Routes between systems	0			+864/SCU
+5q	Degnous Root	Canard View to HUR-L5 High Course Station	Routes between systems	0			+24,844/SCU
+5r	Corundum	Baijini Point to Orbituary	Routes between systems	0			+1,385/SCU
+5s	WiDoW	Megumi Refueling to Devlin Scrap & Salvage	Routes between systems	0			+2,571/SCU
+5t	Hephaestanite	Bueno Ravine to New Babbage	Routes between systems	0			+906/SCU
+5u	Bioplastic	Rayari Kaltag Research Outpost to Checkmate	Routes between systems	0			+2,301/SCU
+5v	Steel	Nyx Gateway to Endgame	Routes between systems	0			+767/SCU
+5w	Aluminum	Shubin Mining Facility SM0-10 to Stanton Gateway	Routes between systems	0			+842/SCU
+5x	Carbon-Silk	Sacren's Plot to Area18	Routes between systems	0			+2,796/SCU
+5y	Neon	Last Landings to CRU-L4 Shallow Fields Station	Routes between systems	0			+9,794/SCU
+5z	Iodine	ArcCorp Mining Area 061 to Levski	Routes between systems	0			+2,333/SCU
+60	Distilled Spirits	Gaslight to Area18	Routes between systems	0			+588/SCU
+61	Agricultural Supplies	Dudley & Daughters to Levski	Routes between systems	0			+585/SCU
+62	Refining methods	9 methods: yield, cost and speed	Mining	0			

@@ -43,13 +43,14 @@ local status = nil
 local stack = {}
 
 local list = { title = '', src = nil, offs = nil, items = nil, n = 0, top = 1, key = nil, group = nil, kind = 'cat', query = nil }
-local gsel = { rows = {}, top = 1 }
+local gsel = { rows = {}, top = 1, landing = false }
 local det = { blocks = {}, pages = {}, page = 1, key = nil, id = nil, title = '', sub = '', cat = '', img = nil }
 local feat = { rows = {}, pick = 1, img = nil, row = nil, heroes = nil }
 local apply_sort = nil          -- set in 35_compare_sort.lua (called by apply_group)
 local load_entry = nil          -- set in 20_detail_layout.lua (back() restores an earlier entry)
 local det_hist = {}             -- the entry shown under each 'detail' in the stack
 local atlas_cat = nil
+local trade_cat = nil
 local atlas_sys = {}            -- star systems for the Atlas: { name, star, bodies = { {id, name, ring, kind} } }
 
 ------------------------------------------------------------------ helpers
@@ -159,6 +160,7 @@ end
 
 local function load_cats()
   cats, cat_by_key, groups_of, meta, guide_cat, atlas_cat, atlas_sys = {}, {}, {}, {}, nil, nil, {}
+  trade_cat = nil
   local s = pkg_read('cats.tsv')
   if not s then status = 'Catalog data missing'; return end
   for line in s:gmatch('[^\n]+') do
@@ -168,6 +170,7 @@ local function load_cats()
       -- the Guide (keybinds, how things work) has its own tab instead of a tile on the grid
       if c.key == 'guide' then guide_cat = c
       elseif c.key == 'atlas' then atlas_cat = c
+      elseif c.key == 'trade' then trade_cat = c
       else cats[#cats + 1] = c end
       cat_by_key[c.key] = c
       groups_of[c.key] = {}
@@ -379,6 +382,11 @@ local ICONS = {
   end,
 }
 local TAB_ICONS = {
+  trade = function(g, x, y)   -- a cargo crate
+    g:rect(x + 2, y + 4, 26, 22, { radius = 3, line_width = 3 })
+    g:line(x + 2, y + 12, x + 28, y + 12); g:line(x + 2, y + 13, x + 28, y + 13)
+    g:rect(x + 12, y + 4, 6, 9, { fill = true })
+  end,
   atlas = function(g, x, y)   -- a ringed planet
     g:circle(x + 14, y + 15, 9, { line_width = 3 })
     g:rect(x, y + 14, 28, 3, { fill = true })
@@ -521,6 +529,7 @@ local function search(q)
   for _k, c in ipairs(cats) do where[#where + 1] = c end
   if guide_cat then where[#where + 1] = guide_cat end
   if atlas_cat then where[#where + 1] = atlas_cat end
+  if trade_cat then where[#where + 1] = trade_cat end
   for _k, c in ipairs(where) do
     local s = pkg_read('i_' .. c.key .. '.tsv') or ''
     for line in s:gmatch('[^\n]+') do
@@ -714,7 +723,7 @@ local function detail_blocks(raw, title, sub, img)
         shops[#shops + 1] = { name = f[1] or 'Shop', sub = f[2] or '', items = target }
         target = 'shop:' .. #shops
       end
-      add({ k = 'link', name = f[1] or '', sub = f[2] or '', target = target, h = 64 })
+      add({ k = 'link', name = f[1] or '', sub = f[2] or '', target = target, price = f[4] or '', note = f[5] or '', h = 64 })
     else
       local eq = field:find('=', 1, true)
       if eq then
@@ -810,7 +819,7 @@ local function tile_rect(k)
   local col, row = (k - 1) % 3, idiv((k - 1), 3)
   return M + col * (tw + GAP), GRID_Y + row * (TILE_H + GAP), tw, TILE_H
 end
-local TABS = { { 'home', 'Home' }, { 'search', 'Search' }, { 'guide', 'Guide' }, { 'atlas', 'Atlas' }, { 'saved', 'Saved' }, { 'about', 'About' } }
+local TABS = { { 'home', 'Home' }, { 'search', 'Search' }, { 'guide', 'Guide' }, { 'atlas', 'Atlas' }, { 'trade', 'Trade' }, { 'saved', 'Saved' }, { 'about', 'About' } }
 
 local function draw_tabs(g, active)
   hrule(g, 0, TAB_Y, W, 2)
@@ -1223,7 +1232,7 @@ local function draw_list(g)
     -- [group] [Filter >] [Sort: stat] [Compare n]; the group chip gives way when space runs out
     local acts = {}
     if #(groups_of[list.key] or {}) > 1 then acts[#acts + 1] = { 'filter', 'Filter      ' } end
-    if list.key ~= 'guide' then
+    if list.key ~= 'guide' and list.key ~= 'trade' then
       acts[#acts + 1] = { 'sort', list.sort and ('Sort: ' .. fit(list.sort.label, 'small', 110)) or 'Sort' }
     end
     local nc = cmp_count(list.key)
@@ -1289,7 +1298,12 @@ local function draw_list(g)
 end
 
 local function draw_groups(g)
-  header(g, 'Filter', cat_by_key[list.key] and cat_by_key[list.key].label or '', true)
+  if gsel.landing then
+    -- Trade & mining opens here: its groups (routes, mining, kinds of commodity)
+    header(g, cat_by_key[list.key] and cat_by_key[list.key].label or '', meta.trade_date and ('Prices ' .. meta.trade_date) or '', true)
+  else
+    header(g, 'Filter', cat_by_key[list.key] and cat_by_key[list.key].label or '', true)
+  end
   for i = 0, ROWS - 1 do
     local r = gsel.rows[gsel.top + i]
     if not r then break end
@@ -1304,7 +1318,7 @@ local function draw_groups(g)
   end
   local p, n = page_of(gsel.top, #gsel.rows)
   pager(g, p, n)
-  footer(g, 'Pick a group to narrow the list')
+  footer(g, gsel.landing and 'Prices from UEX players · aUEC per SCU' or 'Pick a group to narrow the list')
 end
 
 ------------------------------------------------------------------ loadout
@@ -1641,7 +1655,7 @@ local function open_shop(n)
         local r = parse_row(key, s, off)
         r.own_sub = r.sub
         r.sub = label .. ' · ' .. r.sub
-        r.stat = commas(price) .. ' aUEC'
+        r.stat = commas(price) .. (key == 'trade' and ' /SCU' or ' aUEC')
         r.badge = ''
         rows[#rows + 1] = r
       end
@@ -1740,9 +1754,16 @@ local function draw_block(g, b, y)
       for _i, t in ipairs(row) do x = x + pill(g, x, y + 28 + (j - 1) * 38, t.t, false) + 8 end
     end
   elseif b.k == 'link' then
-    bold(g, M, y + 6, fit(b.name, 'medium', CW - 30), 'medium')
-    text(g, M, y + 36, fit(b.sub, 'small', CW - 30), 'small')
-    chevron_right(g, W - M - 10, y + 24, 7)
+    -- a price on the right (Trade: aUEC per SCU, with the stock under it)
+    local go_on = b.target ~= ''
+    local rx = W - M - (go_on and 22 or 0)
+    local pw = (b.price ~= '') and (width('medium', b.price) + 12) or 0
+    local nw = (b.note ~= '') and (width('small', b.note) + 12) or 0
+    bold(g, M, y + 6, fit(b.name, 'medium', CW - 30 - pw), 'medium')
+    text(g, M, y + 36, fit(b.sub, 'small', CW - 30 - nw), 'small')
+    if pw > 0 then bold_r(g, rx, y + 6, b.price, 'medium') end
+    if nw > 0 then text_r(g, rx, y + 36, b.note, 'small') end
+    if go_on then chevron_right(g, W - M - 10, y + 24, 7) end
     hrule(g, M, y + b.h - 2, CW, 1)
   elseif b.k == 'key' then
     local dy
@@ -1765,7 +1786,7 @@ local function draw_detail(g)
   local saved = fav_index(det.key, det.title) ~= nil
   header(g, det.cat, nil, true)
   star(g, W - M - 14, 34, 14, saved)
-  if det.key ~= 'guide' and det.key ~= 'atlas' then draw_cmp_icon(g, W - M - 82, 19, cmp_index(det.key, det.title) ~= nil) end
+  if det.key ~= 'guide' and det.key ~= 'atlas' and det.key ~= 'trade' then draw_cmp_icon(g, W - M - 82, 19, cmp_index(det.key, det.title) ~= nil) end
   -- page segments under the rule
   local n = #det.pages
   if n > 1 then
@@ -1779,7 +1800,7 @@ local function draw_detail(g)
   for _k, i in ipairs(det.pages[det.page] or {}) do
     local b = det.blocks[i]
     if b.k == 'lobtn' then det.hits[#det.hits + 1] = { y = y + 6, h = 44, act = 'loadout' } end
-    if b.k == 'link' then det.hits[#det.hits + 1] = { y = y, h = b.h, act = 'link', target = b.target } end
+    if b.k == 'link' and b.target ~= '' then det.hits[#det.hits + 1] = { y = y, h = b.h, act = 'link', target = b.target } end
     draw_block(g, b, y)
     y = y + b.h
   end
@@ -1988,8 +2009,8 @@ local function draw_about(g)
   text_c(g, idiv(W, 2), 284, (meta.game and ('Star Citizen ' .. meta.game .. ' · ') or '') .. 'built ' .. (meta.date or ''), 'small')
   local y = 316
   local paras = {
-    'A pocket catalog of ships, vehicles, weapons, armor and components, with a guide to flight and every default PC keybind (from the game itself' .. (meta.keys and (', ' .. meta.keys) or '') .. '). Works offline.',
-    'Data and pictures: the Star Citizen Wiki (starcitizen.tools). Text is CC BY-SA 4.0; pictures are Cloud Imperium game art. Thanks to the wiki editors.',
+    'A pocket catalog of ships, vehicles, weapons, armor and components, places, trade prices and mining, with a guide to flight and every default PC keybind (from the game itself' .. (meta.keys and (', ' .. meta.keys) or '') .. '). Works offline.',
+    'Data and pictures: the Star Citizen Wiki (starcitizen.tools). Text is CC BY-SA 4.0; pictures are Cloud Imperium game art. Commodity prices: UEX (uexcorp.space). Thanks to the wiki editors and UEX players.',
     'Unofficial fan-made app, not affiliated with or endorsed by Cloud Imperium Games. Star Citizen is a trademark of Cloud Imperium Rights LLC.',
   }
   for _k, p in ipairs(paras) do
@@ -2063,7 +2084,8 @@ local function page(delta)
   end
 end
 
-local function open_groups()
+local function open_groups(landing)
+  gsel.landing = landing or false
   local total = cat_by_key[list.key] and cat_by_key[list.key].count or list.n
   gsel.rows = { { label = 'All', all = true, count = total } }
   for _k, gr in ipairs(groups_of[list.key] or {}) do gsel.rows[#gsel.rows + 1] = { label = gr.name, name = gr.name, count = gr.count } end
@@ -2082,6 +2104,7 @@ end
 local function go_back()
   if screen == 'detail' then release(det.img); det.img = nil; gc() end
   if screen == 'compare' then cmp_release() end
+  if screen == 'groups' and gsel.landing then back() end    -- Trade's landing: straight home
   back()
   refresh_saved()
   if screen == 'compare' then cmp_pictures() end
@@ -2096,6 +2119,8 @@ local function tap_home(x, y)
     if t == 'search' then ask_search()
     elseif t == 'guide' then if guide_cat then open_cat(guide_cat) end
     elseif t == 'atlas' then open_system(1)
+    elseif t == 'trade' then
+      if trade_cat then open_cat(trade_cat); open_groups(true) else status = 'No Trade data in this build' end
     elseif t == 'saved' then open_saved()
     elseif t == 'about' then leave_home(); go('about') end
     return
@@ -2121,7 +2146,7 @@ local function tap(x, y)
   -- header: back on the left, the star on the right of an entry
   if y < RULE_Y + 4 then
     if screen == 'detail' and x > W - 62 then toggle_fav()
-    elseif screen == 'detail' and x > W - 122 and det.key ~= 'guide' and det.key ~= 'atlas' then cmp_toggle()
+    elseif screen == 'detail' and x > W - 122 and det.key ~= 'guide' and det.key ~= 'atlas' and det.key ~= 'trade' then cmp_toggle()
     elseif screen == 'compare' and x > W - 110 then cmp_clear(); go_back()
     elseif x < idiv(W, 2) then go_back() end
     return
@@ -2235,5 +2260,5 @@ end
 function _codex_state()
   return { screen = screen, status = status, list = list, det = det, gsel = gsel, feat = feat, ROWS = ROWS,
            upd = upd, meta = meta, override = override, cmp = cmp, ssel = ssel, stats = stats, lo = lo,
-           sysv = sysv, atlas_sys = atlas_sys, det_hist = det_hist, stack = stack }
+           sysv = sysv, atlas_sys = atlas_sys, det_hist = det_hist, stack = stack, trade_cat = trade_cat }
 end

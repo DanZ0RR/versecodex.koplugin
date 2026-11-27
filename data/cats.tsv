@@ -1,4 +1,4 @@
-M	stamp	2026-11-27T18:00:14Z
+M	stamp	2026-11-27T20:34:35Z
 M	game	4.10.3
 M	date	2026-11-27
 C	ships	Ships	258
@@ -103,6 +103,24 @@ G	attach	Magazine	62
 G	attach	Missile	1
 G	attach	Utility	5
 M	keys	4.10.2
+C	trade	Trade & mining	219
+G	trade	Routes in Stanton	30
+G	trade	Routes in Pyro	30
+G	trade	Routes in Nyx	7
+G	trade	Routes between systems	30
+G	trade	Mining	33
+G	trade	Metals	7
+G	trade	Minerals	8
+G	trade	Gases	11
+G	trade	Medical	3
+G	trade	Food & agriculture	18
+G	trade	Scrap & salvage	5
+G	trade	Vice & drugs	10
+G	trade	Manufactured	8
+G	trade	Fuel & ammunition	13
+G	trade	Seasonal	5
+G	trade	Other	1
+M	trade_date	27 Nov 2026
 C	guide	Guide	46
 G	guide	How it works	13
 G	guide	Keybinds	33

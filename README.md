@@ -38,13 +38,16 @@ search for *Verse Codex* and install.
 - **Loadout**: a ship's default weapons, missiles and systems, each card opening that item.
 - **Atlas**: Stanton, Pyro and Nyx with an orbit diagram; every planet, moon, city, station and
   outpost, what you can mine there, and the shops with what they sell and for how much.
+- **Trade**: the best trade routes in each system and between systems, every commodity's best
+  buy and sell prices per SCU with where to go (each place opens in the Atlas), raw ore prices,
+  where each ore is found, and refining methods. Prices are a dated snapshot from UEX players.
 - The star in an entry's header saves it; saved entries are under **Saved** on the home screen
   (stored in KOReader's `settings/versecodex/`).
 
 ## About
 
 Data: [Star Citizen Wiki](https://starcitizen.tools) (CC BY-SA 4.0, see
-[DATA-LICENSE.md](DATA-LICENSE.md)). Pictures are Cloud Imperium
+[DATA-LICENSE.md](DATA-LICENSE.md)). Commodity prices: [UEX](https://uexcorp.space). Pictures are Cloud Imperium
 game art from the wiki. Unofficial fan-made app, not affiliated with or endorsed by Cloud Imperium
 Games. Star Citizen® is a trademark of Cloud Imperium Rights LLC.
 

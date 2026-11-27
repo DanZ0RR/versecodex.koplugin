@@ -532,24 +532,24 @@ eq	R R P1 L4	Station · Pyro	Pyro	0		Station		dq
 er	R R P3 L2	Station · Pyro	Pyro	0		Station	1 place	dq
 es	R R P6 L1	Station · Pyro	Pyro	0		Station	2 places	dq
 et	Rat's Nest	Station · Pyro	Pyro	0		Station	1 place	dq
-eu	Rod's Fuel 'N Supplies	Station · Pyro	Pyro	0		Station	1 place	dq
-ev	Ruin Station	Station · Terminus	Pyro	0		Station	2 places	dw
-ew	Starlight Service Station	Station · Pyro	Pyro	0		Station	1 place	dq
-ex	Jump Point Pyro Castra	Anomaly · Pyro	Pyro	0		Anomaly		dq
-ey	Pyro - Cano Jump Point	Anomaly · Pyro	Pyro	0		Anomaly		dq
-ez	Pyro - Hadrian Jump Point	Anomaly · Pyro	Pyro	0		Anomaly		dq
-f0	Pyro - Nyx Jump Point	Anomaly · Pyro	Pyro	0		Anomaly		dq
-f1	Pyro - Oso Jump Point	Anomaly · Pyro	Pyro	0		Anomaly		dq
-f2	Pyro - Terra Jump Point	Anomaly · Pyro	Pyro	0		Anomaly		dq
-f3	Pyro-Stanton Jump Point	Anomaly · Stanton Gateway	Pyro	0		Anomaly		e9
-f4	Arid Reach	Outpost · Monox	Pyro	0		Outpost	2 shops	ds
-f5	Ashland	Outpost · Ignis	Pyro	0		Outpost	2 shops	e0
-f6	Blackrock Exchange	Outpost · Terminus	Pyro	0		Outpost	2 shops	dw
-f7	Bueno Ravine	Outpost · Bloom	Pyro	0		Outpost	1 shop	dt
-f8	Bullock's Reach	Outpost · Terminus	Pyro	0		Outpost	2 shops	dw
-f9	Canard View	Outpost · Terminus	Pyro	1		Outpost	2 shops	dw
+eu	Rod's Fuel 'N Supplies	Station · Pyro	Pyro	1		Station	1 place	dq
+ev	Ruin Station	Station · Terminus	Pyro	1		Station	2 places	dw
+ew	Starlight Service Station	Station · Pyro	Pyro	1		Station	1 place	dq
+ex	Jump Point Pyro Castra	Anomaly · Pyro	Pyro	1		Anomaly		dq
+ey	Pyro - Cano Jump Point	Anomaly · Pyro	Pyro	1		Anomaly		dq
+ez	Pyro - Hadrian Jump Point	Anomaly · Pyro	Pyro	1		Anomaly		dq
+f0	Pyro - Nyx Jump Point	Anomaly · Pyro	Pyro	1		Anomaly		dq
+f1	Pyro - Oso Jump Point	Anomaly · Pyro	Pyro	1		Anomaly		dq
+f2	Pyro - Terra Jump Point	Anomaly · Pyro	Pyro	1		Anomaly		dq
+f3	Pyro-Stanton Jump Point	Anomaly · Stanton Gateway	Pyro	1		Anomaly		e9
+f4	Arid Reach	Outpost · Monox	Pyro	1		Outpost	2 shops	ds
+f5	Ashland	Outpost · Ignis	Pyro	1		Outpost	4 shops	e0
+f6	Blackrock Exchange	Outpost · Terminus	Pyro	1		Outpost	2 shops	dw
+f7	Bueno Ravine	Outpost · Bloom	Pyro	1		Outpost	3 shops	dt
+f8	Bullock's Reach	Outpost · Terminus	Pyro	1		Outpost	2 shops	dw
+f9	Canard View	Outpost · Terminus	Pyro	1		Outpost	4 shops	dw
 fa	Carver's Ridge	Outpost · Bloom	Pyro	1		Outpost	1 shop	dt
-fb	Chawla's Beach	Outpost · Pyro IV	Pyro	1		Outpost	2 shops	du
+fb	Chawla's Beach	Outpost · Pyro IV	Pyro	1		Outpost	4 shops	du
 fc	Checkmate Clinic	Outpost · Checkmate	Pyro	1		Outpost		ea
 fd	Derelict Outpost	Outpost · Fuego	Pyro	1		Outpost		dz
 fe	Derelict Outpost	Outpost · Terminus	Pyro	1		Outpost		dw
@@ -582,7 +582,7 @@ g4	Derelict Outpost	Outpost · Monox	Pyro	1		Outpost		ds
 g5	Dinger's Depot	Outpost · Pyro IV	Pyro	1		Outpost		du
 g6	Dudley Clinic	Outpost · Dudley & Daughters	Pyro	1		Outpost		eb
 g7	Endgame Clinic	Outpost · Endgame	Pyro	1		Outpost		ec
-g8	Fallow Field	Outpost · Pyro IV	Pyro	1		Outpost	2 shops	du
+g8	Fallow Field	Outpost · Pyro IV	Pyro	1		Outpost	4 shops	du
 g9	Farro Data Center I	Outpost · Pyro IV	Pyro	1		Outpost		du
 ga	Farro Data Center II	Outpost · Pyro IV	Pyro	1		Outpost		du
 gb	Farro Data Center III	Outpost · Pyro IV	Pyro	1		Outpost		du
@@ -601,12 +601,12 @@ gn	Gray Gardens Depot	Outpost · Pyro I	Pyro	1		Outpost		dr
 go	Hangar 01	Outpost · Pyro	Pyro	1		Outpost		dq
 gp	Hangar 02	Outpost · Pyro	Pyro	1		Outpost		dq
 gq	Hangar 03	Outpost · Pyro	Pyro	1		Outpost		dq
-gr	Jackson's Swap	Outpost · Monox	Pyro	1		Outpost	2 shops	ds
+gr	Jackson's Swap	Outpost · Monox	Pyro	1		Outpost	4 shops	ds
 gs	Kabir's Post	Outpost · Ignis	Pyro	1		Outpost	2 shops	e0
 gt	Kel-To Rx Clinic	Outpost · Stanton Gateway	Pyro	1		Outpost		e9
 gu	Kinder Plots	Outpost · Terminus	Pyro	1		Outpost	1 shop	dw
 gv	Last Ditch	Outpost · Monox	Pyro	1		Outpost		ds
-gw	Last Landings	Outpost · Terminus	Pyro	1		Outpost	2 shops	dw
+gw	Last Landings	Outpost · Terminus	Pyro	1		Outpost	4 shops	dw
 gx	Lazarus Complex Phoenix-I	Outpost · Pyro I	Pyro	1		Outpost		dr
 gy	Lazarus Complex Phoenix-II	Outpost · Pyro I	Pyro	1		Outpost		dr
 gz	Lazarus Complex Phoenix-III	Outpost · Pyro I	Pyro	1		Outpost		dr
@@ -652,20 +652,20 @@ i2	Rat's Nest Clinic	Outpost · Rat's Nest	Pyro	1		Outpost		et
 i3	Rod's Clinic	Outpost · Rod's Fuel 'N Supplies	Pyro	1		Outpost		eu
 i4	Rough Landing	Outpost · Terminus	Pyro	1		Outpost	2 shops	dw
 i5	Ruin Clinic	Outpost · Ruin Station	Pyro	1		Outpost		ev
-i6	Rustville	Outpost · Pyro I	Pyro	1		Outpost	2 shops	dr
-i7	Sacren's Plot	Outpost · Pyro IV	Pyro	1		Outpost	2 shops	du
-i8	Scarper's Turn	Outpost · Terminus	Pyro	1		Outpost		dw
-i9	Seer's Canyon	Outpost · Vatra	Pyro	1		Outpost	2 shops	e1
+i6	Rustville	Outpost · Pyro I	Pyro	1		Outpost	4 shops	dr
+i7	Sacren's Plot	Outpost · Pyro IV	Pyro	1		Outpost	4 shops	du
+i8	Scarper's Turn	Outpost · Terminus	Pyro	1		Outpost	1 shop	dw
+i9	Seer's Canyon	Outpost · Vatra	Pyro	1		Outpost	4 shops	e1
 ia	Shadowfall	Outpost · Bloom	Pyro	1		Outpost		dt
-ib	Shepherd's Rest	Outpost · Bloom	Pyro	1		Outpost	2 shops	dt
+ib	Shepherd's Rest	Outpost · Bloom	Pyro	1		Outpost	4 shops	dt
 ic	Slowburn Depot	Outpost · Monox	Pyro	1		Outpost		ds
 id	Slowburn Depot	Outpost · Monox	Pyro	1		Outpost		ds
 ie	Stag's Rut	Outpost · Pyro I	Pyro	1		Outpost	1 shop	dr
 if	Starlight Clinic	Outpost · Starlight Service Station	Pyro	1		Outpost		ew
 ig	Stonetree	Outpost · Terminus	Pyro	1		Outpost		dw
-ih	Sunset Mesa	Outpost · Monox	Pyro	1		Outpost	2 shops	ds
+ih	Sunset Mesa	Outpost · Monox	Pyro	1		Outpost	4 shops	ds
 ii	Supply Gap	Outpost · Terminus	Pyro	1		Outpost		dw
-ij	The Golden Riviera	Outpost · Bloom	Pyro	1		Outpost		dt
+ij	The Golden Riviera	Outpost · Bloom	Pyro	1		Outpost	2 shops	dt
 ik	The Yard	Outpost · Bloom	Pyro	1		Outpost	1 shop	dt
 il	Watcher's Depot	Outpost · Terminus	Pyro	1		Outpost		dw
 im	Windfall	Outpost · Bloom	Pyro	1		Outpost	1 shop	dt
@@ -882,19 +882,19 @@ og	ARC-L1 Wide Forest Station	Station · Stanton	Stanton	1		Station	1 place	ns
 oh	ARC-L2 Lively Pathway Station	Station · Stanton	Stanton	1		Station	1 place	ns
 oi	ARC-L3 Modern Express Station	Station · Stanton	Stanton	1		Station	1 place	ns
 oj	ARC-L4 Faint Glen Station	Station · Stanton	Stanton	1		Station	1 place	ns
-ok	ARC-L5 Yellow Core Station	Station · Stanton	Stanton	1		Station	1 place	ns
-ol	Baijini Point	Station · ArcCorp	Stanton	1		Station	1 place	nv
-om	Covalex Shipping Hub Gundo	Station · Daymar	Stanton	1		Station		o2
-on	CRU-L1 Ambitious Dream Station	Station · Stanton	Stanton	1		Station	1 place	ns
-oo	CRU-L4 Shallow Fields Station	Station · Stanton	Stanton	1		Station	1 place	ns
-op	CRU-L5 Beautiful Glen Station	Station · Stanton	Stanton	1		Station	1 place	ns
-oq	Cry-Astro Service 042	Station · Crusader	Stanton	1		Station		nu
-or	Distress Beacon	Station · MIC L1	Stanton	1		Station		14n
-os	Everus Harbor	Station · Hurston	Stanton	1		Station	1 place	nt
-ot	Grim HEX	Station · Yela	Stanton	1		Station	1 place	o8
-ou	HUR-L1 Green Glade Station	Station · Stanton	Stanton	1		Station	1 place	ns
-ov	HUR-L2 Faithful Dream Station	Station · Stanton	Stanton	1		Station	1 place	ns
-ow	HUR-L3 Thundering Express Station	Station · Stanton	Stanton	1		Station	1 place	ns
+ok	ARC-L5 Yellow Core Station	Station · Stanton	Stanton	2		Station	1 place	ns
+ol	Baijini Point	Station · ArcCorp	Stanton	2		Station	1 place	nv
+om	Covalex Shipping Hub Gundo	Station · Daymar	Stanton	2		Station		o2
+on	CRU-L1 Ambitious Dream Station	Station · Stanton	Stanton	2		Station	1 place	ns
+oo	CRU-L4 Shallow Fields Station	Station · Stanton	Stanton	2		Station	1 place	ns
+op	CRU-L5 Beautiful Glen Station	Station · Stanton	Stanton	2		Station	1 place	ns
+oq	Cry-Astro Service 042	Station · Crusader	Stanton	2		Station		nu
+or	Distress Beacon	Station · MIC L1	Stanton	2		Station		14n
+os	Everus Harbor	Station · Hurston	Stanton	2		Station	1 place	nt
+ot	Grim HEX	Station · Yela	Stanton	2		Station	1 place	o8
+ou	HUR-L1 Green Glade Station	Station · Stanton	Stanton	2		Station	1 place	ns
+ov	HUR-L2 Faithful Dream Station	Station · Stanton	Stanton	2		Station	1 place	ns
+ow	HUR-L3 Thundering Express Station	Station · Stanton	Stanton	2		Station	1 place	ns
 ox	HUR-L4 Melodic Fields Station	Station · Stanton	Stanton	2		Station	1 place	ns
 oy	HUR-L5 High Course Station	Station · Stanton	Stanton	2		Station	1 place	ns
 oz	ICC Probe 126	Station · Crusader	Stanton	2		Station		nu
@@ -959,12 +959,12 @@ ql	ARC-L2 Lively Pathway Clinic	Outpost · ARC-L2 Lively Pathway Station	Stanton
 qm	ARC-L3 Modern Express Clinic	Outpost · ARC-L3 Modern Express Station	Stanton	2		Outpost		oi
 qn	ARC-L4 Faint Glen Clinic	Outpost · ARC-L4 Faint Glen Station	Stanton	2		Outpost		oj
 qo	ARC-L5 Yellow Core Clinic	Outpost · ARC-L5 Yellow Core Station	Stanton	2		Outpost		ok
-qp	ArcCorp Mining Area 045	Outpost · Wala	Stanton	2		Outpost		o7
-qq	ArcCorp Mining Area 048	Outpost · Wala	Stanton	2		Outpost		o7
-qr	ArcCorp Mining Area 056	Outpost · Wala	Stanton	2		Outpost		o7
-qs	ArcCorp Mining Area 061	Outpost · Wala	Stanton	2		Outpost		o7
-qt	ArcCorp Mining Area 141	Outpost · Daymar	Stanton	2		Outpost		o2
-qu	ArcCorp Mining Area 157	Outpost · Yela	Stanton	2		Outpost		o8
+qp	ArcCorp Mining Area 045	Outpost · Wala	Stanton	2		Outpost	2 shops	o7
+qq	ArcCorp Mining Area 048	Outpost · Wala	Stanton	2		Outpost	2 shops	o7
+qr	ArcCorp Mining Area 056	Outpost · Wala	Stanton	2		Outpost	2 shops	o7
+qs	ArcCorp Mining Area 061	Outpost · Wala	Stanton	2		Outpost	2 shops	o7
+qt	ArcCorp Mining Area 141	Outpost · Daymar	Stanton	2		Outpost	2 shops	o2
+qu	ArcCorp Mining Area 157	Outpost · Yela	Stanton	2		Outpost	2 shops	o8
 qv	ArcCorp Processing Center 115	Outpost · Wala	Stanton	2		Outpost		o7
 qw	ArcCorp Processing Center 123	Outpost · Wala	Stanton	2		Outpost		o7
 qx	ArcCorp Security Post 011	Outpost · Lyria	Stanton	2		Outpost		o5
@@ -1008,7 +1008,7 @@ ry	Blighter's Run	Outpost · Calliope	Stanton	2		Outpost		nz
 rz	Boondoggle	Outpost · Aberdeen	Stanton	2		Outpost		nx
 s0	Bountiful Harvest Hydroponics	Outpost · Daymar	Stanton	2		Outpost		o2
 s1	Brentworth Care Center	Outpost · New Babbage	Stanton	2		Outpost		ob
-s2	Brio's Breaker Yard	Outpost · Daymar	Stanton	2		Outpost		o2
+s2	Brio's Breaker Yard	Outpost · Daymar	Stanton	2		Outpost	1 shop	o2
 s3	Broken Patch	Outpost · Hurston	Stanton	2		Outpost		nt
 s4	Brushwood	Outpost · <= UNINITIALIZED =>	Stanton	2		Outpost		
 s5	Buckets	Outpost · Lyria	Stanton	2		Outpost		o5
@@ -1027,11 +1027,11 @@ sh	CRU-L5 Beautiful Glen Clinic	Outpost · CRU-L5 Beautiful Glen Station	Stanton
 si	Cry-Astro Processing Plant 19-02	Outpost · microTech	Stanton	2		Outpost		nw
 sj	Cry-Astro Processing Plant 34-12	Outpost · microTech	Stanton	2		Outpost		nw
 sk	Cutter's Rig	Outpost · Hurston	Stanton	2		Outpost		nt
-sl	Deakins Research Outpost	Outpost · Yela	Stanton	2		Outpost		o8
-sm	Devlin Scrap & Salvage	Outpost · Euterpe	Stanton	2		Outpost		o3
+sl	Deakins Research Outpost	Outpost · Yela	Stanton	2		Outpost	2 shops	o8
+sm	Devlin Scrap & Salvage	Outpost · Euterpe	Stanton	2		Outpost	1 shop	o3
 sn	Downlow	Outpost · Lyria	Stanton	2		Outpost		o5
 so	Drifters	Outpost · microTech	Stanton	2		Outpost		nw
-sp	Dunboro	Outpost · microTech	Stanton	2		Outpost	3 shops	nw
+sp	Dunboro	Outpost · microTech	Stanton	2		Outpost	5 shops	nw
 sq	Dunlow Ridge Aid Shelter	Outpost · Daymar	Stanton	2		Outpost		o2
 sr	Dupree Industrial Manufacturing Facility	Outpost · Hurston	Stanton	2		Outpost		nt
 ss	Eager Flats Aid Shelter	Outpost · Daymar	Stanton	2		Outpost		o2
@@ -1056,20 +1056,20 @@ ta	Hard Knocks	Outpost · Calliope	Stanton	2		Outpost		nz
 tb	Harper's Point	Outpost · microTech	Stanton	2		Outpost		nw
 tc	Hartmoore	Outpost · <= UNINITIALIZED =>	Stanton	2		Outpost		
 td	Hasbin Hall	Outpost · Calliope	Stanton	2		Outpost		nz
-te	HDMS-Anderson	Outpost · Aberdeen	Stanton	2		Outpost		nx
-tf	HDMS-Bezdek	Outpost · Arial	Stanton	2		Outpost		ny
-tg	HDMS-Edmond	Outpost · Hurston	Stanton	2		Outpost		nt
-th	HDMS-Hadley	Outpost · Hurston	Stanton	2		Outpost		nt
-ti	HDMS-Hahn	Outpost · Magda	Stanton	2		Outpost		o6
-tj	HDMS-Lathan	Outpost · Arial	Stanton	2		Outpost		ny
-tk	HDMS-Norgaard	Outpost · Aberdeen	Stanton	2		Outpost		nx
-tl	HDMS-Oparei	Outpost · Hurston	Stanton	2		Outpost		nt
-tm	HDMS-Perlman	Outpost · Magda	Stanton	2		Outpost		o6
-tn	HDMS-Pinewood	Outpost · Hurston	Stanton	2		Outpost		nt
-to	HDMS-Ryder	Outpost · Ita	Stanton	2		Outpost		o4
-tp	HDMS-Stanhope	Outpost · Hurston	Stanton	2		Outpost		nt
-tq	HDMS-Thedus	Outpost · Hurston	Stanton	2		Outpost		nt
-tr	HDMS-Woodruff	Outpost · Ita	Stanton	2		Outpost		o4
+te	HDMS-Anderson	Outpost · Aberdeen	Stanton	2		Outpost	2 shops	nx
+tf	HDMS-Bezdek	Outpost · Arial	Stanton	2		Outpost	2 shops	ny
+tg	HDMS-Edmond	Outpost · Hurston	Stanton	2		Outpost	2 shops	nt
+th	HDMS-Hadley	Outpost · Hurston	Stanton	2		Outpost	2 shops	nt
+ti	HDMS-Hahn	Outpost · Magda	Stanton	2		Outpost	2 shops	o6
+tj	HDMS-Lathan	Outpost · Arial	Stanton	2		Outpost	2 shops	ny
+tk	HDMS-Norgaard	Outpost · Aberdeen	Stanton	2		Outpost	2 shops	nx
+tl	HDMS-Oparei	Outpost · Hurston	Stanton	2		Outpost	2 shops	nt
+tm	HDMS-Perlman	Outpost · Magda	Stanton	2		Outpost	2 shops	o6
+tn	HDMS-Pinewood	Outpost · Hurston	Stanton	2		Outpost	2 shops	nt
+to	HDMS-Ryder	Outpost · Ita	Stanton	2		Outpost	2 shops	o4
+tp	HDMS-Stanhope	Outpost · Hurston	Stanton	2		Outpost	2 shops	nt
+tq	HDMS-Thedus	Outpost · Hurston	Stanton	2		Outpost	2 shops	nt
+tr	HDMS-Woodruff	Outpost · Ita	Stanton	2		Outpost	2 shops	o4
 ts	HDOF-Palomar	Outpost · Hurston	Stanton	2		Outpost		nt
 tt	HDPC-Cassillo	Outpost · Hurston	Stanton	2		Outpost		nt
 tu	HDPC-Farnesway	Outpost · Hurston	Stanton	2		Outpost		nt
@@ -1112,7 +1112,7 @@ uu	HDSF-Tamar	Outpost · Hurston	Stanton	2		Outpost		nt
 uv	HDSF-Tompkins	Outpost · Hurston	Stanton	2		Outpost		nt
 uw	HDSF-Zacharias	Outpost · Hurston	Stanton	2		Outpost		nt
 ux	Hela's Regret	Outpost · microTech	Stanton	2		Outpost		nw
-uy	Hickes Research Outpost	Outpost · Cellin	Stanton	2		Outpost		o0
+uy	Hickes Research Outpost	Outpost · Cellin	Stanton	2		Outpost	2 shops	o0
 uz	Hospice	Outpost · Daymar	Stanton	2		Outpost		o2
 v0	Humboldt Mines	Outpost · Lyria	Stanton	2		Outpost		o5
 v1	HUR-L1 Green Glade Clinic	Outpost · HUR-L1 Green Glade Station	Stanton	2		Outpost		ou
@@ -1326,21 +1326,21 @@ zz	Onyx Facility S4A4	Outpost · Calliope	Stanton	2		Outpost		nz
 10t	Outpost 54	Outpost · Aberdeen	Stanton	2		Outpost		nx
 10u	Outpost 54	Outpost · microTech	Stanton	2		Outpost		nw
 10v	Paradise Cove	Outpost · Wala	Stanton	2		Outpost		o7
-10w	Picker's Field	Outpost · Hurston	Stanton	2		Outpost	1 shop	nt
+10w	Picker's Field	Outpost · Hurston	Stanton	2		Outpost	3 shops	nt
 10x	Point Wain Emergency Shelter	Outpost · microTech	Stanton	2		Outpost		nw
 10y	Port Tressler Clinic	Outpost · Port Tressler	Stanton	2		Outpost		p7
 10z	PRIVATE PROPERTY	Outpost · Cellin	Stanton	2		Outpost		o0
 110	Prospect Point	Outpost · Crusader	Stanton	2		Outpost		nu
 111	Prospect Point	Outpost · Crusader	Stanton	2		Outpost		nu
 112	Pyro Gateway Clinic	Outpost · Pyro Gateway	Stanton	2		Outpost		oe
-113	Rappel	Outpost · Hurston	Stanton	2		Outpost	1 shop	nt
+113	Rappel	Outpost · Hurston	Stanton	2		Outpost	3 shops	nt
 114	Raven's Roost	Outpost · microTech	Stanton	2		Outpost		nw
-115	Rayari Anvik Research Outpost	Outpost · Calliope	Stanton	2		Outpost		nz
-116	Rayari Cantwell Research Outpost	Outpost · Clio	Stanton	2		Outpost		o1
-117	Rayari Deltana Research Outpost	Outpost · microTech	Stanton	2		Outpost		nw
-118	Rayari Kaltag Research Outpost	Outpost · Calliope	Stanton	2		Outpost		nz
-119	Rayari McGrath Research Outpost	Outpost · Clio	Stanton	2		Outpost		o1
-11a	Reclamation & Disposal Orinth	Outpost · Hurston	Stanton	2		Outpost		nt
+115	Rayari Anvik Research Outpost	Outpost · Calliope	Stanton	2		Outpost	2 shops	nz
+116	Rayari Cantwell Research Outpost	Outpost · Clio	Stanton	2		Outpost	2 shops	o1
+117	Rayari Deltana Research Outpost	Outpost · microTech	Stanton	2		Outpost	2 shops	nw
+118	Rayari Kaltag Research Outpost	Outpost · Calliope	Stanton	2		Outpost	2 shops	nz
+119	Rayari McGrath Research Outpost	Outpost · Clio	Stanton	2		Outpost	2 shops	o1
+11a	Reclamation & Disposal Orinth	Outpost · Hurston	Stanton	2		Outpost	1 shop	nt
 11b	Regiment Downs	Outpost · Calliope	Stanton	2		Outpost		nz
 11c	Reyes Mining Compound-A	Outpost · Aberdeen	Stanton	2		Outpost		nx
 11d	Reyes Mining Compound-B	Outpost · Aberdeen	Stanton	2		Outpost		nx
@@ -1355,7 +1355,7 @@ zz	Onyx Facility S4A4	Outpost · Calliope	Stanton	2		Outpost		nz
 11m	Ruptura PAF-III	Outpost · Aberdeen	Stanton	2		Outpost		nx
 11n	Sakura Sun Goldenrod Workcenter	Outpost · microTech	Stanton	2		Outpost		nw
 11o	Sakura Sun Magnolia Workcenter	Outpost · Hurston	Stanton	2		Outpost		nt
-11p	Samson & Son's Salvage Center	Outpost · Wala	Stanton	2		Outpost		o7
+11p	Samson & Son's Salvage Center	Outpost · Wala	Stanton	2		Outpost	2 shops	o7
 11q	Scuttle	Outpost · Wala	Stanton	2		Outpost		o7
 11r	Security Post Awala	Outpost · Cellin	Stanton	2		Outpost		o0
 11s	Security Post Birbari	Outpost · Cellin	Stanton	2		Outpost		o0
@@ -1384,15 +1384,15 @@ zz	Onyx Facility S4A4	Outpost · Calliope	Stanton	2		Outpost		nz
 12f	Seraphim Clinic	Outpost · Seraphim Station	Stanton	2		Outpost		p9
 12g	Shady Glen Farms	Outpost · Wala	Stanton	2		Outpost		o7
 12h	Shanks	Outpost · Euterpe	Stanton	2		Outpost		o3
-12i	Shubin Mining Facility SAL-2	Outpost · Lyria	Stanton	2		Outpost		o5
-12j	Shubin Mining Facility SAL-5	Outpost · Lyria	Stanton	2		Outpost		o5
-12k	Shubin Mining Facility SCD-1	Outpost · Daymar	Stanton	2		Outpost		o2
-12l	Shubin Mining Facility SM0-10	Outpost · microTech	Stanton	2		Outpost		nw
-12m	Shubin Mining Facility SM0-13	Outpost · microTech	Stanton	2		Outpost		nw
-12n	Shubin Mining Facility SM0-18	Outpost · microTech	Stanton	2		Outpost		nw
-12o	Shubin Mining Facility SM0-22	Outpost · microTech	Stanton	2		Outpost		nw
-12p	Shubin Mining Facility SMCa-6	Outpost · Calliope	Stanton	2		Outpost		nz
-12q	Shubin Mining Facility SMCa-8	Outpost · Calliope	Stanton	2		Outpost		nz
+12i	Shubin Mining Facility SAL-2	Outpost · Lyria	Stanton	2		Outpost	2 shops	o5
+12j	Shubin Mining Facility SAL-5	Outpost · Lyria	Stanton	2		Outpost	2 shops	o5
+12k	Shubin Mining Facility SCD-1	Outpost · Daymar	Stanton	2		Outpost	2 shops	o2
+12l	Shubin Mining Facility SM0-10	Outpost · microTech	Stanton	2		Outpost	2 shops	nw
+12m	Shubin Mining Facility SM0-13	Outpost · microTech	Stanton	2		Outpost	2 shops	nw
+12n	Shubin Mining Facility SM0-18	Outpost · microTech	Stanton	2		Outpost	2 shops	nw
+12o	Shubin Mining Facility SM0-22	Outpost · microTech	Stanton	2		Outpost	2 shops	nw
+12p	Shubin Mining Facility SMCa-6	Outpost · Calliope	Stanton	2		Outpost	2 shops	nz
+12q	Shubin Mining Facility SMCa-8	Outpost · Calliope	Stanton	2		Outpost	2 shops	nz
 12r	Shubin Processing Facility SPAL-12	Outpost · Lyria	Stanton	2		Outpost		o5
 12s	Shubin Processing Facility SPAL-16	Outpost · Lyria	Stanton	2		Outpost		o5
 12t	Shubin Processing Facility SPAL-21	Outpost · Lyria	Stanton	2		Outpost		o5
@@ -1417,7 +1417,7 @@ zz	Onyx Facility S4A4	Outpost · Calliope	Stanton	2		Outpost		nz
 13c	Tamdon Plains Aid Shelter	Outpost · Daymar	Stanton	2		Outpost		o2
 13d	Teddy's Playhouse	Outpost · Lyria	Stanton	2		Outpost		o5
 13e	Terra Gateway Clinic	Outpost · Terra Gateway	Stanton	2		Outpost		of
-13f	Terra Mills HydroFarm	Outpost · Cellin	Stanton	2		Outpost		o0
+13f	Terra Mills HydroFarm	Outpost · Cellin	Stanton	2		Outpost	2 shops	o0
 13g	The Barrens	Outpost · microTech	Stanton	2		Outpost		nw
 13h	The Dregs	Outpost · Arial	Stanton	2		Outpost		ny
 13i	The Grove	Outpost · Aberdeen	Stanton	2		Outpost		nx
@@ -1483,50 +1483,50 @@ zz	Onyx Facility S4A4	Outpost · Calliope	Stanton	2		Outpost		nz
 156	Mining Base #74H-2DO	Asteroid field · Stanton	Stanton	2		Asteroid field		ns
 157	Mining Base #7IQ-29Q	Asteroid field · Stanton	Stanton	2		Asteroid field		ns
 158	Mining Base #7LI-0OA	Asteroid field · Stanton	Stanton	2		Asteroid field		ns
-159	Mining Base #7YH-JX7	Asteroid field · Stanton	Stanton	2		Asteroid field		ns
-15a	Mining Base #851-81H	Asteroid field · Stanton	Stanton	2		Asteroid field		ns
-15b	Mining Base #8CG-OSA	Asteroid field · Stanton	Stanton	2		Asteroid field		ns
-15c	Mining Base #8PV-WNE	Asteroid field · Stanton	Stanton	2		Asteroid field		ns
-15d	Mining Base #90O-0HA	Asteroid field · Stanton	Stanton	2		Asteroid field		ns
-15e	Mining Base #A73-HTJ	Asteroid field · Stanton	Stanton	2		Asteroid field		ns
-15f	Mining Base #AL5-XPD	Asteroid field · Stanton	Stanton	2		Asteroid field		ns
-15g	Mining Base #BBR-4JQ	Asteroid field · Stanton	Stanton	2		Asteroid field		ns
-15h	Mining Base #BRE-582	Asteroid field · Stanton	Stanton	2		Asteroid field		ns
-15i	Mining Base #BSK-IJ5	Asteroid field · Stanton	Stanton	2		Asteroid field		ns
-15j	Mining Base #C6P-3KJ	Asteroid field · Stanton	Stanton	2		Asteroid field		ns
-15k	Mining Base #CVF-T6H	Asteroid field · Stanton	Stanton	2		Asteroid field		ns
-15l	Mining Base #CZW-RRY	Asteroid field · Stanton	Stanton	2		Asteroid field		ns
-15m	Mining Base #DU4-XBU	Asteroid field · Stanton	Stanton	2		Asteroid field		ns
-15n	Mining Base #E38-S5G	Asteroid field · Stanton	Stanton	2		Asteroid field		ns
-15o	Mining Base #GO4-CH0	Asteroid field · Stanton	Stanton	2		Asteroid field		ns
-15p	Mining Base #IGB-FXW	Asteroid field · Stanton	Stanton	2		Asteroid field		ns
-15q	Mining Base #IO3-H1F	Asteroid field · Stanton	Stanton	2		Asteroid field		ns
-15r	Mining Base #JUG-0KZ	Asteroid field · Stanton	Stanton	2		Asteroid field		ns
-15s	Mining Base #LBP-UN5	Asteroid field · Stanton	Stanton	2		Asteroid field		ns
-15t	Mining Base #N6J-XKH	Asteroid field · Stanton	Stanton	2		Asteroid field		ns
-15u	Mining Base #ODD-E9B	Asteroid field · Stanton	Stanton	2		Asteroid field		ns
-15v	Mining Base #OYV-JKE	Asteroid field · Stanton	Stanton	2		Asteroid field		ns
-15w	Mining Base #PHB-DYC	Asteroid field · Stanton	Stanton	2		Asteroid field		ns
-15x	Mining Base #Q4U-I20	Asteroid field · Stanton	Stanton	2		Asteroid field		ns
-15y	Mining Base #Q9Q-090	Asteroid field · Stanton	Stanton	2		Asteroid field		ns
-15z	Mining Base #QXS-NBS	Asteroid field · Stanton	Stanton	2		Asteroid field		ns
-160	Mining Base #R08-Y3K	Asteroid field · Stanton	Stanton	2		Asteroid field		ns
-161	Mining Base #R75-5PZ	Asteroid field · Stanton	Stanton	2		Asteroid field		ns
-162	Mining Base #R7J-WJ7	Asteroid field · Stanton	Stanton	2		Asteroid field		ns
-163	Mining Base #RCD-OB3	Asteroid field · Stanton	Stanton	2		Asteroid field		ns
-164	Mining Base #RSV-8HL	Asteroid field · Stanton	Stanton	2		Asteroid field		ns
-165	Mining Base #SAG-2UN	Asteroid field · Stanton	Stanton	2		Asteroid field		ns
-166	Mining Base #TP1-N76	Asteroid field · Stanton	Stanton	2		Asteroid field		ns
-167	Mining Base #U5X-NGQ	Asteroid field · Stanton	Stanton	2		Asteroid field		ns
-168	Mining Base #UDK-IJX	Asteroid field · Stanton	Stanton	2		Asteroid field		ns
-169	Mining Base #URB-H3V	Asteroid field · Stanton	Stanton	2		Asteroid field		ns
-16a	Mining Base #UU6-1EI	Asteroid field · Stanton	Stanton	2		Asteroid field		ns
-16b	Mining Base #W79-2H7	Asteroid field · Stanton	Stanton	2		Asteroid field		ns
-16c	Mining Base #WUO-ZRU	Asteroid field · Stanton	Stanton	2		Asteroid field		ns
-16d	Mining Base #X92-IVA	Asteroid field · Stanton	Stanton	2		Asteroid field		ns
-16e	Mining Base #XJZ-JR2	Asteroid field · Stanton	Stanton	2		Asteroid field		ns
-16f	Mining Base #XJZ-JR2	Asteroid field · Stanton	Stanton	2		Asteroid field		ns
-16g	Mining Base #YTO-GLQ	Asteroid field · Stanton	Stanton	2		Asteroid field		ns
-16h	Mining Base #Z48-013	Asteroid field · Stanton	Stanton	2		Asteroid field		ns
-16i	Mining Base #ZHY-77G	Asteroid field · Stanton	Stanton	2		Asteroid field		ns
-16j	Mining Base #ZHY-77G	Asteroid field · Stanton	Stanton	2		Asteroid field		ns
+159	Mining Base #7YH-JX7	Asteroid field · Stanton	Stanton	3		Asteroid field		ns
+15a	Mining Base #851-81H	Asteroid field · Stanton	Stanton	3		Asteroid field		ns
+15b	Mining Base #8CG-OSA	Asteroid field · Stanton	Stanton	3		Asteroid field		ns
+15c	Mining Base #8PV-WNE	Asteroid field · Stanton	Stanton	3		Asteroid field		ns
+15d	Mining Base #90O-0HA	Asteroid field · Stanton	Stanton	3		Asteroid field		ns
+15e	Mining Base #A73-HTJ	Asteroid field · Stanton	Stanton	3		Asteroid field		ns
+15f	Mining Base #AL5-XPD	Asteroid field · Stanton	Stanton	3		Asteroid field		ns
+15g	Mining Base #BBR-4JQ	Asteroid field · Stanton	Stanton	3		Asteroid field		ns
+15h	Mining Base #BRE-582	Asteroid field · Stanton	Stanton	3		Asteroid field		ns
+15i	Mining Base #BSK-IJ5	Asteroid field · Stanton	Stanton	3		Asteroid field		ns
+15j	Mining Base #C6P-3KJ	Asteroid field · Stanton	Stanton	3		Asteroid field		ns
+15k	Mining Base #CVF-T6H	Asteroid field · Stanton	Stanton	3		Asteroid field		ns
+15l	Mining Base #CZW-RRY	Asteroid field · Stanton	Stanton	3		Asteroid field		ns
+15m	Mining Base #DU4-XBU	Asteroid field · Stanton	Stanton	3		Asteroid field		ns
+15n	Mining Base #E38-S5G	Asteroid field · Stanton	Stanton	3		Asteroid field		ns
+15o	Mining Base #GO4-CH0	Asteroid field · Stanton	Stanton	3		Asteroid field		ns
+15p	Mining Base #IGB-FXW	Asteroid field · Stanton	Stanton	3		Asteroid field		ns
+15q	Mining Base #IO3-H1F	Asteroid field · Stanton	Stanton	3		Asteroid field		ns
+15r	Mining Base #JUG-0KZ	Asteroid field · Stanton	Stanton	3		Asteroid field		ns
+15s	Mining Base #LBP-UN5	Asteroid field · Stanton	Stanton	3		Asteroid field		ns
+15t	Mining Base #N6J-XKH	Asteroid field · Stanton	Stanton	3		Asteroid field		ns
+15u	Mining Base #ODD-E9B	Asteroid field · Stanton	Stanton	3		Asteroid field		ns
+15v	Mining Base #OYV-JKE	Asteroid field · Stanton	Stanton	3		Asteroid field		ns
+15w	Mining Base #PHB-DYC	Asteroid field · Stanton	Stanton	3		Asteroid field		ns
+15x	Mining Base #Q4U-I20	Asteroid field · Stanton	Stanton	3		Asteroid field		ns
+15y	Mining Base #Q9Q-090	Asteroid field · Stanton	Stanton	3		Asteroid field		ns
+15z	Mining Base #QXS-NBS	Asteroid field · Stanton	Stanton	3		Asteroid field		ns
+160	Mining Base #R08-Y3K	Asteroid field · Stanton	Stanton	3		Asteroid field		ns
+161	Mining Base #R75-5PZ	Asteroid field · Stanton	Stanton	3		Asteroid field		ns
+162	Mining Base #R7J-WJ7	Asteroid field · Stanton	Stanton	3		Asteroid field		ns
+163	Mining Base #RCD-OB3	Asteroid field · Stanton	Stanton	3		Asteroid field		ns
+164	Mining Base #RSV-8HL	Asteroid field · Stanton	Stanton	3		Asteroid field		ns
+165	Mining Base #SAG-2UN	Asteroid field · Stanton	Stanton	3		Asteroid field		ns
+166	Mining Base #TP1-N76	Asteroid field · Stanton	Stanton	3		Asteroid field		ns
+167	Mining Base #U5X-NGQ	Asteroid field · Stanton	Stanton	3		Asteroid field		ns
+168	Mining Base #UDK-IJX	Asteroid field · Stanton	Stanton	3		Asteroid field		ns
+169	Mining Base #URB-H3V	Asteroid field · Stanton	Stanton	3		Asteroid field		ns
+16a	Mining Base #UU6-1EI	Asteroid field · Stanton	Stanton	3		Asteroid field		ns
+16b	Mining Base #W79-2H7	Asteroid field · Stanton	Stanton	3		Asteroid field		ns
+16c	Mining Base #WUO-ZRU	Asteroid field · Stanton	Stanton	3		Asteroid field		ns
+16d	Mining Base #X92-IVA	Asteroid field · Stanton	Stanton	3		Asteroid field		ns
+16e	Mining Base #XJZ-JR2	Asteroid field · Stanton	Stanton	3		Asteroid field		ns
+16f	Mining Base #XJZ-JR2	Asteroid field · Stanton	Stanton	3		Asteroid field		ns
+16g	Mining Base #YTO-GLQ	Asteroid field · Stanton	Stanton	3		Asteroid field		ns
+16h	Mining Base #Z48-013	Asteroid field · Stanton	Stanton	3		Asteroid field		ns
+16i	Mining Base #ZHY-77G	Asteroid field · Stanton	Stanton	3		Asteroid field		ns
+16j	Mining Base #ZHY-77G	Asteroid field · Stanton	Stanton	3		Asteroid field		ns
