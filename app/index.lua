@@ -714,36 +714,58 @@ local function detail_blocks(raw, title, sub, img)
     end
   end
   if #tags > 0 then
-    -- lay the pills out in rows
-    local rows, x, row = {}, 0, {}
-    for _k, t in ipairs(tags) do
-      local w = pill_w(t.t)
-      if x > 0 and x + w > CW then rows[#rows + 1] = row; row = {}; x = 0 end
-      row[#row + 1] = t
-      x = x + w + 8
+    -- one solid pill (the first solid tag, unless the line under the title already says it), the
+    -- other tags as text after it: "Medium  Crew 3 · Pledge $110", wrapped between tags
+    local pk = nil
+    for k, t in ipairs(tags) do
+      if t.solid and not (#tags > 1 and (' ' .. sub .. ' '):find(' ' .. t.t .. ' ', 1, true)) then pk = k; break end
     end
-    rows[#rows + 1] = row
-    add({ k = 'tags', rows = rows, h = #rows * 38 + 6 })
+    if not pk then
+      for k, t in ipairs(tags) do if not t.solid then pk = k; break end end
+    end
+    pk = pk or 1
+    local words = {}
+    for k, t in ipairs(tags) do
+      if k ~= pk and not (t.solid and (' ' .. sub .. ' '):find(' ' .. t.t .. ' ', 1, true)) then
+        words[#words + 1] = t.t:sub(1, 1) == '$' and ('Pledge ' .. t.t) or t.t
+      end
+    end
+    local lines, line, room = {}, '', CW - pill_w(tags[pk].t) - 12
+    for _k, w in ipairs(words) do
+      local try = line == '' and w or (line .. ' · ' .. w)
+      if line ~= '' and width('small', try) > room then lines[#lines + 1] = line; line = w; room = CW else line = try end
+    end
+    if line ~= '' then lines[#lines + 1] = line end
+    add({ k = 'tags', pill = tags[pk].t, lines = lines, h = 40 + math.max(0, #lines - 1) * 26 })
   end
   if #heroes > 0 then add({ k = 'heroes', list = heroes, h = 96 }) end
+  -- Loadout and Where to buy: full-width buttons, or two cards side by side when there are both
+  local lo_sum, lo_first = nil, nil
   if #lo_f > 0 then
-    -- the Loadout button, with the loadout's big numbers as its summary
     local bits = {}
     for _k, f in ipairs(lo_f) do
       local eq = f:find('=', 3, true)
       if f:sub(2, 2) == 'H' and eq then bits[#bits + 1] = f:sub(eq + 1) .. ' ' .. f:sub(3, eq - 1) end
     end
-    add({ k = 'lobtn', h = 58, summary = table.concat(bits, ' · ') })
+    lo_sum, lo_first = table.concat(bits, ' · '), bits[1] or ''
   end
+  local buy_sum, buy_short = nil, nil
   if buy_f then
-    -- Where to buy: how many Atlas shops sell it and the cheapest price
     local n, low = buy_f:match('^(%d+)=([%d%.]+)')
     if n then
-      local s, k = tostring(math.floor(tonumber(low) + 0.5)), 0
+      local v = tonumber(low)
+      local s, k = tostring(math.floor(v + 0.5)), 0
       repeat s, k = s:gsub('^(%d+)(%d%d%d)', '%1,%2') until k == 0
-      local summary = n == '1' and ('1 shop · ' .. s .. ' aUEC') or (n .. ' shops · from ' .. s .. ' aUEC')
-      add({ k = 'buybtn', h = 58, summary = summary })
+      buy_sum = n == '1' and ('1 shop · ' .. s .. ' aUEC') or (n .. ' shops · from ' .. s .. ' aUEC')
+      local sh = v >= 1e6 and (string.format('%.1fM', v / 1e6):gsub('%.0M', 'M')) or v >= 1e4 and (math.floor(v / 1e3 + 0.5) .. 'k') or s
+      buy_short = (n == '1' and '1 shop · ' or (n .. ' shops · ')) .. sh
     end
+  end
+  if lo_sum and buy_sum then
+    add({ k = 'btns2', h = 80, lo = lo_first, buy = buy_short, summary = buy_sum })
+  else
+    if lo_sum then add({ k = 'lobtn', h = 58, summary = lo_sum }) end
+    if buy_sum then add({ k = 'buybtn', h = 58, summary = buy_sum }) end
   end
   if #bars > 0 then
     add({ k = 'peers', t = 'Compared with ' .. (peers or 'similar items'), h = 34 })
@@ -1551,6 +1573,8 @@ local LO_ICONS = {
     g:rect(x + 9, y + 9, 8, 8, { fill = true })
   end,
 }
+
+lo.icon = LO_ICONS.gun   -- for the Loadout card on an entry (50_detail)
 
 -- the "Loadout" button on a ship's entry (a block from detail_blocks)
 draw_lobtn = function(g, b, y)
@@ -3151,9 +3175,10 @@ local function draw_block(g, b, y)
   elseif b.k == 'sub' then
     text(g, M, y + 2, fit(b.t, 'small', CW), 'small')
   elseif b.k == 'tags' then
-    for j, row in ipairs(b.rows) do
-      local x = M
-      for _i, t in ipairs(row) do x = x + pill(g, x, y + 4 + (j - 1) * 38, t.t, t.solid) + 8 end
+    local pw = pill(g, M, y + 4, b.pill, true)
+    for j, l in ipairs(b.lines) do
+      if j == 1 then text(g, M + pw + 12, y + 9, fit(l, 'small', CW - pw - 12), 'small')
+      else text(g, M, y + 40 + (j - 2) * 26, fit(l, 'small', CW), 'small') end
     end
   elseif b.k == 'heroes' then
     local n = #b.list
@@ -3188,6 +3213,24 @@ local function draw_block(g, b, y)
     text(g, M, y + 2, b.t, 'small')
   elseif b.k == 'lobtn' then
     draw_lobtn(g, b, y)
+  elseif b.k == 'btns2' then
+    -- Loadout and Where to buy as two cards: icon and label, the summary under them
+    local cw = idiv(CW - 10, 2)
+    for j = 0, 1 do
+      local x = M + j * (cw + 10)
+      rrect(g, x, y + 6, cw, 66, 12, { lw = 2 })
+      if j == 0 then lo.icon(g, x + 10, y + 14)
+      else
+        local tx, ty = x + 10, y + 15
+        g:polyline({ tx + 2, ty + 4, tx + 13, ty + 4, tx + 24, ty + 13, tx + 13, ty + 24, tx + 2, ty + 13, tx + 2, ty + 4 })
+        g:polyline({ tx + 3, ty + 5, tx + 13, ty + 5, tx + 23, ty + 13, tx + 13, ty + 23, tx + 3, ty + 13, tx + 3, ty + 5 })
+        g:circle(tx + 8, ty + 10, 2, { fill = true })
+      end
+      local label = j == 0 and 'Loadout' or 'Where to buy'
+      bold(g, x + 42, y + 15, fit(label, 'medium', cw - 64), 'medium')
+      text(g, x + 12, y + 44, fit(j == 0 and b.lo or b.buy, 'small', cw - 24), 'small')
+      chevron_right(g, x + cw - 16, y + 20, 6)
+    end
   elseif b.k == 'buybtn' then
     -- the Where to buy button: a price tag, the label, how many shops and the cheapest price
     rrect(g, M, y + 6, CW, 44, 12, { lw = 2 })
@@ -3253,6 +3296,11 @@ local function draw_detail(g)
     local b = det.blocks[i]
     if b.k == 'lobtn' then det.hits[#det.hits + 1] = { y = y + 6, h = 44, act = 'loadout' } end
     if b.k == 'buybtn' then det.hits[#det.hits + 1] = { y = y + 6, h = 44, act = 'link', target = 'buy' } end
+    if b.k == 'btns2' then
+      local cw = idiv(CW - 10, 2)
+      det.hits[#det.hits + 1] = { y = y + 6, h = 66, x = M, w = cw + 5, act = 'loadout' }
+      det.hits[#det.hits + 1] = { y = y + 6, h = 66, x = M + cw + 5, w = cw + 5, act = 'link', target = 'buy' }
+    end
     if b.k == 'link' and b.target ~= '' then det.hits[#det.hits + 1] = { y = y, h = b.h, act = 'link', target = b.target } end
     draw_block(g, b, y)
     y = y + b.h
@@ -3652,7 +3700,7 @@ local function tap(x, y)
   if screen == 'unlocks' or screen == 'unlock' or screen == 'ops' or screen == 'emerg' or screen == 'estep' then grp.tap(x, y); return end
   if screen == 'detail' then
     for _k, h in ipairs(det.hits or {}) do
-      if y >= h.y and y < h.y + h.h then
+      if y >= h.y and y < h.y + h.h and (not h.x or (x >= h.x and x < h.x + h.w)) then
         if h.act == 'loadout' then open_loadout() else follow_link(h.target) end
         return
       end
