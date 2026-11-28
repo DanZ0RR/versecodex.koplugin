@@ -52,7 +52,8 @@ search for *Verse Codex* and install.
 - **Trade**: the best trade routes in each system and between systems, every commodity's best
   buy and sell prices per SCU with where to go (each place opens in the Atlas), raw ore prices,
   where each ore is found, and refining methods. Prices are a dated snapshot from UEX players.
-- The star in an entry's header saves it; saved entries are under **Saved** on the home screen
+- The star in an entry's header saves it; saved entries are under **Saved** on the home screen,
+  grouped by kind
   (stored in KOReader's `settings/versecodex/`).
 - **My fleet**: the hangar icon on a ship or vehicle page adds it to your fleet, under Saved.
   It totals your ships, cargo and crew seats and pledge value, names the jobs no ship of yours
