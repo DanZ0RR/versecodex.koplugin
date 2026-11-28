@@ -57,6 +57,7 @@ local trade_cat = nil
 local fleet = {}                -- My fleet (48_fleet.lua): { key, id, name, sub, n }
 local fleet_index, fleet_toggle, load_fleet, show_fleet, refresh_fleet, draw_fleet, tap_fleet, draw_hangar
 local party = {}                -- 49_party.lua: Party haul and Split the take (state and screens)
+local grp = {}                  -- 49_group.lua: the Guide's Make money, Unlocks and Op checklists
 local function list_rows() return list.kind == 'fleet' and FLEET_ROWS or ROWS end
 local atlas_sys = {}            -- star systems for the Atlas: { name, star, bodies = { {id, name, ring, kind} } }
 
@@ -215,9 +216,16 @@ local function line_offsets(s)
   end
   return offs
 end
+-- a list's line offsets packed six digits each into one string (a table of 2,500 numbers takes
+-- three times the heap); offs_pack({...}) -> string, offs_at(s, i) -> number or nil
+local function offs_pack(t)
+  local out = {}
+  for k, v in ipairs(t) do out[k] = string.format('%06d', v) end
+  return table.concat(out)
+end
 local function list_row(i)
   if list.items then return list.items[i] end
-  local off = list.offs and list.offs[i]
+  local off = list.offs and tonumber(list.offs:sub(i * 6 - 5, i * 6))
   return off and parse_row(list.key, list.src, off) or nil
 end
 
@@ -484,7 +492,8 @@ local function apply_group()
     end
     all = out
   end
-  list.offs, list.n = all, #all
+  list.offs, list.n = offs_pack(all), #all
+  all = nil
   if apply_sort then apply_sort() end
 end
 local function set_items(items) list.src, list.offs, list.items, list.n = nil, nil, items, #items end
@@ -784,12 +793,13 @@ load_entry = function(r)
   leave_home()
   release(det.img); det.img = nil
   gc()
-  local raw = (r.key == 'party') and party.raw(r) or shard_line('d_' .. r.key .. '_' .. r.shard .. '.tsv', r.id)
+  local raw = r.rawf and r.rawf(r) or shard_line('d_' .. r.key .. '_' .. r.shard .. '.tsv', r.id)
   gc()
   if not raw then status = 'Entry not found'; return false end
   det.key, det.id, det.title = r.key, r.id, r.name
   det.sub = r.own_sub or r.sub
-  det.cat = r.key == 'party' and 'Party haul' or (cat_by_key[r.key] and cat_by_key[r.key].label or '')
+  det.virt = r.rawf ~= nil      -- built by the app (a party run, a way to make money): no star or compare
+  det.cat = r.vcat or (cat_by_key[r.key] and cat_by_key[r.key].label or '')
   det.img = load_picture(r.key, r.id, r.img)
   det.row = r
   det.blocks = detail_blocks(raw, det.title, det.sub, det.img)
@@ -1009,7 +1019,8 @@ apply_sort = function()
   stats.sorted = { key = list.key, col = col, src = '\n' .. table.concat(keep, '\n') .. '\n' }
   keep = nil
   stats.key, stats.cols, stats.src = nil, nil, nil
-  local offs, keyv, src = list.offs, {}, list.src
+  local offs, keyv, src = {}, {}, list.src
+  for k = 1, list.n do offs[k] = tonumber(list.offs:sub(k * 6 - 5, k * 6)) end
   for k, off in ipairs(offs) do keyv[k] = vals[src:match('^([^\t]*)', off)] end
   vals = nil
   local idx = {}
@@ -1029,7 +1040,8 @@ apply_sort = function()
     local v = keyv[i]
     if v and math.abs(v) > mx then mx = math.abs(v) end
   end
-  list.offs, list.smax = sorted, mx
+  list.offs, list.smax = offs_pack(sorted), mx
+  sorted, offs = nil, nil
   gc()
 end
 
@@ -1291,6 +1303,8 @@ local function draw_list(g)
   elseif list.kind == 'search' then
     cx = cx + pill(g, cx, 78, '"' .. fit(list.query or '', 'small', 220) .. '"', true) + 10
     pill(g, cx, 78, 'New search', false)
+  elseif list.kind == 'money' then
+    grp.draw_chips(g)
   elseif list.kind == 'shop' or list.kind == 'places' or list.kind == 'buy' or list.kind == 'party' then
     pill(g, cx, 78, fit(list.query or list.title, 'small', CW - 30), true)
   else
@@ -1336,13 +1350,15 @@ local function draw_list(g)
   pager(g, p, n)
   footer(g, list.kind == 'search' and 'Tap a result to open it' or list.kind == 'buy' and 'Cheapest first · tap a shop for the Atlas'
     or list.kind == 'party' and 'Profit for the group · tap a run for the plan'
+    or list.kind == 'money' and (grp.mine and 'Ships you own first · rough estimates' or 'Most aUEC first · rough estimates')
     or 'Tap an entry · swipe to turn pages')
 end
 
 local function draw_groups(g)
   if gsel.landing then
-    -- Trade & mining opens here: its groups (routes, mining, kinds of commodity)
-    header(g, cat_by_key[list.key] and cat_by_key[list.key].label or '', meta.trade_date and ('Prices ' .. meta.trade_date) or '', true)
+    -- Trade and Guide open here: their tools on top, then their groups
+    local right = list.key == 'guide' and (meta.game and ('Game ' .. meta.game) or '') or (meta.trade_date and ('Prices ' .. meta.trade_date) or '')
+    header(g, cat_by_key[list.key] and cat_by_key[list.key].label or '', right, true)
   else
     header(g, 'Filter', cat_by_key[list.key] and cat_by_key[list.key].label or '', true)
   end
@@ -1351,7 +1367,7 @@ local function draw_groups(g)
     if not r then break end
     local y = LIST_TOP - 40 + i * ROW_H
     if r.tool then
-      -- Trade's landing: Party haul and Split the take, above the groups
+      -- a tool (Party haul, Make money...) above the groups
       rrect(g, M, y + 3, CW, 56, 12, { lw = 2 })
       bold(g, M + 16, y + 8, r.label, 'medium')
       text(g, M + 16, y + 34, fit(r.sub, 'small', CW - 60), 'small')
@@ -1368,7 +1384,7 @@ local function draw_groups(g)
   end
   local p, n = page_of(gsel.top, #gsel.rows)
   pager(g, p, n)
-  footer(g, gsel.landing and 'Prices from UEX players · aUEC per SCU' or 'Pick a group to narrow the list')
+  footer(g, gsel.landing and (list.key == 'guide' and 'Tools on top · topics below' or 'Prices from UEX players · aUEC per SCU') or 'Pick a group to narrow the list')
 end
 
 ------------------------------------------------------------------ loadout
@@ -1802,6 +1818,9 @@ follow_link = function(target)
   if not target or target == '' then return end
   if target == 'buy' then open_buy(); return end
   if target == 'split' then party.open_split(det.row and det.row.run); return end
+  if target == 'party' then party.open(); return end
+  local uid = target:match('^unlock:(%w+)$')
+  if uid then grp.open_unlock(uid); return end
   local n = target:match('^shop:(%d+)$')
   if n then open_shop(tonumber(n)); return end
   local pid, kind = target:match('^list:([^:]+):(.+)$')
@@ -2061,6 +2080,407 @@ tap_fleet = function(x, y)
 end
 
 end
+------------------------------------------------------------------ guide tools for groups
+-- Three tools on top of the Guide tab, from p_group.tsv (tools/build_group.py):
+-- Make money: ways to earn, filtered by group size, with the ships you own first (a list of
+--   kind 'money'; a way opens as an entry built here, key 'money').
+-- Unlocks: step lists with ticks, kept in the app's storage (ticks.txt: "id<TAB>0101..." lines).
+-- Op checklists: one list per kind of op; the ticks live only until the app closes.
+do
+
+for k, v in pairs({ pl = 3, mine = true, have = nil, U = nil, O = nil, ticks = nil, cur = nil, upage = 1, spage = 1,
+                    op = 1, opt = {}, chips = {} }) do grp[k] = v end
+local K = { PL = { { 'Solo', 1, 1 }, { '2-3', 2, 3 }, { '4+', 4, 99 } }, U_TOP = 80, U_H = 82, U_ROWS = 7,
+            S_TOP = 178, S_H = 80, CHIP_Y = 76, OP_TOP = 156, OP_H = 50, BTN_Y = 660 }
+K.S_ROWS = idiv(PAGER_Y - 8 - K.S_TOP, K.S_H)
+
+-- the fields of every p_group.tsv line of one kind (M, U or O)
+local function lines_of(kind)
+  local s = pkg_read('p_group.tsv') or ''
+  local out = {}
+  for line in s:gmatch('\n' .. kind .. '\t([^\n]*)') do out[#out + 1] = split(line, '\t') end
+  return out
+end
+
+local function list_of(s)
+  if not s or s == '' then return {} end
+  return split(s, ',')
+end
+
+local function check_box(g, x, y, on)
+  rrect(g, x, y, 26, 26, 5, { lw = 2 })
+  if on then
+    for d = 0, 2 do
+      g:line(x + 5, y + 12 + d, x + 11, y + 18 + d)
+      g:line(x + 11, y + 18 + d, x + 21, y + 6 + d)
+    end
+  end
+end
+
+------ unlocks: data and saved ticks
+local function load_unlocks()
+  if grp.U then return end
+  grp.U, grp.ticks = {}, {}
+  for _k, f in ipairs(lines_of('U')) do
+    local u = { id = f[1], name = f[2] or '', sub = f[3] or '', reward = f[4] or '', steps = {} }
+    for i = 5, #f do
+      local n, how = f[i]:match('^([^~]*)~(.*)$')
+      u.steps[#u.steps + 1] = { n = n or f[i], how = how or '' }
+    end
+    grp.U[#grp.U + 1] = u
+  end
+  for line in (store_read('ticks.txt') or ''):gmatch('[^\n]+') do
+    local id, bits = line:match('^([^\t]+)\t([01]*)')
+    if id then grp.ticks[id] = bits end
+  end
+end
+local function save_unlocks()
+  local out = {}
+  for id, bits in pairs(grp.ticks) do if bits:find('1', 1, true) then out[#out + 1] = id .. '\t' .. bits end end
+  table.sort(out)
+  store_write('ticks.txt', table.concat(out, '\n') .. '\n')
+end
+local function ticked(u, i) return (grp.ticks[u.id] or ''):sub(i, i) == '1' end
+local function done_of(u)
+  local n = 0
+  for i = 1, #u.steps do if ticked(u, i) then n = n + 1 end end
+  return n
+end
+local function unlock_by_id(id)
+  load_unlocks()
+  for _k, u in ipairs(grp.U) do if u.id == id then return u end end
+  return nil
+end
+
+-- the Guide landing's tool rows
+grp.tools = function()
+  load_unlocks()
+  local all = 0
+  for _k, u in ipairs(grp.U) do if #u.steps > 0 and done_of(u) == #u.steps then all = all + 1 end end
+  return { { tool = 'money', label = 'Make money', sub = 'Ways to earn aUEC, solo or as a group' },
+           { tool = 'unlocks', label = 'Unlocks', sub = 'Hangars, keycards, reputation · ' .. all .. ' of ' .. #grp.U .. ' done' },
+           { tool = 'ops', label = 'Op checklists', sub = 'Before you launch with friends' } }
+end
+
+------ make money
+local function load_have()
+  grp.have = {}
+  for _k, it in ipairs(party.fleet_items()) do
+    if not it.missing then
+      grp.have[#grp.have + 1] = { name = it.name, key = it.key, id = it.id, scu = it.scu or 0,
+                                  role = lower((it.sub or '') .. ' ' .. (it.group or '')) }
+    end
+  end
+  gc()
+end
+
+-- the fleet ships a way to make money can use
+local function owned(tokens)
+  local out = {}
+  for _k, h in ipairs(grp.have or {}) do
+    for _j, t in ipairs(tokens) do
+      local n = tonumber(t:match('^cargo:(%d+)$') or '')
+      local role = t:match('^role:(.+)$')
+      if (t == 'any' and h.key == 'ships') or (n and h.scu >= n) or (role and h.role:find(role, 1, true))
+        or h.name == t or h.name:sub(1, #t + 1) == t .. ' ' then
+        out[#out + 1] = h
+        break
+      end
+    end
+  end
+  return out
+end
+
+local function players_s(a, b)
+  if a == b then return a == 1 and 'Solo' or (a .. ' players') end
+  if b >= 99 then return a .. '+ players' end
+  return a .. '-' .. b .. ' players'
+end
+
+local function money_rows()
+  local P = K.PL[grp.pl]
+  local rows = {}
+  for _k, f in ipairs(lines_of('M')) do
+    local a, b = tonumber(f[4]) or 1, tonumber(f[5]) or 1
+    if a <= P[3] and b >= P[2] then
+      local own = owned(list_of(f[11]))
+      local sub
+      if grp.mine then
+        sub = #own > 0 and ('You have: ' .. own[1].name .. (#own > 1 and (' +' .. (#own - 1)) or '')) or ('Needs: ' .. (f[9] or ''))
+      else
+        local ships = list_of(f[10])
+        sub = (#ships > 0 and (ships[1] .. (ships[2] and (', ' .. ships[2]) or '')) or (f[9] or '')) .. ' · ' .. players_s(a, b)
+      end
+      rows[#rows + 1] = { key = 'money', rawf = grp.raw, vcat = 'Make money', id = f[1], name = f[2] or '', sub = sub, own_sub = f[3],
+                          group = '', shard = '0', img = '', badge = f[6] or '', stat = f[8] or '',
+                          own = #own > 0, srt = tonumber(f[7]) or 0 }
+    end
+  end
+  table.sort(rows, function(x, y)
+    if grp.mine and x.own ~= y.own then return x.own end
+    if x.srt ~= y.srt then return x.srt > y.srt end
+    return x.name < y.name
+  end)
+  return rows
+end
+
+local function show_money()
+  set_items(money_rows())
+  list.kind, list.key, list.group, list.top, list.sort = 'money', nil, nil, 1, nil
+  list.title = 'Make money'
+end
+
+grp.open_money = function()
+  load_have()
+  show_money()
+  go('list')
+end
+
+-- [Solo] [2-3] [4+]   [My fleet] [Any ship]
+grp.draw_chips = function(g)
+  local x = M
+  list.chips = {}
+  for k, p in ipairs(K.PL) do
+    local w = pill(g, x, 78, p[1], grp.pl == k)
+    list.chips[#list.chips + 1] = { x = x, w = w, act = 'pl', v = k }
+    x = x + w + 6
+  end
+  x = x + 14
+  for _k, c in ipairs({ { 'My fleet', true }, { 'Any ship', false } }) do
+    local w = pill(g, x, 78, c[1], grp.mine == c[2])
+    list.chips[#list.chips + 1] = { x = x, w = w, act = 'mine', v = c[2] }
+    x = x + w + 6
+  end
+end
+
+grp.chip = function(x)
+  for _k, c in ipairs(list.chips or {}) do
+    if x >= c.x - 3 and x < c.x + c.w + 3 then
+      if c.act == 'pl' then grp.pl = c.v else grp.mine = c.v end
+      if not grp.have then load_have() end
+      show_money()
+      return
+    end
+  end
+end
+
+-- the rows of the ships and ground vehicles named in names, by name
+local function rows_named(names)
+  local want, out = {}, {}
+  for _k, n in ipairs(names) do want[n] = true end
+  for _k, key in ipairs({ 'ships', 'ground' }) do
+    local s = pkg_read('i_' .. key .. '.tsv') or ''
+    for _j, off in ipairs(line_offsets(s)) do
+      local nm = s:match('^[^\t]*\t([^\t]*)', off)
+      if want[nm] and not out[nm] then out[nm] = parse_row(key, s, off) end
+    end
+    s = nil
+    gc()
+  end
+  return out
+end
+
+-- a way to make money as an entry (load_entry calls this for its rows)
+grp.raw = function(r)
+  local s = pkg_read('p_group.tsv') or ''
+  local line = s:match('\nM\t' .. r.id .. '\t([^\n]*)')
+  s = nil
+  if not line then return nil end
+  local f = split(r.id .. '\t' .. line, '\t')     -- the same fields as money_rows reads
+  if not grp.have then load_have() end
+  local a, b = tonumber(f[4]) or 1, tonumber(f[5]) or 1
+  local inc = (f[6] or ''):gsub('/h$', '')
+  local out = { '@*Make money', '@' .. (f[8] or ''), '@' .. players_s(a, b),
+                '!aUEC per hour=' .. inc .. '=', '!Players=' .. (a == b and tostring(a) or (b >= 99 and (a .. '+') or (a .. '-' .. b))) .. '=' }
+  local ships = list_of(f[10])
+  local own = owned(list_of(f[11]))
+  local mine = {}
+  for _k, h in ipairs(own) do mine[h.name] = h end
+  out[#out + 1] = '#Ships'
+  local rows = rows_named(ships)
+  local shown = {}
+  for _k, n in ipairs(ships) do
+    local rr = rows[n]
+    local h = mine[n]
+    if not h then
+      for _j, o in ipairs(own) do if o.name:sub(1, #n + 1) == n .. ' ' then h = o end end
+    end
+    if rr then
+      out[#out + 1] = '>' .. n .. '=' .. (h and 'In My fleet' or rr.sub) .. '=' .. rr.key .. ':' .. rr.id .. '=='
+      shown[n] = true
+      if h then shown[h.name] = true end
+    end
+  end
+  local extra = 0
+  for _k, h in ipairs(own) do
+    if not shown[h.name] and extra < 3 then
+      extra = extra + 1
+      out[#out + 1] = '>' .. h.name .. '=In My fleet · fits this job=' .. h.key .. ':' .. h.id .. '=='
+    end
+  end
+  if #ships == 0 and extra == 0 then out[#out + 1] = 'Needs=' .. (f[9] or '') end
+  for i = 12, #f do out[#out + 1] = f[i] end
+  out[#out + 1] = '~Earnings are rough community estimates for Star Citizen 4.10; they change with every patch.'
+  return table.concat(out, '\t')
+end
+
+------ unlocks and op checklists: screens
+grp.open_unlocks = function()
+  load_unlocks()
+  grp.upage = 1
+  go('unlocks')
+end
+
+grp.open_unlock = function(id)
+  local u = unlock_by_id(id)
+  if not u then status = 'Not in this build'; return end
+  grp.cur, grp.spage = u, 1
+  go('unlock')
+end
+
+grp.open_ops = function()
+  if not grp.O then
+    grp.O = {}
+    for _k, f in ipairs(lines_of('O')) do
+      local o = { id = f[1], label = f[2] or '', items = {} }
+      for i = 3, #f do o.items[#o.items + 1] = f[i] end
+      grp.O[#grp.O + 1] = o
+    end
+  end
+  go('ops')
+end
+
+grp.open_tool = function(t)
+  if t == 'money' then grp.open_money()
+  elseif t == 'unlocks' then grp.open_unlocks()
+  elseif t == 'ops' then grp.open_ops() end
+end
+
+local function pages_of(n, per) return math.max(1, idiv(n + per - 1, per)) end
+
+grp.turn = function(delta)
+  if screen == 'unlocks' then
+    grp.upage = math.max(1, math.min(pages_of(#grp.U, K.U_ROWS), grp.upage + delta))
+  elseif grp.cur then
+    grp.spage = math.max(1, math.min(pages_of(#grp.cur.steps, K.S_ROWS), grp.spage + delta))
+  end
+end
+
+local function draw_unlocks(g)
+  local all = 0
+  for _k, u in ipairs(grp.U) do if done_of(u) == #u.steps then all = all + 1 end end
+  header(g, 'Unlocks', all .. ' of ' .. #grp.U .. ' done', true)
+  for i = 0, K.U_ROWS - 1 do
+    local u = grp.U[(grp.upage - 1) * K.U_ROWS + i + 1]
+    if not u then break end
+    local y = K.U_TOP + i * K.U_H
+    local d, n = done_of(u), #u.steps
+    local right = d == n and 'Done' or (d .. ' / ' .. n)
+    bold_r(g, W - M - 18, y + 4, right, 'medium')
+    bold(g, M, y + 4, fit(u.name, 'medium', CW - width('medium', right) - 30), 'medium')
+    text(g, M, y + 32, fit(u.sub, 'small', CW - 30), 'small')
+    bar(g, M, y + 58, CW - 30, 12, n > 0 and d / n or 0)
+    chevron_right(g, W - M - 8, y + 20, 7)
+    hrule(g, M, y + K.U_H - 2, CW, 1)
+  end
+  pager(g, grp.upage, pages_of(#grp.U, K.U_ROWS))
+  footer(g, 'Your ticks are kept on this device')
+end
+
+local function draw_unlock(g)
+  local u = grp.cur
+  header(g, 'Unlocks', nil, true)
+  bold(g, M, 78, fit(u.name, 'large', CW), 'large')
+  local d, n = done_of(u), #u.steps
+  text(g, M, 114, fit(u.reward .. ' · ' .. d .. ' of ' .. n .. ' steps', 'small', CW), 'small')
+  bar(g, M, 146, CW, 14, n > 0 and d / n or 0)
+  for i = 0, K.S_ROWS - 1 do
+    local k = (grp.spage - 1) * K.S_ROWS + i + 1
+    local st = u.steps[k]
+    if not st then break end
+    local y = K.S_TOP + i * K.S_H
+    check_box(g, M, y + 8, ticked(u, k))
+    bold(g, M + 40, y + 4, fit(st.n, 'medium', CW - 40), 'medium')
+    for j, l in ipairs(wrap(st.how, 'small', CW - 40)) do
+      if j > 2 then break end
+      text(g, M + 40, y + 32 + (j - 1) * 21, (j == 2 and #wrap(st.how, 'small', CW - 40) > 2) and fit(l .. '…', 'small', CW - 40) or l, 'small')
+    end
+    hrule(g, M, y + K.S_H - 2, CW, 1)
+  end
+  pager(g, grp.spage, pages_of(n, K.S_ROWS))
+  footer(g, 'Tap a step to tick it · swipe for more')
+end
+
+local function draw_ops(g)
+  header(g, 'Op checklists', nil, true)
+  local x = M
+  grp.chips = {}
+  for k, o in ipairs(grp.O) do
+    local w = pill(g, x, K.CHIP_Y, o.label, grp.op == k)
+    grp.chips[#grp.chips + 1] = { x = x, w = w, v = k }
+    x = x + w + 6
+  end
+  local o = grp.O[grp.op]
+  if not o then footer(g, 'No checklists in this build'); return end
+  local t = grp.opt[o.id] or {}
+  local n = 0
+  for i = 1, #o.items do if t[i] then n = n + 1 end end
+  bold(g, M, K.OP_TOP - 34, o.label .. ' op', 'medium')
+  text_r(g, W - M, K.OP_TOP - 30, n .. ' of ' .. #o.items, 'small')
+  hrule(g, M, K.OP_TOP - 4, CW, 2)
+  for i, it in ipairs(o.items) do
+    local y = K.OP_TOP + (i - 1) * K.OP_H
+    check_box(g, M, y + 10, t[i])
+    text(g, M + 40, y + 12, fit(it, 'medium', CW - 40), 'medium')
+    hrule(g, M, y + K.OP_H - 2, CW, 1)
+  end
+  rrect(g, M, K.BTN_Y, 200, 38, 18, { lw = 2 })
+  bold(g, M + 100 - idiv(width('medium', 'Untick all'), 2), K.BTN_Y + 7, 'Untick all', 'medium')
+  footer(g, 'Ticks clear when the app closes')
+end
+
+grp.draw = function(g)
+  if screen == 'unlocks' then draw_unlocks(g)
+  elseif screen == 'unlock' then draw_unlock(g)
+  else draw_ops(g) end
+end
+
+grp.tap = function(x, y)
+  if screen == 'unlocks' then
+    if y >= K.U_TOP then
+      local u = grp.U[(grp.upage - 1) * K.U_ROWS + idiv(y - K.U_TOP, K.U_H) + 1]
+      if u and idiv(y - K.U_TOP, K.U_H) < K.U_ROWS then grp.cur, grp.spage = u, 1; go('unlock') end
+    end
+  elseif screen == 'unlock' then
+    local u = grp.cur
+    if y >= K.S_TOP and idiv(y - K.S_TOP, K.S_H) < K.S_ROWS then
+      local k = (grp.spage - 1) * K.S_ROWS + idiv(y - K.S_TOP, K.S_H) + 1
+      if u.steps[k] then
+        local bits = grp.ticks[u.id] or ''
+        while #bits < #u.steps do bits = bits .. '0' end
+        bits = bits:sub(1, k - 1) .. (bits:sub(k, k) == '1' and '0' or '1') .. bits:sub(k + 1)
+        grp.ticks[u.id] = bits
+        save_unlocks()
+      end
+    end
+  else
+    if y >= K.CHIP_Y - 6 and y < K.CHIP_Y + 38 then
+      for _k, c in ipairs(grp.chips) do if x >= c.x - 3 and x < c.x + c.w + 3 then grp.op = c.v end end
+      return
+    end
+    local o = grp.O[grp.op]
+    if not o then return end
+    grp.opt[o.id] = grp.opt[o.id] or {}
+    if y >= K.OP_TOP and y < K.OP_TOP + #o.items * K.OP_H then
+      local i = idiv(y - K.OP_TOP, K.OP_H) + 1
+      grp.opt[o.id][i] = not grp.opt[o.id][i] or nil
+    elseif y >= K.BTN_Y and y < K.BTN_Y + 38 and x < M + 200 then
+      grp.opt[o.id] = {}
+    end
+  end
+end
+
+end
 ------------------------------------------------------------------ party haul and split the take
 -- Party haul: the group's players, budget and ships (My fleet ships with cargo, plus friends' SCU),
 -- then the best runs from p_trade.tsv (tools/build_trade.py): per commodity the pair of terminals
@@ -2265,7 +2685,7 @@ local function find_runs()
   local rows = {}
   for k = 1, math.min(#runs, K.RUNS_MAX) do
     local b = runs[k]
-    rows[k] = { key = 'party', id = 'run' .. k, name = b.name, sub = b.tb.name .. ' > ' .. b.ts.name, group = '', shard = '0', img = '',
+    rows[k] = { key = 'party', rawf = party.raw, vcat = 'Party haul', id = 'run' .. k, name = b.name, sub = b.tb.name .. ' > ' .. b.ts.name, group = '', shard = '0', img = '',
                 badge = '+' .. short_n(b.total), stat = short_n(b.total / party.players) .. ' each', run = b }
   end
   set_items(rows)
@@ -2505,8 +2925,8 @@ end
 local function draw_detail(g)
   local saved = fav_index(det.key, det.title) ~= nil
   header(g, det.cat, nil, true)
-  if det.key ~= 'party' then star(g, W - M - 14, 34, 14, saved) end
-  if det.key ~= 'guide' and det.key ~= 'atlas' and det.key ~= 'trade' and det.key ~= 'party' then draw_cmp_icon(g, W - M - 82, 19, cmp_index(det.key, det.title) ~= nil) end
+  if not det.virt then star(g, W - M - 14, 34, 14, saved) end
+  if det.key ~= 'guide' and det.key ~= 'atlas' and det.key ~= 'trade' and not det.virt then draw_cmp_icon(g, W - M - 82, 19, cmp_index(det.key, det.title) ~= nil) end
   if det.key == 'ships' or det.key == 'ground' then draw_hangar(g, W - M - 150, 20, fleet_index(det.key, det.title) ~= nil) end
   -- page segments under the rule
   local n = #det.pages
@@ -2530,6 +2950,7 @@ local function draw_detail(g)
   pager(g, det.page, math.max(1, n))
   local owned = (det.key == 'ships' or det.key == 'ground') and fleet_index(det.key, det.title) ~= nil
   footer(g, det.key == 'party' and 'Tap a terminal for the Atlas · swipe for more'
+    or det.key == 'money' and 'Tap a ship for its page · swipe for more'
     or owned and 'In My fleet (Saved tab) · hangar to remove' or saved and 'Saved · tap the star to remove' or 'Tap the star to save · swipe for more')
 end
 
@@ -2775,6 +3196,7 @@ function on_draw(c, g)
     elseif screen == 'groups' then draw_groups(g)
     elseif screen == 'party' then party.draw(g)
     elseif screen == 'split' then party.draw_split(g)
+    elseif screen == 'unlocks' or screen == 'unlock' or screen == 'ops' then grp.draw(g)
     elseif screen == 'detail' then draw_detail(g)
     elseif screen == 'about' then draw_about(g)
     elseif screen == 'sorts' then draw_sorts(g)
@@ -2808,6 +3230,8 @@ local function page(delta)
     lo.page = math.max(1, math.min(lo_pages(), lo.page + delta))
   elseif screen == 'party' then
     party.turn(delta)
+  elseif screen == 'unlocks' or screen == 'unlock' then
+    grp.turn(delta)
   elseif screen == 'system' then
     sysv.page = math.max(1, math.min(sys_pages(), sysv.page + delta))
   end
@@ -2821,6 +3245,9 @@ local function open_groups(landing)
   if landing and list.key == 'trade' then
     table.insert(gsel.rows, 1, { tool = 'split', label = 'Split the take', sub = 'Who gets what after a run' })
     table.insert(gsel.rows, 1, { tool = 'party', label = 'Party haul', sub = 'Plan a cargo run for your group' })
+  end
+  if landing and list.key == 'guide' then
+    for k, t in ipairs(grp.tools()) do table.insert(gsel.rows, k, t) end
   end
   gsel.top = 1
   go('groups')
@@ -2851,7 +3278,7 @@ local function tap_home(x, y)
     local k = idiv(x, (idiv(W, #TABS))) + 1
     local t = TABS[k] and TABS[k][1]
     if t == 'search' then ask_search()
-    elseif t == 'guide' then if guide_cat then open_cat(guide_cat) end
+    elseif t == 'guide' then if guide_cat then open_cat(guide_cat); open_groups(true) end
     elseif t == 'atlas' then open_system(1)
     elseif t == 'trade' then
       if trade_cat then open_cat(trade_cat); open_groups(true) else status = 'No Trade data in this build' end
@@ -2879,7 +3306,7 @@ local function tap(x, y)
   if screen == 'home' then tap_home(x, y); return end
   -- header: back on the left, the star on the right of an entry
   if y < RULE_Y + 4 then
-    if screen == 'detail' and det.key == 'party' then if x < idiv(W, 2) then go_back() end
+    if screen == 'detail' and det.virt then if x < idiv(W, 2) then go_back() end
     elseif screen == 'detail' and x > W - 62 then toggle_fav()
     elseif screen == 'detail' and x > W - 122 and det.key ~= 'guide' and det.key ~= 'atlas' and det.key ~= 'trade' then cmp_toggle()
     elseif screen == 'detail' and x > W - 190 and (det.key == 'ships' or det.key == 'ground') then fleet_toggle()
@@ -2903,6 +3330,7 @@ local function tap(x, y)
   if screen == 'system' then tap_system(x, y); return end
   if screen == 'party' then party.tap(x, y); return end
   if screen == 'split' then party.tap_split(x, y); return end
+  if screen == 'unlocks' or screen == 'unlock' or screen == 'ops' then grp.tap(x, y); return end
   if screen == 'detail' then
     for _k, h in ipairs(det.hits or {}) do
       if y >= h.y and y < h.y + h.h then
@@ -2925,6 +3353,7 @@ local function tap(x, y)
       end
       if #(groups_of[list.key] or {}) > 1 then open_groups() end
     elseif list.kind == 'search' then ask_search()
+    elseif list.kind == 'money' then grp.chip(x)
     elseif list.kind == 'saved' or list.kind == 'fleet' then
       for _k, c in ipairs(list.chips or {}) do
         if x >= c.x - 4 and x < c.x + c.w + 4 and c.act ~= list.kind then
@@ -2947,6 +3376,7 @@ local function tap(x, y)
     local r = i < ROWS and gsel.rows[gsel.top + i]
     if r and r.tool == 'party' then party.open()
     elseif r and r.tool == 'split' then party.open_split()
+    elseif r and r.tool then grp.open_tool(r.tool)
     elseif r then
       list.group = r.name
       list.top = 1
@@ -3010,5 +3440,5 @@ end
 function _codex_state()
   return { screen = screen, status = status, list = list, det = det, gsel = gsel, feat = feat, ROWS = ROWS,
            upd = upd, meta = meta, override = override, cmp = cmp, ssel = ssel, stats = stats, lo = lo,
-           sysv = sysv, atlas_sys = atlas_sys, det_hist = det_hist, stack = stack, trade_cat = trade_cat, fleet = fleet, party = party }
+           sysv = sysv, atlas_sys = atlas_sys, det_hist = det_hist, stack = stack, trade_cat = trade_cat, fleet = fleet, party = party, grp = grp }
 end

@@ -40,6 +40,9 @@ search for *Verse Codex* and install.
 - **Party haul** and **Split the take** (top of the Trade tab): plan a cargo run for your group
   from your fleet, budget and friends' ships, with each player's share; then split the takings,
   costs and an optional ship-owner cut.
+- **Make money**, **Unlocks** and **Op checklists** (top of the Guide tab): ways to earn aUEC for
+  your group size, with the ones your fleet can do first; step lists for the Executive Hangar,
+  Contested Zone keycards, Wikelo and reputation, with ticks kept; checklists before an op.
 - **Loadout**: a ship's default weapons, missiles and systems, each card opening that item.
 - **Atlas**: Stanton, Pyro and Nyx with an orbit diagram; every planet, moon, city, station and
   outpost, what you can mine there, and the shops with what they sell and for how much.

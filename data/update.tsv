@@ -1,4 +1,4 @@
-V	app	1.9.0
+V	app	1.10.0
 V	data	2026-11-27T22:46:42Z	4.10.3	2
 F	data/cats.tsv	3422	a8a5322a2e2bbd989370888dcad5c92f17a211d9
 F	data/d_armor_0.tsv	200104	ba8ab93bea8796f574d53e47e00985b938e5964a
@@ -112,6 +112,7 @@ F	data/m_ships_6.tsv	48221	757920da0b4f2805302c9244991e14804f8f40b7
 F	data/m_shipwpn_0.tsv	236521	f02e46de1ac4829b38af45ebbecd259251275e89
 F	data/m_shipwpn_1.tsv	238141	fd4a5a97c03fe67307cf27b146c81163b301b95a
 F	data/m_shipwpn_2.tsv	9469	a00935e9ffb9652fd54c4c22abbf647cff76e776
+F	data/p_group.tsv	11599	71512c46fc9e206c891753c116a6703dc473b418
 F	data/p_trade.tsv	22567	eae4991964a7023656b0ba0698ea19caeb0ed3bc
 F	data/s_armor.tsv	91789	23c5a11821f20e384e76a95d05d8f89a571a1354
 F	data/s_attach.tsv	2445	8dc0b48758be5ca13ac797cfd8b701e7b2dc948b
