@@ -32,7 +32,7 @@ local FOOT_Y = 748              -- footer rule; "< 1 / 5 · hint >" below it
 local ROW_H = 64
 local LIST_TOP = 124
 local ROWS = idiv((PAGER_Y - 8 - LIST_TOP), ROW_H)
-local FLEET_ROWS = ROWS - 2     -- My fleet: totals take two rows
+local FLEET_ROWS = ROWS - 3     -- My fleet: totals and the Can do tags take three rows
 local BODY_TOP = 92             -- detail content starts here (under the page segments)
 local BODY_BOTTOM = PAGER_Y - 8
 local SEARCH_MAX = 150
@@ -2004,10 +2004,11 @@ end
 do
 
 local FL_BAND = LIST_TOP - 6               -- the totals band
-local FL_TOP = LIST_TOP + 2 * ROW_H        -- first ship row
+local FL_TOP = LIST_TOP + 218              -- first ship row (under the totals and Can do)
 -- jobs the fleet can do, found in the ships' roles; the ones nothing covers are named
-local JOBS = { { 'cargo', { 'freight', 'cargo', 'transport' } }, { 'mining', { 'mining' } }, { 'salvage', { 'salvage' } },
-               { 'medical', { 'medical' } }, { 'refuel', { 'refuel' } } }
+local JOBS = { { 'cargo', { 'freight', 'cargo', 'transport' }, 'Cargo' }, { 'mining', { 'mining' }, 'Mining' },
+               { 'fighting', { 'fighter', 'combat', 'gunship', 'bomber', 'interceptor' }, 'Fighting' },
+               { 'salvage', { 'salvage' }, 'Salvage' }, { 'medical', { 'medical' }, 'Medical' }, { 'refuel', { 'refuel' }, 'Refuel' } }
 local tot = nil
 
 local function save_fleet()
@@ -2158,14 +2159,18 @@ local function stepper(g, cx, cy, plus)
   if plus then g:rect(cx - 1, cy - 6, 3, 13, { fill = true }) end
 end
 
-local function missing_line()
-  local miss = {}
-  for _q, jb in ipairs(JOBS) do if not tot.jobs[jb[1]] then miss[#miss + 1] = jb[1] end end
-  local s = 'Pledge $' .. commas(tot.usd)
-  if #miss == 0 then return s .. ' · covers cargo to refuel' end
-  local m = miss[1]
-  for k = 2, #miss do m = m .. (k == #miss and ' or ' or ', ') .. miss[k] end
-  return s .. ' · no ' .. m .. ' ship'
+-- Can do: a pill per job, solid when a ship covers it, outlined and struck through when not
+local function draw_jobs(g, y)
+  bold(g, M, y, 'CAN DO', 'small')
+  local x, ry = M, y + 24
+  for _q, jb in ipairs(JOBS) do
+    local w = pill_w(jb[3])
+    if x + w > W - M then x, ry = M, ry + 36 end
+    local have = tot.jobs[jb[1]]
+    pill(g, x, ry, jb[3], have)
+    if not have then g:line(x + 10, ry + 15, x + w - 10, ry + 15); g:line(x + 10, ry + 16, x + w - 10, ry + 16) end
+    x = x + w + 8
+  end
 end
 
 draw_fleet = function(g)
@@ -2192,24 +2197,24 @@ draw_fleet = function(g)
     text(g, tx, y + 58, hd[2], 'small')
   end
   hrule(g, M, y + 86, CW, 1)
-  text(g, M, y + 96, fit(missing_line(), 'small', CW), 'small')
-  -- the ships
+  draw_jobs(g, y + 96)
+  text(g, M, y + 192, 'Pledge value $' .. commas(tot.usd), 'small')
+  hrule(g, M, FL_TOP - 4, CW, 2)
+  -- the ships: name, then its cargo or crew and what it is; - count + on the right
   for i = 0, FLEET_ROWS - 1 do
     local r = list_row(list.top + i)
     if not r then break end
     local ry = FL_TOP + i * ROW_H
-    bold(g, M, ry + 6, fit(r.name, 'medium', CW - 118), 'medium')
-    stepper(g, W - M - 92, ry + 20, false)
-    text_c(g, W - M - 53, ry + 8, tostring(r.n), 'medium')
-    stepper(g, W - M - 14, ry + 20, true)
-    local sw = r.stat ~= '' and (width('small', r.stat) + 12) or 0
-    text(g, M, ry + 36, fit(r.sub, 'small', CW - sw), 'small')
-    if r.stat ~= '' then bold_r(g, W - M, ry + 36, r.stat, 'small') end
+    bold(g, M, ry + 6, fit(r.name, 'medium', CW - 120), 'medium')
+    text(g, M, ry + 36, fit((r.stat ~= '' and (r.stat .. ' · ') or '') .. r.sub, 'small', CW - 120), 'small')
+    stepper(g, W - M - 84, ry + 30, false)
+    text_c(g, W - M - 49, ry + 18, tostring(r.n), 'medium')
+    stepper(g, W - M - 14, ry + 30, true)
     hrule(g, M, ry + ROW_H - 2, CW, 1)
   end
   if status then text(g, M, PAGER_Y - 30, fit(status, 'small', CW), 'small') end
   pager(g, idiv(list.top - 1, FLEET_ROWS) + 1, math.max(1, idiv(list.n + FLEET_ROWS - 1, FLEET_ROWS)))
-  footer(g, 'Tap a ship to open it · - and + set how many')
+  footer(g, 'Tap a ship to open it')
 end
 
 tap_fleet = function(x, y)
@@ -2218,11 +2223,11 @@ tap_fleet = function(x, y)
   if i >= FLEET_ROWS then return end
   local r = list_row(list.top + i)
   if not r then return end
-  if x >= W - M - 112 and x < W - M - 34 and y < FL_TOP + i * ROW_H + 40 then
+  if x >= W - M - 104 and x < W - M - 34 then
     -- the - and + buttons (and the count between them)
     local k = fleet_index(r.key, r.name)
     if not k then return end
-    if x < W - M - 72 then
+    if x < W - M - 64 then
       if fleet[k].n <= 1 then
         table.remove(fleet, k)
         status = r.name .. ' removed from your fleet'
@@ -2236,7 +2241,7 @@ tap_fleet = function(x, y)
     refresh_fleet()
     return
   end
-  if x >= W - M - 34 and y < FL_TOP + i * ROW_H + 40 then
+  if x >= W - M - 34 then
     local k = fleet_index(r.key, r.name)
     if k then fleet[k].n = math.min(99, fleet[k].n + 1); save_fleet(); refresh_fleet() end
     return
@@ -2802,11 +2807,12 @@ for k, v in pairs({ players = 4, budget = 0, extra = 0, sys = 'Stanton', ships =
 local sp = party.split
 -- layout and limits (one table: the main chunk is near Lua's 200 locals)
 local K = { SYSTEMS = { 'Any', 'Stanton', 'Pyro', 'Nyx' }, CARD_TOP = 80, WHERE_Y = 252, SHIP_TOP = 360, SHIP_ROWS = 5, SHIP_H = 60, BTN_Y = 672,
-            RUNS_MAX = 40, AMT_TOP = 80, AMT_H = 52 }
+            RUNS_MAX = 40, AMT_TOP = 428, AMT_H = 52 }
 K.AMOUNTS = { { 'takings', 'Takings', 'What the run sold for' }, { 'cargo', 'Cargo bought', '' },
               { 'fuel', 'Fuel & repairs', '' }, { 'refinery', 'Refinery fee', '' } }
-K.SP_Y = K.AMT_TOP + #K.AMOUNTS * K.AMT_H + 6
-K.CARD_Y = K.SP_Y + 136
+-- Split the take: the answer card first, then players and cut, then the money
+K.CARD_Y = 80
+K.SP_Y = K.CARD_Y + 182
 
 local function commas(n)
   local s = tostring(math.floor(math.abs(n) + 0.5))
@@ -3127,6 +3133,7 @@ party.draw_split = function(g)
   end
   step_row(g, K.SP_Y, 'Players', 'Everyone shares equally', tostring(sp.players))
   step_row(g, K.SP_Y + 64, 'Ship owner cut', 'Off the top, for the owner', sp.cut .. '%')
+  bold(g, M, K.AMT_TOP - 26, 'MONEY', 'small')
   local profit, cut, shared = split_math()
   local y = K.CARD_Y
   rrect(g, M, y, CW, 170, 14, { lw = 3 })
@@ -3500,48 +3507,62 @@ end
 end
 ------------------------------------------------------------------ about
 
+-- About: a small logo with the name and version, the Updates card, a few facts about the
+-- catalog as dashed rows, then the credits
 local function draw_about(g)
   header(g, 'About', nil, true)
-  -- a ringed planet, like the app icon
-  local cx, cy = idiv(W, 2), 170
-  g:circle(cx, cy, 56, { line_width = 6 })
-  g:rect(cx - 150, cy - 4, 300, 8, { radius = 4, line_width = 3 })
-  g:rect(cx - 52, cy - 4, 104, 8, { fill = true })
-  star(g, cx + 120, cy - 70, 10, true)
-  star(g, cx - 130, cy + 60, 7, true)
-  text_c(g, idiv(W, 2), 250, 'VERSE CODEX', 'large')
-  text_c(g, idiv(W, 2), 284, (meta.game and ('Star Citizen ' .. meta.game .. ' · ') or '') .. 'built ' .. (meta.date or ''), 'small')
-  local y = 316
-  local paras = {
-    'A pocket catalog of ships, vehicles, weapons, armor and components, places, trade prices and mining, with a guide to flight and every default PC keybind (from the game itself' .. (meta.keys and (', ' .. meta.keys) or '') .. '). Works offline.',
-    'Data and pictures: the Star Citizen Wiki (starcitizen.tools). Text is CC BY-SA 4.0; pictures are Cloud Imperium game art. Commodity prices: UEX (uexcorp.space). Thanks to the wiki editors and UEX players.',
-    'Unofficial fan-made app, not affiliated with or endorsed by Cloud Imperium Games. Star Citizen is a trademark of Cloud Imperium Rights LLC.',
-  }
-  for _k, p in ipairs(paras) do
-    for _j, l in ipairs(wrap(p, 'small', CW)) do text(g, M, y, l, 'small'); y = y + 23 end
-    y = y + 10
-  end
+  local cx, cy = M + 28, 112
+  g:circle(cx, cy, 26, { line_width = 4 })
+  g:rect(cx - 36, cy - 2, 72, 5, { fill = true })
+  bold(g, M + 76, 86, 'VERSE CODEX', 'large')
+  if upd.ver == nil then upd.ver = (pkg_read_raw('update.tsv') or ''):match('V\tapp\t([%d%.]+)') or false end
+  text(g, M + 76, 120, upd.ver and ('Version ' .. upd.ver) or 'Unofficial fan app', 'small')
+  local y = 158
   upd.btn = nil
+  rrect(g, M, y, CW, 84, 12, { lw = 2 })
   if can_update() then
-    rrect(g, M, y, CW, 84, 12, { lw = 2 })
-    bold(g, M + 16, y + 10, 'Updates', 'small')
+    bold(g, M + 16, y + 8, 'Updates', 'medium')
     local label = (upd.state == 'ready') and 'Download' or ((upd.state == 'busy' or upd.state == 'checking') and nil or 'Check')
     local bw = label and pill_w(label) or 0
-    local msg = upd.text or ('Catalog built ' .. (meta.date or '?') .. '. Check for a newer one.')
+    local msg = upd.text or ('Catalog ' .. (meta.date or '?') .. (meta.game and (' · game ' .. meta.game) or ''))
     for j, l in ipairs(wrap(msg, 'small', CW - 40 - bw)) do
-      if j <= 2 then text(g, M + 16, y + 34 + (j - 1) * 22, l, 'small') end
+      if j <= 2 then text(g, M + 16, y + 36 + (j - 1) * 21, l, 'small') end
     end
     if label then
       local bx, by = W - M - 14 - bw, y + 27
-      pill(g, bx, by, label, false)
-      bold(g, bx + 12, by + idiv((30 - line_h('small')), 2), label, 'small')
+      pill(g, bx, by, label, true)
       upd.btn = { bx - 10, by - 12, bw + 20, 54 }
     end
   else
-    rrect(g, M, y, CW, 84, 12, { lw = 2 })
-    bold(g, M + 16, y + 10, 'Tips', 'small')
-    text(g, M + 16, y + 34, 'Swipe or use the side keys to turn pages.', 'small')
-    text(g, M + 16, y + 56, 'Bars compare an entry with similar ones.', 'small')
+    bold(g, M + 16, y + 10, 'Tips', 'medium')
+    text(g, M + 16, y + 40, 'Swipe or use the side keys to turn pages.', 'small')
+  end
+  y = y + 100
+  local n = 0
+  for _k, c in ipairs(cats) do n = n + c.count end
+  local facts = { { 'Catalog entries', n }, { 'Places in the Atlas', atlas_cat and atlas_cat.count },
+                  { 'Trade prices', meta.trade_date }, { 'Game version', meta.game }, { 'Default keybinds', meta.keys } }
+  for _k, f in ipairs(facts) do
+    if f[2] and f[2] ~= '' and f[2] ~= 0 then
+      local v = type(f[2]) == 'number' and tostring(f[2]):reverse():gsub('(%d%d%d)', '%1,'):reverse():gsub('^,', '') or f[2]
+      text(g, M, y + 8, f[1], 'small')
+      bold_r(g, W - M, y + 5, v, 'medium')
+      dashed(g, M, y + 38, CW)
+      y = y + 42
+    end
+  end
+  y = y + 14
+  local paras = {
+    'A pocket catalog of ships, weapons, armor and places, with trade prices and every default PC keybind. Works offline.',
+    'Data and pictures: Star Citizen Wiki (CC BY-SA 4.0; pictures are Cloud Imperium game art). Prices: UEX players.',
+    'Unofficial fan-made app, not affiliated with or endorsed by Cloud Imperium Games. Star Citizen is a trademark of Cloud Imperium Rights LLC.',
+  }
+  for _k, p in ipairs(paras) do
+    for _j, l in ipairs(wrap(p, 'small', CW)) do
+      if y < PAGER_Y - 30 then text(g, M, y, l, 'small') end
+      y = y + 23
+    end
+    y = y + 10
   end
   footer(g, 'Unofficial fan app')
 end
