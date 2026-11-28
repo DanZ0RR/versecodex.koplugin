@@ -7,9 +7,9 @@
 6	A03 "Wildwood" Sniper Rifle	Sniper Rifle · Gemini	Sniper Rifle	0	0	Ballistic	159.4 DPS
 7	A03 Akuma Sniper Rifle	Sniper Rifle · Gemini	Sniper Rifle	0		Ballistic	159.4 DPS
 8	A03 Sniper Rifle	Sniper Rifle · Gemini	Sniper Rifle	0	0	Ballistic	159.4 DPS
-9	ADO-5 Laser Mine	Laser Mine · Behring Applied Technology	Laser Mine	0			
-a	ADO-5 Laser Mine	Laser Mine · Behring Applied Technology	Laser Mine	0			
-b	ADO-5 Laser Mine	Laser Mine · Behring Applied Technology	Laser Mine	0			
+9	ADO-5 Laser Mine	Laser Mine · Behring	Laser Mine	0			
+a	ADO-5 Laser Mine	Laser Mine · Behring	Laser Mine	0			
+b	ADO-5 Laser Mine	Laser Mine · Behring	Laser Mine	0			
 c	Animus "Quite Useful" Missile Launcher	Missile Launcher · Apocalypse Arms	Missile Launcher	0		Ballistic	750 DPS
 d	Animus Missile Launcher	Missile Launcher · Apocalypse Arms	Missile Launcher	0	0	Ballistic	750 DPS
 e	APX Fire Extinguisher	Fire Extinguisher · Unknown	Fire Extinguisher	0	0	Gadget	1,000 aUEC
@@ -40,21 +40,21 @@ z	Arrowhead "Midnight" Sniper Rifle	Sniper Rifle · Klaus & Werner	Sniper Rifle	
 13	Arrowhead Sniper Rifle	Sniper Rifle · Klaus & Werner	Sniper Rifle	0	0	Energy (Laser)	150 DPS
 14	Arrowhead "Pathfinder" Sniper Rifle	Sniper Rifle · Klaus & Werner	Sniper Rifle	0		Energy (Laser)	150 DPS
 15	Arrowhead "Voyager" Sniper Rifle	Sniper Rifle · Klaus & Werner	Sniper Rifle	0		Energy (Laser)	150 DPS
-16	Atzkav "Deadeye" Sniper Rifle	Sniper Rifle · Lightning Bolt Co.	Sniper Rifle	0	0	Electron	82.5 DPS
-17	Atzkav "Igniter" Sniper Rifle	Sniper Rifle · Lightning Bolt Co.	Sniper Rifle	0	0	Electron	82.5 DPS
-18	Atzkav "Mirage" Sniper Rifle	Sniper Rifle · Lightning Bolt Co.	Sniper Rifle	0	0	Electron	82.5 DPS
-19	Atzkav "Starwalker" Sniper Rifle	Sniper Rifle · Lightning Bolt Co.	Sniper Rifle	0		Electron	82.5 DPS
-1a	Atzkav "Venom" Sniper Rifle	Sniper Rifle · Lightning Bolt Co.	Sniper Rifle	0	0	Electron	82.5 DPS
-1b	Atzkav Sniper Rifle	Sniper Rifle · Lightning Bolt Co.	Sniper Rifle	0	0	Electron	82.5 DPS
+16	Atzkav "Deadeye" Sniper Rifle	Sniper Rifle · Lightning Bolt	Sniper Rifle	0	0	Electron	82.5 DPS
+17	Atzkav "Igniter" Sniper Rifle	Sniper Rifle · Lightning Bolt	Sniper Rifle	0	0	Electron	82.5 DPS
+18	Atzkav "Mirage" Sniper Rifle	Sniper Rifle · Lightning Bolt	Sniper Rifle	0	0	Electron	82.5 DPS
+19	Atzkav "Starwalker" Sniper Rifle	Sniper Rifle · Lightning Bolt	Sniper Rifle	0		Electron	82.5 DPS
+1a	Atzkav "Venom" Sniper Rifle	Sniper Rifle · Lightning Bolt	Sniper Rifle	0	0	Electron	82.5 DPS
+1b	Atzkav Sniper Rifle	Sniper Rifle · Lightning Bolt	Sniper Rifle	0	0	Electron	82.5 DPS
 1c	Boomtube "Clanguard" Rocket Launcher	Launcher · Unknown	Launcher	0	0	Rocket	341,833 DPS
 1d	Boomtube "Mean Green" Rocket Launcher	Launcher · Unknown	Launcher	0		Rocket	341,833 DPS
 1e	Boomtube "Ruby" Rocket Launcher	Launcher · Unknown	Launcher	0		Rocket	341,833 DPS
 1f	Boomtube Rocket Launcher	Launcher · Unknown	Launcher	0	0	Rocket	341,833 DPS
-1g	BR-2 "Blacklist" Shotgun	Shotgun · Behring Applied Technology	Shotgun	0		Ballistic	132 DPS
-1h	BR-2 "Permafrost" Shotgun	Shotgun · Behring Applied Technology	Shotgun	0	0	Ballistic	132 DPS
-1i	BR-2 "Purgatory Camo" Shotgun	Shotgun · Behring Applied Technology	Shotgun	0		Ballistic	132 DPS
-1j	BR-2 Shotgun	Shotgun · Behring Applied Technology	Shotgun	0	0	Ballistic	143,025 DPS
-1k	BR-2 Shotgun	Shotgun · Behring Applied Technology	Shotgun	0	0	Ballistic	132 DPS
+1g	BR-2 "Blacklist" Shotgun	Shotgun · Behring	Shotgun	0		Ballistic	132 DPS
+1h	BR-2 "Permafrost" Shotgun	Shotgun · Behring	Shotgun	0	0	Ballistic	132 DPS
+1i	BR-2 "Purgatory Camo" Shotgun	Shotgun · Behring	Shotgun	0		Ballistic	132 DPS
+1j	BR-2 Shotgun	Shotgun · Behring	Shotgun	0	0	Ballistic	143,025 DPS
+1k	BR-2 Shotgun	Shotgun · Behring	Shotgun	0	0	Ballistic	132 DPS
 1l	C54 "Epoque" SMG	SMG · Gemini	SMG	0		Ballistic	177.3 DPS
 1m	C54 "Justified" SMG	SMG · Gemini	SMG	0	0	Ballistic	177.3 DPS
 1n	C54 "Luckbringer" SMG	SMG · Gemini	SMG	0	0	Ballistic	177.3 DPS
@@ -65,10 +65,10 @@ z	Arrowhead "Midnight" Sniper Rifle	Sniper Rifle · Klaus & Werner	Sniper Rifle	
 1s	C54 "Starchaser" SMG	SMG · Gemini	SMG	0	1	Ballistic	177.3 DPS
 1t	C54 SMG	SMG · Gemini	SMG	0	1	Ballistic	177.3 DPS
 1u	C54 SMG	SMG · Gemini	SMG	0	1	Ballistic	177.3 DPS
-1v	Cambio "Heartthrob" SRT	Utility · Greycat Industrial	Utility	0		Gadget	
-1w	Cambio "Piconalia" SRT	Utility · Greycat Industrial	Utility	0		Gadget	
-1x	Cambio SRT	Utility · Greycat Industrial	Utility	0	1	Gadget	2,120 aUEC
-1y	Cambio-II "Glacier" SRT	Utility · Greycat Industrial	Utility	0	1	Gadget	
+1v	Cambio "Heartthrob" SRT	Utility · Greycat	Utility	0		Gadget	
+1w	Cambio "Piconalia" SRT	Utility · Greycat	Utility	0		Gadget	
+1x	Cambio SRT	Utility · Greycat	Utility	0	1	Gadget	2,120 aUEC
+1y	Cambio-II "Glacier" SRT	Utility · Greycat	Utility	0	1	Gadget	
 1z	Coda "Ascension" Pistol	Pistol · Kastak Arms	Pistol	0	1	Ballistic	180 DPS
 20	Coda "Big Boss" Pistol	Pistol · Kastak Arms	Pistol	0		Ballistic	180 DPS
 21	Coda "Nighthawk" Pistol	Pistol · Kastak Arms	Pistol	0	1	Ballistic	180 DPS
@@ -76,12 +76,12 @@ z	Arrowhead "Midnight" Sniper Rifle	Sniper Rifle · Klaus & Werner	Sniper Rifle	
 23	Coda "Ultraviolet" Pistol	Pistol · Kastak Arms	Pistol	0	1	Ballistic	180 DPS
 24	Coda Pistol	Pistol · Kastak Arms	Pistol	0	1	Ballistic	180 DPS
 25	Coda Pistol (Modified)	Pistol · Kastak Arms	Pistol	0		Ballistic	180 DPS
-26	CQ7 "Blacklist" Rifle	Rifle · Behring Applied Technology	Rifle	0	1	Ballistic	195 DPS
-27	CQ7 "Goldsmith" Rifle	Rifle · Behring Applied Technology	Rifle	0	1	Ballistic	195 DPS
-28	CQ7 "Infantry" Rifle	Rifle · Behring Applied Technology	Rifle	0	1	Ballistic	195 DPS
-29	CQ7 "Skullcap" Rifle	Rifle · Behring Applied Technology	Rifle	0		Ballistic	195 DPS
-2a	CQ7 "Snowfire" Rifle	Rifle · Behring Applied Technology	Rifle	0	1	Ballistic	195 DPS
-2b	CQ7 Rifle	Rifle · Behring Applied Technology	Rifle	0	1	Ballistic	195 DPS
+26	CQ7 "Blacklist" Rifle	Rifle · Behring	Rifle	0	1	Ballistic	195 DPS
+27	CQ7 "Goldsmith" Rifle	Rifle · Behring	Rifle	0	1	Ballistic	195 DPS
+28	CQ7 "Infantry" Rifle	Rifle · Behring	Rifle	0	1	Ballistic	195 DPS
+29	CQ7 "Skullcap" Rifle	Rifle · Behring	Rifle	0		Ballistic	195 DPS
+2a	CQ7 "Snowfire" Rifle	Rifle · Behring	Rifle	0	1	Ballistic	195 DPS
+2b	CQ7 Rifle	Rifle · Behring	Rifle	0	1	Ballistic	195 DPS
 2c	Custodian "Big Boss" SMG	SMG · Kastak Arms	SMG	0	1	Energy (Laser)	173.3 DPS
 2d	Custodian "Boneyard" SMG	SMG · Kastak Arms	SMG	0	1	Energy (Laser)	173.3 DPS
 2e	Custodian "Brimstone" SMG	SMG · Kastak Arms	SMG	0	1	Energy (Laser)	173.3 DPS
@@ -96,7 +96,7 @@ z	Arrowhead "Midnight" Sniper Rifle	Sniper Rifle · Klaus & Werner	Sniper Rifle	
 2n	Custodian "Warhawk" SMG	SMG · Kastak Arms	SMG	0	1	Energy (Laser)	173.3 DPS
 2o	Custodian SMG	SMG · Kastak Arms	SMG	0	1	Energy (Laser)	173.3 DPS
 2p	Custodian SMG	SMG · Kastak Arms	SMG	0	1	Energy (Laser)	173.3 DPS
-2q	Cyan QuikFlarePro	Grenade · Shubin Interstellar	Grenade	0	1		
+2q	Cyan QuikFlarePro	Grenade · Shubin	Grenade	0	1		
 2r	Deadrig "Smudge" Shotgun	Shotgun · Unknown	Shotgun	0		Ballistic	60 DPS
 2s	Deadrig 'Noxious' Shotgun	Shotgun · Unknown	Shotgun	0		Ballistic	60 DPS
 2t	Deadrig Shotgun	Shotgun · Unknown	Shotgun	0	1	Ballistic	60 DPS
@@ -136,11 +136,11 @@ z	Arrowhead "Midnight" Sniper Rifle	Sniper Rifle · Klaus & Werner	Sniper Rifle	
 3r	Fresnel "Shadow Gild" Energy LMG	LMG · Klaus & Werner	LMG	0		Energy (Electron)	82.5 DPS
 3s	Fresnel "Yormandi" Energy LMG	LMG · Klaus & Werner	LMG	0	2	Energy (Electron)	82.5 DPS
 3t	Fresnel Energy LMG	LMG · Klaus & Werner	LMG	0	2	Energy (Electron)	82.5 DPS
-3u	FS-9 "Blacklist" LMG	LMG · Behring Applied Technology	LMG	0		Ballistic	157.1 DPS
-3v	FS-9 "Evergreen" LMG	LMG · Behring Applied Technology	LMG	0	2	Ballistic	157.1 DPS
-3w	FS-9 "Finish Line" LMG	LMG · Behring Applied Technology	LMG	0	2	Ballistic	157.1 DPS
-3x	FS-9 "Stoneface" LMG	LMG · Behring Applied Technology	LMG	0	2	Ballistic	157.1 DPS
-3y	FS-9 LMG	LMG · Behring Applied Technology	LMG	0	2	Ballistic	157.1 DPS
+3u	FS-9 "Blacklist" LMG	LMG · Behring	LMG	0		Ballistic	157.1 DPS
+3v	FS-9 "Evergreen" LMG	LMG · Behring	LMG	0	2	Ballistic	157.1 DPS
+3w	FS-9 "Finish Line" LMG	LMG · Behring	LMG	0	2	Ballistic	157.1 DPS
+3x	FS-9 "Stoneface" LMG	LMG · Behring	LMG	0	2	Ballistic	157.1 DPS
+3y	FS-9 LMG	LMG · Behring	LMG	0	2	Ballistic	157.1 DPS
 3z	FSK-8 "Bloodline" Combat Knife	Knife · UltiFlex	Knife	0	2		
 40	FSK-8 "Ghost" Combat Knife	Knife · UltiFlex	Knife	0	2		
 41	FSK-8 "Mirage" Combat Knife	Knife · UltiFlex	Knife	0	2		
@@ -157,13 +157,13 @@ z	Arrowhead "Midnight" Sniper Rifle	Sniper Rifle · Klaus & Werner	Sniper Rifle	
 4c	Gallant "Warhawk" Rifle	Assault Rifle · Klaus & Werner	Assault Rifle	0	2	Energy (Laser)	315 DPS
 4d	Gallant Rifle	Assault Rifle · Klaus & Werner	Assault Rifle	0	2	Energy (Laser)	315 DPS
 4e	Gallant Rifle	Assault Rifle · Klaus & Werner	Assault Rifle	0	2	Energy (Laser)	315 DPS
-4f	GP-33 MOD "Ashfall" Grenade Launcher	Grenade Launcher · Behring Applied Technology	Grenade Launcher	0	2	Ballistic	80 DPS
-4g	GP-33 MOD "Copperhead" Grenade Launcher	Grenade Launcher · Behring Applied Technology	Grenade Launcher	0	2	Ballistic	80 DPS
-4h	GP-33 MOD "Quite Useful" Grenade Launcher	Grenade Launcher · Behring Applied Technology	Grenade Launcher	0		Ballistic	80 DPS
-4i	GP-33 MOD "Thunderclap" Grenade Launcher	Grenade Launcher · Behring Applied Technology	Grenade Launcher	0	2	Ballistic	80 DPS
-4j	GP-33 MOD "Umber" Grenade Launcher	Grenade Launcher · Behring Applied Technology	Grenade Launcher	0	2	Ballistic	80 DPS
-4k	GP-33 MOD Grenade Launcher	Grenade Launcher · Behring Applied Technology	Grenade Launcher	0	2	Ballistic	80 DPS
-4l	Green QuikFlarePro	Grenade · Shubin Interstellar	Grenade	0	2		
+4f	GP-33 MOD "Ashfall" Grenade Launcher	Grenade Launcher · Behring	Grenade Launcher	0	2	Ballistic	80 DPS
+4g	GP-33 MOD "Copperhead" Grenade Launcher	Grenade Launcher · Behring	Grenade Launcher	0	2	Ballistic	80 DPS
+4h	GP-33 MOD "Quite Useful" Grenade Launcher	Grenade Launcher · Behring	Grenade Launcher	0		Ballistic	80 DPS
+4i	GP-33 MOD "Thunderclap" Grenade Launcher	Grenade Launcher · Behring	Grenade Launcher	0	2	Ballistic	80 DPS
+4j	GP-33 MOD "Umber" Grenade Launcher	Grenade Launcher · Behring	Grenade Launcher	0	2	Ballistic	80 DPS
+4k	GP-33 MOD Grenade Launcher	Grenade Launcher · Behring	Grenade Launcher	0	2	Ballistic	80 DPS
+4l	Green QuikFlarePro	Grenade · Shubin	Grenade	0	2		
 4m	Kamba Knife	Knife · Banu Souli	Knife	0			
 4n	Karna "Alpine Sunset" Rifle	Assault Rifle · Kastak Arms	Assault Rifle	0	3	Energy (Plasma)	175 DPS
 4o	Karna "Ascension" Rifle	Assault Rifle · Kastak Arms	Assault Rifle	0	3	Energy (Plasma)	175 DPS
@@ -201,14 +201,14 @@ z	Arrowhead "Midnight" Sniper Rifle	Sniper Rifle · Klaus & Werner	Sniper Rifle	
 5k	Lumin V "SecondWind" SMG	SMG · Klaus & Werner	SMG	0		Laser	245 DPS
 5l	Lumin V "Valor" SMG	SMG · Klaus & Werner	SMG	0	3	Laser	245 DPS
 5m	Lumin V SMG	SMG · Klaus & Werner	SMG	0	3	Laser	245 DPS
-5n	Luminalia Light Stick	Grenade · Shubin Interstellar	Grenade	0	3		
-5o	MaxLift AA Support Tractor Beam	Tractor Beam · Greycat Industrial	Tractor Beam	0	3	Gadget	
-5p	MaxLift AA Transport Tractor Beam	Tractor Beam · Greycat Industrial	Tractor Beam	0	3	Gadget	
-5q	MaxLift Keystone Tractor Beam	Tractor Beam · Greycat Industrial	Tractor Beam	0	3	Gadget	
-5r	MaxLift Tractor Beam	Tractor Beam · Greycat Industrial	Tractor Beam	0	3	Gadget	18.2k aUEC
-5s	MaxLift-II "Keelback" Tractor Beam	Tractor Beam · Greycat Industrial	Tractor Beam	0	3	Gadget	
-5t	Medivac Rescue Light	Grenade · Shubin Interstellar	Grenade	0			
-5u	MK-4 Frag Grenade	Grenade · Behring Applied Technology	Grenade	0	3		252 aUEC
+5n	Luminalia Light Stick	Grenade · Shubin	Grenade	0	3		
+5o	MaxLift AA Support Tractor Beam	Tractor Beam · Greycat	Tractor Beam	0	3	Gadget	
+5p	MaxLift AA Transport Tractor Beam	Tractor Beam · Greycat	Tractor Beam	0	3	Gadget	
+5q	MaxLift Keystone Tractor Beam	Tractor Beam · Greycat	Tractor Beam	0	3	Gadget	
+5r	MaxLift Tractor Beam	Tractor Beam · Greycat	Tractor Beam	0	3	Gadget	18.2k aUEC
+5s	MaxLift-II "Keelback" Tractor Beam	Tractor Beam · Greycat	Tractor Beam	0	3	Gadget	
+5t	Medivac Rescue Light	Grenade · Shubin	Grenade	0			
+5u	MK-4 Frag Grenade	Grenade · Behring	Grenade	0	3		252 aUEC
 5v	Myondo Knife	Knife · Banu Souli	Knife	0	3		
 5w	Myuda Knife	Knife · Banu Souli	Knife	0	3		
 5x	Njakte Knife	Knife · Banu Souli	Knife	0	3		
@@ -218,55 +218,55 @@ z	Arrowhead "Midnight" Sniper Rifle	Sniper Rifle · Klaus & Werner	Sniper Rifle	
 61	Novian "Wildshot" Crossbow	Crossbow · UltiFlex	Crossbow	0	3		93.1 DPS
 62	Novian "Xy'kara" Crossbow	Crossbow · UltiFlex	Crossbow	0			93.1 DPS
 63	Novian Crossbow	Crossbow · UltiFlex	Crossbow	0	3		93.1 DPS
-64	Orange QuikFlarePro	Grenade · Shubin Interstellar	Grenade	0			
-65	P4-AR "Blacklist" Rifle	Assault Rifle · Behring Applied Technology	Assault Rifle	0	3	Ballistic	162 DPS
-66	P4-AR "Boneyard" Rifle	Assault Rifle · Behring Applied Technology	Assault Rifle	0	3	Ballistic	162 DPS
-67	P4-AR "Desert Shadow" Rifle	Assault Rifle · Behring Applied Technology	Assault Rifle	0	3	Ballistic	162 DPS
-68	P4-AR "Fortuna" Rifle	Assault Rifle · Behring Applied Technology	Assault Rifle	0		Ballistic	162 DPS
-69	P4-AR "Nightstalker" Rifle	Assault Rifle · Behring Applied Technology	Assault Rifle	0	3	Ballistic	162 DPS
-6a	P4-AR "SecondWind" Rifle	Assault Rifle · Behring Applied Technology	Assault Rifle	0		Ballistic	162 DPS
-6b	P4-AR "Star Kitten" Rifle	Assault Rifle · Behring Applied Technology	Assault Rifle	0		Ballistic	162 DPS
-6c	P4-AR "Warhawk" Rifle	Assault Rifle · Behring Applied Technology	Assault Rifle	0	3	Ballistic	162 DPS
-6d	P4-AR Rifle	Assault Rifle · Behring Applied Technology	Assault Rifle	0	3	Ballistic	162 DPS
-6e	P4-AR Rifle	Assault Rifle · Behring Applied Technology	Assault Rifle	0	3	Ballistic	162 DPS
-6f	P6-LR "Archangel" Sniper Rifle	Sniper Rifle · Behring Applied Technology	Sniper Rifle	0	4	Ballistic	91.7 DPS
-6g	P6-LR "Blacklist" Sniper Rifle	Sniper Rifle · Behring Applied Technology	Sniper Rifle	0		Ballistic	91.7 DPS
-6h	P6-LR "Gideon" Sniper Rifle	Sniper Rifle · Behring Applied Technology	Sniper Rifle	0		Ballistic	91.7 DPS
-6i	P6-LR "Rime" Sniper Rifle	Sniper Rifle · Behring Applied Technology	Sniper Rifle	0	4	Ballistic	91.7 DPS
-6j	P6-LR Sniper Rifle	Sniper Rifle · Behring Applied Technology	Sniper Rifle	0	4	Ballistic	91.7 DPS
-6k	P8-AR "Blackguard" Rifle	Assault Rifle · Behring Applied Technology	Assault Rifle	0	4	Ballistic	176.3 DPS
-6l	P8-AR "CitizenCon 2954" Rifle	Assault Rifle · Behring Applied Technology	Assault Rifle	0	4	Ballistic	176.3 DPS
-6m	P8-AR "Dominion Camo" Rifle	Assault Rifle · Behring Applied Technology	Assault Rifle	0	4	Ballistic	176.3 DPS
-6n	P8-AR "Metro Camo" Rifle	Assault Rifle · Behring Applied Technology	Assault Rifle	0	4	Ballistic	176.3 DPS
-6o	P8-AR Rifle	Assault Rifle · Behring Applied Technology	Assault Rifle	0	4	Ballistic	176.3 DPS
-6p	P8-SC "Boneyard" SMG	SMG · Behring Applied Technology	SMG	0	4	Ballistic	183.3 DPS
-6q	P8-SC "Desert Shadow" SMG	SMG · Behring Applied Technology	SMG	0	4	Ballistic	183.3 DPS
-6r	P8-SC "Echo" SMG	SMG · Behring Applied Technology	SMG	0	4	Ballistic	183.3 DPS
-6s	P8-SC "Epoque" SMG	SMG · Behring Applied Technology	SMG	0		Ballistic	183.3 DPS
-6t	P8-SC "Red Alert" SMG	SMG · Behring Applied Technology	SMG	0	4	Ballistic	183.3 DPS
-6u	P8-SC "Stormfall" SMG	SMG · Behring Applied Technology	SMG	0	4	Ballistic	183.3 DPS
-6v	P8-SC SMG	SMG · Behring Applied Technology	SMG	0	4	Ballistic	183.3 DPS
-6w	P8-SC "Executive Edition" SMG	SMG · Behring Applied Technology	SMG	0		Ballistic	183.3 DPS
-6x	P8-SC "Midnight" SMG	SMG · Behring Applied Technology	SMG	0		Ballistic	183.3 DPS
-6y	P8-SC "Nightstalker" SMG	SMG · Behring Applied Technology	SMG	0		Ballistic	183.3 DPS
-6z	P8-SC "Warhawk" SMG	SMG · Behring Applied Technology	SMG	1		Ballistic	183.3 DPS
-70	P8AR Akuma Rifle	Assault Rifle · Behring Applied Technology	Assault Rifle	1		Ballistic	176.3 DPS
+64	Orange QuikFlarePro	Grenade · Shubin	Grenade	0			
+65	P4-AR "Blacklist" Rifle	Assault Rifle · Behring	Assault Rifle	0	3	Ballistic	162 DPS
+66	P4-AR "Boneyard" Rifle	Assault Rifle · Behring	Assault Rifle	0	3	Ballistic	162 DPS
+67	P4-AR "Desert Shadow" Rifle	Assault Rifle · Behring	Assault Rifle	0	3	Ballistic	162 DPS
+68	P4-AR "Fortuna" Rifle	Assault Rifle · Behring	Assault Rifle	0		Ballistic	162 DPS
+69	P4-AR "Nightstalker" Rifle	Assault Rifle · Behring	Assault Rifle	0	3	Ballistic	162 DPS
+6a	P4-AR "SecondWind" Rifle	Assault Rifle · Behring	Assault Rifle	0		Ballistic	162 DPS
+6b	P4-AR "Star Kitten" Rifle	Assault Rifle · Behring	Assault Rifle	0		Ballistic	162 DPS
+6c	P4-AR "Warhawk" Rifle	Assault Rifle · Behring	Assault Rifle	0	3	Ballistic	162 DPS
+6d	P4-AR Rifle	Assault Rifle · Behring	Assault Rifle	0	3	Ballistic	162 DPS
+6e	P4-AR Rifle	Assault Rifle · Behring	Assault Rifle	0	3	Ballistic	162 DPS
+6f	P6-LR "Archangel" Sniper Rifle	Sniper Rifle · Behring	Sniper Rifle	0	4	Ballistic	91.7 DPS
+6g	P6-LR "Blacklist" Sniper Rifle	Sniper Rifle · Behring	Sniper Rifle	0		Ballistic	91.7 DPS
+6h	P6-LR "Gideon" Sniper Rifle	Sniper Rifle · Behring	Sniper Rifle	0		Ballistic	91.7 DPS
+6i	P6-LR "Rime" Sniper Rifle	Sniper Rifle · Behring	Sniper Rifle	0	4	Ballistic	91.7 DPS
+6j	P6-LR Sniper Rifle	Sniper Rifle · Behring	Sniper Rifle	0	4	Ballistic	91.7 DPS
+6k	P8-AR "Blackguard" Rifle	Assault Rifle · Behring	Assault Rifle	0	4	Ballistic	176.3 DPS
+6l	P8-AR "CitizenCon 2954" Rifle	Assault Rifle · Behring	Assault Rifle	0	4	Ballistic	176.3 DPS
+6m	P8-AR "Dominion Camo" Rifle	Assault Rifle · Behring	Assault Rifle	0	4	Ballistic	176.3 DPS
+6n	P8-AR "Metro Camo" Rifle	Assault Rifle · Behring	Assault Rifle	0	4	Ballistic	176.3 DPS
+6o	P8-AR Rifle	Assault Rifle · Behring	Assault Rifle	0	4	Ballistic	176.3 DPS
+6p	P8-SC "Boneyard" SMG	SMG · Behring	SMG	0	4	Ballistic	183.3 DPS
+6q	P8-SC "Desert Shadow" SMG	SMG · Behring	SMG	0	4	Ballistic	183.3 DPS
+6r	P8-SC "Echo" SMG	SMG · Behring	SMG	0	4	Ballistic	183.3 DPS
+6s	P8-SC "Epoque" SMG	SMG · Behring	SMG	0		Ballistic	183.3 DPS
+6t	P8-SC "Red Alert" SMG	SMG · Behring	SMG	0	4	Ballistic	183.3 DPS
+6u	P8-SC "Stormfall" SMG	SMG · Behring	SMG	0	4	Ballistic	183.3 DPS
+6v	P8-SC SMG	SMG · Behring	SMG	0	4	Ballistic	183.3 DPS
+6w	P8-SC "Executive Edition" SMG	SMG · Behring	SMG	0		Ballistic	183.3 DPS
+6x	P8-SC "Midnight" SMG	SMG · Behring	SMG	0		Ballistic	183.3 DPS
+6y	P8-SC "Nightstalker" SMG	SMG · Behring	SMG	0		Ballistic	183.3 DPS
+6z	P8-SC "Warhawk" SMG	SMG · Behring	SMG	1		Ballistic	183.3 DPS
+70	P8AR Akuma Rifle	Assault Rifle · Behring	Assault Rifle	1		Ballistic	176.3 DPS
 71	Pambada Knife	Knife · Banu Souli	Knife	1	4		3,420 aUEC
-72	Parallax "ArcCorp" Energy Assault Rifle	Assault Rifle · Verified Offworld Laser Technologies	Assault Rifle	1	4	Energy (Electron)	260 DPS
-73	Parallax "Crusader" Energy Assault Rifle	Assault Rifle · Verified Offworld Laser Technologies	Assault Rifle	1	4	Energy (Electron)	260 DPS
-74	Parallax "Downburst Camo" Energy Assault Rifle	Assault Rifle · Verified Offworld Laser Technologies	Assault Rifle	1	4	Energy (Electron)	260 DPS
-75	Parallax "Fun Kopion Skull" Energy Assault Rifle	Assault Rifle · Verified Offworld Laser Technologies	Assault Rifle	1	4	Energy (Electron)	260 DPS
-76	Parallax "Fun Kopion Tooth" Energy Assault Rifle	Assault Rifle · Verified Offworld Laser Technologies	Assault Rifle	1	4	Energy (Electron)	260 DPS
-77	Parallax "Fun Military Skull" Energy Assault Rifle	Assault Rifle · Verified Offworld Laser Technologies	Assault Rifle	1	4	Energy (Electron)	260 DPS
-78	Parallax "Fun Military Tooth" Energy Assault Rifle	Assault Rifle · Verified Offworld Laser Technologies	Assault Rifle	1	4	Energy (Electron)	260 DPS
-79	Parallax "GCD-Army" Rifle	Assault Rifle · Verified Offworld Laser Technologies	Assault Rifle	1		Energy (Electron)	260 DPS
-7a	Parallax "Hurston" Energy Assault Rifle	Assault Rifle · Verified Offworld Laser Technologies	Assault Rifle	1	4	Energy (Electron)	260 DPS
-7b	Parallax "microTech" Energy Assault Rifle	Assault Rifle · Verified Offworld Laser Technologies	Assault Rifle	1	4	Energy (Electron)	260 DPS
-7c	Parallax "Piconalia" Energy Assault Rifle	Assault Rifle · Verified Offworld Laser Technologies	Assault Rifle	1	4	Energy (Electron)	260 DPS
-7d	Parallax "Sanguine" Energy Assault Rifle	Assault Rifle · Verified Offworld Laser Technologies	Assault Rifle	1	4	Energy (Electron)	260 DPS
-7e	Parallax "Shock Trooper" Energy Assault Rifle	Assault Rifle · Verified Offworld Laser Technologies	Assault Rifle	1	4	Energy (Electron)	260 DPS
-7f	Parallax "Sunstone" Energy Assault Rifle	Assault Rifle · Verified Offworld Laser Technologies	Assault Rifle	1	4	Energy (Electron)	260 DPS
-7g	Parallax Energy Assault Rifle	Assault Rifle · Verified Offworld Laser Technologies	Assault Rifle	1	4	Energy (Electron)	260 DPS
+72	Parallax "ArcCorp" Energy Assault Rifle	Assault Rifle · VOLT	Assault Rifle	1	4	Energy (Electron)	260 DPS
+73	Parallax "Crusader" Energy Assault Rifle	Assault Rifle · VOLT	Assault Rifle	1	4	Energy (Electron)	260 DPS
+74	Parallax "Downburst Camo" Energy Assault Rifle	Assault Rifle · VOLT	Assault Rifle	1	4	Energy (Electron)	260 DPS
+75	Parallax "Fun Kopion Skull" Energy Assault Rifle	Assault Rifle · VOLT	Assault Rifle	1	4	Energy (Electron)	260 DPS
+76	Parallax "Fun Kopion Tooth" Energy Assault Rifle	Assault Rifle · VOLT	Assault Rifle	1	4	Energy (Electron)	260 DPS
+77	Parallax "Fun Military Skull" Energy Assault Rifle	Assault Rifle · VOLT	Assault Rifle	1	4	Energy (Electron)	260 DPS
+78	Parallax "Fun Military Tooth" Energy Assault Rifle	Assault Rifle · VOLT	Assault Rifle	1	4	Energy (Electron)	260 DPS
+79	Parallax "GCD-Army" Rifle	Assault Rifle · VOLT	Assault Rifle	1		Energy (Electron)	260 DPS
+7a	Parallax "Hurston" Energy Assault Rifle	Assault Rifle · VOLT	Assault Rifle	1	4	Energy (Electron)	260 DPS
+7b	Parallax "microTech" Energy Assault Rifle	Assault Rifle · VOLT	Assault Rifle	1	4	Energy (Electron)	260 DPS
+7c	Parallax "Piconalia" Energy Assault Rifle	Assault Rifle · VOLT	Assault Rifle	1	4	Energy (Electron)	260 DPS
+7d	Parallax "Sanguine" Energy Assault Rifle	Assault Rifle · VOLT	Assault Rifle	1	4	Energy (Electron)	260 DPS
+7e	Parallax "Shock Trooper" Energy Assault Rifle	Assault Rifle · VOLT	Assault Rifle	1	4	Energy (Electron)	260 DPS
+7f	Parallax "Sunstone" Energy Assault Rifle	Assault Rifle · VOLT	Assault Rifle	1	4	Energy (Electron)	260 DPS
+7g	Parallax Energy Assault Rifle	Assault Rifle · VOLT	Assault Rifle	1	4	Energy (Electron)	260 DPS
 7h	ParaMed "AA Defense" Medical Device	Medical Device · CureLife	Medical Device	1			
 7i	ParaMed "AA Support" Medical Device	Medical Device · CureLife	Medical Device	1	4		
 7j	ParaMed "AA Transport" Medical Device	Medical Device · CureLife	Medical Device	1			
@@ -276,30 +276,30 @@ z	Arrowhead "Midnight" Sniper Rifle	Sniper Rifle · Klaus & Werner	Sniper Rifle	
 7n	ParaMed "Venule" Medical Device	Medical Device · CureLife	Medical Device	1	4		
 7o	ParaMed "Xanthic" Medical Device	Medical Device · CureLife	Medical Device	1	4		
 7p	ParaMed Medical Device	Medical Device · CureLife	Medical Device	1	4		1,250 aUEC
-7q	Pink QuikFlare	Gadget · Shubin Interstellar	Gadget	1			
-7r	Pink QuikFlare	Grenade · Shubin Interstellar	Grenade	1	4		22 aUEC
-7s	Prism "ArcCorp" Laser Shotgun	Shotgun · Verified Offworld Laser Technologies	Shotgun	1	4	Energy (Laser)	166.7 DPS
-7t	Prism "Bonedust" Laser Shotgun	Shotgun · Verified Offworld Laser Technologies	Shotgun	1	4	Energy (Laser)	166.7 DPS
-7u	Prism "Crusader" Laser Shotgun	Shotgun · Verified Offworld Laser Technologies	Shotgun	1	4	Energy (Laser)	166.7 DPS
-7v	Prism "Deep Sea" Laser Shotgun	Shotgun · Verified Offworld Laser Technologies	Shotgun	1	4	Energy (Laser)	166.7 DPS
-7w	Prism "Disrupt Camo" Laser Shotgun	Shotgun · Verified Offworld Laser Technologies	Shotgun	1		Energy (Laser)	166.7 DPS
-7x	Prism "Firesteel" Laser Shotgun	Shotgun · Verified Offworld Laser Technologies	Shotgun	1	4	Energy (Laser)	166.7 DPS
-7y	Prism "Hazard" Laser Shotgun	Shotgun · Verified Offworld Laser Technologies	Shotgun	1	4	Energy (Laser)	166.7 DPS
-7z	Prism "Hurston" Laser Shotgun	Shotgun · Verified Offworld Laser Technologies	Shotgun	1	4	Energy (Laser)	166.7 DPS
-80	Prism "Irradiated" Laser Shotgun	Shotgun · Verified Offworld Laser Technologies	Shotgun	1	5	Energy (Laser)	166.7 DPS
-81	Prism "microTech" Laser Shotgun	Shotgun · Verified Offworld Laser Technologies	Shotgun	1	5	Energy (Laser)	166.7 DPS
-82	Prism Laser Shotgun	Shotgun · Verified Offworld Laser Technologies	Shotgun	1	5	Energy (Laser)	166.7 DPS
-83	Pulse "ArcCorp" Laser Pistol	Pistol · Verified Offworld Laser Technologies	Pistol	1	5	Energy (Laser)	97.9 DPS
-84	Pulse "Blacklist" Pistol	Pistol · Verified Offworld Laser Technologies	Pistol	1		Energy (Laser)	97.9 DPS
-85	Pulse "Crusader" Laser Pistol	Pistol · Verified Offworld Laser Technologies	Pistol	1	5	Energy (Laser)	97.9 DPS
-86	Pulse "Greycat" Laser Pistol	Pistol · Verified Offworld Laser Technologies	Pistol	1		Energy (Laser)	97.9 DPS
-87	Pulse "Hurston" Laser Pistol	Pistol · Verified Offworld Laser Technologies	Pistol	1	5	Energy (Laser)	97.9 DPS
-88	Pulse "microTech" Laser Pistol	Pistol · Verified Offworld Laser Technologies	Pistol	1	5	Energy (Laser)	97.9 DPS
-89	Pulse "Piconalia" Laser Pistol	Pistol · Verified Offworld Laser Technologies	Pistol	1	5	Energy (Laser)	97.9 DPS
-8a	Pulse "Pyrotechnic" Laser Pistol	Pistol · Verified Offworld Laser Technologies	Pistol	1	5	Energy (Laser)	97.9 DPS
-8b	Pulse "Rouge" Pistol	Pistol · Verified Offworld Laser Technologies	Pistol	1		Energy (Laser)	97.9 DPS
-8c	Pulse "Shubin" Laser Pistol	Pistol · Verified Offworld Laser Technologies	Pistol	1		Energy (Laser)	97.9 DPS
-8d	Pulse Laser Pistol	Pistol · Verified Offworld Laser Technologies	Pistol	1	5	Energy (Laser)	97.9 DPS
+7q	Pink QuikFlare	Gadget · Shubin	Gadget	1			
+7r	Pink QuikFlare	Grenade · Shubin	Grenade	1	4		22 aUEC
+7s	Prism "ArcCorp" Laser Shotgun	Shotgun · VOLT	Shotgun	1	4	Energy (Laser)	166.7 DPS
+7t	Prism "Bonedust" Laser Shotgun	Shotgun · VOLT	Shotgun	1	4	Energy (Laser)	166.7 DPS
+7u	Prism "Crusader" Laser Shotgun	Shotgun · VOLT	Shotgun	1	4	Energy (Laser)	166.7 DPS
+7v	Prism "Deep Sea" Laser Shotgun	Shotgun · VOLT	Shotgun	1	4	Energy (Laser)	166.7 DPS
+7w	Prism "Disrupt Camo" Laser Shotgun	Shotgun · VOLT	Shotgun	1		Energy (Laser)	166.7 DPS
+7x	Prism "Firesteel" Laser Shotgun	Shotgun · VOLT	Shotgun	1	4	Energy (Laser)	166.7 DPS
+7y	Prism "Hazard" Laser Shotgun	Shotgun · VOLT	Shotgun	1	4	Energy (Laser)	166.7 DPS
+7z	Prism "Hurston" Laser Shotgun	Shotgun · VOLT	Shotgun	1	4	Energy (Laser)	166.7 DPS
+80	Prism "Irradiated" Laser Shotgun	Shotgun · VOLT	Shotgun	1	5	Energy (Laser)	166.7 DPS
+81	Prism "microTech" Laser Shotgun	Shotgun · VOLT	Shotgun	1	5	Energy (Laser)	166.7 DPS
+82	Prism Laser Shotgun	Shotgun · VOLT	Shotgun	1	5	Energy (Laser)	166.7 DPS
+83	Pulse "ArcCorp" Laser Pistol	Pistol · VOLT	Pistol	1	5	Energy (Laser)	97.9 DPS
+84	Pulse "Blacklist" Pistol	Pistol · VOLT	Pistol	1		Energy (Laser)	97.9 DPS
+85	Pulse "Crusader" Laser Pistol	Pistol · VOLT	Pistol	1	5	Energy (Laser)	97.9 DPS
+86	Pulse "Greycat" Laser Pistol	Pistol · VOLT	Pistol	1		Energy (Laser)	97.9 DPS
+87	Pulse "Hurston" Laser Pistol	Pistol · VOLT	Pistol	1	5	Energy (Laser)	97.9 DPS
+88	Pulse "microTech" Laser Pistol	Pistol · VOLT	Pistol	1	5	Energy (Laser)	97.9 DPS
+89	Pulse "Piconalia" Laser Pistol	Pistol · VOLT	Pistol	1	5	Energy (Laser)	97.9 DPS
+8a	Pulse "Pyrotechnic" Laser Pistol	Pistol · VOLT	Pistol	1	5	Energy (Laser)	97.9 DPS
+8b	Pulse "Rouge" Pistol	Pistol · VOLT	Pistol	1		Energy (Laser)	97.9 DPS
+8c	Pulse "Shubin" Laser Pistol	Pistol · VOLT	Pistol	1		Energy (Laser)	97.9 DPS
+8d	Pulse Laser Pistol	Pistol · VOLT	Pistol	1	5	Energy (Laser)	97.9 DPS
 8e	Pulverizer "Bleach" LMG	LMG · Unknown	LMG	1		Ballistic	159.8 DPS
 8f	Pulverizer "Bloody" LMG	LMG · Unknown	LMG	1	5	Ballistic	159.8 DPS
 8g	Pulverizer "Hemlock Camo" LMG	LMG · Unknown	LMG	1		Ballistic	159.8 DPS
@@ -307,45 +307,45 @@ z	Arrowhead "Midnight" Sniper Rifle	Sniper Rifle · Klaus & Werner	Sniper Rifle	
 8i	Pulverizer "Payback" LMG	LMG · Unknown	LMG	1	5	Ballistic	159.8 DPS
 8j	Pulverizer "Zigzag" LMG	LMG · Unknown	LMG	1		Ballistic	159.8 DPS
 8k	Pulverizer LMG	LMG · Unknown	LMG	1	5	Ballistic	159.8 DPS
-8l	Pyro RYT "ArcCorp" Multi-Tool	Utility · Greycat Industrial	Utility	1	5	Gadget	
-8m	Pyro RYT "Black Cherry" Multi-Tool	Utility · Greycat Industrial	Utility	1	5	Gadget	
-8n	Pyro RYT "Bloodline" Multi-Tool	Utility · Greycat Industrial	Utility	1	5	Gadget	
-8o	Pyro RYT "Crusader" Multi-Tool	Utility · Greycat Industrial	Utility	1	5	Gadget	
-8p	Pyro RYT "Ghost" Multi-Tool	Utility · Greycat Industrial	Utility	1	5	Gadget	
-8q	Pyro RYT "Harvester" Multi-Tool	Utility · Greycat Industrial	Utility	1	5	Gadget	
-8r	Pyro RYT "Hurston" Multi-Tool	Utility · Greycat Industrial	Utility	1	5	Gadget	
-8s	Pyro RYT "microTech" Multi-Tool	Utility · Greycat Industrial	Utility	1	5	Gadget	
-8t	Pyro RYT "Mirage" Multi-Tool	Utility · Greycat Industrial	Utility	1	5	Gadget	
-8u	Pyro RYT "Quicksilver" Multi-Tool	Utility · Greycat Industrial	Utility	1	5	Gadget	
-8v	Pyro RYT "QV" Multi-Tool	Utility · Greycat Industrial	Utility	1		Gadget	
-8w	Pyro RYT Multi-Tool	Utility · Greycat Industrial	Utility	1	5	Gadget	
-8x	Pyro RYT Multi-Tool	Utility · Greycat Industrial	Utility	1	5	Gadget	413 aUEC
-8y	Pyro RYT Multi-Tool	Utility · Greycat Industrial	Utility	1		Gadget	
-8z	Pyro RYT Multi-Tool	Utility · Greycat Industrial	Utility	1	5	Gadget	
-90	Pyro RYT Multi-Tool	Utility · Greycat Industrial	Utility	1	5	Gadget	
-91	Pyro RYT Multi-Tool	Utility · Greycat Industrial	Utility	1		Gadget	
-92	Pyro RYT Multi-Tool	Utility · Greycat Industrial	Utility	1	5	Gadget	
-93	Pyro RYT Multi-Tool	Utility · Greycat Industrial	Utility	1	5	Gadget	
-94	Pyro RYT Multi-Tool	Utility · Greycat Industrial	Utility	1		Gadget	
-95	Quartz "ArcCorp" Energy SMG	SMG · Verified Offworld Laser Technologies	SMG	1	5	Energy (Electron)	275 DPS
-96	Quartz "Black Op" Energy SMG	SMG · Verified Offworld Laser Technologies	SMG	1	5	Energy (Electron)	275 DPS
-97	Quartz "Black Op" Energy SMG	SMG · Verified Offworld Laser Technologies	SMG	1	5	Energy (Electron)	275 DPS
-98	Quartz "Clawed Steel" Energy SMG	SMG · Verified Offworld Laser Technologies	SMG	1		Energy (Electron)	275 DPS
-99	Quartz "Cobalt Camo" Energy SMG	SMG · Verified Offworld Laser Technologies	SMG	1	5	Energy (Electron)	275 DPS
-9a	Quartz "Crusader" Energy SMG	SMG · Verified Offworld Laser Technologies	SMG	1	5	Energy (Electron)	275 DPS
-9b	Quartz "Deadfall" Energy SMG	SMG · Verified Offworld Laser Technologies	SMG	1	5	Energy (Electron)	275 DPS
-9c	Quartz "Deadfall" Energy SMG	SMG · Verified Offworld Laser Technologies	SMG	1	6	Energy (Electron)	275 DPS
-9d	Quartz "GCD-Army" SMG	SMG · Verified Offworld Laser Technologies	SMG	1	6	Energy (Electron)	275 DPS
-9e	Quartz "Hunter Camo" Energy SMG	SMG · Verified Offworld Laser Technologies	SMG	1	6	Energy (Electron)	275 DPS
-9f	Quartz "Hurston" Energy SMG	SMG · Verified Offworld Laser Technologies	SMG	1	6	Energy (Electron)	275 DPS
-9g	Quartz "Jungle Camo" Energy SMG	SMG · Verified Offworld Laser Technologies	SMG	1	6	Energy (Electron)	275 DPS
-9h	Quartz "Lumen" Energy SMG	SMG · Verified Offworld Laser Technologies	SMG	1	6	Energy (Electron)	275 DPS
-9i	Quartz "Lumen" Energy SMG	SMG · Verified Offworld Laser Technologies	SMG	1	6	Energy (Electron)	275 DPS
-9j	Quartz "microTech" Energy SMG	SMG · Verified Offworld Laser Technologies	SMG	1	6	Energy (Electron)	275 DPS
-9k	Quartz "New Dawn" Energy SMG	SMG · Verified Offworld Laser Technologies	SMG	1	6	Energy (Electron)	275 DPS
-9l	Quartz "Piconalia" Energy SMG	SMG · Verified Offworld Laser Technologies	SMG	1	6	Energy (Electron)	275 DPS
-9m	Quartz "True Valor" Energy SMG	SMG · Verified Offworld Laser Technologies	SMG	1		Energy (Electron)	275 DPS
-9n	Quartz Energy SMG	SMG · Verified Offworld Laser Technologies	SMG	1	6	Energy (Electron)	275 DPS
+8l	Pyro RYT "ArcCorp" Multi-Tool	Utility · Greycat	Utility	1	5	Gadget	
+8m	Pyro RYT "Black Cherry" Multi-Tool	Utility · Greycat	Utility	1	5	Gadget	
+8n	Pyro RYT "Bloodline" Multi-Tool	Utility · Greycat	Utility	1	5	Gadget	
+8o	Pyro RYT "Crusader" Multi-Tool	Utility · Greycat	Utility	1	5	Gadget	
+8p	Pyro RYT "Ghost" Multi-Tool	Utility · Greycat	Utility	1	5	Gadget	
+8q	Pyro RYT "Harvester" Multi-Tool	Utility · Greycat	Utility	1	5	Gadget	
+8r	Pyro RYT "Hurston" Multi-Tool	Utility · Greycat	Utility	1	5	Gadget	
+8s	Pyro RYT "microTech" Multi-Tool	Utility · Greycat	Utility	1	5	Gadget	
+8t	Pyro RYT "Mirage" Multi-Tool	Utility · Greycat	Utility	1	5	Gadget	
+8u	Pyro RYT "Quicksilver" Multi-Tool	Utility · Greycat	Utility	1	5	Gadget	
+8v	Pyro RYT "QV" Multi-Tool	Utility · Greycat	Utility	1		Gadget	
+8w	Pyro RYT Multi-Tool	Utility · Greycat	Utility	1	5	Gadget	
+8x	Pyro RYT Multi-Tool	Utility · Greycat	Utility	1	5	Gadget	413 aUEC
+8y	Pyro RYT Multi-Tool	Utility · Greycat	Utility	1		Gadget	
+8z	Pyro RYT Multi-Tool	Utility · Greycat	Utility	1	5	Gadget	
+90	Pyro RYT Multi-Tool	Utility · Greycat	Utility	1	5	Gadget	
+91	Pyro RYT Multi-Tool	Utility · Greycat	Utility	1		Gadget	
+92	Pyro RYT Multi-Tool	Utility · Greycat	Utility	1	5	Gadget	
+93	Pyro RYT Multi-Tool	Utility · Greycat	Utility	1	5	Gadget	
+94	Pyro RYT Multi-Tool	Utility · Greycat	Utility	1		Gadget	
+95	Quartz "ArcCorp" Energy SMG	SMG · VOLT	SMG	1	5	Energy (Electron)	275 DPS
+96	Quartz "Black Op" Energy SMG	SMG · VOLT	SMG	1	5	Energy (Electron)	275 DPS
+97	Quartz "Black Op" Energy SMG	SMG · VOLT	SMG	1	5	Energy (Electron)	275 DPS
+98	Quartz "Clawed Steel" Energy SMG	SMG · VOLT	SMG	1		Energy (Electron)	275 DPS
+99	Quartz "Cobalt Camo" Energy SMG	SMG · VOLT	SMG	1	5	Energy (Electron)	275 DPS
+9a	Quartz "Crusader" Energy SMG	SMG · VOLT	SMG	1	5	Energy (Electron)	275 DPS
+9b	Quartz "Deadfall" Energy SMG	SMG · VOLT	SMG	1	5	Energy (Electron)	275 DPS
+9c	Quartz "Deadfall" Energy SMG	SMG · VOLT	SMG	1	6	Energy (Electron)	275 DPS
+9d	Quartz "GCD-Army" SMG	SMG · VOLT	SMG	1	6	Energy (Electron)	275 DPS
+9e	Quartz "Hunter Camo" Energy SMG	SMG · VOLT	SMG	1	6	Energy (Electron)	275 DPS
+9f	Quartz "Hurston" Energy SMG	SMG · VOLT	SMG	1	6	Energy (Electron)	275 DPS
+9g	Quartz "Jungle Camo" Energy SMG	SMG · VOLT	SMG	1	6	Energy (Electron)	275 DPS
+9h	Quartz "Lumen" Energy SMG	SMG · VOLT	SMG	1	6	Energy (Electron)	275 DPS
+9i	Quartz "Lumen" Energy SMG	SMG · VOLT	SMG	1	6	Energy (Electron)	275 DPS
+9j	Quartz "microTech" Energy SMG	SMG · VOLT	SMG	1	6	Energy (Electron)	275 DPS
+9k	Quartz "New Dawn" Energy SMG	SMG · VOLT	SMG	1	6	Energy (Electron)	275 DPS
+9l	Quartz "Piconalia" Energy SMG	SMG · VOLT	SMG	1	6	Energy (Electron)	275 DPS
+9m	Quartz "True Valor" Energy SMG	SMG · VOLT	SMG	1		Energy (Electron)	275 DPS
+9n	Quartz Energy SMG	SMG · VOLT	SMG	1	6	Energy (Electron)	275 DPS
 9o	R97 "Crimson Camo" Shotgun	Shotgun · Gemini	Shotgun	1		Ballistic	242.7 DPS
 9p	R97 "Kismet" Shotgun	Shotgun · Gemini	Shotgun	1	6	Ballistic	242.7 DPS
 9q	R97 "Righteous" Shotgun	Shotgun · Gemini	Shotgun	1		Ballistic	242.7 DPS
@@ -358,13 +358,13 @@ z	Arrowhead "Midnight" Sniper Rifle	Sniper Rifle · Klaus & Werner	Sniper Rifle	
 9x	Ravager-212 "Red Alert" Twin Shotgun	Shotgun · Kastak Arms	Shotgun	1	6	Ballistic	693.3 DPS
 9y	Ravager-212 "Scorched" Twin Shotgun	Shotgun · Kastak Arms	Shotgun	1	6	Ballistic	693.3 DPS
 9z	Ravager-212 Twin Shotgun	Shotgun · Kastak Arms	Shotgun	1	6	Ballistic	693.3 DPS
-a0	Red QuikFlarePro	Grenade · Shubin Interstellar	Grenade	1	6		
+a0	Red QuikFlarePro	Grenade · Shubin	Grenade	1	6		
 a1	Ripper "Sunblock" SMG	SMG · Unknown	SMG	1		Energy (Laser)	165 DPS
 a2	Ripper SMG	SMG · Unknown	SMG	1	6	Energy (Laser)	165 DPS
-a3	S-38 "One Empire" Pistol	Pistol · Behring Applied Technology	Pistol	1	6	Ballistic	168.8 DPS
-a4	S-38 "Scorched" Pistol	Pistol · Behring Applied Technology	Pistol	1	6	Ballistic	168.8 DPS
-a5	S-38 "SecondWind" Pistol	Pistol · Behring Applied Technology	Pistol	1		Ballistic	168.8 DPS
-a6	S-38 Pistol	Pistol · Behring Applied Technology	Pistol	1	6	Ballistic	168.8 DPS
+a3	S-38 "One Empire" Pistol	Pistol · Behring	Pistol	1	6	Ballistic	168.8 DPS
+a4	S-38 "Scorched" Pistol	Pistol · Behring	Pistol	1	6	Ballistic	168.8 DPS
+a5	S-38 "SecondWind" Pistol	Pistol · Behring	Pistol	1		Ballistic	168.8 DPS
+a6	S-38 Pistol	Pistol · Behring	Pistol	1	6	Ballistic	168.8 DPS
 a7	S71 "Ascension" Rifle	Assault Rifle · Gemini	Assault Rifle	1	6	Ballistic	179.2 DPS
 a8	S71 "Bullseye" Rifle	Assault Rifle · Gemini	Assault Rifle	1	6	Ballistic	179.2 DPS
 a9	S71 "Hemlock Camo" Rifle	Assault Rifle · Gemini	Assault Rifle	1		Ballistic	179.2 DPS
@@ -392,13 +392,13 @@ au	Scourge Railgun	Railgun · Apocalypse Arms	Railgun	1	7	Ballistic	9,600 DPS
 av	Scourge Railgun	Railgun · Apocalypse Arms	Railgun	1	7	Ballistic	9,600 DPS
 aw	Shiv	Knife · Unknown	Knife	1	7		800 aUEC
 ax	Sizi Knife	Knife · Banu Souli	Knife	1	7		
-ay	Skarnov "Ferrite" Rifle	Rifle · Lightning Bolt Co.	Rifle	1		Electron	418.8 DPS
-az	Skarnov "Raider Camo" Rifle	Rifle · Lightning Bolt Co.	Rifle	1		Electron	418.8 DPS
-b0	Skarnov "Relay" Rifle	Rifle · Lightning Bolt Co.	Rifle	1		Electron	418.8 DPS
-b1	Skarnov "Sparkplug" Rifle	Rifle · Lightning Bolt Co.	Rifle	1		Electron	418.8 DPS
-b2	Skarnov Rifle	Rifle · Lightning Bolt Co.	Rifle	1		Electron	418.8 DPS
-b3	TBF-4 "Balefire" Combat Knife	Knife · Roussimoff Rehabilitation Systems	Knife	1	7		
-b4	TBF-4 "Sunspike" Combat Knife	Knife · Roussimoff Rehabilitation Systems	Knife	1			
+ay	Skarnov "Ferrite" Rifle	Rifle · Lightning Bolt	Rifle	1		Electron	418.8 DPS
+az	Skarnov "Raider Camo" Rifle	Rifle · Lightning Bolt	Rifle	1		Electron	418.8 DPS
+b0	Skarnov "Relay" Rifle	Rifle · Lightning Bolt	Rifle	1		Electron	418.8 DPS
+b1	Skarnov "Sparkplug" Rifle	Rifle · Lightning Bolt	Rifle	1		Electron	418.8 DPS
+b2	Skarnov Rifle	Rifle · Lightning Bolt	Rifle	1		Electron	418.8 DPS
+b3	TBF-4 "Balefire" Combat Knife	Knife · Roussimoff	Knife	1	7		
+b4	TBF-4 "Sunspike" Combat Knife	Knife · Roussimoff	Knife	1			
 b5	Tripledown "Dark" Pistol	Pistol · Unknown	Pistol	1		Ballistic	
 b6	Tripledown "Heatwave" Pistol	Pistol · Unknown	Pistol	1	7	Ballistic	
 b7	Tripledown "Heavy Metal" Pistol	Pistol · Unknown	Pistol	1		Ballistic	
@@ -422,21 +422,21 @@ bo	WowBlast Desperado Toy Pistol F7C	Toy Pistol · Sakura Sun	Toy Pistol	1		Foam
 bp	WowBlast Desperado Toy Pistol Orange	Toy Pistol · Sakura Sun	Toy Pistol	1	7	Foam Dart	
 bq	WowBlast Desperado Toy Pistol Red	Toy Pistol · Sakura Sun	Toy Pistol	1	7	Foam Dart	224 aUEC
 br	WowBlast Desperado Toy Pistol Teal	Toy Pistol · Sakura Sun	Toy Pistol	1	7	Foam Dart	
-bs	XDL "Forest" Monocular Rangefinder	Gadget · Behring Applied Technology	Gadget	1			2,600 aUEC
-bt	XDL "Mark I" Monocular Rangefinder	Gadget · Behring Applied Technology	Gadget	1			
-bu	XDL "Snowfall" Monocular Rangefinder	Gadget · Behring Applied Technology	Gadget	1			
-bv	XDL "Tactical" Monocular Rangefinder	Gadget · Behring Applied Technology	Gadget	1			
-bw	XDL Monocular Rangefinder	Gadget · Behring Applied Technology	Gadget	1			2,471 aUEC
-bx	Yellow QuikFlarePro	Grenade · Shubin Interstellar	Grenade	1	7		
-by	Yubarev "Deadeye" Pistol	Pistol · Lightning Bolt Co.	Pistol	1	7	Electron	239.2 DPS
-bz	Yubarev "Igniter" Pistol	Pistol · Lightning Bolt Co.	Pistol	1	7	Electron	239.2 DPS
-c0	Yubarev "Mirage" Pistol	Pistol · Lightning Bolt Co.	Pistol	1	7	Electron	239.2 DPS
-c1	Yubarev "Venom" Pistol	Pistol · Lightning Bolt Co.	Pistol	1	7	Electron	239.2 DPS
-c2	Yubarev Pistol	Pistol · Lightning Bolt Co.	Pistol	1	7	Electron	239.2 DPS
-c3	Zenith "Darkwave" Laser Sniper Rifle	Sniper Rifle · Verified Offworld Laser Technologies	Sniper Rifle	1	7	Energy (Laser)	23.7 DPS
-c4	Zenith "Golden Blossom" Laser Sniper Rifle	Sniper Rifle · Verified Offworld Laser Technologies	Sniper Rifle	1		Energy (Laser)	23.7 DPS
-c5	Zenith "Landslide" Laser Sniper Rifle	Sniper Rifle · Verified Offworld Laser Technologies	Sniper Rifle	1	7	Energy (Laser)	23.7 DPS
-c6	Zenith "Snow Camo" Laser Sniper Rifle	Sniper Rifle · Verified Offworld Laser Technologies	Sniper Rifle	1	7	Energy (Laser)	23.7 DPS
-c7	Zenith "Thunderstrike" Laser Sniper Rifle	Sniper Rifle · Verified Offworld Laser Technologies	Sniper Rifle	1	7	Energy (Laser)	23.7 DPS
-c8	Zenith Laser Sniper Rifle	Sniper Rifle · Verified Offworld Laser Technologies	Sniper Rifle	1	7	Energy (Laser)	23.7 DPS
+bs	XDL "Forest" Monocular Rangefinder	Gadget · Behring	Gadget	1			2,600 aUEC
+bt	XDL "Mark I" Monocular Rangefinder	Gadget · Behring	Gadget	1			
+bu	XDL "Snowfall" Monocular Rangefinder	Gadget · Behring	Gadget	1			
+bv	XDL "Tactical" Monocular Rangefinder	Gadget · Behring	Gadget	1			
+bw	XDL Monocular Rangefinder	Gadget · Behring	Gadget	1			2,471 aUEC
+bx	Yellow QuikFlarePro	Grenade · Shubin	Grenade	1	7		
+by	Yubarev "Deadeye" Pistol	Pistol · Lightning Bolt	Pistol	1	7	Electron	239.2 DPS
+bz	Yubarev "Igniter" Pistol	Pistol · Lightning Bolt	Pistol	1	7	Electron	239.2 DPS
+c0	Yubarev "Mirage" Pistol	Pistol · Lightning Bolt	Pistol	1	7	Electron	239.2 DPS
+c1	Yubarev "Venom" Pistol	Pistol · Lightning Bolt	Pistol	1	7	Electron	239.2 DPS
+c2	Yubarev Pistol	Pistol · Lightning Bolt	Pistol	1	7	Electron	239.2 DPS
+c3	Zenith "Darkwave" Laser Sniper Rifle	Sniper Rifle · VOLT	Sniper Rifle	1	7	Energy (Laser)	23.7 DPS
+c4	Zenith "Golden Blossom" Laser Sniper Rifle	Sniper Rifle · VOLT	Sniper Rifle	1		Energy (Laser)	23.7 DPS
+c5	Zenith "Landslide" Laser Sniper Rifle	Sniper Rifle · VOLT	Sniper Rifle	1	7	Energy (Laser)	23.7 DPS
+c6	Zenith "Snow Camo" Laser Sniper Rifle	Sniper Rifle · VOLT	Sniper Rifle	1	7	Energy (Laser)	23.7 DPS
+c7	Zenith "Thunderstrike" Laser Sniper Rifle	Sniper Rifle · VOLT	Sniper Rifle	1	7	Energy (Laser)	23.7 DPS
+c8	Zenith Laser Sniper Rifle	Sniper Rifle · VOLT	Sniper Rifle	1	7	Energy (Laser)	23.7 DPS
 c9	Zogo Knife	Knife · Banu Souli	Knife	1	7		3,420 aUEC

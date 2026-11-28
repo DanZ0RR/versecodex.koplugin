@@ -1,4 +1,4 @@
-V	app	1.11.0
+V	app	1.12.0
 V	data	2026-11-27T22:46:42Z	4.10.3	2
 F	data/cats.tsv	3422	a8a5322a2e2bbd989370888dcad5c92f17a211d9
 F	data/d_armor_0.tsv	200104	ba8ab93bea8796f574d53e47e00985b938e5964a
@@ -27,17 +27,17 @@ F	data/d_ships_1.tsv	199322	05eca0877d38a91a3fce906d73516e131c7a1fd2
 F	data/d_ships_2.tsv	14094	283e16787634be71886a85a892fb52598873e8ac
 F	data/d_shipwpn_0.tsv	121712	c768afee83dadec4bfdf89e47a661d8f84f43e14
 F	data/d_trade_0.tsv	184448	b29af82834517962cc14dc387ca114b1375cd946
-F	data/i_armor.tsv	203266	a9b4ce5840155319570f99bdb982e47529b973b7
+F	data/i_armor.tsv	185791	9af3ac88f3d8bf78399e0769399d5b09da62ae10
 F	data/i_atlas.tsv	99155	10268d735b4ada37fac8af1b11ab212d152b590e
-F	data/i_attach.tsv	13809	0f2128d1958832ba78989b46e1ebc07ad6aeff29
-F	data/i_comps.tsv	20372	32f926152b34a39362ea39fa0270141fe113b193
-F	data/i_fpswpn.tsv	39455	eeaf13717d18c0957dbff295c7f0375de2b675f6
-F	data/i_ground.tsv	3362	59d9ff0e709170923613313ea5f6cd2428403791
+F	data/i_attach.tsv	12906	4e923fe6c41391a020076ae96b9c3aa67c7bdc7e
+F	data/i_comps.tsv	18092	333b715cabdb2ab309061074fac4b46509bc55fe
+F	data/i_fpswpn.tsv	35652	8810c9852a28687635ff15aee8c74392c55b2450
+F	data/i_ground.tsv	2829	f524b421453ba0ad488dab08e75721deaa652c18
 F	data/i_guide.tsv	2608	0c162a8670247f5b13122e591df4aedbed5379db
-F	data/i_mining.tsv	7240	df5b49af58348886730c59d4f90b7f335c47132e
-F	data/i_missiles.tsv	6182	6af600cc3efe8481da65e321fb20e78a08f384b7
-F	data/i_ships.tsv	21372	ead4b6df6cd6cb39a59c681b8929fa7342fdff91
-F	data/i_shipwpn.tsv	14759	fcfaf6642ac986e4b1f3f0d81ffa34eecd639a7d
+F	data/i_mining.tsv	6289	db9b61d1b37f0b8ee234ea84b1c2a55a21a87fdb
+F	data/i_missiles.tsv	5328	12cfa866b6df40fffa86684f59650d07f35799c3
+F	data/i_ships.tsv	17761	ccd0d5db10c65c0d506c35d55850331ab60d75d7
+F	data/i_shipwpn.tsv	13549	500add471e998d7d4fae36c2702821996ea68734
 F	data/i_trade.tsv	15659	6b5d68ce6eeb9758a71b3348bfb30ba2c58f97ce
 F	data/m_armor_0.tsv	238797	f58dd44f0642ae93eab2111489ca9c37f8264bdc
 F	data/m_armor_1.tsv	237129	46f78ab8ce8ad3b8fc9e0f8e650ae354b5ee7f1c

@@ -1,68 +1,68 @@
 0	'Arrow' I Missile	Missile · Vanduul Clans	Missiles	0	0	S1	600 dmg
 1	'Bullet' II Missile	Missile · Vanduul Clans	Missiles	0	0	S2	1,300 dmg
 2	'Chaos' III Missile	Missile · Vanduul Clans	Missiles	0	0	S3	2,500 dmg
-3	'Dragon' IV Missile	Missile · Behring Applied Technology	Missiles	0	0	S4	5,000 dmg
-4	Argos IX Torpedo	Torpedo · Talon Weapons Systems	Torpedoes	0	0	S9	400k dmg
-5	Argos IX-G Torpedo	Ground Vehicle Missile · Talon Weapons Systems	Ground vehicle missiles	0		S9	560k dmg
-6	Argos IX-G Torpedo	Ground Vehicle Missile · Talon Weapons Systems	Ground vehicle missiles	0		S3	4,500 dmg
-7	Arrester III Missile	Missile · FireStorm Kinetics	Missiles	0	0	S3	3,200 dmg
-8	Assailant IV Missile	Missile · Talon Weapons Systems	Missiles	0	0	S4	6,500 dmg
-9	Assailant IV-G Missile	Ground Vehicle Missile · Talon Weapons Systems	Ground vehicle missiles	0		S4	7,400 dmg
-a	Calamity XII-CS Torpedo	Torpedo · Talon Weapons Systems	Torpedoes	0		S12	1.1M dmg
-b	Calamity XII-EM Torpedo	Torpedo · Talon Weapons Systems	Torpedoes	0		S12	1.1M dmg
-c	Calamity XII-IR Torpedo	Torpedo · Talon Weapons Systems	Torpedoes	0		S12	910k dmg
-d	Colossus Bomb	Explosive Bomb · FireStorm Kinetics	Bombs	0	0	S10	120k aUEC
-e	Dominator II Missile	Missile · Talon Weapons Systems	Missiles	0	0	S2	1,500 dmg
-f	Dominator II-G Missile	Ground Vehicle Missile · Talon Weapons Systems	Ground vehicle missiles	0		S2	2,100 dmg
-g	EX-T10-CS "Executor" Torpedo	Torpedo · Behring Applied Technology	Torpedoes	0		S10	805k dmg
-h	EX-T10-EM "Executor" Torpedo	Torpedo · Behring Applied Technology	Torpedoes	0		S10	730k dmg
-i	EX-T10-IR "Executor" Torpedo	Torpedo · Behring Applied Technology	Torpedoes	0		S10	670k dmg
-j	EX-T12-CS "Executor" Torpedo	Torpedo · Behring Applied Technology	Torpedoes	0		S12	1.2M dmg
-k	EX-T12-EM "Executor" Torpedo	Torpedo · Behring Applied Technology	Torpedoes	0		S12	1.1M dmg
-l	EX-T12-IR "Executor" Torpedo	Torpedo · Behring Applied Technology	Torpedoes	0		S12	950k dmg
-m	Hellion VII Missile	Missile · Talon Weapons Systems	Missiles	0	0	S7	90k dmg
-n	Hellion VII-G Missile	Ground Vehicle Missile · Talon Weapons Systems	Ground vehicle missiles	0		S7	126k dmg
-o	Ignite II Missile	Missile · FireStorm Kinetics	Missiles	0	0	S2	1,440 dmg
-p	Ignite II-G Missile	Ground Vehicle Missile · FireStorm Kinetics	Ground vehicle missiles	0		S2	2,000 dmg
-q	Marksman I Missile	Missile · Behring Applied Technology	Missiles	0	0	S1	650 dmg
-r	Marksman I-G Missile	Ground Vehicle Missile · Behring Applied Technology	Ground vehicle missiles	0		S1	900 dmg
-s	misl_s09_cs_taln_argos_2	Torpedo · Talon Weapons Systems	Torpedoes	0		S9	380k dmg
+3	'Dragon' IV Missile	Missile · Behring	Missiles	0	0	S4	5,000 dmg
+4	Argos IX Torpedo	Torpedo · Talon	Torpedoes	0	0	S9	400k dmg
+5	Argos IX-G Torpedo	Ground Vehicle Missile · Talon	Ground vehicle missiles	0		S9	560k dmg
+6	Argos IX-G Torpedo	Ground Vehicle Missile · Talon	Ground vehicle missiles	0		S3	4,500 dmg
+7	Arrester III Missile	Missile · FireStorm	Missiles	0	0	S3	3,200 dmg
+8	Assailant IV Missile	Missile · Talon	Missiles	0	0	S4	6,500 dmg
+9	Assailant IV-G Missile	Ground Vehicle Missile · Talon	Ground vehicle missiles	0		S4	7,400 dmg
+a	Calamity XII-CS Torpedo	Torpedo · Talon	Torpedoes	0		S12	1.1M dmg
+b	Calamity XII-EM Torpedo	Torpedo · Talon	Torpedoes	0		S12	1.1M dmg
+c	Calamity XII-IR Torpedo	Torpedo · Talon	Torpedoes	0		S12	910k dmg
+d	Colossus Bomb	Explosive Bomb · FireStorm	Bombs	0	0	S10	120k aUEC
+e	Dominator II Missile	Missile · Talon	Missiles	0	0	S2	1,500 dmg
+f	Dominator II-G Missile	Ground Vehicle Missile · Talon	Ground vehicle missiles	0		S2	2,100 dmg
+g	EX-T10-CS "Executor" Torpedo	Torpedo · Behring	Torpedoes	0		S10	805k dmg
+h	EX-T10-EM "Executor" Torpedo	Torpedo · Behring	Torpedoes	0		S10	730k dmg
+i	EX-T10-IR "Executor" Torpedo	Torpedo · Behring	Torpedoes	0		S10	670k dmg
+j	EX-T12-CS "Executor" Torpedo	Torpedo · Behring	Torpedoes	0		S12	1.2M dmg
+k	EX-T12-EM "Executor" Torpedo	Torpedo · Behring	Torpedoes	0		S12	1.1M dmg
+l	EX-T12-IR "Executor" Torpedo	Torpedo · Behring	Torpedoes	0		S12	950k dmg
+m	Hellion VII Missile	Missile · Talon	Missiles	0	0	S7	90k dmg
+n	Hellion VII-G Missile	Ground Vehicle Missile · Talon	Ground vehicle missiles	0		S7	126k dmg
+o	Ignite II Missile	Missile · FireStorm	Missiles	0	0	S2	1,440 dmg
+p	Ignite II-G Missile	Ground Vehicle Missile · FireStorm	Ground vehicle missiles	0		S2	2,000 dmg
+q	Marksman I Missile	Missile · Behring	Missiles	0	0	S1	650 dmg
+r	Marksman I-G Missile	Ground Vehicle Missile · Behring	Ground vehicle missiles	0		S1	900 dmg
+s	misl_s09_cs_taln_argos_2	Torpedo · Talon	Torpedoes	0		S9	380k dmg
 t	Nova Pyrotechnica Venom Rocket	Rocket · Nova Pyrotechnica	Rockets	0		S0	300 dmg
-u	Pathfinder IV Missile	Missile · Behring Applied Technology	Missiles	0	0	S4	5,300 dmg
-v	Pathfinder IV-G Missile	Ground Vehicle Missile · Behring Applied Technology	Ground vehicle missiles	0		S4	9,100 dmg
-w	Pioneer I Missile	Missile · Behring Applied Technology	Missiles	0	0	S1	750 dmg
-x	Pioneer I-G Missile	Ground Vehicle Missile · Behring Applied Technology	Ground vehicle missiles	0		S1	1,050 dmg
-y	Raptor IV Missile	Missile · Talon Weapons Systems	Missiles	0	0	S4	5,750 dmg
+u	Pathfinder IV Missile	Missile · Behring	Missiles	0	0	S4	5,300 dmg
+v	Pathfinder IV-G Missile	Ground Vehicle Missile · Behring	Ground vehicle missiles	0		S4	9,100 dmg
+w	Pioneer I Missile	Missile · Behring	Missiles	0	0	S1	750 dmg
+x	Pioneer I-G Missile	Ground Vehicle Missile · Behring	Ground vehicle missiles	0		S1	1,050 dmg
+y	Raptor IV Missile	Missile · Talon	Missiles	0	0	S4	5,750 dmg
 z	Rattler II Missile	Missile · Nova Pyrotechnica	Missiles	0	0	S2	1,370 dmg
-10	Reaper V Missile	Torpedo · Talon Weapons Systems	Torpedoes	0	0	S5	15.5k dmg
-11	Reaper V-G Missile	Ground Vehicle Missile · Talon Weapons Systems	Ground vehicle missiles	0		S5	22k dmg
-12	Scimitar V Missile	Missile · Talon Weapons Systems	Missiles	0	0	S5	14.5k dmg
-13	Scimitar V-G Missile	Ground Vehicle Missile · Talon Weapons Systems	Ground vehicle missiles	0		S5	20k dmg
-14	Seeker IX Torpedo	Torpedo · Talon Weapons Systems	Torpedoes	0	0	S9	350k dmg
-15	Seeker IX-G Torpedo	Ground Vehicle Missile · Talon Weapons Systems	Ground vehicle missiles	0		S9	490k dmg
-16	Spark I Missile	Missile · FireStorm Kinetics	Missiles	0	0	S1	800 dmg
-17	Spark I-G Missile	Ground Vehicle Missile · FireStorm Kinetics	Ground vehicle missiles	0	0	S1	1,150 dmg
-18	Stalker V Missile	Torpedo · Talon Weapons Systems	Torpedoes	0	0	S5	18k dmg
-19	Stalker V-G Missile	Ground Vehicle Missile · Talon Weapons Systems	Ground vehicle missiles	0		S5	25k dmg
-1a	Stormburst Bomb	Explosive Bomb · FireStorm Kinetics	Bombs	0	0	S5	12k aUEC
+10	Reaper V Missile	Torpedo · Talon	Torpedoes	0	0	S5	15.5k dmg
+11	Reaper V-G Missile	Ground Vehicle Missile · Talon	Ground vehicle missiles	0		S5	22k dmg
+12	Scimitar V Missile	Missile · Talon	Missiles	0	0	S5	14.5k dmg
+13	Scimitar V-G Missile	Ground Vehicle Missile · Talon	Ground vehicle missiles	0		S5	20k dmg
+14	Seeker IX Torpedo	Torpedo · Talon	Torpedoes	0	0	S9	350k dmg
+15	Seeker IX-G Torpedo	Ground Vehicle Missile · Talon	Ground vehicle missiles	0		S9	490k dmg
+16	Spark I Missile	Missile · FireStorm	Missiles	0	0	S1	800 dmg
+17	Spark I-G Missile	Ground Vehicle Missile · FireStorm	Ground vehicle missiles	0	0	S1	1,150 dmg
+18	Stalker V Missile	Torpedo · Talon	Torpedoes	0	0	S5	18k dmg
+19	Stalker V-G Missile	Ground Vehicle Missile · Talon	Ground vehicle missiles	0		S5	25k dmg
+1a	Stormburst Bomb	Explosive Bomb · FireStorm	Bombs	0	0	S5	12k aUEC
 1b	StrikeForce II Missile	Missile · Thermyte Concern	Missiles	0	0	S2	1,600 dmg
 1c	StrikeForce II-G Missile	Ground Vehicle Missile · Thermyte Concern	Ground vehicle missiles	0		S2	2,250 dmg
 1d	TaskForce I Missile	Missile · Thermyte Concern	Missiles	0	0	S1	700 dmg
 1e	TaskForce I-G Missile	Ground Vehicle Missile · Thermyte Concern	Ground vehicle missiles	0		S1	980 dmg
-1f	Tempest II Missile	Missile · FireStorm Kinetics	Missiles	0	0	S2	17.5k dmg
-1g	Tempest II Missile	Missile · FireStorm Kinetics	Missiles	0	0	S2	1,700 dmg
-1h	Tempest II-G Missile	Ground Vehicle Missile · FireStorm Kinetics	Ground vehicle missiles	0		S2	2,400 dmg
-1i	Thunderball Bomb	Explosive Bomb · FireStorm Kinetics	Bombs	0	0	S3	6,800 aUEC
-1j	Thunderbolt III Missile	Missile · FireStorm Kinetics	Missiles	0	0	S3	2,900 dmg
-1k	Thunderbolt III-G Missile	Ground Vehicle Missile · Talon Weapons Systems	Ground vehicle missiles	0		S3	4,100 dmg
-1l	Typhoon IX Torpedo	Torpedo · Talon Weapons Systems	Torpedoes	0	0	S9	300k dmg
-1m	Typhoon IX-G Torpedo	Ground Vehicle Missile · Talon Weapons Systems	Ground vehicle missiles	0		S9	420k dmg
-1n	Valkyrie V Missile	Torpedo · Talon Weapons Systems	Torpedoes	0	0	S5	12k dmg
-1o	Valkyrie V-G Missile	Ground Vehicle Missile · Talon Weapons Systems	Ground vehicle missiles	0		S5	17k dmg
+1f	Tempest II Missile	Missile · FireStorm	Missiles	0	0	S2	17.5k dmg
+1g	Tempest II Missile	Missile · FireStorm	Missiles	0	0	S2	1,700 dmg
+1h	Tempest II-G Missile	Ground Vehicle Missile · FireStorm	Ground vehicle missiles	0		S2	2,400 dmg
+1i	Thunderball Bomb	Explosive Bomb · FireStorm	Bombs	0	0	S3	6,800 aUEC
+1j	Thunderbolt III Missile	Missile · FireStorm	Missiles	0	0	S3	2,900 dmg
+1k	Thunderbolt III-G Missile	Ground Vehicle Missile · Talon	Ground vehicle missiles	0		S3	4,100 dmg
+1l	Typhoon IX Torpedo	Torpedo · Talon	Torpedoes	0	0	S9	300k dmg
+1m	Typhoon IX-G Torpedo	Ground Vehicle Missile · Talon	Ground vehicle missiles	0		S9	420k dmg
+1n	Valkyrie V Missile	Torpedo · Talon	Torpedoes	0	0	S5	12k dmg
+1o	Valkyrie V-G Missile	Ground Vehicle Missile · Talon	Ground vehicle missiles	0		S5	17k dmg
 1p	Vanduul Cleaver	Torpedo · Vanduul Clans	Torpedoes	0		S10	610k dmg
-1q	Vanquisher X-CS Torpedo	Torpedo · Talon Weapons Systems	Torpedoes	0		S10	805k dmg
-1r	Vanquisher X-EM Torpedo	Torpedo · Talon Weapons Systems	Torpedoes	0		S10	720k dmg
-1s	Vanquisher X-IR Torpedo	Torpedo · Talon Weapons Systems	Torpedoes	0		S10	630k dmg
+1q	Vanquisher X-CS Torpedo	Torpedo · Talon	Torpedoes	0		S10	805k dmg
+1r	Vanquisher X-EM Torpedo	Torpedo · Talon	Torpedoes	0		S10	720k dmg
+1s	Vanquisher X-IR Torpedo	Torpedo · Talon	Torpedoes	0		S10	630k dmg
 1t	Viper III Missile	Missile · Nova Pyrotechnica	Missiles	0	0	S3	2,650 dmg
 1u	Viper III-G Missile	Ground Vehicle Missile · Nova Pyrotechnica	Ground vehicle missiles	0		S3	3,700 dmg
-1v	VT-T10 "Veritas" Torpedo	Torpedo · Behring Applied Technology	Torpedoes	0		S10	650k dmg
+1v	VT-T10 "Veritas" Torpedo	Torpedo · Behring	Torpedoes	0		S10	650k dmg

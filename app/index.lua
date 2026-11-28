@@ -27,8 +27,8 @@ local W, H = 480, 800
 local M = 20                    -- side margin
 local CW = W - 2 * M            -- content width
 local RULE_Y = 64               -- the thick rule under the header
-local PAGER_Y = 704             -- Prev / Next pills
-local FOOT_Y = 756              -- footer rule; hint text below it
+local PAGER_Y = 752             -- content ends above PAGER_Y - 8 (the page arrows live in the footer)
+local FOOT_Y = 748              -- footer rule; "< 1 / 5 · hint >" below it
 local ROW_H = 64
 local LIST_TOP = 124
 local ROWS = idiv((PAGER_Y - 8 - LIST_TOP), ROW_H)
@@ -434,25 +434,27 @@ local function header(g, title, right, back)
   if right then text_r(g, W - M, 26, right, 'small') end
   hrule(g, M, RULE_Y, CW, 3)
 end
-local function footer(g, hint)
+-- the footer: a rule, then "< 1 / 5 · hint >" (pager() before footer() sets the page; one page: the hint only)
+local footer, pager
+do
+local pg = { cur = 1, n = 1 }
+pager = function(g, cur, total) pg.cur, pg.n = cur, total end
+footer = function(g, hint)
   hrule(g, 0, FOOT_Y, W, 2)
-  if hint then text_c(g, idiv(W, 2), FOOT_Y + 14, fit(hint, 'small', CW), 'small') end
+  local s = hint or ''
+  if pg.n > 1 then
+    s = pg.cur .. ' / ' .. pg.n .. (s ~= '' and ('  ·  ' .. s) or '')
+    if pg.cur > 1 then chevron_left(g, M, FOOT_Y + 15, 10) end
+    if pg.cur < pg.n then chevron_right(g, W - M - 10, FOOT_Y + 15, 10) end
+  end
+  if s ~= '' then text_c(g, idiv(W, 2), FOOT_Y + 14, fit(s, 'small', CW - 60), 'small') end
+  pg.cur, pg.n = 1, 1
 end
-local function pager(g, cur, total)
-  local pw, ph = 128, 44
-  local prev_on, next_on = cur > 1, cur < total
-  rrect(g, M, PAGER_Y, pw, ph, idiv(ph, 2), { lw = prev_on and 2 or 1 })
-  chevron_left(g, M + 22, PAGER_Y + 14, 8)
-  text(g, M + 44, PAGER_Y + 10, 'Prev', 'medium')
-  rrect(g, W - M - pw, PAGER_Y, pw, ph, idiv(ph, 2), { lw = next_on and 2 or 1 })
-  text(g, W - M - pw + 26, PAGER_Y + 10, 'Next', 'medium')
-  chevron_right(g, W - M - 30, PAGER_Y + 14, 8)
-  text_c(g, idiv(W, 2), PAGER_Y + 10, cur .. ' / ' .. total, 'medium')
 end
 local function in_box(x, y, bx, by, bw, bh) return x >= bx and x < bx + bw and y >= by and y < by + bh end
 local function pager_hit(x, y)
-  if y < PAGER_Y - 6 or y > PAGER_Y + 50 then return nil end
-  if x < M + 140 then return -1 elseif x > W - M - 140 then return 1 end
+  if y < FOOT_Y - 4 then return nil end
+  if x < 130 then return -1 elseif x > W - 130 then return 1 end
   return nil
 end
 
@@ -841,15 +843,17 @@ local function load_featured()
   gc()
 end
 
-local FEAT_Y, FEAT_H = 106, 292
-local GRID_Y, TILE_H, GAP = 412, 96, 10
+-- Home: the ship of the day (picture left, facts right), Play (the group tools), the catalog
+local FEAT_Y, FEAT_H = 68, 150
+-- (one table: the main chunk is near Lua's 200 locals)
+local HOME = { PLAY_Y = 262, PLAY_H = 58, GRID_Y = 432, TILE_H = 84, GAP = 8, ABOUT_X = W - M - 176 - 44 }
 local TAB_Y = 722
 local function tile_rect(k)
-  local tw = idiv((CW - 2 * GAP), 3)
+  local tw = idiv((CW - 2 * HOME.GAP), 3)
   local col, row = (k - 1) % 3, idiv((k - 1), 3)
-  return M + col * (tw + GAP), GRID_Y + row * (TILE_H + GAP), tw, TILE_H
+  return M + col * (tw + HOME.GAP), HOME.GRID_Y + row * (HOME.TILE_H + HOME.GAP), tw, HOME.TILE_H
 end
-local TABS = { { 'home', 'Home' }, { 'search', 'Search' }, { 'guide', 'Guide' }, { 'atlas', 'Atlas' }, { 'trade', 'Trade' }, { 'saved', 'Saved' }, { 'about', 'About' } }
+local TABS = { { 'home', 'Home' }, { 'search', 'Search' }, { 'guide', 'Guide' }, { 'atlas', 'Atlas' }, { 'trade', 'Trade' }, { 'saved', 'Saved' } }
 
 local function draw_tabs(g, active)
   hrule(g, 0, TAB_Y, W, 2)
@@ -896,52 +900,83 @@ local function tile_lines(label, maxw)
   return lines
 end
 
+-- the four tools under Play (2 x 2): label, caption, what a tap opens
+HOME.PLAY = { { 'Party haul', 'Cargo run plan', function() party.open() end },
+               { 'Make money', 'Ways to earn', function() grp.open_money() end },
+               { 'Unlocks', nil, function() grp.open_unlocks() end },
+               { 'Op checklists', 'Before launch', function() grp.open_ops() end } }
+HOME.LABEL = { ground = 'Ground', mining = 'Mining', fpswpn = 'FPS weapons' }
+HOME.rect = function(k)
+  local cw = idiv(CW - HOME.GAP, 2)
+  return M + ((k - 1) % 2) * (cw + HOME.GAP), HOME.PLAY_Y + idiv(k - 1, 2) * (HOME.PLAY_H + HOME.GAP), cw, HOME.PLAY_H
+end
+
 local function draw_home(g)
   local tx = M
   if can_quit() then chevron_left(g, M, 22, 10); tx = M + 22 end
   bold(g, tx, 16, 'VERSE CODEX', 'large')
+  g:circle(HOME.ABOUT_X + 15, 33, 14, { line_width = 2 })
+  bold(g, HOME.ABOUT_X + 15 - idiv(width('medium', 'i'), 2), 21, 'i', 'medium')
   grp.emerg_button(g)            -- Emergency, top right (49_group.lua)
   hrule(g, M, RULE_Y - 8, CW, 3)
-  -- featured ship
-  bold(g, M, 72, 'Ship of the day', 'small')
-  if #feat.rows > 1 then text_r(g, W - M - 16, 72, 'Another', 'small'); chevron_right(g, W - M - 8, 76, 6) end
+  -- ship of the day: picture left, name and figures right; "Another" bottom right
   rrect(g, M, FEAT_Y, CW, FEAT_H, 14, { lw = 2 })
+  local rx = M + 12
   if feat.row then
-    local iy = FEAT_Y + 10
     if feat.img then
       local w, h = img_size(feat.img)
-      local sw, sh = math.min(w, CW - 24), 0
-      sh = idiv(h * sw, math.max(1, w))
-      if sh > 170 then sh = 170; sw = idiv(w * sh, math.max(1, h)) end
-      g:image(feat.img, M + idiv((CW - sw), 2), iy, { w = sw, h = sh })
-      iy = iy + sh + 8
+      local sw = math.min(w, 220)
+      local sh = idiv(h * sw, math.max(1, w))
+      if sh > 104 then sh = 104; sw = idiv(w * sh, math.max(1, h)) end
+      g:image(feat.img, M + 8 + idiv(220 - sw, 2), FEAT_Y + 10 + idiv(104 - sh, 2), { w = sw, h = sh })
+      rx = M + 240
     end
-    bold(g, M + 18, iy, fit(feat.row.name, 'large', CW - 36), 'large')
-    text(g, M + 18, iy + 34, fit(feat.row.sub, 'small', CW - 36), 'small')
-    if feat.heroes and #feat.heroes > 0 then
-      text(g, M + 18, iy + 60, fit(table.concat(feat.heroes, '  ·  '), 'small', CW - 36), 'small')
+    text(g, M + 12, FEAT_Y + FEAT_H - 30, 'Ship of the day', 'small')
+    local nw = W - M - 12 - rx
+    local y = FEAT_Y + 12
+    for j, l in ipairs(wrap(feat.row.name, 'large', nw)) do
+      if j <= 2 then bold(g, rx, y, l, 'large'); y = y + 31 end
+    end
+    text(g, rx, y + 4, fit(feat.row.sub, 'small', nw), 'small')
+    -- its first figures, one a line, while they fit above "Another"
+    for j, h in ipairs(feat.heroes or {}) do
+      local hy = y + 6 + j * 24
+      if hy > FEAT_Y + FEAT_H - 56 then break end
+      bold(g, rx, hy, fit(h, 'small', nw), 'small')
+    end
+    if #feat.rows > 1 then
+      text_r(g, W - M - 26, FEAT_Y + FEAT_H - 30, 'Another', 'small')
+      chevron_right(g, W - M - 18, FEAT_Y + FEAT_H - 26, 6)
     end
   else
     text(g, M + 18, FEAT_Y + 20, 'No pictures in this build', 'small')
   end
-  -- categories
+  -- Play: the group tools
+  bold(g, M, HOME.PLAY_Y - 30, 'Play', 'medium')
+  for k, p in ipairs(HOME.PLAY) do
+    local x, y, w, h = HOME.rect(k)
+    rrect(g, x, y, w, h, 12, { lw = 2 })
+    bold(g, x + 12, y + 6, fit(p[1], 'medium', w - 36), 'medium')
+    local sub = p[2]
+    if not sub then
+      sub = grp.tools()[2].short
+    end
+    text(g, x + 12, y + 32, fit(sub, 'small', w - 36), 'small')
+    chevron_right(g, x + w - 18, y + 22, 6)
+  end
+  -- the catalog
+  bold(g, M, HOME.GRID_Y - 30, 'Catalog', 'medium')
   for k, c in ipairs(cats) do
     if k > 9 then break end
     local x, y, w, h = tile_rect(k)
     rrect(g, x, y, w, h, 12, { lw = 2 })
-    local ll = tile_lines(c.label, w - 20)
-    local nl = math.min(2, #ll)
-    -- one-line labels leave room for the icon lower down; two-line labels push it up
-    if ICONS[c.key] then ICONS[c.key](g, x + 12, y + (nl == 2 and 8 or 14)) end
-    text_r(g, x + w - 12, y + 12, tostring(c.count), 'small')
-    for j = 1, nl do
-      bold(g, x + 12, y + h - 8 - (nl - j + 1) * 21, fit(ll[j], 'small', w - 20), 'small')
-    end
+    if ICONS[c.key] then ICONS[c.key](g, x + 10, y + 8) end
+    text_r(g, x + w - 10, y + 10, tostring(c.count), 'small')
+    bold(g, x + 10, y + h - 28, fit(HOME.LABEL[c.key] or c.label, 'small', w - 16), 'small')
   end
-  if status then text(g, M, TAB_Y - 26, fit(status, 'small', CW), 'small') end
+  if status then text(g, M, TAB_Y - 24, fit(status, 'small', CW), 'small') end
   draw_tabs(g, 'home')
 end
-
 ------------------------------------------------------------------ sort and compare
 -- s_<key>.tsv (tools/build_data.py write_sorts): line 1 "#<TAB>label|better..." (better: + higher,
 -- - lower, = neither), then "id<TAB>value~display..." per entry. Only one category's file is held,
@@ -1329,16 +1364,19 @@ local function draw_list(g)
       bold(g, M, y + 6, fit(r.name, 'medium', CW - right_w - 6), 'medium')
       text(g, M, y + 36, fit(r.sub, 'small', CW - 124), 'small')
       hrule(g, M, y + ROW_H - 2, CW, 1)
-    elseif r.badge ~= '' then
-      right_w = pill_w(r.badge) + 8
-      pill(g, W - M - pill_w(r.badge), y + 6, r.badge, false, 'small', 26)
-    end
-    if not (list.sort and list.kind == 'cat') then
-    bold(g, M, y + 6, fit(r.name, 'medium', CW - right_w - 6), 'medium')
-    local stat_w = r.stat ~= '' and (width('small', r.stat) + 12) or 0
-    text(g, M, y + 36, fit(r.sub, 'small', CW - stat_w), 'small')
-    if r.stat ~= '' then bold_r(g, W - M, y + 36, r.stat, 'small') end
-    hrule(g, M, y + ROW_H - 2, CW, 1)
+    else
+      -- the key value in bold beside the name, the other one small under it: catalog rows lead
+      -- with their stat (230 m/s) over the size (Small); runs, ways and shops with their badge
+      local top, low = r.badge, r.stat
+      if list.kind == 'cat' or list.kind == 'search' or list.kind == 'saved' then top, low = r.stat, r.badge end
+      if top == '' then top, low = low, '' end
+      right_w = top ~= '' and (width('medium', top) + 12) or 0
+      if top ~= '' then bold_r(g, W - M, y + 6, top, 'medium') end
+      bold(g, M, y + 6, fit(r.name, 'medium', CW - right_w), 'medium')
+      local low_w = low ~= '' and (width('small', low) + 12) or 0
+      text(g, M, y + 36, fit(r.sub, 'small', CW - low_w), 'small')
+      if low ~= '' then text_r(g, W - M, y + 36, low, 'small') end
+      hrule(g, M, y + ROW_H - 2, CW, 1)
     end
   end
   if list.n == 0 and not status then
@@ -1351,28 +1389,69 @@ local function draw_list(g)
   footer(g, list.kind == 'search' and 'Tap a result to open it' or list.kind == 'buy' and 'Cheapest first · tap a shop for the Atlas'
     or list.kind == 'party' and 'Profit for the group · tap a run for the plan'
     or list.kind == 'money' and (grp.mine and 'Ships you own first · rough estimates' or 'Most aUEC first · rough estimates')
-    or 'Tap an entry · swipe to turn pages')
+    or 'Tap an entry')
+end
+
+-- Trade and Guide landings: tool cards two a row, then "Browse" with the groups as plain rows.
+-- -> tools, rows, the first page's row top and size, later pages' size, page count
+gsel.lay = function()
+  local tools, rows = {}, {}
+  for _k, r in ipairs(gsel.rows) do if r.tool then tools[#tools + 1] = r else rows[#rows + 1] = r end end
+  local th = idiv(#tools + 1, 2) * 76
+  local top1 = 80 + th + (th > 0 and 6 or 0) + 38
+  local per1 = math.max(1, idiv(PAGER_Y - 8 - top1, 60))
+  local per = idiv(PAGER_Y - 8 - 118, 60)
+  return tools, rows, top1, per1, per, 1 + math.max(0, idiv(#rows - per1 + per - 1, per))
+end
+gsel.card = function(k, n)
+  local cw = idiv(CW - 10, 2)
+  local x, y = M + ((k - 1) % 2) * (cw + 10), 80 + idiv(k - 1, 2) * 76
+  if k == n and n % 2 == 1 then return x, y, CW, 68 end
+  return x, y, cw, 68
+end
+gsel.page_rows = function()     -- the groups on this landing page and the top of the first one
+  local tools, rows, top1, per1, per = gsel.lay()
+  local p = gsel.lp or 1
+  local from, cnt, top = 1, per1, top1
+  if p > 1 then from, cnt, top = per1 + (p - 2) * per + 1, per, 118 end
+  local out = {}
+  for i = from, math.min(#rows, from + cnt - 1) do out[#out + 1] = rows[i] end
+  return out, top, tools
 end
 
 local function draw_groups(g)
   if gsel.landing then
-    -- Trade and Guide open here: their tools on top, then their groups
     local right = list.key == 'guide' and (meta.game and ('Game ' .. meta.game) or '') or (meta.trade_date and ('Prices ' .. meta.trade_date) or '')
     header(g, cat_by_key[list.key] and cat_by_key[list.key].label or '', right, true)
-  else
-    header(g, 'Filter', cat_by_key[list.key] and cat_by_key[list.key].label or '', true)
+    local rows, top, tools = gsel.page_rows()
+    if (gsel.lp or 1) == 1 then
+      for k, r in ipairs(tools) do
+        local x, y, w, h = gsel.card(k, #tools)
+        rrect(g, x, y, w, h, 12, { lw = 2 })
+        bold(g, x + 14, y + 10, fit(r.label, 'medium', w - 40), 'medium')
+        text(g, x + 14, y + 38, fit(r.short or r.sub, 'small', w - 40), 'small')
+        chevron_right(g, x + w - 20, y + 26, 7)
+      end
+    end
+    bold(g, M, top - 36, 'Browse', 'medium')
+    hrule(g, M, top - 6, CW, 2)
+    for i, r in ipairs(rows) do
+      local y = top + (i - 1) * 60
+      text(g, M, y + 16, fit(r.label, 'medium', CW - 90), 'medium')
+      text_r(g, W - M - 22, y + 18, tostring(r.count), 'small')
+      chevron_right(g, W - M - 8, y + 20, 7)
+      hrule(g, M, y + 58, CW, 1)
+    end
+    local _t, _r, _a, _b, _c, np = gsel.lay()
+    pager(g, gsel.lp or 1, np)
+    footer(g, list.key == 'guide' and 'Guides, keybinds and tools' or 'Prices from UEX players · aUEC per SCU')
+    return
   end
+  header(g, 'Filter', cat_by_key[list.key] and cat_by_key[list.key].label or '', true)
   for i = 0, ROWS - 1 do
     local r = gsel.rows[gsel.top + i]
     if not r then break end
     local y = LIST_TOP - 40 + i * ROW_H
-    if r.tool then
-      -- a tool (Party haul, Make money...) above the groups
-      rrect(g, M, y + 3, CW, 56, 12, { lw = 2 })
-      bold(g, M + 16, y + 8, r.label, 'medium')
-      text(g, M + 16, y + 34, fit(r.sub, 'small', CW - 60), 'small')
-      chevron_right(g, W - M - 20, y + 22, 7)
-    else
     local on = (r.name == list.group) or (r.all and not list.group)
     g:circle(M + 12, y + idiv(ROW_H, 2), 11, { line_width = 2 })
     if on then g:circle(M + 12, y + idiv(ROW_H, 2), 6, { fill = true }) end
@@ -1380,11 +1459,10 @@ local function draw_groups(g)
     if on then bold(g, M + 36, y + 20, label, 'medium') else text(g, M + 36, y + 20, label, 'medium') end
     text_r(g, W - M, y + 22, tostring(r.count), 'small')
     hrule(g, M, y + ROW_H - 2, CW, 1)
-    end
   end
   local p, n = page_of(gsel.top, #gsel.rows)
   pager(g, p, n)
-  footer(g, gsel.landing and (list.key == 'guide' and 'Tools on top · topics below' or 'Prices from UEX players · aUEC per SCU') or 'Pick a group to narrow the list')
+  footer(g, 'Pick a group to narrow the list')
 end
 
 ------------------------------------------------------------------ loadout
@@ -2157,9 +2235,10 @@ grp.tools = function()
   load_unlocks()
   local all = 0
   for _k, u in ipairs(grp.U) do if #u.steps > 0 and done_of(u) == #u.steps then all = all + 1 end end
-  return { { tool = 'money', label = 'Make money', sub = 'Ways to earn aUEC, solo or as a group' },
-           { tool = 'unlocks', label = 'Unlocks', sub = 'Hangars, keycards, reputation · ' .. all .. ' of ' .. #grp.U .. ' done' },
-           { tool = 'ops', label = 'Op checklists', sub = 'Before you launch with friends' } }
+  return { { tool = 'money', label = 'Make money', sub = 'Ways to earn aUEC, solo or as a group', short = 'Ways to earn' },
+           { tool = 'unlocks', label = 'Unlocks', sub = 'Hangars, keycards, reputation · ' .. all .. ' of ' .. #grp.U .. ' done',
+             short = all .. ' of ' .. #grp.U .. ' done' },
+           { tool = 'ops', label = 'Op checklists', sub = 'Before you launch with friends', short = 'Before launch' } }
 end
 
 ------ make money
@@ -2408,7 +2487,7 @@ local function draw_unlock(g)
     hrule(g, M, y + K.S_H - 2, CW, 1)
   end
   pager(g, grp.spage, pages_of(n, K.S_ROWS))
-  footer(g, 'Tap a step to tick it · swipe for more')
+  footer(g, 'Tap a step to tick it')
 end
 
 local function draw_ops(g)
@@ -2482,7 +2561,7 @@ end
 
 ------ emergency (on Home): checklists by section, then one step per screen
 -- E lines: id, section, name, what you notice, then "step~key~how" fields
-local E = { TOP = 78, BOTTOM = PAGER_Y - 8, HEAD = 32, ROW = 58, BTN_Y = 618 }
+local E = { TOP = 78, BOTTOM = PAGER_Y - 8, HEAD = 32, ROW = 58, BTN_Y = PAGER_Y - 82 }
 
 E.warn = function(g, x, y, s)
   local h = idiv(s, 2)
@@ -3090,9 +3169,9 @@ local function draw_detail(g)
   if status then text(g, M, PAGER_Y - 30, fit(status, 'small', CW), 'small') end
   pager(g, det.page, math.max(1, n))
   local owned = (det.key == 'ships' or det.key == 'ground') and fleet_index(det.key, det.title) ~= nil
-  footer(g, det.key == 'party' and 'Tap a terminal for the Atlas · swipe for more'
-    or det.key == 'money' and 'Tap a ship for its page · swipe for more'
-    or owned and 'In My fleet (Saved tab) · hangar to remove' or saved and 'Saved · tap the star to remove' or 'Tap the star to save · swipe for more')
+  footer(g, det.key == 'party' and 'Tap a terminal for the Atlas'
+    or det.key == 'money' and 'Tap a ship for its page'
+    or owned and 'In My fleet (Saved tab) · hangar to remove' or saved and 'Saved · tap the star to remove' or 'Tap the star to save')
 end
 
 ------------------------------------------------------------------ updates
@@ -3355,6 +3434,9 @@ local function page(delta)
     local rows = list_rows()
     local last = math.max(1, list.n - (list.n - 1) % rows)
     list.top = math.max(1, math.min(last, list.top + delta * rows))
+  elseif screen == 'groups' and gsel.landing then
+    local _t, _r, _a, _b, _c, np = gsel.lay()
+    gsel.lp = math.max(1, math.min(np, (gsel.lp or 1) + delta))
   elseif screen == 'groups' then
     local n = #gsel.rows
     local last = math.max(1, n - (n - 1) % ROWS)
@@ -3384,13 +3466,13 @@ local function open_groups(landing)
   gsel.rows = { { label = 'All', all = true, count = total } }
   for _k, gr in ipairs(groups_of[list.key] or {}) do gsel.rows[#gsel.rows + 1] = { label = gr.name, name = gr.name, count = gr.count } end
   if landing and list.key == 'trade' then
-    table.insert(gsel.rows, 1, { tool = 'split', label = 'Split the take', sub = 'Who gets what after a run' })
-    table.insert(gsel.rows, 1, { tool = 'party', label = 'Party haul', sub = 'Plan a cargo run for your group' })
+    table.insert(gsel.rows, 1, { tool = 'split', label = 'Split the take', sub = 'Who gets what after a run', short = 'Share the pay' })
+    table.insert(gsel.rows, 1, { tool = 'party', label = 'Party haul', sub = 'Plan a cargo run for your group', short = 'Plan a run' })
   end
   if landing and list.key == 'guide' then
     for k, t in ipairs(grp.tools()) do table.insert(gsel.rows, k, t) end
   end
-  gsel.top = 1
+  gsel.top, gsel.lp = 1, 1
   go('groups')
 end
 
@@ -3414,7 +3496,8 @@ local function go_back()
 end
 
 local function tap_home(x, y)
-  if y < 64 and x > W - M - 190 then grp.open_emerg(); return end
+  if y < 64 and x >= W - M - 180 then grp.open_emerg(); return end
+  if y < 64 and x >= HOME.ABOUT_X - 8 then leave_home(); go('about'); return end
   if y < 64 and x < idiv(W, 2) and can_quit() then pcall(function() ctx:host_quit() end); return end
   if y >= TAB_Y then
     local k = idiv(x, (idiv(W, #TABS))) + 1
@@ -3424,11 +3507,10 @@ local function tap_home(x, y)
     elseif t == 'atlas' then open_system(1)
     elseif t == 'trade' then
       if trade_cat then open_cat(trade_cat); open_groups(true) else status = 'No Trade data in this build' end
-    elseif t == 'saved' then open_saved()
-    elseif t == 'about' then leave_home(); go('about') end
+    elseif t == 'saved' then open_saved() end
     return
   end
-  if y >= 64 and y < FEAT_Y and x > idiv(W, 2) and #feat.rows > 1 then
+  if in_box(x, y, idiv(W, 2), FEAT_Y + FEAT_H - 44, idiv(W, 2), 44) and #feat.rows > 1 then
     feat.pick = feat.pick % #feat.rows + 1
     load_featured()
     return
@@ -3437,6 +3519,10 @@ local function tap_home(x, y)
     list.kind = 'cat'
     open_entry(feat.row)
     return
+  end
+  for k, p in ipairs(HOME.PLAY) do
+    local bx, by, bw, bh = HOME.rect(k)
+    if in_box(x, y, bx, by, bw, bh) then leave_home(); p[3](); return end
   end
   for k, c in ipairs(cats) do
     local bx, by, bw, bh = tile_rect(k)
@@ -3512,6 +3598,24 @@ local function tap(x, y)
     if i < ROWS then
       local r = list_row(list.top + i)
       if r then open_entry(r) end
+    end
+  elseif screen == 'groups' and gsel.landing then
+    local rows, top, tools = gsel.page_rows()
+    if (gsel.lp or 1) == 1 then
+      for k, r in ipairs(tools) do
+        local bx, by, bw, bh = gsel.card(k, #tools)
+        if in_box(x, y, bx, by, bw, bh) then
+          if r.tool == 'party' then party.open() elseif r.tool == 'split' then party.open_split() else grp.open_tool(r.tool) end
+          return
+        end
+      end
+    end
+    local r = y >= top and rows[idiv(y - top, 60) + 1]
+    if r then
+      list.group = r.name
+      list.top = 1
+      apply_group()
+      back()
     end
   elseif screen == 'groups' and y >= LIST_TOP - 40 then
     local i = idiv((y - (LIST_TOP - 40)), ROW_H)

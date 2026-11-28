@@ -1,258 +1,258 @@
-0	100i	Origin Jumpworks · Starter / Pathfinder	Exploration	0	0	Snub	223 m/s
-1	125a	Origin Jumpworks · Light Fighter	Combat	0	0	Snub	230 m/s
-2	135c	Origin Jumpworks · Light Freight	Transporter	0	0	Snub	220 m/s
-3	300i	Origin Jumpworks · Luxury Touring	Exploration	0	0	Small	258 m/s
-4	315p	Origin Jumpworks · Pathfinder	Exploration	0	0	Small	258 m/s
-5	325a	Origin Jumpworks · Interceptor	Combat	0	0	Small	260 m/s
-6	350r	Origin Jumpworks · Racing	Competition	0	0	Small	265 m/s
-7	400i	Origin Jumpworks · Expedition	Exploration	0	0	Large	215 m/s
-8	600i	Origin Jumpworks · Expedition	Exploration	0	0	Large	165 m/s
-9	600i 2951 BIS	Origin Jumpworks · Expedition	Exploration	0		Large	165 m/s
-a	600i Executive Edition	Origin Jumpworks · Expedition	Exploration	0	0	Large	165 m/s
-b	600i Touring	Origin Jumpworks · Luxury Touring	Exploration	0	0	Large	165 m/s
-c	85X Limited	Origin Jumpworks · Touring	Exploration	0	0	Snub	235 m/s
-d	890 Jump	Origin Jumpworks · Luxury Touring	Exploration	0	0	Capital	110 m/s
-e	A1 Spirit	Crusader Industries · Bomber	Combat	0	0	Medium	204 m/s
-f	A2 Hercules Starlifter	Crusader Industries · Heavy Bomber	Combat	0		Large	160 m/s
-g	A2 Hercules Starlifter Wikelo War Special	Crusader Industries · Heavy Bomber	Combat	0		Large	160 m/s
-h	Apollo Medivac	Roberts Space Industries · Medical	Support	0		Large	175 m/s
-i	Apollo Triage	Roberts Space Industries · Medical	Support	0	0	Large	170 m/s
-j	Apollo Triage Wikelo Sneak Special	Roberts Space Industries · Medical	Support	0		Large	170 m/s
-k	Ares Star Fighter Inferno	Crusader Industries · Heavy Fighter	Combat	0		Medium	205 m/s
-l	Ares Star Fighter Inferno Wikelo War Special	Crusader Industries · Heavy Fighter	Combat	0		Medium	205 m/s
-m	Ares Star Fighter Ion	Crusader Industries · Heavy Fighter	Combat	0		Medium	205 m/s
-n	Ares Star Fighter Ion Wikelo Sneak Special	Crusader Industries · Heavy Fighter	Combat	0		Medium	205 m/s
-o	Arrow	Anvil Aerospace · Light Fighter	Combat	0	0	Small	229 m/s
-p	Asgard	Anvil Aerospace · Dropship	Combat	0	0	Large	203 m/s
-q	Asgard Wikelo War Special	Anvil Aerospace · Dropship	Combat	0		Large	203 m/s
-r	Aurora Mk I CL	Roberts Space Industries · Light Freight	Transporter	0	0	Small	220 m/s
-s	Aurora Mk I ES	Roberts Space Industries · Starter / Pathfinder	Multi-Role	0	0	Small	222 m/s
-t	Aurora Mk I LN	Roberts Space Industries · Light Fighter	Combat	0	0	Small	225 m/s
-u	Aurora Mk I LX	Roberts Space Industries · Pathfinder	Exploration	0	0	Small	222 m/s
-v	Aurora Mk I MR	Roberts Space Industries · Light Fighter	Combat	0	0	Small	227 m/s
-w	Aurora Mk I SE	Roberts Space Industries · Light Fighter	Combat	0	0	Small	225 m/s
-x	Aurora Mk II	Roberts Space Industries · Starter / Light Fighter	Multi-Role	0		Small	225 m/s
-y	Avenger Stalker	Aegis Dynamics · Interceptor	Combat	0	0	Small	262 m/s
-z	Avenger Titan	Aegis Dynamics · Light Freight	Transporter	0	0	Small	262 m/s
-10	Avenger Titan Renegade	Aegis Dynamics · Light Freight	Transporter	0	0	Small	262 m/s
-11	Avenger Warlock	Aegis Dynamics · Interdiction	Combat	0	0	Small	262 m/s
+0	100i	Origin · Starter / Pathfinder	Exploration	0	0	Snub	223 m/s
+1	125a	Origin · Light Fighter	Combat	0	0	Snub	230 m/s
+2	135c	Origin · Light Freight	Transporter	0	0	Snub	220 m/s
+3	300i	Origin · Luxury Touring	Exploration	0	0	Small	258 m/s
+4	315p	Origin · Pathfinder	Exploration	0	0	Small	258 m/s
+5	325a	Origin · Interceptor	Combat	0	0	Small	260 m/s
+6	350r	Origin · Racing	Competition	0	0	Small	265 m/s
+7	400i	Origin · Expedition	Exploration	0	0	Large	215 m/s
+8	600i	Origin · Expedition	Exploration	0	0	Large	165 m/s
+9	600i 2951 BIS	Origin · Expedition	Exploration	0		Large	165 m/s
+a	600i Executive Edition	Origin · Expedition	Exploration	0	0	Large	165 m/s
+b	600i Touring	Origin · Luxury Touring	Exploration	0	0	Large	165 m/s
+c	85X Limited	Origin · Touring	Exploration	0	0	Snub	235 m/s
+d	890 Jump	Origin · Luxury Touring	Exploration	0	0	Capital	110 m/s
+e	A1 Spirit	Crusader · Bomber	Combat	0	0	Medium	204 m/s
+f	A2 Hercules Starlifter	Crusader · Heavy Bomber	Combat	0		Large	160 m/s
+g	A2 Hercules Starlifter Wikelo War Special	Crusader · Heavy Bomber	Combat	0		Large	160 m/s
+h	Apollo Medivac	RSI · Medical	Support	0		Large	175 m/s
+i	Apollo Triage	RSI · Medical	Support	0	0	Large	170 m/s
+j	Apollo Triage Wikelo Sneak Special	RSI · Medical	Support	0		Large	170 m/s
+k	Ares Star Fighter Inferno	Crusader · Heavy Fighter	Combat	0		Medium	205 m/s
+l	Ares Star Fighter Inferno Wikelo War Special	Crusader · Heavy Fighter	Combat	0		Medium	205 m/s
+m	Ares Star Fighter Ion	Crusader · Heavy Fighter	Combat	0		Medium	205 m/s
+n	Ares Star Fighter Ion Wikelo Sneak Special	Crusader · Heavy Fighter	Combat	0		Medium	205 m/s
+o	Arrow	Anvil · Light Fighter	Combat	0	0	Small	229 m/s
+p	Asgard	Anvil · Dropship	Combat	0	0	Large	203 m/s
+q	Asgard Wikelo War Special	Anvil · Dropship	Combat	0		Large	203 m/s
+r	Aurora Mk I CL	RSI · Light Freight	Transporter	0	0	Small	220 m/s
+s	Aurora Mk I ES	RSI · Starter / Pathfinder	Multi-Role	0	0	Small	222 m/s
+t	Aurora Mk I LN	RSI · Light Fighter	Combat	0	0	Small	225 m/s
+u	Aurora Mk I LX	RSI · Pathfinder	Exploration	0	0	Small	222 m/s
+v	Aurora Mk I MR	RSI · Light Fighter	Combat	0	0	Small	227 m/s
+w	Aurora Mk I SE	RSI · Light Fighter	Combat	0	0	Small	225 m/s
+x	Aurora Mk II	RSI · Starter / Light Fighter	Multi-Role	0		Small	225 m/s
+y	Avenger Stalker	Aegis · Interceptor	Combat	0	0	Small	262 m/s
+z	Avenger Titan	Aegis · Light Freight	Transporter	0	0	Small	262 m/s
+10	Avenger Titan Renegade	Aegis · Light Freight	Transporter	0	0	Small	262 m/s
+11	Avenger Warlock	Aegis · Interdiction	Combat	0	0	Small	262 m/s
 12	Basher	Grey's Market · Light Fighter	Combat	0		Small	220 m/s
 13	Blade	Esperia · Light Fighter	Combat	0		Small	227 m/s
-14	Buccaneer	Drake Interplanetary · Light Fighter	Combat	0	0	Small	240 m/s
-15	C1 Spirit	Crusader Industries · Light Freight	Transporter	0	0	Medium	204 m/s
-16	C1 Spirit Wikelo Special	Crusader Industries · Light Freight	Transporter	0		Medium	204 m/s
-17	C2 Hercules Starlifter	Crusader Industries · Medium Freight	Transporter	0		Large	160 m/s
-18	C8 Pisces	Anvil Aerospace · Pathfinder	Exploration	0	1	Snub	220 m/s
-19	C8R Pisces Rescue	Anvil Aerospace · Medical	Support	0		Snub	220 m/s
-1a	C8X Pisces Expedition	Anvil Aerospace · Pathfinder	Exploration	0	1	Snub	220 m/s
-1b	Carrack	Anvil Aerospace · Expedition	Exploration	0	1	Large	140 m/s
-1c	Carrack	Anvil Aerospace · Expedition	Exploration	0	1	Large	140 m/s
-1d	Carrack Expedition	Anvil Aerospace · Expedition	Exploration	0	1	Large	140 m/s
-1e	Caterpillar	Drake Interplanetary · Medium Freight	Transporter	0	1	Large	130 m/s
-1f	Caterpillar	Drake Interplanetary · Medium Freight	Transporter	0		Large	130 m/s
-1g	Caterpillar Pirate	Drake Interplanetary · Medium Freight	Transporter	0		Large	130 m/s
-1h	Clipper	Drake Interplanetary · Generalist	Exploration	0	1	Small	205 m/s
-1i	Clipper Wikelo War Special	Drake Interplanetary · Generalist	Exploration	0		Small	205 m/s
-1j	Command Module	Drake Interplanetary · Transport	Transport	0		Small	200 m/s
-1k	Constellation Mk IV Andromeda	Roberts Space Industries · Medium Freight / Gun Ship	Multi-Role	0		Large	190 m/s
-1l	Constellation Mk IV Aquila	Roberts Space Industries · Expedition	Exploration	0	1	Large	180 m/s
-1m	Constellation Mk IV Phoenix	Roberts Space Industries · Luxury Touring	Exploration	0	1	Large	185 m/s
-1n	Constellation Mk IV Phoenix	Roberts Space Industries · Luxury Touring	Exploration	0	1	Large	185 m/s
-1o	Constellation Mk IV Taurus	Roberts Space Industries · Medium Freight	Transporter	0	1	Large	180 m/s
-1p	Constellation Mk IV Taurus	Roberts Space Industries · Medium Freight	Transporter	0	1	Large	180 m/s
-1q	Constellation Mk IV Taurus Wikelo War Special	Roberts Space Industries · Medium Freight	Transporter	0		Large	180 m/s
-1r	Constellation Mk V Centaurus	Roberts Space Industries · Medium Freight / Gun Ship	Multi-Role	0	1	Large	170 m/s
-1s	Corsair	Drake Interplanetary · Expedition	Exploration	0		Large	190 m/s
-1t	Corsair PYAM Exec	Drake Interplanetary · Expedition	Exploration	0		Large	190 m/s
-1u	Corsair PYAM Exec	Drake Interplanetary · Expedition	Exploration	0		Large	190 m/s
-1v	Cutlass Black	Drake Interplanetary · Light Freight / Medium Fighter	Multi-Role	0	1	Medium	217 m/s
-1w	Cutlass Black	Drake Interplanetary · Light Freight / Medium Fighter	Multi-Role	0	1	Medium	217 m/s
-1x	Cutlass Black PYAM Exec	Drake Interplanetary · Light Freight / Medium Fighter	Multi-Role	0		Medium	217 m/s
-1y	Cutlass Black PYAM Exec	Drake Interplanetary · Light Freight / Medium Fighter	Multi-Role	0		Medium	217 m/s
-1z	Cutlass Blue	Drake Interplanetary · Interdiction	Combat	0	1	Medium	220 m/s
-20	Cutlass Blue	Drake Interplanetary · Interdiction	Combat	0	1	Medium	220 m/s
-21	Cutlass Red	Drake Interplanetary · Medical	Support	0	1	Medium	212 m/s
-22	Cutlass Red	Drake Interplanetary · Medical	Support	0	1	Medium	212 m/s
-23	Cutlass Steel	Drake Interplanetary · Dropship	Combat	0	1	Medium	200 m/s
-24	Cutter	Drake Interplanetary · Starter / Pathfinder	Exploration	0	1	Small	180 m/s
-25	Cutter Rambler	Drake Interplanetary · Expedition	Exploration	0	1	Small	180 m/s
-26	Cutter Scout	Drake Interplanetary · Pathfinder	Exploration	0	1	Small	180 m/s
+14	Buccaneer	Drake · Light Fighter	Combat	0	0	Small	240 m/s
+15	C1 Spirit	Crusader · Light Freight	Transporter	0	0	Medium	204 m/s
+16	C1 Spirit Wikelo Special	Crusader · Light Freight	Transporter	0		Medium	204 m/s
+17	C2 Hercules Starlifter	Crusader · Medium Freight	Transporter	0		Large	160 m/s
+18	C8 Pisces	Anvil · Pathfinder	Exploration	0	1	Snub	220 m/s
+19	C8R Pisces Rescue	Anvil · Medical	Support	0		Snub	220 m/s
+1a	C8X Pisces Expedition	Anvil · Pathfinder	Exploration	0	1	Snub	220 m/s
+1b	Carrack	Anvil · Expedition	Exploration	0	1	Large	140 m/s
+1c	Carrack	Anvil · Expedition	Exploration	0	1	Large	140 m/s
+1d	Carrack Expedition	Anvil · Expedition	Exploration	0	1	Large	140 m/s
+1e	Caterpillar	Drake · Medium Freight	Transporter	0	1	Large	130 m/s
+1f	Caterpillar	Drake · Medium Freight	Transporter	0		Large	130 m/s
+1g	Caterpillar Pirate	Drake · Medium Freight	Transporter	0		Large	130 m/s
+1h	Clipper	Drake · Generalist	Exploration	0	1	Small	205 m/s
+1i	Clipper Wikelo War Special	Drake · Generalist	Exploration	0		Small	205 m/s
+1j	Command Module	Drake · Transport	Transport	0		Small	200 m/s
+1k	Constellation Mk IV Andromeda	RSI · Medium Freight / Gun Ship	Multi-Role	0		Large	190 m/s
+1l	Constellation Mk IV Aquila	RSI · Expedition	Exploration	0	1	Large	180 m/s
+1m	Constellation Mk IV Phoenix	RSI · Luxury Touring	Exploration	0	1	Large	185 m/s
+1n	Constellation Mk IV Phoenix	RSI · Luxury Touring	Exploration	0	1	Large	185 m/s
+1o	Constellation Mk IV Taurus	RSI · Medium Freight	Transporter	0	1	Large	180 m/s
+1p	Constellation Mk IV Taurus	RSI · Medium Freight	Transporter	0	1	Large	180 m/s
+1q	Constellation Mk IV Taurus Wikelo War Special	RSI · Medium Freight	Transporter	0		Large	180 m/s
+1r	Constellation Mk V Centaurus	RSI · Medium Freight / Gun Ship	Multi-Role	0	1	Large	170 m/s
+1s	Corsair	Drake · Expedition	Exploration	0		Large	190 m/s
+1t	Corsair PYAM Exec	Drake · Expedition	Exploration	0		Large	190 m/s
+1u	Corsair PYAM Exec	Drake · Expedition	Exploration	0		Large	190 m/s
+1v	Cutlass Black	Drake · Light Freight / Medium Fighter	Multi-Role	0	1	Medium	217 m/s
+1w	Cutlass Black	Drake · Light Freight / Medium Fighter	Multi-Role	0	1	Medium	217 m/s
+1x	Cutlass Black PYAM Exec	Drake · Light Freight / Medium Fighter	Multi-Role	0		Medium	217 m/s
+1y	Cutlass Black PYAM Exec	Drake · Light Freight / Medium Fighter	Multi-Role	0		Medium	217 m/s
+1z	Cutlass Blue	Drake · Interdiction	Combat	0	1	Medium	220 m/s
+20	Cutlass Blue	Drake · Interdiction	Combat	0	1	Medium	220 m/s
+21	Cutlass Red	Drake · Medical	Support	0	1	Medium	212 m/s
+22	Cutlass Red	Drake · Medical	Support	0	1	Medium	212 m/s
+23	Cutlass Steel	Drake · Dropship	Combat	0	1	Medium	200 m/s
+24	Cutter	Drake · Starter / Pathfinder	Exploration	0	1	Small	180 m/s
+25	Cutter Rambler	Drake · Expedition	Exploration	0	1	Small	180 m/s
+26	Cutter Scout	Drake · Pathfinder	Exploration	0	1	Small	180 m/s
 27	Defender	Banu Souli · Light Fighter	Combat	0	1	Small	222 m/s
-28	Eclipse	Aegis Dynamics · Stealth Bomber	Combat	0	1	Small	210 m/s
-29	Eclipse	Aegis Dynamics · Stealth Bomber	Combat	0	2	Small	210 m/s
-2a	F7 Hornet Mk Wikelo	Anvil Aerospace · Medium Fighter	Combat	0	2	Small	215 m/s
-2b	F7A Hornet Mk I	Anvil Aerospace · Medium Fighter	Combat	0		Small	220 m/s
-2c	F7A Hornet Mk II	Anvil Aerospace · Medium Fighter	Combat	0	2	Small	220 m/s
-2d	F7C Hornet Mk I	Anvil Aerospace · Medium Fighter	Combat	0	2	Small	220 m/s
-2e	F7C Hornet Mk II	Anvil Aerospace · Medium Fighter	Combat	0	2	Small	220 m/s
-2f	F7C Hornet Wildfire Mk I	Anvil Aerospace · Medium Fighter	Combat	0	2	Small	220 m/s
-2g	F7C-M Hornet Heartseeker Mk I	Anvil Aerospace · Medium Fighter	Combat	0		Small	219 m/s
-2h	F7C-M Hornet Heartseeker Mk II	Anvil Aerospace · Medium Fighter	Combat	0	2	Small	215 m/s
-2i	F7C-M Super Hornet Mk I	Anvil Aerospace · Medium Fighter	Combat	0	2	Small	219 m/s
-2j	F7C-M Super Hornet Mk II	Anvil Aerospace · Medium Fighter	Combat	0	2	Small	215 m/s
-2k	F7C-R Hornet Tracker Mk I	Anvil Aerospace · Pathfinder	Exploration	0	2	Small	219 m/s
-2l	F7C-R Hornet Tracker Mk II	Anvil Aerospace · Pathfinder	Combat	0	2	Small	220 m/s
-2m	F7C-S Hornet Ghost Mk I	Anvil Aerospace · Stealth Fighter	Combat	0	2	Small	219 m/s
-2n	F7C-S Hornet Ghost Mk II	Anvil Aerospace · Stealth Fighter	Combat	0	2	Small	220 m/s
-2o	F8A Lightning	Anvil Aerospace · Heavy Fighter	Combat	0	2	Small	210 m/s
-2p	F8C Lightning	Anvil Aerospace · Heavy Fighter	Combat	0	2	Small	210 m/s
-2q	F8C Lightning	Anvil Aerospace · Heavy Fighter	Combat	0	2	Small	210 m/s
-2r	F8C Lightning Executive Edition	Anvil Aerospace · Heavy Fighter	Combat	0	2	Small	210 m/s
-2s	F8C Lightning PYAM Exec	Anvil Aerospace · Heavy Fighter	Combat	0		Small	210 m/s
-2t	F8C Lightning PYAM Exec	Anvil Aerospace · Heavy Fighter	Combat	0		Small	210 m/s
-2u	F8C Lightning Wikelo Sneak Special	Anvil Aerospace · Heavy Fighter	Combat	0		Small	210 m/s
-2v	F8C Lightning Wikelo War Special	Anvil Aerospace · Heavy Fighter	Combat	0		Small	210 m/s
+28	Eclipse	Aegis · Stealth Bomber	Combat	0	1	Small	210 m/s
+29	Eclipse	Aegis · Stealth Bomber	Combat	0	2	Small	210 m/s
+2a	F7 Hornet Mk Wikelo	Anvil · Medium Fighter	Combat	0	2	Small	215 m/s
+2b	F7A Hornet Mk I	Anvil · Medium Fighter	Combat	0		Small	220 m/s
+2c	F7A Hornet Mk II	Anvil · Medium Fighter	Combat	0	2	Small	220 m/s
+2d	F7C Hornet Mk I	Anvil · Medium Fighter	Combat	0	2	Small	220 m/s
+2e	F7C Hornet Mk II	Anvil · Medium Fighter	Combat	0	2	Small	220 m/s
+2f	F7C Hornet Wildfire Mk I	Anvil · Medium Fighter	Combat	0	2	Small	220 m/s
+2g	F7C-M Hornet Heartseeker Mk I	Anvil · Medium Fighter	Combat	0		Small	219 m/s
+2h	F7C-M Hornet Heartseeker Mk II	Anvil · Medium Fighter	Combat	0	2	Small	215 m/s
+2i	F7C-M Super Hornet Mk I	Anvil · Medium Fighter	Combat	0	2	Small	219 m/s
+2j	F7C-M Super Hornet Mk II	Anvil · Medium Fighter	Combat	0	2	Small	215 m/s
+2k	F7C-R Hornet Tracker Mk I	Anvil · Pathfinder	Exploration	0	2	Small	219 m/s
+2l	F7C-R Hornet Tracker Mk II	Anvil · Pathfinder	Combat	0	2	Small	220 m/s
+2m	F7C-S Hornet Ghost Mk I	Anvil · Stealth Fighter	Combat	0	2	Small	219 m/s
+2n	F7C-S Hornet Ghost Mk II	Anvil · Stealth Fighter	Combat	0	2	Small	220 m/s
+2o	F8A Lightning	Anvil · Heavy Fighter	Combat	0	2	Small	210 m/s
+2p	F8C Lightning	Anvil · Heavy Fighter	Combat	0	2	Small	210 m/s
+2q	F8C Lightning	Anvil · Heavy Fighter	Combat	0	2	Small	210 m/s
+2r	F8C Lightning Executive Edition	Anvil · Heavy Fighter	Combat	0	2	Small	210 m/s
+2s	F8C Lightning PYAM Exec	Anvil · Heavy Fighter	Combat	0		Small	210 m/s
+2t	F8C Lightning PYAM Exec	Anvil · Heavy Fighter	Combat	0		Small	210 m/s
+2u	F8C Lightning Wikelo Sneak Special	Anvil · Heavy Fighter	Combat	0		Small	210 m/s
+2v	F8C Lightning Wikelo War Special	Anvil · Heavy Fighter	Combat	0		Small	210 m/s
 2w	Fury	Mirai · Snub Fighter	Combat	0	2	Snub	230 m/s
 2x	Fury LX	Mirai · Racing	Competition	0	2	Snub	900 m/s
 2y	Fury MX	Mirai · Snub Fighter	Combat	0	2	Snub	230 m/s
-2z	Galaxy	Roberts Space Industries · Modular	Multi-Role	0		Large	145 m/s
-30	Galaxy	Roberts Space Industries · Modular	Multi-Role	0		Large	145 m/s
-31	Galaxy	Roberts Space Industries · Modular	Multi-Role	0		Large	145 m/s
-32	Gladiator	Anvil Aerospace · Bomber	Combat	0	2	Small	210 m/s
-33	Gladius	Aegis Dynamics · Light Fighter	Combat	0	2	Small	226 m/s
-34	Gladius Pirate	Aegis Dynamics · Light Fighter	Combat	0	2	Small	226 m/s
-35	Gladius Valiant	Aegis Dynamics · Light Fighter	Combat	0	2	Small	226 m/s
+2z	Galaxy	RSI · Modular	Multi-Role	0		Large	145 m/s
+30	Galaxy	RSI · Modular	Multi-Role	0		Large	145 m/s
+31	Galaxy	RSI · Modular	Multi-Role	0		Large	145 m/s
+32	Gladiator	Anvil · Bomber	Combat	0	2	Small	210 m/s
+33	Gladius	Aegis · Light Fighter	Combat	0	2	Small	226 m/s
+34	Gladius Pirate	Aegis · Light Fighter	Combat	0	2	Small	226 m/s
+35	Gladius Valiant	Aegis · Light Fighter	Combat	0	2	Small	226 m/s
 36	Glaive	Esperia · Medium Fighter	Combat	0		Medium	218 m/s
-37	Golem	Drake Interplanetary · Starter / Light Mining	Industrial	0	2	Small	203 m/s
-38	Golem Alliance	Drake Interplanetary · Starter / Light Mining	Industrial	0		Small	203 m/s
-39	Golem OX	Drake Interplanetary · Light Freight	Industrial	0	2	Small	200 m/s
-3a	Golem Wikelo Work Special	Drake Interplanetary · Starter / Light Mining	Industrial	0		Small	203 m/s
+37	Golem	Drake · Starter / Light Mining	Industrial	0	2	Small	203 m/s
+38	Golem Alliance	Drake · Starter / Light Mining	Industrial	0		Small	203 m/s
+39	Golem OX	Drake · Light Freight	Industrial	0	2	Small	200 m/s
+3a	Golem Wikelo Work Special	Drake · Starter / Light Mining	Industrial	0		Small	203 m/s
 3b	Guardian	Mirai · Heavy Fighter	Combat	0	2	Small	213 m/s
 3c	Guardian MX	Mirai · Heavy Fighter	Combat	0		Small	208 m/s
 3d	Guardian MX Wikelo War Special	Mirai · Heavy Fighter	Combat	0		Small	208 m/s
 3e	Guardian QI	Mirai · Interdiction	Combat	0	2	Small	210 m/s
 3f	Guardian QI Wikelo Special	Mirai · Interdiction	Combat	0		Small	210 m/s
 3g	Guardian Wikelo War Special	Mirai · Heavy Fighter	Combat	0		Small	213 m/s
-3h	Hammerhead	Aegis Dynamics · Heavy Gunship	Combat	1	2	Large	160 m/s
-3i	Hawk	Anvil Aerospace · Light Fighter	Combat	1	3	Small	225 m/s
-3j	Herald	Drake Interplanetary · Medium Data	Transporter	1	3	Small	245 m/s
-3k	Hermes	Roberts Space Industries · Medium Freight	Transporter	1	3	Large	180 m/s
-3l	Hornet F7A Mk II PYAM Exec	Anvil Aerospace · Medium Fighter	Combat	1		Small	220 m/s
-3m	Hornet F7A Mk II PYAM Exec	Anvil Aerospace · Medium Fighter	Combat	1		Small	220 m/s
-3n	Hurricane	Anvil Aerospace · Heavy Fighter	Combat	1	3	Small	214 m/s
-3o	Hyun	Gatac Manufacture · Generalist	Generalist	1		Large	160 m/s
-3p	Idris-M	Aegis Dynamics · Frigate	Combat	1	3	Capital	110 m/s
-3q	Idris-P	Aegis Dynamics · Frigate	Combat	1	3	Capital	110 m/s
-3r	Idris-P	Aegis Dynamics · Frigate	Combat	1		Capital	110 m/s
-3s	Idris-P	Aegis Dynamics · Frigate	Combat	1	3	Capital	110 m/s
-3t	Idris-P Wikelo War Special	Aegis Dynamics · Frigate	Combat	1		Capital	110 m/s
-3u	Intrepid	Crusader Industries · Starter / Light Freight	Starter	1	3	Small	227 m/s
-3v	Intrepid Wikelo Work Special	Crusader Industries · Starter / Light Freight	Starter	1		Small	227 m/s
-3w	Ironclad	Drake Interplanetary · Heavy Freight	Transporter	1	3	Large	110 m/s
-3x	Ironclad Assault	Drake Interplanetary · Heavy Dropship	Combat	1	3	Large	130 m/s
-3y	Javelin	Aegis Dynamics · Destroyer	Destroyer	1	3	Capital	50 m/s
+3h	Hammerhead	Aegis · Heavy Gunship	Combat	1	2	Large	160 m/s
+3i	Hawk	Anvil · Light Fighter	Combat	1	3	Small	225 m/s
+3j	Herald	Drake · Medium Data	Transporter	1	3	Small	245 m/s
+3k	Hermes	RSI · Medium Freight	Transporter	1	3	Large	180 m/s
+3l	Hornet F7A Mk II PYAM Exec	Anvil · Medium Fighter	Combat	1		Small	220 m/s
+3m	Hornet F7A Mk II PYAM Exec	Anvil · Medium Fighter	Combat	1		Small	220 m/s
+3n	Hurricane	Anvil · Heavy Fighter	Combat	1	3	Small	214 m/s
+3o	Hyun	Gatac · Generalist	Generalist	1		Large	160 m/s
+3p	Idris-M	Aegis · Frigate	Combat	1	3	Capital	110 m/s
+3q	Idris-P	Aegis · Frigate	Combat	1	3	Capital	110 m/s
+3r	Idris-P	Aegis · Frigate	Combat	1		Capital	110 m/s
+3s	Idris-P	Aegis · Frigate	Combat	1	3	Capital	110 m/s
+3t	Idris-P Wikelo War Special	Aegis · Frigate	Combat	1		Capital	110 m/s
+3u	Intrepid	Crusader · Starter / Light Freight	Starter	1	3	Small	227 m/s
+3v	Intrepid Wikelo Work Special	Crusader · Starter / Light Freight	Starter	1		Small	227 m/s
+3w	Ironclad	Drake · Heavy Freight	Transporter	1	3	Large	110 m/s
+3x	Ironclad Assault	Drake · Heavy Dropship	Combat	1	3	Large	130 m/s
+3y	Javelin	Aegis · Destroyer	Destroyer	1	3	Capital	50 m/s
 3z	Khartu-al	Aopoa · Light Fighter	Combat	1		Medium	224 m/s
-40	L-21 Wolf	Kruger Intergalactic · Light Fighter	Combat	1		Small	230 m/s
-41	L-21 Wolf Wikelo Sneak Special	Kruger Intergalactic · Light Fighter	Combat	1		Small	230 m/s
-42	L-21 Wolf Wikelo War Special	Kruger Intergalactic · Light Fighter	Combat	1		Small	230 m/s
-43	L-22 Alpha Wolf	Kruger Intergalactic · Light Fighter	Combat	1		Small	225 m/s
-44	L-22 Alpha Wolf Wikelo War Special	Kruger Intergalactic · Light Fighter	Combat	1		Small	225 m/s
-45	Liberator	Anvil Aerospace · Light Carrier	Transporter	1		Capital	115 m/s
-46	M2 Hercules Starlifter	Crusader Industries · Medium Freight	Transporter	1		Large	160 m/s
-47	M50 Interceptor	Origin Jumpworks · Racing	Competition	1	3	Snub	280 m/s
-48	M80	Origin Jumpworks · Heavy Fighter	Combat	1	3	Small	225 m/s
-49	Mantis	Roberts Space Industries · Interdiction	Combat	1	3	Small	236 m/s
-4a	Marauder	Drake Interplanetary · Medium Fighter	Combat	1		Small	223 m/s
+40	L-21 Wolf	Kruger · Light Fighter	Combat	1		Small	230 m/s
+41	L-21 Wolf Wikelo Sneak Special	Kruger · Light Fighter	Combat	1		Small	230 m/s
+42	L-21 Wolf Wikelo War Special	Kruger · Light Fighter	Combat	1		Small	230 m/s
+43	L-22 Alpha Wolf	Kruger · Light Fighter	Combat	1		Small	225 m/s
+44	L-22 Alpha Wolf Wikelo War Special	Kruger · Light Fighter	Combat	1		Small	225 m/s
+45	Liberator	Anvil · Light Carrier	Transporter	1		Capital	115 m/s
+46	M2 Hercules Starlifter	Crusader · Medium Freight	Transporter	1		Large	160 m/s
+47	M50 Interceptor	Origin · Racing	Competition	1	3	Snub	280 m/s
+48	M80	Origin · Heavy Fighter	Combat	1	3	Small	225 m/s
+49	Mantis	RSI · Interdiction	Combat	1	3	Small	236 m/s
+4a	Marauder	Drake · Medium Fighter	Combat	1		Small	223 m/s
 4b	Mauler Destroyer	Vanduul Clans · Destroyer	Combat	1		Capital	140 m/s
-4c	Mercury Star Runner	Crusader Industries · Medium Freight	Transporter	1		Large	217 m/s
-4d	Meteor	Roberts Space Industries · Medium Fighter	Combat	1	3	Small	229 m/s
-4e	Meteor PYAM Exec	Roberts Space Industries · Medium Fighter	Combat	1		Small	229 m/s
-4f	Meteor Wikelo Sneak Special	Roberts Space Industries · Medium Fighter	Combat	1		Small	229 m/s
-4g	MISC Fortune	Musashi Industrial and Starflight Concern · Light Salvage	Industrial	1		Small	143 m/s
-4h	MISC Fortune Wikelo Special	Musashi Industrial and Starflight Concern · Light Salvage	Industrial	1		Small	143 m/s
-4i	MISC Freelancer	Musashi Industrial and Starflight Concern · Light Freight	Transporter	1	3	Medium	197 m/s
-4j	MISC Freelancer DUR	Musashi Industrial and Starflight Concern · Expedition	Exploration	1	3	Medium	200 m/s
-4k	MISC Freelancer MAX	Musashi Industrial and Starflight Concern · Medium Freight	Transporter	1	3	Medium	195 m/s
-4l	MISC Freelancer MIS	Musashi Industrial and Starflight Concern · Gunship	Combat	1	3	Medium	204 m/s
-4m	MISC Hull A	Musashi Industrial and Starflight Concern · Light Freight	Transporter	1	3	Small	185 m/s
-4n	MISC Hull B	Musashi Industrial and Starflight Concern · Medium Freight	Transporter	1	3	Large	145 m/s
-4o	MISC Hull C	Musashi Industrial and Starflight Concern · Heavy Freight	Transporter	1	3	Large	110 m/s
-4p	MISC Prospector	Musashi Industrial and Starflight Concern · Light Mining	Industrial	1	3	Small	156 m/s
-4q	MISC Prospector Alliance	Musashi Industrial and Starflight Concern · Light Mining	Industrial	1		Small	156 m/s
-4r	MISC Prospector Wikelo Work Special	Musashi Industrial and Starflight Concern · Light Mining	Industrial	1		Small	156 m/s
-4s	MISC Reliant Kore	Musashi Industrial and Starflight Concern · Starter / Light Freight	Transporter	1	3	Medium	218 m/s
-4t	MISC Reliant Mako	Musashi Industrial and Starflight Concern · Reporting	Support	1	3	Medium	220 m/s
-4u	MISC Reliant Sen	Musashi Industrial and Starflight Concern · Light Science	Industrial	1	3	Medium	220 m/s
-4v	MISC Reliant Tana	Musashi Industrial and Starflight Concern · Light Fighter	Combat	1	3	Medium	222 m/s
-4w	MISC Starfarer	Musashi Industrial and Starflight Concern · Heavy Refueling	Support	1	3	Large	106 m/s
-4x	MISC Starfarer Gemini	Musashi Industrial and Starflight Concern · Heavy Refueling	Support	1	4	Large	106 m/s
-4y	MISC Starlancer MAX	Musashi Industrial and Starflight Concern · Medium Freight	Transporter	1		Large	160 m/s
-4z	MISC Starlancer MAX Wikelo Work Special	Musashi Industrial and Starflight Concern · Medium Freight	Transporter	1		Large	160 m/s
-50	MISC Starlancer TAC	Musashi Industrial and Starflight Concern · Gunship	Combat	1		Large	150 m/s
-51	MISC Starlancer TAC Wikelo War Special	Musashi Industrial and Starflight Concern · Gunship	Combat	1		Large	150 m/s
-52	MISC Starlite	Musashi Industrial and Starflight Concern · Light Refueling	Support	1		Small	150 m/s
-53	MOLE	Argo Astronautics · Medium Mining	Industrial	1	4	Medium	140 m/s
-54	MOLE Alliance	Argo Astronautics · Medium Mining	Industrial	1		Medium	140 m/s
-55	MOTH	Argo Astronautics · Medium Salvage	Industrial	1	4	Medium	140 m/s
-56	MPUV Cargo	Argo Astronautics · Light Freight	Transporter	1	4	Snub	170 m/s
-57	MPUV Personnel	Argo Astronautics · Passenger	Transporter	1	4	Snub	170 m/s
-58	MPUV Tractor	Argo Astronautics · Light Freight	Transporter	1	4	Snub	175 m/s
-59	Mustang Alpha	Consolidated Outland · Starter / Light Freight	Multi-Role	1	4	Small	228 m/s
-5a	Mustang Beta	Consolidated Outland · Pathfinder	Exploration	1	4	Small	228 m/s
-5b	Mustang CitizenCon 2948 Edition	Consolidated Outland · Starter / Light Freight	Multi-Role	1	4	Small	228 m/s
-5c	Mustang Delta	Consolidated Outland · Light Fighter	Combat	1	4	Small	226 m/s
-5d	Mustang Gamma	Consolidated Outland · Racing	Competition	1	4	Small	244 m/s
-5e	Mustang Omega	Consolidated Outland · Racing	Competition	1	4	Small	244 m/s
-5f	Nomad	Consolidated Outland · Starter / Light Freight	Transporter	1	4	Small	205 m/s
-5g	P-52 Merlin	Kruger Intergalactic · Snub Fighter	Combat	1	4	Snub	275 m/s
-5h	P-72 Archimedes	Kruger Intergalactic · Racing	Competition	1	4	Snub	270 m/s
-5i	P-72 Archimedes Emerald	Kruger Intergalactic · Racing	Competition	1	4	Snub	270 m/s
-5j	Paladin	Anvil Aerospace · Gunship	Gunship	1	4	Large	175 m/s
-5k	Perseus	Roberts Space Industries · Heavy Gunship	Combat	1	4	Large	150 m/s
-5l	Pitbull	Drake Interplanetary · Snub Fighter	Snub Fighter	1	4	Snub	232 m/s
-5m	Polaris	Roberts Space Industries · Corvette	Combat	1	4	Capital	145 m/s
-5n	Polaris	Roberts Space Industries · Corvette	Combat	1	4	Capital	145 m/s
+4c	Mercury Star Runner	Crusader · Medium Freight	Transporter	1		Large	217 m/s
+4d	Meteor	RSI · Medium Fighter	Combat	1	3	Small	229 m/s
+4e	Meteor PYAM Exec	RSI · Medium Fighter	Combat	1		Small	229 m/s
+4f	Meteor Wikelo Sneak Special	RSI · Medium Fighter	Combat	1		Small	229 m/s
+4g	MISC Fortune	MISC · Light Salvage	Industrial	1		Small	143 m/s
+4h	MISC Fortune Wikelo Special	MISC · Light Salvage	Industrial	1		Small	143 m/s
+4i	MISC Freelancer	MISC · Light Freight	Transporter	1	3	Medium	197 m/s
+4j	MISC Freelancer DUR	MISC · Expedition	Exploration	1	3	Medium	200 m/s
+4k	MISC Freelancer MAX	MISC · Medium Freight	Transporter	1	3	Medium	195 m/s
+4l	MISC Freelancer MIS	MISC · Gunship	Combat	1	3	Medium	204 m/s
+4m	MISC Hull A	MISC · Light Freight	Transporter	1	3	Small	185 m/s
+4n	MISC Hull B	MISC · Medium Freight	Transporter	1	3	Large	145 m/s
+4o	MISC Hull C	MISC · Heavy Freight	Transporter	1	3	Large	110 m/s
+4p	MISC Prospector	MISC · Light Mining	Industrial	1	3	Small	156 m/s
+4q	MISC Prospector Alliance	MISC · Light Mining	Industrial	1		Small	156 m/s
+4r	MISC Prospector Wikelo Work Special	MISC · Light Mining	Industrial	1		Small	156 m/s
+4s	MISC Reliant Kore	MISC · Starter / Light Freight	Transporter	1	3	Medium	218 m/s
+4t	MISC Reliant Mako	MISC · Reporting	Support	1	3	Medium	220 m/s
+4u	MISC Reliant Sen	MISC · Light Science	Industrial	1	3	Medium	220 m/s
+4v	MISC Reliant Tana	MISC · Light Fighter	Combat	1	3	Medium	222 m/s
+4w	MISC Starfarer	MISC · Heavy Refueling	Support	1	3	Large	106 m/s
+4x	MISC Starfarer Gemini	MISC · Heavy Refueling	Support	1	4	Large	106 m/s
+4y	MISC Starlancer MAX	MISC · Medium Freight	Transporter	1		Large	160 m/s
+4z	MISC Starlancer MAX Wikelo Work Special	MISC · Medium Freight	Transporter	1		Large	160 m/s
+50	MISC Starlancer TAC	MISC · Gunship	Combat	1		Large	150 m/s
+51	MISC Starlancer TAC Wikelo War Special	MISC · Gunship	Combat	1		Large	150 m/s
+52	MISC Starlite	MISC · Light Refueling	Support	1		Small	150 m/s
+53	MOLE	Argo · Medium Mining	Industrial	1	4	Medium	140 m/s
+54	MOLE Alliance	Argo · Medium Mining	Industrial	1		Medium	140 m/s
+55	MOTH	Argo · Medium Salvage	Industrial	1	4	Medium	140 m/s
+56	MPUV Cargo	Argo · Light Freight	Transporter	1	4	Snub	170 m/s
+57	MPUV Personnel	Argo · Passenger	Transporter	1	4	Snub	170 m/s
+58	MPUV Tractor	Argo · Light Freight	Transporter	1	4	Snub	175 m/s
+59	Mustang Alpha	C.O. · Starter / Light Freight	Multi-Role	1	4	Small	228 m/s
+5a	Mustang Beta	C.O. · Pathfinder	Exploration	1	4	Small	228 m/s
+5b	Mustang CitizenCon 2948 Edition	C.O. · Starter / Light Freight	Multi-Role	1	4	Small	228 m/s
+5c	Mustang Delta	C.O. · Light Fighter	Combat	1	4	Small	226 m/s
+5d	Mustang Gamma	C.O. · Racing	Competition	1	4	Small	244 m/s
+5e	Mustang Omega	C.O. · Racing	Competition	1	4	Small	244 m/s
+5f	Nomad	C.O. · Starter / Light Freight	Transporter	1	4	Small	205 m/s
+5g	P-52 Merlin	Kruger · Snub Fighter	Combat	1	4	Snub	275 m/s
+5h	P-72 Archimedes	Kruger · Racing	Competition	1	4	Snub	270 m/s
+5i	P-72 Archimedes Emerald	Kruger · Racing	Competition	1	4	Snub	270 m/s
+5j	Paladin	Anvil · Gunship	Gunship	1	4	Large	175 m/s
+5k	Perseus	RSI · Heavy Gunship	Combat	1	4	Large	150 m/s
+5l	Pitbull	Drake · Snub Fighter	Snub Fighter	1	4	Snub	232 m/s
+5m	Polaris	RSI · Corvette	Combat	1	4	Capital	145 m/s
+5n	Polaris	RSI · Corvette	Combat	1	4	Capital	145 m/s
 5o	Prowler	Esperia · Dropship	Combat	1	4	Medium	212 m/s
 5p	Prowler Utility	Esperia · Light Freight	Transporter	1	4	Medium	208 m/s
 5q	Prowler Utility Wikelo Work Special	Esperia · Light Freight	Transporter	1		Medium	208 m/s
-5r	RAFT	Argo Astronautics · Medium Freight	Transporter	1	4	Medium	140 m/s
-5s	RAFT Wikelo Work Special	Argo Astronautics · Medium Freight	Transporter	1		Medium	140 m/s
-5t	Railen	Gatac Manufacture · Medium Freight	Transporter	1	4	Large	170 m/s
+5r	RAFT	Argo · Medium Freight	Transporter	1	4	Medium	140 m/s
+5s	RAFT Wikelo Work Special	Argo · Medium Freight	Transporter	1		Medium	140 m/s
+5t	Railen	Gatac · Medium Freight	Transporter	1	4	Large	170 m/s
 5u	Razor	Mirai · Racing	Competition	1	4	Snub	265 m/s
 5v	Razor EX	Mirai · Stealth Fighter	Combat	1	4	Snub	265 m/s
 5w	Razor LX	Mirai · Racing	Competition	1	4	Snub	275 m/s
-5x	Reclaimer	Aegis Dynamics · Heavy Salvage	Industrial	1	5	Capital	110 m/s
-5y	Reclaimer 2949 Best In Show Edition	Aegis Dynamics · Heavy Salvage	Industrial	1		Capital	110 m/s
-5z	Redeemer	Aegis Dynamics · Gunship	Combat	1	5	Large	203 m/s
-60	Retaliator	Aegis Dynamics · Modular	Combat	1	5	Large	205 m/s
-61	S-65 Stingray	Kruger Intergalactic · Medium Fighter	Combat	1	5	Small	218 m/s
-62	S-65 Stingray	Kruger Intergalactic · Medium Fighter	Combat	1	5	Small	218 m/s
-63	Sabre	Aegis Dynamics · Stealth Fighter	Combat	1	5	Small	223 m/s
-64	Sabre Comet	Aegis Dynamics · Stealth Fighter	Combat	1	5	Small	223 m/s
-65	Sabre Firebird	Aegis Dynamics · Stealth Fighter	Combat	1	5	Small	240 m/s
-66	Sabre Firebird Wikelo War Special	Aegis Dynamics · Stealth Fighter	Combat	1		Small	240 m/s
-67	Sabre Peregrine	Aegis Dynamics · Racing	Competition	1	5	Small	267 m/s
-68	Sabre Peregrine Wikelo Speedy Special	Aegis Dynamics · Racing	Competition	1		Small	267 m/s
-69	Sabre Raven	Aegis Dynamics · Interdiction	Combat	1	5	Small	240 m/s
-6a	Sabre Raven EX	Aegis Dynamics · Medium Fighter	Combat	1	5	Small	233 m/s
-6b	Salvation	Roberts Space Industries · Starter / Light Salvage	Industrial	1	5	Small	205 m/s
+5x	Reclaimer	Aegis · Heavy Salvage	Industrial	1	5	Capital	110 m/s
+5y	Reclaimer 2949 Best In Show Edition	Aegis · Heavy Salvage	Industrial	1		Capital	110 m/s
+5z	Redeemer	Aegis · Gunship	Combat	1	5	Large	203 m/s
+60	Retaliator	Aegis · Modular	Combat	1	5	Large	205 m/s
+61	S-65 Stingray	Kruger · Medium Fighter	Combat	1	5	Small	218 m/s
+62	S-65 Stingray	Kruger · Medium Fighter	Combat	1	5	Small	218 m/s
+63	Sabre	Aegis · Stealth Fighter	Combat	1	5	Small	223 m/s
+64	Sabre Comet	Aegis · Stealth Fighter	Combat	1	5	Small	223 m/s
+65	Sabre Firebird	Aegis · Stealth Fighter	Combat	1	5	Small	240 m/s
+66	Sabre Firebird Wikelo War Special	Aegis · Stealth Fighter	Combat	1		Small	240 m/s
+67	Sabre Peregrine	Aegis · Racing	Competition	1	5	Small	267 m/s
+68	Sabre Peregrine Wikelo Speedy Special	Aegis · Racing	Competition	1		Small	267 m/s
+69	Sabre Raven	Aegis · Interdiction	Combat	1	5	Small	240 m/s
+6a	Sabre Raven EX	Aegis · Medium Fighter	Combat	1	5	Small	233 m/s
+6b	Salvation	RSI · Starter / Light Salvage	Industrial	1	5	Small	205 m/s
 6c	San'tok.yāi	Aopoa · Medium Fighter	Combat	1	5	Small	227 m/s
-6d	Scorpius	Roberts Space Industries · Heavy Fighter	Combat	1	5	Small	230 m/s
-6e	Scorpius Antares	Roberts Space Industries · Heavy Fighter	Combat	1	5	Small	230 m/s
-6f	Scorpius Wikelo Sneak Special	Roberts Space Industries · Heavy Fighter	Combat	1		Small	230 m/s
+6d	Scorpius	RSI · Heavy Fighter	Combat	1	5	Small	230 m/s
+6e	Scorpius Antares	RSI · Heavy Fighter	Combat	1	5	Small	230 m/s
+6f	Scorpius Wikelo Sneak Special	RSI · Heavy Fighter	Combat	1		Small	230 m/s
 6g	Shiv	Grey's Market · Heavy Fighter	Combat	1	5	Medium	219 m/s
-6h	Skylark	Roberts Space Industries · Snub Fighter	Combat	1	5	Snub	227 m/s
-6i	SRV	Argo Astronautics · Recovery	Support	1	5	Medium	200 m/s
+6h	Skylark	RSI · Snub Fighter	Combat	1	5	Snub	227 m/s
+6i	SRV	Argo · Recovery	Support	1	5	Medium	200 m/s
 6j	Stinger	Esperia · Heavy Fighter	Combat	1		Medium	207 m/s
-6k	Syulen	Gatac Manufacture · Starter / Pathfinder	Multi-Role	1	5	Medium	225 m/s
-6l	Syulen PYAM Exec	Gatac Manufacture · Starter / Pathfinder	Multi-Role	1		Medium	225 m/s
-6m	Syulen PYAM Exec	Gatac Manufacture · Starter / Pathfinder	Multi-Role	1		Medium	225 m/s
+6k	Syulen	Gatac · Starter / Pathfinder	Multi-Role	1	5	Medium	225 m/s
+6l	Syulen PYAM Exec	Gatac · Starter / Pathfinder	Multi-Role	1		Medium	225 m/s
+6m	Syulen PYAM Exec	Gatac · Starter / Pathfinder	Multi-Role	1		Medium	225 m/s
 6n	Talon	Esperia · Light Fighter	Combat	1	5	Snub	225 m/s
 6o	Talon Shrike	Esperia · Light Fighter	Combat	1	5	Snub	225 m/s
-6p	Terrapin	Anvil Aerospace · Pathfinder	Support	1	5	Small	200 m/s
-6q	Terrapin Medic	Anvil Aerospace · Medical	Support	1	5	Small	200 m/s
-6r	Terrapin Medic Wikelo Savior Special	Anvil Aerospace · Medical	Support	1		Small	200 m/s
-6s	Tiburon	Aegis Dynamics · Heavy Gunship	Combat	1	5	Large	150 m/s
-6t	Tyilui	Gatac Manufacture · Snub Carrier	Transporter	1		Large	165 m/s
-6u	Valkyrie	Anvil Aerospace · Dropship	Combat	1	5	Large	207 m/s
-6v	Valkyrie	Anvil Aerospace · Dropship	Combat	1	5	Large	207 m/s
+6p	Terrapin	Anvil · Pathfinder	Support	1	5	Small	200 m/s
+6q	Terrapin Medic	Anvil · Medical	Support	1	5	Small	200 m/s
+6r	Terrapin Medic Wikelo Savior Special	Anvil · Medical	Support	1		Small	200 m/s
+6s	Tiburon	Aegis · Heavy Gunship	Combat	1	5	Large	150 m/s
+6t	Tyilui	Gatac · Snub Carrier	Transporter	1		Large	165 m/s
+6u	Valkyrie	Anvil · Dropship	Combat	1	5	Large	207 m/s
+6v	Valkyrie	Anvil · Dropship	Combat	1	5	Large	207 m/s
 6w	Vanduul Scythe	Esperia · Medium Fighter	Combat	1		Medium	222 m/s
-6x	Vanguard Harbinger	Aegis Dynamics · Heavy Fighter / Bomber	Combat	1	5	Medium	212 m/s
-6y	Vanguard Hoplite	Aegis Dynamics · Dropship	Combat	2	6	Medium	209 m/s
-6z	Vanguard Sentinel	Aegis Dynamics · Heavy Fighter / Bomber	Combat	2	6	Medium	217 m/s
-70	Vanguard Warden	Aegis Dynamics · Heavy Fighter	Combat	2	6	Medium	210 m/s
-71	Vulture	Drake Interplanetary · Light Salvage	Industrial	2		Small	200 m/s
-72	Zeus Mk II CL	Roberts Space Industries · Medium Freight	Transporter	2	6	Medium	200 m/s
-73	Zeus Mk II CL	Roberts Space Industries · Medium Freight	Transporter	2	6	Medium	200 m/s
-74	Zeus Mk II ES	Roberts Space Industries · Expedition	Exploration	2	6	Medium	205 m/s
-75	Zeus Mk II ES Wikelo Work Special	Roberts Space Industries · Expedition	Exploration	2		Medium	205 m/s
+6x	Vanguard Harbinger	Aegis · Heavy Fighter / Bomber	Combat	1	5	Medium	212 m/s
+6y	Vanguard Hoplite	Aegis · Dropship	Combat	2	6	Medium	209 m/s
+6z	Vanguard Sentinel	Aegis · Heavy Fighter / Bomber	Combat	2	6	Medium	217 m/s
+70	Vanguard Warden	Aegis · Heavy Fighter	Combat	2	6	Medium	210 m/s
+71	Vulture	Drake · Light Salvage	Industrial	2		Small	200 m/s
+72	Zeus Mk II CL	RSI · Medium Freight	Transporter	2	6	Medium	200 m/s
+73	Zeus Mk II CL	RSI · Medium Freight	Transporter	2	6	Medium	200 m/s
+74	Zeus Mk II ES	RSI · Expedition	Exploration	2	6	Medium	205 m/s
+75	Zeus Mk II ES Wikelo Work Special	RSI · Expedition	Exploration	2		Medium	205 m/s

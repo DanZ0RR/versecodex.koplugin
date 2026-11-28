@@ -1,80 +1,80 @@
-0	Abrade Scraper Module	Scraper Module · Greycat Industrial	Salvage modifiers	0		S1	20.2k aUEC
-1	Arbor MH1 Mining Laser	Mining Laser · Musashi Industrial and Starflight Concern	Mining lasers	0		S1	1890
-2	Arbor MH1 Mining Laser	Mining Laser · Musashi Industrial and Starflight Concern	Mining lasers	0		S1	1890
-3	Arbor MH1 Mining Laser	Mining Laser · Musashi Industrial and Starflight Concern	Mining lasers	0		S1	1890
-4	Arbor MH2 Mining Laser	Mining Laser · Musashi Industrial and Starflight Concern	Mining lasers	0		S2	2400
-5	Arbor MHV Mining Laser	Mining Laser · Greycat Industrial	Mining lasers	0		S0	4,893 aUEC
-6	Baler Salvage Head	Salvage Head · Greycat Industrial	Salvage heads	0		S2	
+0	Abrade Scraper Module	Scraper Module · Greycat	Salvage modifiers	0		S1	20.2k aUEC
+1	Arbor MH1 Mining Laser	Mining Laser · MISC	Mining lasers	0		S1	1890
+2	Arbor MH1 Mining Laser	Mining Laser · MISC	Mining lasers	0		S1	1890
+3	Arbor MH1 Mining Laser	Mining Laser · MISC	Mining lasers	0		S1	1890
+4	Arbor MH2 Mining Laser	Mining Laser · MISC	Mining lasers	0		S2	2400
+5	Arbor MHV Mining Laser	Mining Laser · Greycat	Mining lasers	0		S0	4,893 aUEC
+6	Baler Salvage Head	Salvage Head · Greycat	Salvage heads	0		S2	
 7	BoreMax	Mining Gadget · Thermyte Concern	Mining gadgets	0	0	S2	12.8k aUEC
-8	Brandt Module	Mining Module (Active) · Musashi Industrial and Starflight Concern	Mining modules	0	0	S1	135%
-9	Cinch Scraper Module	Scraper Module · Greycat Industrial	Salvage modifiers	0		S1	11.2k aUEC
-a	Clearcut Module	Mining Module · Musashi Industrial and Starflight Concern	Mining modules	0		S1	
-b	Comer Scraper Module	Scraper Module · Greycat Industrial	Salvage modifiers	0		S1	
-c	Deluge Module	Mining Module · Musashi Industrial and Starflight Concern	Mining modules	0		S1	
-d	Durus Tractor Beam	Tractor Beam · Greycat Industrial	Tractor beams	0		S1	
-e	FLTR Module	Mining Module (Passive) · Greycat Industrial	Mining modules	0	0	S1	5,700 aUEC
-f	FLTR-L Module	Mining Module (Passive) · Greycat Industrial	Mining modules	0	0	S1	17.1k aUEC
-g	FLTR-XL Module	Mining Module (Passive) · Greycat Industrial	Mining modules	0	0	S1	57k aUEC
+8	Brandt Module	Mining Module (Active) · MISC	Mining modules	0	0	S1	135%
+9	Cinch Scraper Module	Scraper Module · Greycat	Salvage modifiers	0		S1	11.2k aUEC
+a	Clearcut Module	Mining Module · MISC	Mining modules	0		S1	
+b	Comer Scraper Module	Scraper Module · Greycat	Salvage modifiers	0		S1	
+c	Deluge Module	Mining Module · MISC	Mining modules	0		S1	
+d	Durus Tractor Beam	Tractor Beam · Greycat	Tractor beams	0		S1	
+e	FLTR Module	Mining Module (Passive) · Greycat	Mining modules	0	0	S1	5,700 aUEC
+f	FLTR-L Module	Mining Module (Passive) · Greycat	Mining modules	0	0	S1	17.1k aUEC
+g	FLTR-XL Module	Mining Module (Passive) · Greycat	Mining modules	0	0	S1	57k aUEC
 h	Focus II Module	Mining Module (Passive) · Thermyte Concern	Mining modules	0	0	S1	90%
 i	Focus III Module	Mining Module (Passive) · Thermyte Concern	Mining modules	0	0	S1	95%
 j	Focus Module	Mining Module (Passive) · Thermyte Concern	Mining modules	0	0	S1	85%
-k	Forel Module	Mining Module (Active) · Shubin Interstellar	Mining modules	0	0	S1	1,853 aUEC
-l	Hart Scraper Module	Scraper Module · Greycat Industrial	Salvage modifiers	0		S1	
+k	Forel Module	Mining Module (Active) · Shubin	Mining modules	0	0	S1	1,853 aUEC
+l	Hart Scraper Module	Scraper Module · Greycat	Salvage modifiers	0		S1	
 m	Helix I Mining Laser	Mining Laser · Thermyte Concern	Mining lasers	0	0	S1	3150
 n	Helix II Mining Laser	Mining Laser · Thermyte Concern	Mining lasers	0	0	S2	4080
-o	Hofstede-S1 Mining Laser	Mining Laser · Shubin Interstellar	Mining lasers	0	0	S1	2100
-p	Hofstede-S2 Mining Laser	Mining Laser · Shubin Interstellar	Mining lasers	0	0	S2	3360
+o	Hofstede-S1 Mining Laser	Mining Laser · Shubin	Mining lasers	0	0	S1	2100
+p	Hofstede-S2 Mining Laser	Mining Laser · Shubin	Mining lasers	0	0	S2	3360
 q	Impact I Mining Laser	Mining Laser · Thermyte Concern	Mining lasers	0	0	S1	2100
 r	Impact II Mining Laser	Mining Laser · Thermyte Concern	Mining lasers	0	0	S2	3360
 s	Impact II Mining Laser	Mining Laser · Thermyte Concern	Mining lasers	0	0	S2	3360
-t	Klein-S1 Mining Laser	Mining Laser · Shubin Interstellar	Mining lasers	0	0	S1	2220
-u	Klein-S2 Mining Laser	Mining Laser · Shubin Interstellar	Mining lasers	0	0	S2	3600
-v	Lancet MH1 Mining Laser	Mining Laser · Greycat Industrial	Mining lasers	0	0	S1	2520
-w	Lancet MH2 Mining Laser	Mining Laser · Greycat Industrial	Mining lasers	0	0	S2	3600
-x	Lawson Mining Laser	Mining Laser · Shubin Interstellar	Mining lasers	0		S0	2,950 aUEC
-y	Lifeline Module	Mining Module (Active) · Greycat Industrial	Mining modules	0	0	S1	760 aUEC
-z	Mining Modules	Mining Module · Musashi Industrial and Starflight Concern	Mining modules	0		S1	
-10	mining_laser_gama_hyun_s1	Gun · Gatac Manufacture	Mining lasers	0		S1	
-11	Okunis	Mining Gadget · Shubin Interstellar	Mining gadgets	0	0	S2	22.1k aUEC
-12	OptiMax	Mining Gadget · Greycat Industrial	Mining gadgets	0	0	S2	26.2k aUEC
-13	Optimum Module	Mining Module (Active) · Greycat Industrial	Mining modules	0	0	S1	85%
-14	Overrun Module	Mining Module · Musashi Industrial and Starflight Concern	Mining modules	0		S1	
-15	Pitman Mining Laser	Mining Laser · Drake Interplanetary	Mining lasers	0		S1	3150
+t	Klein-S1 Mining Laser	Mining Laser · Shubin	Mining lasers	0	0	S1	2220
+u	Klein-S2 Mining Laser	Mining Laser · Shubin	Mining lasers	0	0	S2	3600
+v	Lancet MH1 Mining Laser	Mining Laser · Greycat	Mining lasers	0	0	S1	2520
+w	Lancet MH2 Mining Laser	Mining Laser · Greycat	Mining lasers	0	0	S2	3600
+x	Lawson Mining Laser	Mining Laser · Shubin	Mining lasers	0		S0	2,950 aUEC
+y	Lifeline Module	Mining Module (Active) · Greycat	Mining modules	0	0	S1	760 aUEC
+z	Mining Modules	Mining Module · MISC	Mining modules	0		S1	
+10	mining_laser_gama_hyun_s1	Gun · Gatac	Mining lasers	0		S1	
+11	Okunis	Mining Gadget · Shubin	Mining gadgets	0	0	S2	22.1k aUEC
+12	OptiMax	Mining Gadget · Greycat	Mining gadgets	0	0	S2	26.2k aUEC
+13	Optimum Module	Mining Module (Active) · Greycat	Mining modules	0	0	S1	85%
+14	Overrun Module	Mining Module · MISC	Mining modules	0		S1	
+15	Pitman Mining Laser	Mining Laser · Drake	Mining lasers	0		S1	3150
 16	ReadyGrip Tractor Module	Tractor Beam · Unknown	Salvage modifiers	0		S1	10.6k aUEC
-17	Rieger Module	Mining Module (Passive) · Shubin Interstellar	Mining modules	0	0	S1	115%
-18	Rieger-C2 Module	Mining Module (Passive) · Shubin Interstellar	Mining modules	0	0	S1	120%
-19	Rieger-C3 Module	Mining Module (Passive) · Shubin Interstellar	Mining modules	0	0	S1	125%
-1a	Rime Module	Mining Module (Active) · Greycat Industrial	Mining modules	0	0	S1	85%
+17	Rieger Module	Mining Module (Passive) · Shubin	Mining modules	0	0	S1	115%
+18	Rieger-C2 Module	Mining Module (Passive) · Shubin	Mining modules	0	0	S1	120%
+19	Rieger-C3 Module	Mining Module (Passive) · Shubin	Mining modules	0	0	S1	125%
+1a	Rime Module	Mining Module (Active) · Greycat	Mining modules	0	0	S1	85%
 1b	ROC Module	Mining Module (Passive) · Thermyte Concern	Mining modules	0		S1	
 1c	S0 Helix	Mining Laser · Thermyte Concern	Mining lasers	0		S0	8,075 aUEC
-1d	S00 Hofstede	Mining Laser · Shubin Interstellar	Mining lasers	0		S0	5,463 aUEC
-1e	Sabir	Mining Gadget · Shubin Interstellar	Mining gadgets	0	0	S2	13.1k aUEC
-1f	SafeTow S3 Towing Beam	Towing Beam · Greycat Industrial	Tractor beams	0	0	S3	
-1g	Salvation Salvage Head	Salvage Head · Greycat Industrial	Salvage heads	0		S2	
+1d	S00 Hofstede	Mining Laser · Shubin	Mining lasers	0		S0	5,463 aUEC
+1e	Sabir	Mining Gadget · Shubin	Mining gadgets	0	0	S2	13.1k aUEC
+1f	SafeTow S3 Towing Beam	Towing Beam · Greycat	Tractor beams	0	0	S3	
+1g	Salvation Salvage Head	Salvage Head · Greycat	Salvage heads	0		S2	
 1h	Stalwart	Mining Gadget · Thermyte Concern	Mining gadgets	0	0	S2	20.2k aUEC
 1i	Stampede Module	Mining Module (Active) · Thermyte Concern	Mining modules	0	0	S1	135%
-1j	SureGrip HV-S1 Tractor Beam	Tractor Beam · Greycat Industrial	Tractor beams	0		S1	4,370 aUEC
-1k	SureGrip HV-S2 Tractor Beam	Tractor Beam · Greycat Industrial	Tractor beams	0		S2	11.6k aUEC
-1l	SureGrip HV-S3 Tractor Beam	Tractor Beam · Greycat Industrial	Salvage heads	0		S3	23.2k aUEC
-1m	SureGrip PR-S1 Tractor Beam	Tractor · Greycat Industrial	Tractor beams	0		S1	4,370 aUEC
-1n	SureGrip PR-S2 Tractor Beam	Tractor · Greycat Industrial	Tractor beams	0		S2	11.6k aUEC
-1o	SureGrip PR-S3 Tractor Beam	Head · Greycat Industrial	Salvage heads	0		S3	23.2k aUEC
-1p	SureGrip S1 Tractor Beam	Tractor Beam · Greycat Industrial	Tractor beams	0		S1	1,600 aUEC
-1q	SureGrip S2 Tractor Beam	Tractor Beam · Greycat Industrial	Tractor beams	0	0	S2	11.6k aUEC
-1r	SureGrip S3 Tractor Beam	Tractor Beam · Greycat Industrial	Salvage heads	0		S3	23.2k aUEC
+1j	SureGrip HV-S1 Tractor Beam	Tractor Beam · Greycat	Tractor beams	0		S1	4,370 aUEC
+1k	SureGrip HV-S2 Tractor Beam	Tractor Beam · Greycat	Tractor beams	0		S2	11.6k aUEC
+1l	SureGrip HV-S3 Tractor Beam	Tractor Beam · Greycat	Salvage heads	0		S3	23.2k aUEC
+1m	SureGrip PR-S1 Tractor Beam	Tractor · Greycat	Tractor beams	0		S1	4,370 aUEC
+1n	SureGrip PR-S2 Tractor Beam	Tractor · Greycat	Tractor beams	0		S2	11.6k aUEC
+1o	SureGrip PR-S3 Tractor Beam	Head · Greycat	Salvage heads	0		S3	23.2k aUEC
+1p	SureGrip S1 Tractor Beam	Tractor Beam · Greycat	Tractor beams	0		S1	1,600 aUEC
+1q	SureGrip S2 Tractor Beam	Tractor Beam · Greycat	Tractor beams	0	0	S2	11.6k aUEC
+1r	SureGrip S3 Tractor Beam	Tractor Beam · Greycat	Salvage heads	0		S3	23.2k aUEC
 1s	Surge Module	Mining Module (Active) · Thermyte Concern	Mining modules	0	0	S1	150%
-1t	Torpid Module	Mining Module (Active) · Greycat Industrial	Mining modules	0	0	S1	1,853 aUEC
+1t	Torpid Module	Mining Module (Active) · Greycat	Mining modules	0	0	S1	1,853 aUEC
 1u	Torrent II Module	Mining Module (Passive) · Thermyte Concern	Mining modules	0	0	S1	11.4k aUEC
 1v	Torrent III Module	Mining Module (Passive) · Thermyte Concern	Mining modules	0	0	S1	38k aUEC
 1w	Torrent Module	Mining Module (Passive) · Thermyte Concern	Mining modules	0	0	S1	4,000 aUEC
-1x	Trawler Scraper Module	Scraper Module · Greycat Industrial	Salvage modifiers	0		S1	29.6k aUEC
-1y	Vaux Module	Mining Module (Passive) · Shubin Interstellar	Mining modules	0	0	S1	1,900 aUEC
-1z	Vaux-C2 Module	Mining Module (Passive) · Shubin Interstellar	Mining modules	0	0	S1	5,700 aUEC
-20	Vaux-C3 Module	Mining Module (Passive) · Shubin Interstellar	Mining modules	0	0	S1	20k aUEC
-21	ViseLock S1 Tractor Beam	Tractor Beam · Greycat Industrial	Tractor beams	0		S1	4,370 aUEC
-22	ViseLock S2 Tractor Beam	Tractor Beam · Greycat Industrial	Tractor beams	0		S2	11.6k aUEC
-23	ViseLock S3 Tractor Beam	Tractor Beam · Greycat Industrial	Salvage heads	0		S3	23.2k aUEC
-24	Waveshift	Mining Gadget · Greycat Industrial	Mining gadgets	0		S2	18.2k aUEC
-25	XTR Module	Mining Module (Passive) · Greycat Industrial	Mining modules	0	0	S1	1,900 aUEC
-26	XTR-L Module	Mining Module (Passive) · Greycat Industrial	Mining modules	0	1	S1	5,700 aUEC
-27	XTR-XL Module	Mining Module (Passive) · Greycat Industrial	Mining modules	0	1	S1	20k aUEC
+1x	Trawler Scraper Module	Scraper Module · Greycat	Salvage modifiers	0		S1	29.6k aUEC
+1y	Vaux Module	Mining Module (Passive) · Shubin	Mining modules	0	0	S1	1,900 aUEC
+1z	Vaux-C2 Module	Mining Module (Passive) · Shubin	Mining modules	0	0	S1	5,700 aUEC
+20	Vaux-C3 Module	Mining Module (Passive) · Shubin	Mining modules	0	0	S1	20k aUEC
+21	ViseLock S1 Tractor Beam	Tractor Beam · Greycat	Tractor beams	0		S1	4,370 aUEC
+22	ViseLock S2 Tractor Beam	Tractor Beam · Greycat	Tractor beams	0		S2	11.6k aUEC
+23	ViseLock S3 Tractor Beam	Tractor Beam · Greycat	Salvage heads	0		S3	23.2k aUEC
+24	Waveshift	Mining Gadget · Greycat	Mining gadgets	0		S2	18.2k aUEC
+25	XTR Module	Mining Module (Passive) · Greycat	Mining modules	0	0	S1	1,900 aUEC
+26	XTR-L Module	Mining Module (Passive) · Greycat	Mining modules	0	1	S1	5,700 aUEC
+27	XTR-XL Module	Mining Module (Passive) · Greycat	Mining modules	0	1	S1	20k aUEC

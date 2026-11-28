@@ -25,8 +25,8 @@ search for *Verse Codex* and install.
 
 ## Use
 
-- Tap a category, then an entry. Prev/Next, a swipe, a tap on the left or right of a page, or
-  the page-turn keys turn pages.
+- Tap a category, then an entry. A swipe, the arrows in the footer, a tap on the left or right
+  of a page, or the page-turn keys turn pages. About is the ⓘ at the top of Home.
 - `<` at the top left goes back a screen; on the home screen it closes Verse Codex. The Back key
   does the same on devices that have one.
 - **Guide**: how flight works (master modes, quantum travel, landing, decoupled, scanning, power)
