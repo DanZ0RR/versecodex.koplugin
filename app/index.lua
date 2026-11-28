@@ -900,7 +900,7 @@ local function draw_home(g)
   local tx = M
   if can_quit() then chevron_left(g, M, 22, 10); tx = M + 22 end
   bold(g, tx, 16, 'VERSE CODEX', 'large')
-  text_r(g, W - M, 24, meta.game and ('Alpha ' .. meta.game) or '', 'small')
+  grp.emerg_button(g)            -- Emergency, top right (49_group.lua)
   hrule(g, M, RULE_Y - 8, CW, 3)
   -- featured ship
   bold(g, M, 72, 'Ship of the day', 'small')
@@ -2480,6 +2480,147 @@ grp.tap = function(x, y)
   end
 end
 
+------ emergency (on Home): checklists by section, then one step per screen
+-- E lines: id, section, name, what you notice, then "step~key~how" fields
+local E = { TOP = 78, BOTTOM = PAGER_Y - 8, HEAD = 32, ROW = 58, BTN_Y = 618 }
+
+E.warn = function(g, x, y, s)
+  local h = idiv(s, 2)
+  for d = 0, 1 do
+    g:line(x + h, y + d, x + s - d, y + s - 1)
+    g:line(x + h, y + d, x + d, y + s - 1)
+    g:line(x, y + s - 1 - d, x + s, y + s - 1 - d)
+  end
+  bold(g, x + h - idiv(width('small', '!'), 2), y + idiv(s, 2) - 7, '!', 'small')
+end
+
+grp.emerg_button = function(g)
+  local x = W - M - 176
+  rrect(g, x, 12, 176, 42, 21, { lw = 3 })
+  E.warn(g, x + 12, 20, 24)
+  bold(g, x + 46, 21, 'Emergency', 'medium')
+end
+
+E.load = function()
+  if grp.E then return end
+  grp.E = {}
+  for _k, f in ipairs(lines_of('E')) do
+    local e = { id = f[1], sec = f[2] or '', name = f[3] or '', sym = f[4] or '', steps = {} }
+    for i = 5, #f do
+      local st = split(f[i], '~')
+      e.steps[#e.steps + 1] = { t = st[1] or '', key = st[2] or '', how = st[3] or '' }
+    end
+    grp.E[#grp.E + 1] = e
+  end
+  -- rows (a section heading before each new section) cut into pages that fit
+  grp.erows, grp.epages = {}, {}
+  local sec, y, pg = nil, E.TOP, {}
+  local function add(r, h)
+    if y + h > E.BOTTOM or (r.head and y + h + E.ROW > E.BOTTOM) then
+      grp.epages[#grp.epages + 1] = pg
+      pg, y = {}, E.TOP
+    end
+    r.y = y
+    pg[#pg + 1] = r
+    y = y + h
+  end
+  for _k, e in ipairs(grp.E) do
+    if e.sec ~= sec then sec = e.sec; add({ head = sec }, E.HEAD) end
+    add({ e = e }, E.ROW)
+  end
+  if #pg > 0 then grp.epages[#grp.epages + 1] = pg end
+end
+
+grp.open_emerg = function()
+  E.load()
+  grp.epage = 1
+  leave_home()
+  go('emerg')
+end
+
+E.open = function(e)
+  grp.ecur, grp.estep = e, 1
+  go('estep')
+end
+
+grp.open_emergency = function(id)     -- for tests and links: one emergency by id
+  E.load()
+  for _k, e in ipairs(grp.E) do if e.id == id then E.open(e); return end end
+end
+
+E.draw_list = function(g)
+  header(g, 'Emergency', meta.game and ('Game ' .. meta.game) or nil, true)
+  for _k, r in ipairs(grp.epages[grp.epage] or {}) do
+    local y = r.y
+    if r.head then
+      bold(g, M, y + 6, r.head:upper(), 'small')
+      hrule(g, M, y + 28, CW, 2)
+    else
+      E.warn(g, M, y + 16, 24)
+      bold(g, M + 36, y + 4, fit(r.e.name, 'medium', CW - 60), 'medium')
+      text(g, M + 36, y + 31, fit(r.e.sym, 'small', CW - 60), 'small')
+      chevron_right(g, W - M - 8, y + 20, 7)
+      hrule(g, M, y + E.ROW - 2, CW, 1)
+    end
+  end
+  pager(g, grp.epage, #grp.epages)
+  footer(g, 'Pick what is happening')
+end
+
+E.draw_step = function(g)
+  local e = grp.ecur
+  local n, k = #e.steps, grp.estep
+  local st = e.steps[k]
+  header(g, e.name, 'Step ' .. k .. ' of ' .. n, true)
+  local sw = idiv(CW - (n - 1) * 8, n)
+  for j = 1, n do rrect(g, M + (j - 1) * (sw + 8), 76, sw, 8, 4, { fill = j <= k, lw = 2 }) end
+  local y = 112
+  for j, l in ipairs(wrap(st.t, 44, CW)) do
+    if j <= 3 then bold(g, M, y, l, 44); y = y + 54 end
+  end
+  y = y + 16
+  if st.key ~= '' then
+    local kw = width('medium', st.key) + 24
+    rrect(g, M, y, kw, 40, 8, { lw = 2 })
+    hrule(g, M + 4, y + 35, kw - 8, 2)
+    bold(g, M + 12, y + 7, st.key, 'medium')
+    y = y + 62
+  end
+  for j, l in ipairs(wrap(st.how, 'medium', CW)) do
+    if y + 30 > E.BTN_Y - 8 then break end
+    text(g, M, y, l, 'medium')
+    y = y + 31
+  end
+  rrect(g, M, E.BTN_Y, CW, 62, 16, { lw = 3 })
+  local label = k < n and 'Done, next step' or 'Done'
+  bold(g, idiv(W, 2) - idiv(width('large', label), 2), E.BTN_Y + 15, label, 'large')
+  pager(g, k, n)
+  footer(g, e.sym)
+end
+
+E.g_draw, E.g_tap, E.g_turn = grp.draw, grp.tap, grp.turn
+grp.draw = function(g)
+  if screen == 'emerg' then E.draw_list(g)
+  elseif screen == 'estep' then E.draw_step(g)
+  else E.g_draw(g) end
+end
+grp.tap = function(x, y)
+  if screen == 'emerg' then
+    for _k, r in ipairs(grp.epages[grp.epage] or {}) do
+      if r.e and y >= r.y and y < r.y + E.ROW then E.open(r.e); return end
+    end
+  elseif screen == 'estep' then
+    if y >= E.BTN_Y and y < E.BTN_Y + 62 then
+      if grp.estep < #grp.ecur.steps then grp.estep = grp.estep + 1 else back() end
+    end
+  else E.g_tap(x, y) end
+end
+grp.turn = function(delta)
+  if screen == 'emerg' then grp.epage = math.max(1, math.min(#grp.epages, grp.epage + delta))
+  elseif screen == 'estep' then grp.estep = math.max(1, math.min(#grp.ecur.steps, grp.estep + delta))
+  else E.g_turn(delta) end
+end
+
 end
 ------------------------------------------------------------------ party haul and split the take
 -- Party haul: the group's players, budget and ships (My fleet ships with cargo, plus friends' SCU),
@@ -3196,7 +3337,7 @@ function on_draw(c, g)
     elseif screen == 'groups' then draw_groups(g)
     elseif screen == 'party' then party.draw(g)
     elseif screen == 'split' then party.draw_split(g)
-    elseif screen == 'unlocks' or screen == 'unlock' or screen == 'ops' then grp.draw(g)
+    elseif screen == 'unlocks' or screen == 'unlock' or screen == 'ops' or screen == 'emerg' or screen == 'estep' then grp.draw(g)
     elseif screen == 'detail' then draw_detail(g)
     elseif screen == 'about' then draw_about(g)
     elseif screen == 'sorts' then draw_sorts(g)
@@ -3230,7 +3371,7 @@ local function page(delta)
     lo.page = math.max(1, math.min(lo_pages(), lo.page + delta))
   elseif screen == 'party' then
     party.turn(delta)
-  elseif screen == 'unlocks' or screen == 'unlock' then
+  elseif screen == 'unlocks' or screen == 'unlock' or screen == 'emerg' or screen == 'estep' then
     grp.turn(delta)
   elseif screen == 'system' then
     sysv.page = math.max(1, math.min(sys_pages(), sysv.page + delta))
@@ -3273,6 +3414,7 @@ local function go_back()
 end
 
 local function tap_home(x, y)
+  if y < 64 and x > W - M - 190 then grp.open_emerg(); return end
   if y < 64 and x < idiv(W, 2) and can_quit() then pcall(function() ctx:host_quit() end); return end
   if y >= TAB_Y then
     local k = idiv(x, (idiv(W, #TABS))) + 1
@@ -3330,7 +3472,7 @@ local function tap(x, y)
   if screen == 'system' then tap_system(x, y); return end
   if screen == 'party' then party.tap(x, y); return end
   if screen == 'split' then party.tap_split(x, y); return end
-  if screen == 'unlocks' or screen == 'unlock' or screen == 'ops' then grp.tap(x, y); return end
+  if screen == 'unlocks' or screen == 'unlock' or screen == 'ops' or screen == 'emerg' or screen == 'estep' then grp.tap(x, y); return end
   if screen == 'detail' then
     for _k, h in ipairs(det.hits or {}) do
       if y >= h.y and y < h.y + h.h then

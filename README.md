@@ -43,6 +43,9 @@ search for *Verse Codex* and install.
 - **Make money**, **Unlocks** and **Op checklists** (top of the Guide tab): ways to earn aUEC for
   your group size, with the ones your fleet can do first; step lists for the Executive Hangar,
   Contested Zone keycards, Wikelo and reputation, with ticks kept; checklists before an op.
+- **Emergency** (top right of Home): what to do when you are interdicted, under missile lock,
+  lose an engine or power, have a fire, run out of fuel, get hurt or lose your ship, one step at
+  a time in big text with the key to press.
 - **Loadout**: a ship's default weapons, missiles and systems, each card opening that item.
 - **Atlas**: Stanton, Pyro and Nyx with an orbit diagram; every planet, moon, city, station and
   outpost, what you can mine there, and the shops with what they sell and for how much.
