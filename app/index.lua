@@ -760,18 +760,18 @@ local function detail_blocks(raw, title, sub, img)
     elseif c == '&' then
       add(key_block(field:sub(2)))
     elseif c == '*' then
-      -- a row of tags under a small heading (Atlas: mining resources, creatures)
+      -- a word list under a heading with its count (Atlas: mining resources, creatures):
+      -- "Aluminum · Tin · Ouratite", wrapped between items
       local eq = field:find('=', 1, true)
       if eq then
-        local rows, x, row = {}, 0, {}
-        for _j, t in ipairs(split(field:sub(eq + 1), '|')) do
-          local w = pill_w(t)
-          if x > 0 and x + w > CW then rows[#rows + 1] = row; row = {}; x = 0 end
-          row[#row + 1] = { t = t }
-          x = x + w + 8
+        local items = split(field:sub(eq + 1), '|')
+        local lines, line = {}, ''
+        for _j, t in ipairs(items) do
+          local try = line == '' and t or (line .. ' · ' .. t)
+          if line ~= '' and width('medium', try) > CW then lines[#lines + 1] = line; line = t else line = try end
         end
-        rows[#rows + 1] = row
-        add({ k = 'chips', label = field:sub(2, eq - 1), rows = rows, h = 30 + #rows * 38 })
+        if line ~= '' then lines[#lines + 1] = line end
+        add({ k = 'chips', label = field:sub(2, eq - 1), n = #items, rows = lines, h = 44 + #lines * 28 })
       end
     elseif c == '>' or c == '+' then
       -- a link row: >Name=Sub=key:id (another entry or list:<id>:<type>), +Shop=Sub=items
@@ -1669,8 +1669,10 @@ do
 
 sysv = { i = 1, rows = {}, page = 1, nodes = {}, chips = {} }
 local SYS_ORDER = { Stanton = 1, Pyro = 2, Nyx = 3 }
-local SYS_ROWS_FIRST, SYS_ROWS = 4, 8
-local SYS_LIST_Y = 404
+-- page 1: the orbit diagram, then compact place rows; later pages: rows only
+local SYS = { LIST_Y = 424, H = 52, CY = 270, R = 110 }
+local SYS_ROWS_FIRST = idiv(PAGER_Y - 8 - SYS.LIST_Y, SYS.H)
+local SYS_ROWS = idiv(PAGER_Y - 8 - LIST_TOP, SYS.H)
 
 local function commas(n)
   local s = string.format('%.0f', n)
@@ -1716,28 +1718,45 @@ open_system = function(i)
   if screen ~= 'system' then go('system') end
 end
 
+-- a place row: name bold, what it is beside it, the place count on the right
 local function sys_row(g, y, r)
-  bold(g, M, y + 6, fit(r.name, 'medium', CW - 30), 'medium')
-  text(g, M, y + 36, fit(r.sub, 'small', CW - 30), 'small')
-  chevron_right(g, W - M - 10, y + 24, 7)
-  hrule(g, M, y + ROW_H - 2, CW, 1)
+  local n = r.sub:match('(%d+) places?$')
+  local sub = n and r.sub:gsub('%s*·%s*%d+ places?$', '') or r.sub
+  local rw = n and (width('medium', n) + 30) or 24
+  local nw = math.min(width('medium', r.name) + 2, CW - rw - 80)
+  bold(g, M, y + 12, fit(r.name, 'medium', nw), 'medium')
+  text(g, M + nw + 14, y + 16, fit(sub, 'small', CW - nw - 14 - rw), 'small')
+  if n then bold_r(g, W - M - 22, y + 12, n, 'medium') end
+  chevron_right(g, W - M - 8, y + 18, 6)
+  hrule(g, M, y + SYS.H - 2, CW, 1)
+end
+
+-- a segmented control of the systems (sysv.chips keeps each segment for taps)
+local function sys_seg(g)
+  sysv.chips = {}
+  rrect(g, M, 76, CW, 40, 20, { lw = 2 })
+  local sw = idiv(CW, #atlas_sys)
+  for k, sy in ipairs(atlas_sys) do
+    local x = M + (k - 1) * sw
+    if k == sysv.i then
+      rrect(g, x + 3, 79, sw - 6, 34, 17, { fill = true })
+      bold(g, x + idiv(sw - width('small', sy.name), 2), 86, sy.name, 'small', WHITE)
+    else
+      text_c(g, x + idiv(sw, 2), 86, sy.name, 'small')
+    end
+    sysv.chips[#sysv.chips + 1] = { x = x, w = sw, i = k }
+  end
 end
 
 draw_system = function(g)
   local sy = atlas_sys[sysv.i]
   header(g, sy and sy.name or 'Atlas', 'Star system', true)
-  -- system chips
-  sysv.chips = {}
-  local x = M
-  for k, s in ipairs(atlas_sys) do
-    local w = pill(g, x, 76, s.name, k == sysv.i)
-    sysv.chips[#sysv.chips + 1] = { x = x, w = w, i = k }
-    x = x + w + 8
-  end
+  sys_seg(g)
   sysv.nodes = {}
   if sysv.page == 1 and sy then
-    -- orbit diagram: the star, planets on rings in order (not to scale), gateways at the edge
-    local cx, cy, maxr = idiv(W, 2), 256, 128
+    -- orbit diagram: the star, planets on rings in order (not to scale), each name outside the
+    -- rings on a leader line; jump points at the four corners
+    local cx, cy, maxr = idiv(W, 2), SYS.CY, SYS.R
     g:circle(cx, cy, 9, { fill = true })
     local planets, gates = {}, {}
     for _k, b in ipairs(sy.bodies) do
@@ -1745,33 +1764,46 @@ draw_system = function(g)
     end
     table.sort(planets, function(a, b) return a.ring < b.ring end)
     local n = #planets
+    local labels = { {}, {} }
     for k, b in ipairs(planets) do
-      local r = 26 + idiv(k * (maxr - 26), math.max(1, n))
+      local r = 24 + idiv(k * (maxr - 24), math.max(1, n))
       g:circle(cx, cy, r, { line_width = 1 })
       local a = math.rad((k * 137.5 + 25) % 360)
       local px, py = cx + math.floor(r * math.cos(a) + 0.5), cy + math.floor(r * math.sin(a) + 0.5)
-      g:circle(px, py, 7, { fill = true })
-      local lw = width('small', b.name) + 2
-      local lx = (px + 12 + lw > W - 4) and (px - 12 - lw) or (px + 12)
-      bold(g, lx, py - 11, b.name, 'small')
+      local side = px >= cx and 2 or 1
+      local t = labels[side]
+      t[#t + 1] = { px = px, py = py, y = py, name = b.name }
       sysv.nodes[#sysv.nodes + 1] = { x = px, y = py, id = b.id }
+    end
+    for side = 1, 2 do
+      local t = labels[side]
+      table.sort(t, function(a, b) return a.py < b.py end)
+      for k = 2, #t do if t[k].y < t[k - 1].y + 24 then t[k].y = t[k - 1].y + 24 end end
+      local lx = side == 2 and (cx + maxr + 14) or (cx - maxr - 14)
+      for _k, l in ipairs(t) do
+        g:line(l.px, l.py, lx, l.y)
+        local name = fit(l.name, 'small', side == 2 and (W - 4 - lx - 6) or (lx - 10))
+        if side == 2 then bold(g, lx + 6, l.y - 11, name, 'small')
+        else bold(g, lx - 6 - width('small', name) - 1, l.y - 11, name, 'small') end
+      end
+      for _k, l in ipairs(t) do
+        g:circle(l.px, l.py, 7, { fill = true })
+      end
     end
     for k, b in ipairs(gates) do
-      -- gateways in the corners, outside the outer ring
-      local corner = ({ { -1, -1 }, { 1, -1 }, { 1, 1 }, { -1, 1 } })[(k - 1) % 4 + 1]
-      local px, py = cx + corner[1] * (maxr + 34), cy + corner[2] * (maxr - 10)
-      g:polygon({ px, py - 8, px + 8, py, px, py + 8, px - 8, py }, {})
+      local c = ({ { -1, -1 }, { 1, -1 }, { 1, 1 }, { -1, 1 } })[(k - 1) % 4 + 1]
+      local px = c[1] < 0 and (M + 10) or (W - M - 10)
+      local py = c[2] < 0 and (cy - maxr - 6) or (cy + maxr + 6)
       g:polyline({ px, py - 8, px + 8, py, px, py + 8, px - 8, py, px, py - 8 })
-      local short = b.name:gsub(' Gateway', '')
-      local lw = width('small', short) + 2
-      local lx = (px + 12 + lw > W - 4) and (px - 12 - lw) or (px + 12)
-      text(g, lx, py - 10, short, 'small')
+      local short = 'to ' .. b.name:gsub(' Gateway', '')
+      if c[1] < 0 then text(g, px + 14, py - 10, short, 'small') else text_r(g, px - 14, py - 10, short, 'small') end
       sysv.nodes[#sysv.nodes + 1] = { x = px, y = py, id = b.id }
     end
-    for k = 1, math.min(SYS_ROWS_FIRST, #sysv.rows) do sys_row(g, SYS_LIST_Y + (k - 1) * ROW_H, sysv.rows[k]) end
+    hrule(g, M, SYS.LIST_Y - 2, CW, 2)
+    for k = 1, math.min(SYS_ROWS_FIRST, #sysv.rows) do sys_row(g, SYS.LIST_Y + (k - 1) * SYS.H, sysv.rows[k]) end
   else
     local first = SYS_ROWS_FIRST + (sysv.page - 2) * SYS_ROWS + 1
-    for k = first, math.min(#sysv.rows, first + SYS_ROWS - 1) do sys_row(g, LIST_TOP + (k - first) * ROW_H, sysv.rows[k]) end
+    for k = first, math.min(#sysv.rows, first + SYS_ROWS - 1) do sys_row(g, LIST_TOP + (k - first) * SYS.H, sysv.rows[k]) end
   end
   if status then text(g, M, PAGER_Y - 30, fit(status, 'small', CW), 'small') end
   pager(g, sysv.page, sys_pages())
@@ -1780,7 +1812,7 @@ end
 
 
 tap_system = function(x, y)
-  if y >= 74 and y < 112 then
+  if y >= 72 and y < 120 then
     for _k, c in ipairs(sysv.chips) do
       if x >= c.x - 4 and x < c.x + c.w + 4 then open_system(c.i); return end
     end
@@ -1793,17 +1825,17 @@ tap_system = function(x, y)
       local d = (nd.x - x) * (nd.x - x) + (nd.y - y) * (nd.y - y)
       if d < bd then best, bd = nd, d end
     end
-    if best and y < SYS_LIST_Y then
+    if best and y < SYS.LIST_Y then
       local r = row_by_id('atlas', best.id)
       if r then open_entry(r) end
       return
     end
-    rows_y, idx0, per = SYS_LIST_Y, 1, SYS_ROWS_FIRST
+    rows_y, idx0, per = SYS.LIST_Y, 1, SYS_ROWS_FIRST
   else
     rows_y, idx0, per = LIST_TOP, SYS_ROWS_FIRST + (sysv.page - 2) * SYS_ROWS + 1, SYS_ROWS
   end
   if y < rows_y then return end
-  local k = idiv(y - rows_y, ROW_H)
+  local k = idiv(y - rows_y, SYS.H)
   local r = k < per and sysv.rows[idx0 + k]
   if r then follow_link(r.target) end
 end
@@ -3168,11 +3200,10 @@ local function draw_block(g, b, y)
     text(g, sx, y + 19, fit(b.summary, 'small', W - M - 34 - sx), 'small')
     chevron_right(g, W - M - 18, y + 20, 7)
   elseif b.k == 'chips' then
-    bold(g, M, y + 4, b.label, 'small')
-    for j, row in ipairs(b.rows) do
-      local x = M
-      for _i, t in ipairs(row) do x = x + pill(g, x, y + 28 + (j - 1) * 38, t.t, false) + 8 end
-    end
+    bold(g, M, y + 4, b.label, 'medium')
+    text_r(g, W - M, y + 8, tostring(b.n), 'small')
+    for j, l in ipairs(b.rows) do text(g, M, y + 34 + (j - 1) * 28, fit(l, 'medium', CW), 'medium') end
+    dashed(g, M, y + b.h - 8, CW)
   elseif b.k == 'link' then
     -- a price on the right (Trade: aUEC per SCU, with the stock under it)
     local go_on = b.target ~= ''
