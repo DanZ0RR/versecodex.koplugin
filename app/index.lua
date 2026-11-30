@@ -21,2881 +21,2881 @@
 -- Nothing large is filled black (e-ink ghosting); the host draws at most ~1024 commands a frame.
 
 -- integer division without the // operator, so the same file also runs on LuaJIT (KOReader)
-local function idiv(a, b) return math.floor(a / b) end
+local function a(b, c) return math.floor(b / c) end
 
-local W, H = 480, 800
-local M = 20                    -- side margin
-local CW = W - 2 * M            -- content width
-local RULE_Y = 64               -- the thick rule under the header
-local PAGER_Y = 752             -- content ends above PAGER_Y - 8 (the page arrows live in the footer)
-local FOOT_Y = 748              -- footer rule; "< 1 / 5 · hint >" below it
-local ROW_H = 64
-local LIST_TOP = 124
-local ROWS = idiv((PAGER_Y - 8 - LIST_TOP), ROW_H)
-local FLEET_ROWS = ROWS - 3     -- My fleet: totals and the Can do tags take three rows
-local BODY_TOP = 92             -- detail content starts here (under the page segments)
-local BODY_BOTTOM = PAGER_Y - 8
-local SEARCH_MAX = 150
-local BLACK, WHITE = 15, 0
+local b, c = 480, 800
+local d = 20                    -- side margin
+local f = b - 2 * d            -- content width
+local g = 64               -- the thick rule under the header
+local h = 752             -- content ends above PAGER_Y - 8 (the page arrows live in the footer)
+local i = 748              -- footer rule; "< 1 / 5 · hint >" below it
+local j = 64
+local k = 124
+local l = a((h - 8 - k), j)
+local m = l - 3     -- My fleet: totals and the Can do tags take three rows
+local n = 92             -- detail content starts here (under the page segments)
+local o = h - 8
+local p = 150
+local q, r = 15, 0
 
-local cats, cat_by_key, groups_of, meta = {}, {}, {}, {}
-local guide_cat = nil
-local favs = {}
-local screen = 'home'           -- home | list | groups | detail | about
-local status = nil
-local stack = {}
+local s, t, u, v = {}, {}, {}, {}
+local w = nil
+local x = {}
+local y = 'home'           -- home | list | groups | detail | about
+local z = nil
+local A = {}
 
-local list = { title = '', src = nil, offs = nil, items = nil, n = 0, top = 1, key = nil, group = nil, kind = 'cat', query = nil }
-local gsel = { rows = {}, top = 1, landing = false }
-local det = { blocks = {}, pages = {}, page = 1, key = nil, id = nil, title = '', sub = '', cat = '', img = nil }
-local feat = { n = 0, pick = 1, img = nil, row = nil, heroes = nil }
-local apply_sort = nil          -- set in 35_compare_sort.lua (called by apply_group)
-local load_entry = nil          -- set in 20_detail_layout.lua (back() restores an earlier entry)
-local det_hist = {}             -- the entry shown under each 'detail' in the stack
-local atlas_cat = nil
-local trade_cat = nil
-local fleet = {}                -- My fleet (48_fleet.lua): { key, id, name, sub, n }
-local fleet_index, fleet_toggle, load_fleet, show_fleet, refresh_fleet, draw_fleet, tap_fleet, draw_hangar
-local party = {}                -- 49_party.lua: Party haul and Split the take (state and screens)
-local grp = {}                  -- 49_group.lua: the Guide's Make money, Unlocks and Op checklists
-list.row_h = function() return (list.kind == 'cat' and list.key == 'trade' and (list.group or ''):find('^Routes')) and 98 or ROW_H end
-local function list_rows() return list.kind == 'fleet' and FLEET_ROWS or idiv(PAGER_Y - 8 - LIST_TOP, list.row_h()) end
-local atlas_sys = {}            -- star systems for the Atlas: { name, star, bodies = { {id, name, ring, kind} } }
+local B = { title = '', src = nil, offs = nil, items = nil, n = 0, top = 1, key = nil, group = nil, kind = 'cat', query = nil }
+local C = { rows = {}, top = 1, landing = false }
+local D = { blocks = {}, pages = {}, page = 1, key = nil, id = nil, title = '', sub = '', cat = '', img = nil }
+local E = { n = 0, pick = 1, img = nil, row = nil, heroes = nil }
+local F = nil          -- set in 35_compare_sort.lua (called by apply_group)
+local G = nil          -- set in 20_detail_layout.lua (back() restores an earlier entry)
+local H = {}             -- the entry shown under each 'detail' in the stack
+local I = nil
+local J = nil
+local K = {}                -- My fleet (48_fleet.lua): { key, id, name, sub, n }
+local L, M, N, O, P, Q, R, S
+local T = {}                -- 49_party.lua: Party haul and Split the take (state and screens)
+local U = {}                  -- 49_group.lua: the Guide's Make money, Unlocks and Op checklists
+B.row_h = function() return (B.kind == 'cat' and B.key == 'trade' and (B.group or ''):find('^Routes')) and 98 or j end
+local function V() return B.kind == 'fleet' and m or a(h - 8 - k, B.row_h()) end
+local W = {}            -- star systems for the Atlas: { name, star, bodies = { {id, name, ring, kind} } }
 
 ------------------------------------------------------------------ helpers
 
-local fonts = {}
-local function font(name)
-  if fonts[name] ~= nil then return fonts[name] or nil end
-  local f = nil
-  if type(name) == 'number' then
-    local ok, r = pcall(function() return ctx.fonts:size(name, '0123456789.,kM%-/') end)
-    if not ok or not r then ok, r = pcall(function() return ctx.fonts:size(name) end) end
-    f = ok and r or nil
-    if not f then local ok2, l = pcall(function() return ctx.fonts.large end); f = ok2 and l or nil end
+local X = {}
+local function Y(Z)
+  if X[Z] ~= nil then return X[Z] or nil end
+  local aa = nil
+  if type(Z) == 'number' then
+    local ab, ac = pcall(function() return ctx.fonts:size(Z, '0123456789.,kM%-/') end)
+    if not ab or not ac then ab, ac = pcall(function() return ctx.fonts:size(Z) end) end
+    aa = ab and ac or nil
+    if not aa then local ad, ae = pcall(function() return ctx.fonts.large end); aa = ad and ae or nil end
   else
-    local ok, r = pcall(function() return ctx.fonts[name] end)
-    f = ok and r or nil
+    local ab, ac = pcall(function() return ctx.fonts[Z] end)
+    aa = ab and ac or nil
   end
-  fonts[name] = f or false
-  return f
+  X[Z] = aa or false
+  return aa
 end
-local function width(fname, s)
-  local f = font(fname)
-  local ok, w = pcall(function() return f:measure(s) end)
-  return (ok and type(w) == 'number') and w or #s * 11
+local function Z(aa, ab)
+  local ac = Y(aa)
+  local ad, ae = pcall(function() return ac:measure(ab) end)
+  return (ad and type(ae) == 'number') and ae or #ab * 11
 end
-local function line_h(fname)
-  local ok, h = pcall(function() return font(fname).line_height end)
-  return (ok and tonumber(h)) or (fname == 'large' and 30 or fname == 'small' and 20 or 24)
+local function aa(ab)
+  local ac, ad = pcall(function() return Y(ab).line_height end)
+  return (ac and tonumber(ad)) or (ab == 'large' and 30 or ab == 'small' and 20 or 24)
 end
-local function drop_last(s) return (s:gsub('[%z\1-\127\192-\255][\128-\191]*$', '')) end
-local function fit(s, fname, maxw)
-  s = tostring(s or '')
-  if width(fname, s) <= maxw then return s end
-  while #s > 1 and width(fname, s .. '...') > maxw do s = drop_last(s) end
-  return s .. '...'
+local function ab(ac) return (ac:gsub('[%z\1-\127\192-\255][\128-\191]*$', '')) end
+local function ac(ad, ae, af)
+  ad = tostring(ad or '')
+  if Z(ae, ad) <= af then return ad end
+  while #ad > 1 and Z(ae, ad .. '...') > af do ad = ab(ad) end
+  return ad .. '...'
 end
 -- word wrap on ASCII spaces (a "%s" pattern could match the 0xA0 byte inside UTF-8 letters)
-local function wrap(s, fname, maxw)
-  local out = {}
-  for para in (tostring(s) .. '\n'):gmatch('([^\n]*)\n') do
-    local line = ''
-    for word in para:gmatch('[^ \t]+') do
-      local cand = line == '' and word or (line .. ' ' .. word)
-      if line ~= '' and width(fname, cand) > maxw then
-        out[#out + 1] = line
-        line = word
+local function ad(ae, af, ag)
+  local ah = {}
+  for ai in (tostring(ae) .. '\n'):gmatch('([^\n]*)\n') do
+    local aj = ''
+    for ak in ai:gmatch('[^ \t]+') do
+      local al = aj == '' and ak or (aj .. ' ' .. ak)
+      if aj ~= '' and Z(af, al) > ag then
+        ah[#ah + 1] = aj
+        aj = ak
       else
-        line = cand
+        aj = al
       end
-      while width(fname, line) > maxw and #line > 1 do
-        local head = line
-        while #head > 1 and width(fname, head) > maxw do head = drop_last(head) end
-        out[#out + 1] = head
-        line = line:sub(#head + 1)
+      while Z(af, aj) > ag and #aj > 1 do
+        local am = aj
+        while #am > 1 and Z(af, am) > ag do am = ab(am) end
+        ah[#ah + 1] = am
+        aj = aj:sub(#am + 1)
       end
     end
-    out[#out + 1] = line
+    ah[#ah + 1] = aj
   end
-  return out
+  return ah
 end
-local function split(s, sep)
-  local out, i = {}, 1
+local function ae(af, ag)
+  local ah, ai = {}, 1
   while true do
-    local j = s:find(sep, i, true)
-    if not j then out[#out + 1] = s:sub(i); return out end
-    out[#out + 1] = s:sub(i, j - 1)
-    i = j + #sep
+    local aj = af:find(ag, ai, true)
+    if not aj then ah[#ah + 1] = af:sub(ai); return ah end
+    ah[#ah + 1] = af:sub(ai, aj - 1)
+    ai = aj + #ag
   end
 end
-local function lower(s) return (s:lower()) end
+local function af(ag) return (ag:lower()) end
 
-local function pkg_read_raw(name)
-  local ok, s = pcall(function() return ctx.package:read(name) end)
-  if ok and type(s) == 'string' then return s end
-  ok, s = pcall(function() return ctx.data:read_text(name) end)
-  return (ok and type(s) == 'string') and s or nil
+local function ag(ah)
+  local ai, aj = pcall(function() return ctx.package:read(ah) end)
+  if ai and type(aj) == 'string' then return aj end
+  ai, aj = pcall(function() return ctx.data:read_text(ah) end)
+  return (ai and type(aj) == 'string') and aj or nil
 end
-local function store_read(name)
-  local ok, s = pcall(function() return ctx.storage:read(name) end)
-  return (ok and type(s) == 'string') and s or nil
+local function ah(ai)
+  local aj, ak = pcall(function() return ctx.storage:read(ai) end)
+  return (aj and type(ak) == 'string') and ak or nil
 end
 -- catalog files downloaded by the updater: data file name -> the storage file holding the newer copy
-local override, override_sha, override_stamp, override_gen = {}, {}, nil, nil
-local function pkg_read(name)
-  local st = override[name]
-  if st then
-    local s = store_read(st)
-    if s then return s end
+local ai, aj, ak, al = {}, {}, nil, nil
+local function am(an)
+  local ao = ai[an]
+  if ao then
+    local ap = ah(ao)
+    if ap then return ap end
   end
-  return pkg_read_raw(name)
+  return ag(an)
 end
-local function store_write(name, s) pcall(function() ctx.storage:write(name, s) end) end
-local function gc() pcall(function() ctx:gc() end) end
-local function refresh() pcall(function() ctx:invalidate() end) end
+local function an(ao, ap) pcall(function() ctx.storage:write(ao, ap) end) end
+local function ao() pcall(function() ctx:gc() end) end
+local function ap() pcall(function() ctx:invalidate() end) end
 -- a host that can close the app itself (the KOReader plugin) gets a "<" on the home header
-local function can_quit()
-  local ok, f = pcall(function() return ctx.host_quit end)
-  return ok and type(f) == 'function'
+local function aq()
+  local ar, as = pcall(function() return ctx.host_quit end)
+  return ar and type(as) == 'function'
 end
-local function now_day()
-  local ok, t = pcall(function() return ctx.clock:now() end)
-  local sec = ok and type(t) == 'table' and tonumber(t.local_sec or t.epoch_sec) or 0
-  return idiv(sec, 86400)
+local function ar()
+  local as, at = pcall(function() return ctx.clock:now() end)
+  local au = as and type(at) == 'table' and tonumber(at.local_sec or at.epoch_sec) or 0
+  return a(au, 86400)
 end
 
 ------------------------------------------------------------------ data
 
-local function load_cats()
-  cats, cat_by_key, groups_of, meta, guide_cat, atlas_cat, atlas_sys = {}, {}, {}, {}, nil, nil, {}
-  trade_cat = nil
-  local s = pkg_read('cats.tsv')
-  if not s then status = 'Catalog data missing'; return end
-  for line in s:gmatch('[^\n]+') do
-    local f = split(line, '\t')
-    if f[1] == 'C' then
-      local c = { key = f[2], label = f[3], count = tonumber(f[4]) or 0 }
+local function as()
+  s, t, u, v, w, I, W = {}, {}, {}, {}, nil, nil, {}
+  J = nil
+  local at = am('cats.tsv')
+  if not at then z = 'Catalog data missing'; return end
+  for au in at:gmatch('[^\n]+') do
+    local av = ae(au, '\t')
+    if av[1] == 'C' then
+      local aw = { key = av[2], label = av[3], count = tonumber(av[4]) or 0 }
       -- the Guide (keybinds, how things work) has its own tab instead of a tile on the grid
-      if c.key == 'guide' then guide_cat = c
-      elseif c.key == 'atlas' then atlas_cat = c
-      elseif c.key == 'trade' then trade_cat = c
-      else cats[#cats + 1] = c end
-      cat_by_key[c.key] = c
-      groups_of[c.key] = {}
-    elseif f[1] == 'G' and groups_of[f[2]] then
-      local gr = groups_of[f[2]]
-      gr[#gr + 1] = f[3] .. '	' .. (f[4] or '0')      -- "name<tab>count": a string each, not a table
-    elseif f[1] == 'M' then
-      meta[f[2]] = f[3]
-    elseif f[1] == 'Y' then
-      atlas_sys[#atlas_sys + 1] = { name = f[2], star = f[3], bodies = {} }
-    elseif f[1] == 'A' then
-      for _k, sy in ipairs(atlas_sys) do
-        if sy.name == f[2] then sy.bodies[#sy.bodies + 1] = { id = f[3], name = f[4], ring = tonumber(f[5]) or 0, kind = f[6] } end
+      if aw.key == 'guide' then w = aw
+      elseif aw.key == 'atlas' then I = aw
+      elseif aw.key == 'trade' then J = aw
+      else s[#s + 1] = aw end
+      t[aw.key] = aw
+      u[aw.key] = {}
+    elseif av[1] == 'G' and u[av[2]] then
+      local aw = u[av[2]]
+      aw[#aw + 1] = av[3] .. '	' .. (av[4] or '0')      -- "name<tab>count": a string each, not a table
+    elseif av[1] == 'M' then
+      v[av[2]] = av[3]
+    elseif av[1] == 'Y' then
+      W[#W + 1] = { name = av[2], star = av[3], bodies = {} }
+    elseif av[1] == 'A' then
+      for aw, ax in ipairs(W) do
+        if ax.name == av[2] then ax.bodies[#ax.bodies + 1] = { id = av[3], name = av[4], ring = tonumber(av[5]) or 0, kind = av[6] } end
       end
     end
   end
 end
 
 -- a sub-line stored once (tools/pack_index.py): "^<base36>" is line n+1 of u_<key>.tsv
-list.unsub = function(key, s)
-  if list.ud_key ~= key then list.ud, list.ud_key = split(pkg_read('u_' .. key .. '.tsv') or '', '\n'), key end
-  return list.ud[(tonumber(s:sub(2), 36) or -1) + 1] or s
+B.unsub = function(at, au)
+  if B.ud_key ~= at then B.ud, B.ud_key = ae(am('u_' .. at .. '.tsv') or '', '\n'), at end
+  return B.ud[(tonumber(au:sub(2), 36) or -1) + 1] or au
 end
-local function row_from(key, line)
-  local f = split(line, '\t')
-  if (f[3] or ''):byte(1) == 94 then f[3] = list.unsub(key, f[3]) end
+local function at(au, av)
+  local aw = ae(av, '\t')
+  if (aw[3] or ''):byte(1) == 94 then aw[3] = B.unsub(au, aw[3]) end
   -- a route's stat ends "|<profit for a run>"
-  local st, run = (f[8] or ''):match('^(.-)|(%d+)$')
-  return { key = key, id = f[1], name = f[2] or '?', sub = f[3] or '', group = f[4] or '', shard = f[5] or '0',
-           img = f[6] or '', badge = f[7] or '', stat = st or f[8] or '', run = tonumber(run) }
+  local ax, ay = (aw[8] or ''):match('^(.-)|(%d+)$')
+  return { key = au, id = aw[1], name = aw[2] or '?', sub = aw[3] or '', group = aw[4] or '', shard = aw[5] or '0',
+           img = aw[6] or '', badge = aw[7] or '', stat = ax or aw[8] or '', run = tonumber(ay) }
 end
-local function parse_row(key, s, off)
-  local e = s:find('\n', off, true) or (#s + 1)
-  return row_from(key, s:sub(off, e - 1))
+local function au(av, aw, ax)
+  local ay = aw:find('\n', ax, true) or (#aw + 1)
+  return at(av, aw:sub(ax, ay - 1))
 end
-local function line_offsets(s)
-  local offs, i = {}, 1
-  while i <= #s do
-    offs[#offs + 1] = i
-    local e = s:find('\n', i, true)
-    if not e then break end
-    i = e + 1
+local function av(aw)
+  local ax, ay = {}, 1
+  while ay <= #aw do
+    ax[#ax + 1] = ay
+    local az = aw:find('\n', ay, true)
+    if not az then break end
+    ay = az + 1
   end
-  return offs
+  return ax
 end
 -- a list's line offsets packed three bytes each into one string (a table of 2,500 numbers takes
 -- five times the heap); offs_pack({...}) -> string, list.oat(s, i) -> number or nil.
 -- Built from one-byte strings (there are only 256, each held once) in 768-byte chunks: a short
 -- string per offset filled Lua's string table, which then doubled and stayed doubled
-local function offs_pack(t)
-  local out, ch, c = {}, {}, string.char
-  for _k, v in ipairs(t) do
-    ch[#ch + 1] = c(idiv(v, 65536) % 256); ch[#ch + 1] = c(idiv(v, 256) % 256); ch[#ch + 1] = c(v % 256)
-    if #ch >= 768 then out[#out + 1] = table.concat(ch); ch = {} end
+local function aw(ax)
+  local ay, az, aA = {}, {}, string.char
+  for aB, aC in ipairs(ax) do
+    az[#az + 1] = aA(a(aC, 65536) % 256); az[#az + 1] = aA(a(aC, 256) % 256); az[#az + 1] = aA(aC % 256)
+    if #az >= 768 then ay[#ay + 1] = table.concat(az); az = {} end
   end
-  out[#out + 1] = table.concat(ch)
-  return table.concat(out)
+  ay[#ay + 1] = table.concat(az)
+  return table.concat(ay)
 end
 -- the base-36 id at s[p] up to a tab or line end, as a number (no string made)
-list.idn = function(s, p)
-  local n = 0
+B.idn = function(ax, ay)
+  local az = 0
   while true do
-    local b = s:byte(p)
-    if not b or b == 9 or b == 10 then return n end
-    n = n * 36 + (b <= 57 and b - 48 or (b >= 97 and b - 87 or b - 55))
-    p = p + 1
+    local aA = ax:byte(ay)
+    if not aA or aA == 9 or aA == 10 then return az end
+    az = az * 36 + (aA <= 57 and aA - 48 or (aA >= 97 and aA - 87 or aA - 55))
+    ay = ay + 1
   end
 end
-list.oat = function(s, i)
-  local a, b, c = s:byte(i * 3 - 2, i * 3)
-  return c and (a * 65536 + b * 256 + c) or nil
+B.oat = function(ax, ay)
+  local az, aA, aB = ax:byte(ay * 3 - 2, ay * 3)
+  return aB and (az * 65536 + aA * 256 + aB) or nil
 end
-local function list_row(i)
+local function ax(ay)
   -- a category list's text is let go while an entry is open (see open_entry): read it again
-  if not list.src and list.lazy then list.src = pkg_read('i_' .. list.lazy .. '.tsv') or ''; list.lazy = nil end
-  if list.items then
-    local v = list.items[i]
-    if type(v) == 'number' then return parse_row(list.key, list.src, v) end
-    if type(v) == 'string' then
+  if not B.src and B.lazy then B.src = am('i_' .. B.lazy .. '.tsv') or ''; B.lazy = nil end
+  if B.items then
+    local az = B.items[ay]
+    if type(az) == 'number' then return au(B.key, B.src, az) end
+    if type(az) == 'string' then
       -- a packed shop item: name, key, id, sub, shard, img, price, best paid anywhere, kind
-      local f = split(v, '\t')
-      return { name = f[1], key = f[2], id = f[3], sub = f[4], own_sub = f[4], shard = f[5], img = f[6],
-               stat = f[7], kind = f[9], best = (f[8] or '') ~= '' and f[8] or nil, badge = '', group = '',
-               fold = list.folds and list.folds[v] }
+      local aA = ae(az, '\t')
+      return { name = aA[1], key = aA[2], id = aA[3], sub = aA[4], own_sub = aA[4], shard = aA[5], img = aA[6],
+               stat = aA[7], kind = aA[9], best = (aA[8] or '') ~= '' and aA[8] or nil, badge = '', group = '',
+               fold = B.folds and B.folds[az] }
     end
-    return v
+    return az
   end
-  local off = list.offs and list.oat(list.offs, i)
-  return off and parse_row(list.key, list.src, off) or nil
+  local az = B.offs and B.oat(B.offs, ay)
+  return az and au(B.key, B.src, az) or nil
 end
 
 -- "\n"-led shard file: the text after "\n<id>\t" up to the line's end. Not cached: the heap is small.
-local function shard_line(file, id)
-  local s = pkg_read(file)
-  if not s then return nil end
-  local a = s:find('\n' .. id .. '\t', 1, true)
-  if not a then return nil end
-  local b = s:find('\n', a + 1, true) or (#s + 1)
-  return s:sub(a + #id + 2, b - 1)
+local function ay(az, aA)
+  local aB = am(az)
+  if not aB then return nil end
+  local aC = aB:find('\n' .. aA .. '\t', 1, true)
+  if not aC then return nil end
+  local aD = aB:find('\n', aC + 1, true) or (#aB + 1)
+  return aB:sub(aC + #aA + 2, aD - 1)
 end
 
-local function release(img)
-  if img then pcall(function() img:release() end) end
+local function az(aA)
+  if aA then pcall(function() aA:release() end) end
 end
-local function load_picture(key, id, shard)
-  if not shard or shard == '' then return nil end
-  local b64 = shard_line('m_' .. key .. '_' .. shard .. '.tsv', id)
-  gc()
-  if not b64 then return nil end
-  local ok, bytes = pcall(function() return ctx.base64:decode(b64) end)
-  b64 = nil
-  if not ok or type(bytes) ~= 'string' then return nil end
-  local ok2, img = pcall(function() return ctx.image:decode(bytes) end)
-  bytes = nil
-  gc()
-  return ok2 and img or nil
+local function aA(aB, aC, aD)
+  if not aD or aD == '' then return nil end
+  local aE = ay('m_' .. aB .. '_' .. aD .. '.tsv', aC)
+  ao()
+  if not aE then return nil end
+  local aF, aG = pcall(function() return ctx.base64:decode(aE) end)
+  aE = nil
+  if not aF or type(aG) ~= 'string' then return nil end
+  local aH, aI = pcall(function() return ctx.image:decode(aG) end)
+  aG = nil
+  ao()
+  return aH and aI or nil
 end
-local function img_size(img)
-  local ok, w, h = pcall(function() return img.width, img.height end)
-  if ok and tonumber(w) and tonumber(h) then return tonumber(w), tonumber(h) end
+local function aB(aC)
+  local aD, aE, aF = pcall(function() return aC.width, aC.height end)
+  if aD and tonumber(aE) and tonumber(aF) then return tonumber(aE), tonumber(aF) end
   return 0, 0
 end
 
-local function load_favs()
-  favs = {}
-  for line in (store_read('fav.txt') or ''):gmatch('[^\n]+') do
-    local f = split(line, '\t')
-    if #f >= 2 then favs[#favs + 1] = { key = f[1], id = f[2], name = f[3] or '?', sub = f[4] or '' } end
+local function aC()
+  x = {}
+  for aD in (ah('fav.txt') or ''):gmatch('[^\n]+') do
+    local aE = ae(aD, '\t')
+    if #aE >= 2 then x[#x + 1] = { key = aE[1], id = aE[2], name = aE[3] or '?', sub = aE[4] or '' } end
   end
 end
-local function save_favs()
-  local out = {}
-  for _k, v in ipairs(favs) do out[#out + 1] = table.concat({ v.key, v.id, v.name, v.sub }, '\t') end
-  store_write('fav.txt', table.concat(out, '\n') .. '\n')
+local function aD()
+  local aE = {}
+  for aF, aG in ipairs(x) do aE[#aE + 1] = table.concat({ aG.key, aG.id, aG.name, aG.sub }, '\t') end
+  an('fav.txt', table.concat(aE, '\n') .. '\n')
 end
-local function fav_index(key, name)
-  for k, v in ipairs(favs) do if v.key == key and v.name == name then return k end end
+local function aE(aF, aG)
+  for aH, aI in ipairs(x) do if aI.key == aF and aI.name == aG then return aH end end
   return nil
 end
 
 ------------------------------------------------------------------ drawing kit
 
-local function text(g, x, y, s, fname, color)
-  g:text(x, y, s, { font = font(fname), color = color or BLACK })
+local function aF(aG, aH, aI, aJ, aK, aL)
+  aG:text(aH, aI, aJ, { font = Y(aK), color = aL or q })
 end
-local function bold(g, x, y, s, fname, color)  -- the system fonts have one weight: draw twice
-  text(g, x, y, s, fname, color)
-  text(g, x + 1, y, s, fname, color)
+local function aG(aH, aI, aJ, aK, aL, aM)  -- the system fonts have one weight: draw twice
+  aF(aH, aI, aJ, aK, aL, aM)
+  aF(aH, aI + 1, aJ, aK, aL, aM)
 end
-local function text_r(g, xr, y, s, fname) text(g, xr - width(fname, s), y, s, fname) end
-local function text_c(g, xc, y, s, fname, color) text(g, xc - idiv(width(fname, s), 2), y, s, fname, color) end
-local function bold_r(g, xr, y, s, fname) bold(g, xr - width(fname, s) - 1, y, s, fname) end
+local function aH(aI, aJ, aK, aL, aM) aF(aI, aJ - Z(aM, aL), aK, aL, aM) end
+local function aI(aJ, aK, aL, aM, aN, aO) aF(aJ, aK - a(Z(aN, aM), 2), aL, aM, aN, aO) end
+local function aJ(aK, aL, aM, aN, aO) aG(aK, aL - Z(aO, aN) - 1, aM, aN, aO) end
 
-local function rrect(g, x, y, w, h, r, opts)
-  opts = opts or {}
-  g:rect(x, y, w, h, { radius = r, line_width = opts.lw or 2, fill = opts.fill or false })
+local function aK(aL, aM, aN, aO, aP, aQ, aR)
+  aR = aR or {}
+  aL:rect(aM, aN, aO, aP, { radius = aQ, line_width = aR.lw or 2, fill = aR.fill or false })
 end
-local function hrule(g, x, y, w, t) g:rect(x, y, w, t or 1, { fill = true }) end
-local function dashed(g, x, y, w)
-  local i = 0
-  while i < w do
-    g:line(x + i, y, x + math.min(i + 9, w), y)
-    i = i + 15
+local function aL(aM, aN, aO, aP, aQ) aM:rect(aN, aO, aP, aQ or 1, { fill = true }) end
+local function aM(aN, aO, aP, aQ)
+  local aR = 0
+  while aR < aQ do
+    aN:line(aO + aR, aP, aO + math.min(aR + 9, aQ), aP)
+    aR = aR + 15
   end
 end
 -- a pill: solid = black with white text; returns its width
-local function pill(g, x, y, s, solid, fname, h)
-  fname = fname or 'small'
-  h = h or 30
-  local w = width(fname, s) + 24
-  if solid then
-    rrect(g, x, y, w, h, idiv(h, 2), { fill = true })
-    bold(g, x + 12, y + idiv((h - line_h(fname)), 2), s, fname, WHITE)
+local function aN(aO, aP, aQ, aR, aS, aT, aU)
+  aT = aT or 'small'
+  aU = aU or 30
+  local aV = Z(aT, aR) + 24
+  if aS then
+    aK(aO, aP, aQ, aV, aU, a(aU, 2), { fill = true })
+    aG(aO, aP + 12, aQ + a((aU - aa(aT)), 2), aR, aT, r)
   else
-    rrect(g, x, y, w, h, idiv(h, 2), { lw = 2 })
-    text(g, x + 12, y + idiv((h - line_h(fname)), 2), s, fname)
+    aK(aO, aP, aQ, aV, aU, a(aU, 2), { lw = 2 })
+    aF(aO, aP + 12, aQ + a((aU - aa(aT)), 2), aR, aT)
   end
-  return w
+  return aV
 end
-local function pill_w(s, fname) return width(fname or 'small', s) + 24 end
+local function aO(aP, aQ) return Z(aQ or 'small', aP) + 24 end
 -- a progress bar: outlined pill filled to ratio 0..1
-local function bar(g, x, y, w, h, ratio)
-  rrect(g, x, y, w, h, idiv(h, 2), { lw = 2 })
-  local fw = math.floor((w - 4) * math.max(0, math.min(1, ratio)))
-  if fw >= h - 4 then rrect(g, x + 2, y + 2, fw, h - 4, idiv((h - 4), 2), { fill = true }) end
+local function aP(aQ, aR, aS, aT, aU, aV)
+  aK(aQ, aR, aS, aT, aU, a(aU, 2), { lw = 2 })
+  local aW = math.floor((aT - 4) * math.max(0, math.min(1, aV)))
+  if aW >= aU - 4 then aK(aQ, aR + 2, aS + 2, aW, aU - 4, a((aU - 4), 2), { fill = true }) end
 end
-local function chevron_left(g, x, y, s)
-  g:polyline({ x + s, y, x, y + s, x + s, y + 2 * s })
-  g:polyline({ x + s + 1, y, x + 1, y + s, x + s + 1, y + 2 * s })
+local function aQ(aR, aS, aT, aU)
+  aR:polyline({ aS + aU, aT, aS, aT + aU, aS + aU, aT + 2 * aU })
+  aR:polyline({ aS + aU + 1, aT, aS + 1, aT + aU, aS + aU + 1, aT + 2 * aU })
 end
-local function chevron_right(g, x, y, s)
-  g:polyline({ x, y, x + s, y + s, x, y + 2 * s })
-  g:polyline({ x + 1, y, x + s + 1, y + s, x + 1, y + 2 * s })
+local function aR(aS, aT, aU, aV)
+  aS:polyline({ aT, aU, aT + aV, aU + aV, aT, aU + 2 * aV })
+  aS:polyline({ aT + 1, aU, aT + aV + 1, aU + aV, aT + 1, aU + 2 * aV })
 end
-local function star(g, cx, cy, r, filled)
-  local pts = {}
-  for k = 0, 9 do
-    local a = -math.pi / 2 + k * math.pi / 5
-    local rr = (k % 2 == 0) and r or r * 0.45
-    pts[#pts + 1] = math.floor(cx + rr * math.cos(a) + 0.5)
-    pts[#pts + 1] = math.floor(cy + rr * math.sin(a) + 0.5)
+local function aS(aT, aU, aV, aW, aX)
+  local aY = {}
+  for aZ = 0, 9 do
+    local a0 = -math.pi / 2 + aZ * math.pi / 5
+    local a1 = (aZ % 2 == 0) and aW or aW * 0.45
+    aY[#aY + 1] = math.floor(aU + a1 * math.cos(a0) + 0.5)
+    aY[#aY + 1] = math.floor(aV + a1 * math.sin(a0) + 0.5)
   end
-  if filled then g:polygon(pts, { fill = true }) else
-    pts[#pts + 1] = pts[1]; pts[#pts + 1] = pts[2]
-    g:polyline(pts)
+  if aX then aT:polygon(aY, { fill = true }) else
+    aY[#aY + 1] = aY[1]; aY[#aY + 1] = aY[2]
+    aT:polyline(aY)
   end
 end
 
 -- category icons, drawn in a 36x36 box at (x, y)
 local ICONS = {
-  ships = function(g, x, y)
-    g:polygon({ x + 18, y + 1, x + 30, y + 30, x + 18, y + 23, x + 6, y + 30 }, { fill = true })
-    g:line(x + 1, y + 34, x + 10, y + 34); g:line(x + 26, y + 34, x + 35, y + 34)
+  ships = function(aT, aU, aV)
+    aT:polygon({ aU + 18, aV + 1, aU + 30, aV + 30, aU + 18, aV + 23, aU + 6, aV + 30 }, { fill = true })
+    aT:line(aU + 1, aV + 34, aU + 10, aV + 34); aT:line(aU + 26, aV + 34, aU + 35, aV + 34)
   end,
-  ground = function(g, x, y)
-    g:rect(x + 2, y + 12, 32, 13, { radius = 4, line_width = 3 })
-    g:polygon({ x + 9, y + 12, x + 13, y + 4, x + 25, y + 4, x + 29, y + 12 }, {})
-    g:circle(x + 9, y + 28, 5, { fill = true }); g:circle(x + 27, y + 28, 5, { fill = true })
+  ground = function(aT, aU, aV)
+    aT:rect(aU + 2, aV + 12, 32, 13, { radius = 4, line_width = 3 })
+    aT:polygon({ aU + 9, aV + 12, aU + 13, aV + 4, aU + 25, aV + 4, aU + 29, aV + 12 }, {})
+    aT:circle(aU + 9, aV + 28, 5, { fill = true }); aT:circle(aU + 27, aV + 28, 5, { fill = true })
   end,
-  shipwpn = function(g, x, y)
-    g:circle(x + 18, y + 18, 13, { line_width = 3 })
-    g:circle(x + 18, y + 18, 3, { fill = true })
-    g:line(x + 18, y + 0, x + 18, y + 9); g:line(x + 18, y + 27, x + 18, y + 36)
-    g:line(x + 0, y + 18, x + 9, y + 18); g:line(x + 27, y + 18, x + 36, y + 18)
+  shipwpn = function(aT, aU, aV)
+    aT:circle(aU + 18, aV + 18, 13, { line_width = 3 })
+    aT:circle(aU + 18, aV + 18, 3, { fill = true })
+    aT:line(aU + 18, aV + 0, aU + 18, aV + 9); aT:line(aU + 18, aV + 27, aU + 18, aV + 36)
+    aT:line(aU + 0, aV + 18, aU + 9, aV + 18); aT:line(aU + 27, aV + 18, aU + 36, aV + 18)
   end,
-  missiles = function(g, x, y)
-    g:polygon({ x + 4, y + 32, x + 26, y + 10, x + 33, y + 3, x + 30, y + 13, x + 8, y + 35 }, { fill = true })
-    g:polygon({ x + 4, y + 22, x + 12, y + 24, x + 2, y + 34 }, { fill = true })
-    g:polygon({ x + 14, y + 32, x + 12, y + 24, x + 2, y + 34 }, { fill = true })
+  missiles = function(aT, aU, aV)
+    aT:polygon({ aU + 4, aV + 32, aU + 26, aV + 10, aU + 33, aV + 3, aU + 30, aV + 13, aU + 8, aV + 35 }, { fill = true })
+    aT:polygon({ aU + 4, aV + 22, aU + 12, aV + 24, aU + 2, aV + 34 }, { fill = true })
+    aT:polygon({ aU + 14, aV + 32, aU + 12, aV + 24, aU + 2, aV + 34 }, { fill = true })
   end,
-  comps = function(g, x, y)
-    g:rect(x + 8, y + 8, 20, 20, { radius = 3, line_width = 3 })
-    g:rect(x + 14, y + 14, 8, 8, { fill = true })
-    for k = 0, 2 do
-      local o = 11 + k * 7
-      g:line(x + o, y + 1, x + o, y + 7); g:line(x + o, y + 29, x + o, y + 35)
-      g:line(x + 1, y + o, x + 7, y + o); g:line(x + 29, y + o, x + 35, y + o)
+  comps = function(aT, aU, aV)
+    aT:rect(aU + 8, aV + 8, 20, 20, { radius = 3, line_width = 3 })
+    aT:rect(aU + 14, aV + 14, 8, 8, { fill = true })
+    for aW = 0, 2 do
+      local aX = 11 + aW * 7
+      aT:line(aU + aX, aV + 1, aU + aX, aV + 7); aT:line(aU + aX, aV + 29, aU + aX, aV + 35)
+      aT:line(aU + 1, aV + aX, aU + 7, aV + aX); aT:line(aU + 29, aV + aX, aU + 35, aV + aX)
     end
   end,
-  mining = function(g, x, y)
-    g:polygon({ x + 8, y + 4, x + 28, y + 4, x + 35, y + 14, x + 18, y + 34, x + 1, y + 14 }, {})
-    g:line(x + 1, y + 14, x + 35, y + 14)
-    g:polyline({ x + 8, y + 4, x + 13, y + 14, x + 18, y + 34, x + 23, y + 14, x + 28, y + 4 })
+  mining = function(aT, aU, aV)
+    aT:polygon({ aU + 8, aV + 4, aU + 28, aV + 4, aU + 35, aV + 14, aU + 18, aV + 34, aU + 1, aV + 14 }, {})
+    aT:line(aU + 1, aV + 14, aU + 35, aV + 14)
+    aT:polyline({ aU + 8, aV + 4, aU + 13, aV + 14, aU + 18, aV + 34, aU + 23, aV + 14, aU + 28, aV + 4 })
   end,
-  fpswpn = function(g, x, y)
-    g:polygon({ x + 1, y + 8, x + 35, y + 8, x + 35, y + 16, x + 17, y + 16, x + 13, y + 33, x + 4, y + 33, x + 7, y + 16, x + 1, y + 16 }, { fill = true })
-    g:rect(x + 16, y + 16, 6, 7, { line_width = 2 })
+  fpswpn = function(aT, aU, aV)
+    aT:polygon({ aU + 1, aV + 8, aU + 35, aV + 8, aU + 35, aV + 16, aU + 17, aV + 16, aU + 13, aV + 33, aU + 4, aV + 33, aU + 7, aV + 16, aU + 1, aV + 16 }, { fill = true })
+    aT:rect(aU + 16, aV + 16, 6, 7, { line_width = 2 })
   end,
-  armor = function(g, x, y)
-    g:polygon({ x + 18, y + 1, x + 33, y + 7, x + 31, y + 23, x + 18, y + 35, x + 5, y + 23, x + 3, y + 7 }, {})
-    g:polygon({ x + 9, y + 12, x + 27, y + 12, x + 24, y + 19, x + 12, y + 19 }, { fill = true })
+  armor = function(aT, aU, aV)
+    aT:polygon({ aU + 18, aV + 1, aU + 33, aV + 7, aU + 31, aV + 23, aU + 18, aV + 35, aU + 5, aV + 23, aU + 3, aV + 7 }, {})
+    aT:polygon({ aU + 9, aV + 12, aU + 27, aV + 12, aU + 24, aV + 19, aU + 12, aV + 19 }, { fill = true })
   end,
-  attach = function(g, x, y)
-    g:rect(x + 6, y + 12, 24, 12, { radius = 5, line_width = 3 })
-    g:circle(x + 5, y + 18, 5, { line_width = 2 }); g:circle(x + 31, y + 18, 5, { line_width = 2 })
-    g:line(x + 12, y + 6, x + 12, y + 12); g:line(x + 24, y + 6, x + 24, y + 12)
+  attach = function(aT, aU, aV)
+    aT:rect(aU + 6, aV + 12, 24, 12, { radius = 5, line_width = 3 })
+    aT:circle(aU + 5, aV + 18, 5, { line_width = 2 }); aT:circle(aU + 31, aV + 18, 5, { line_width = 2 })
+    aT:line(aU + 12, aV + 6, aU + 12, aV + 12); aT:line(aU + 24, aV + 6, aU + 24, aV + 12)
   end,
 }
-local TAB_ICONS = {
-  trade = function(g, x, y)   -- a cargo crate
-    g:rect(x + 2, y + 4, 26, 22, { radius = 3, line_width = 3 })
-    g:line(x + 2, y + 12, x + 28, y + 12); g:line(x + 2, y + 13, x + 28, y + 13)
-    g:rect(x + 12, y + 4, 6, 9, { fill = true })
+local aT = {
+  trade = function(aT, aU, aV)   -- a cargo crate
+    aT:rect(aU + 2, aV + 4, 26, 22, { radius = 3, line_width = 3 })
+    aT:line(aU + 2, aV + 12, aU + 28, aV + 12); aT:line(aU + 2, aV + 13, aU + 28, aV + 13)
+    aT:rect(aU + 12, aV + 4, 6, 9, { fill = true })
   end,
-  atlas = function(g, x, y)   -- a ringed planet
-    g:circle(x + 14, y + 15, 9, { line_width = 3 })
-    g:rect(x, y + 14, 28, 3, { fill = true })
+  atlas = function(aT, aU, aV)   -- a ringed planet
+    aT:circle(aU + 14, aV + 15, 9, { line_width = 3 })
+    aT:rect(aU, aV + 14, 28, 3, { fill = true })
   end,
-  guide = function(g, x, y)   -- a keyboard
-    g:rect(x, y + 5, 30, 20, { radius = 4, line_width = 3 })
-    for i = 0, 3 do g:rect(x + 5 + i * 6, y + 10, 3, 3, { fill = true }) end
-    g:rect(x + 8, y + 17, 14, 3, { fill = true })
+  guide = function(aT, aU, aV)   -- a keyboard
+    aT:rect(aU, aV + 5, 30, 20, { radius = 4, line_width = 3 })
+    for aW = 0, 3 do aT:rect(aU + 5 + aW * 6, aV + 10, 3, 3, { fill = true }) end
+    aT:rect(aU + 8, aV + 17, 14, 3, { fill = true })
   end,
-  home = function(g, x, y)
-    g:polygon({ x + 2, y + 14, x + 14, y + 3, x + 26, y + 14 }, { fill = true })
-    g:rect(x + 6, y + 14, 16, 12, { line_width = 3 })
+  home = function(aT, aU, aV)
+    aT:polygon({ aU + 2, aV + 14, aU + 14, aV + 3, aU + 26, aV + 14 }, { fill = true })
+    aT:rect(aU + 6, aV + 14, 16, 12, { line_width = 3 })
   end,
-  search = function(g, x, y)
-    g:circle(x + 11, y + 11, 8, { line_width = 3 })
-    g:line(x + 17, y + 17, x + 26, y + 26); g:line(x + 18, y + 17, x + 27, y + 26)
+  search = function(aT, aU, aV)
+    aT:circle(aU + 11, aV + 11, 8, { line_width = 3 })
+    aT:line(aU + 17, aV + 17, aU + 26, aV + 26); aT:line(aU + 18, aV + 17, aU + 27, aV + 26)
   end,
-  saved = function(g, x, y) star(g, x + 14, y + 14, 13, false) end,
-  about = function(g, x, y)
-    g:circle(x + 14, y + 14, 12, { line_width = 3 })
-    g:rect(x + 13, y + 12, 3, 9, { fill = true }); g:rect(x + 13, y + 7, 3, 3, { fill = true })
+  saved = function(aT, aU, aV) aS(aT, aU + 14, aV + 14, 13, false) end,
+  about = function(aT, aU, aV)
+    aT:circle(aU + 14, aV + 14, 12, { line_width = 3 })
+    aT:rect(aU + 13, aV + 12, 3, 9, { fill = true }); aT:rect(aU + 13, aV + 7, 3, 3, { fill = true })
   end,
 }
 
 -- the header: "< Title" (or a plain title on home) and a right-hand note, then a thick rule
-local function header(g, title, right, back)
-  local x = M
-  if back then chevron_left(g, M, 22, 10); x = M + 22 end
-  bold(g, x, 18, fit(title, 'large', CW - (x - M) - (right and (width('small', right) + 16) or 0)), 'large')
-  if right then text_r(g, W - M, 26, right, 'small') end
-  hrule(g, M, RULE_Y, CW, 3)
+local function aU(aV, aW, aX, aY)
+  local aZ = d
+  if aY then aQ(aV, d, 22, 10); aZ = d + 22 end
+  aG(aV, aZ, 18, ac(aW, 'large', f - (aZ - d) - (aX and (Z('small', aX) + 16) or 0)), 'large')
+  if aX then aH(aV, b - d, 26, aX, 'small') end
+  aL(aV, d, g, f, 3)
 end
 -- the footer: a rule, then "< 1 / 5 · hint >" (pager() before footer() sets the page; one page: the hint only)
-local footer, pager
+local aV, aW
 do
-local pg = { cur = 1, n = 1 }
-pager = function(g, cur, total) pg.cur, pg.n = cur, total end
-footer = function(g, hint)
-  hrule(g, 0, FOOT_Y, W, 2)
-  local s = hint or ''
-  if pg.n > 1 then
-    s = pg.cur .. ' / ' .. pg.n .. (s ~= '' and ('  ·  ' .. s) or '')
-    if pg.cur > 1 then chevron_left(g, M, FOOT_Y + 15, 10) end
-    if pg.cur < pg.n then chevron_right(g, W - M - 10, FOOT_Y + 15, 10) end
+local aX = { cur = 1, n = 1 }
+aW = function(aY, aZ, a0) aX.cur, aX.n = aZ, a0 end
+aV = function(aY, aZ)
+  aL(aY, 0, i, b, 2)
+  local a0 = aZ or ''
+  if aX.n > 1 then
+    a0 = aX.cur .. ' / ' .. aX.n .. (a0 ~= '' and ('  ·  ' .. a0) or '')
+    if aX.cur > 1 then aQ(aY, d, i + 15, 10) end
+    if aX.cur < aX.n then aR(aY, b - d - 10, i + 15, 10) end
   end
-  if s ~= '' then text_c(g, idiv(W, 2), FOOT_Y + 14, fit(s, 'small', CW - 60), 'small') end
-  pg.cur, pg.n = 1, 1
+  if a0 ~= '' then aI(aY, a(b, 2), i + 14, ac(a0, 'small', f - 60), 'small') end
+  aX.cur, aX.n = 1, 1
 end
 end
-local function in_box(x, y, bx, by, bw, bh) return x >= bx and x < bx + bw and y >= by and y < by + bh end
-local function pager_hit(x, y)
-  if y < FOOT_Y - 4 then return nil end
-  if x < 130 then return -1 elseif x > W - 130 then return 1 end
+local function aX(aY, aZ, a0, a1, a2, a3) return aY >= a0 and aY < a0 + a2 and aZ >= a1 and aZ < a1 + a3 end
+local function aY(aZ, a0)
+  if a0 < i - 4 then return nil end
+  if aZ < 130 then return -1 elseif aZ > b - 130 then return 1 end
   return nil
 end
 
 ------------------------------------------------------------------ navigation
 
 -- snap: the entry being left when going from one entry to another (open_entry passes it)
-local function go(to, snap)
-  stack[#stack + 1] = screen
-  if screen == 'detail' then det_hist[#det_hist + 1] = snap or { row = det.row, page = det.page } end
-  screen = to
-  status = nil
+local function aZ(a0, a1)
+  A[#A + 1] = y
+  if y == 'detail' then H[#H + 1] = a1 or { row = D.row, page = D.page } end
+  y = a0
+  z = nil
 end
-local function back()
-  status = nil
-  if #stack == 0 then screen = 'home'; return false end
-  screen = table.remove(stack)
-  if screen == 'detail' then
+local function a0()
+  z = nil
+  if #A == 0 then y = 'home'; return false end
+  y = table.remove(A)
+  if y == 'detail' then
     -- back onto an entry: show the one that was there (a link may have replaced it)
-    local h = table.remove(det_hist)
-    if h and h.row and load_entry and (not det.row or det.row.key ~= h.row.key or det.row.id ~= h.row.id) then
-      load_entry(h.row)
+    local a1 = table.remove(H)
+    if a1 and a1.row and G and (not D.row or D.row.key ~= a1.row.key or D.row.id ~= a1.row.id) then
+      G(a1.row)
     end
-    if h then det.page = math.max(1, math.min(h.page or 1, #det.pages)) end
+    if a1 then D.page = math.max(1, math.min(a1.page or 1, #D.pages)) end
   end
   return true
 end
 
-local function apply_group()
-  if not list.src and list.lazy then list.src = pkg_read('i_' .. list.lazy .. '.tsv') or ''; list.lazy = nil end
-  if not list.src then return end
-  list.items = nil
-  local all = line_offsets(list.src)
-  if list.group then
-    local out = {}
-    for _k, off in ipairs(all) do
-      local e = list.src:find('\n', off, true) or (#list.src + 1)
-      local grp = list.src:sub(off, e - 1):match('^[^\t]*\t[^\t]*\t[^\t]*\t([^\t]*)')
-      if grp == list.group then out[#out + 1] = off end
+local function a1()
+  if not B.src and B.lazy then B.src = am('i_' .. B.lazy .. '.tsv') or ''; B.lazy = nil end
+  if not B.src then return end
+  B.items = nil
+  local a2 = av(B.src)
+  if B.group then
+    local a3 = {}
+    for a4, a5 in ipairs(a2) do
+      local a6 = B.src:find('\n', a5, true) or (#B.src + 1)
+      local a7 = B.src:sub(a5, a6 - 1):match('^[^\t]*\t[^\t]*\t[^\t]*\t([^\t]*)')
+      if a7 == B.group then a3[#a3 + 1] = a5 end
     end
-    all = out
+    a2 = a3
   end
-  list.offs, list.n = offs_pack(all), #all
-  all = nil
-  if apply_sort then apply_sort() end
-  if list.key == 'guide' and not list.group and not list.sort then
+  B.offs, B.n = aw(a2), #a2
+  a2 = nil
+  if F then F() end
+  if B.key == 'guide' and not B.group and not B.sort then
     -- all of the Guide: its rows under a heading per group (How it works, Keybinds)
-    local items, head = {}, nil
-    for k = 1, list.n do
-      local off = list.oat(list.offs, k)
-      local grp = list.src:match('^[^\t]*\t[^\t]*\t[^\t]*\t([^\t\n]*)', off)
-      if not head or head.name ~= grp then head = { head = true, name = grp, n = 0 }; items[#items + 1] = head end
-      head.n = head.n + 1
-      items[#items + 1] = off      -- a row is kept as its offset (list_row parses it)
+    local a3, a4 = {}, nil
+    for a5 = 1, B.n do
+      local a6 = B.oat(B.offs, a5)
+      local a7 = B.src:match('^[^\t]*\t[^\t]*\t[^\t]*\t([^\t\n]*)', a6)
+      if not a4 or a4.name ~= a7 then a4 = { head = true, name = a7, n = 0 }; a3[#a3 + 1] = a4 end
+      a4.n = a4.n + 1
+      a3[#a3 + 1] = a6      -- a row is kept as its offset (list_row parses it)
     end
-    list.items, list.found, list.n = items, list.n, #items
+    B.items, B.found, B.n = a3, B.n, #a3
   end
 end
-local function set_items(items) list.src, list.offs, list.items, list.n, list.all, list.kinds, list.lazy, list.tsegs, list.up = nil, nil, items, #items, nil, nil, nil, nil, nil end
+local function a2(a3) B.src, B.offs, B.items, B.n, B.all, B.kinds, B.lazy, B.tsegs, B.up = nil, nil, a3, #a3, nil, nil, nil, nil, nil end
 
-local function leave_home()
-  release(feat.img); feat.img = nil
-  gc()
+local function a3()
+  az(E.img); E.img = nil
+  ao()
 end
 
-local function open_cat(c)
-  leave_home()
-  list.src, list.offs, list.items, list.all, list.kinds, list.lazy = nil, nil, nil, nil, nil, nil
-  gc()
-  list.src = pkg_read('i_' .. c.key .. '.tsv') or ''
-  list.kind, list.key, list.group, list.top, list.query = 'cat', c.key, nil, 1, nil
-  list.sort = nil
-  list.title = c.label
-  apply_group()
-  go('list')
+local function a4(a5)
+  a3()
+  B.src, B.offs, B.items, B.all, B.kinds, B.lazy = nil, nil, nil, nil, nil, nil
+  ao()
+  B.src = am('i_' .. a5.key .. '.tsv') or ''
+  B.kind, B.key, B.group, B.top, B.query = 'cat', a5.key, nil, 1, nil
+  B.sort = nil
+  B.title = a5.label
+  a1()
+  aZ('list')
 end
 
 -- Saved, grouped by kind in catalog order: a heading row ("SHIPS  3") then the entries by name,
 -- each with its current figure and size from the category index (one index file read at a time)
-local function saved_items()
-  local by, order = {}, {}
-  for _k, v in ipairs(favs) do
-    if not by[v.key] then by[v.key] = {}; order[#order + 1] = v.key end
-    local t = by[v.key]
-    t[#t + 1] = { key = v.key, id = v.id, name = v.name, sub = v.sub, group = '', fav = true, badge = '', stat = '' }
+local function a5()
+  local a6, a7 = {}, {}
+  for a8, a9 in ipairs(x) do
+    if not a6[a9.key] then a6[a9.key] = {}; a7[#a7 + 1] = a9.key end
+    local a_ = a6[a9.key]
+    a_[#a_ + 1] = { key = a9.key, id = a9.id, name = a9.name, sub = a9.sub, group = '', fav = true, badge = '', stat = '' }
   end
-  local rank = {}
-  for k, c in ipairs(cats) do rank[c.key] = k end
-  table.sort(order, function(a, b) return (rank[a] or 99) < (rank[b] or 99) or ((rank[a] or 99) == (rank[b] or 99) and a < b) end)
-  local items = {}
-  for _k, key in ipairs(order) do
-    local t = by[key]
-    local s = pkg_read('i_' .. key .. '.tsv')
-    if s then
-      s = '\n' .. s
-      for _j, it in ipairs(t) do
-        local a = s:find('\n' .. it.id .. '\t', 1, true)
-        if a then
-          local r = parse_row(key, s, a + 1)
-          it.sub, it.badge, it.stat = r.sub, r.badge, r.stat
+  local a8 = {}
+  for a9, a_ in ipairs(s) do a8[a_.key] = a9 end
+  table.sort(a7, function(a9, a_) return (a8[a9] or 99) < (a8[a_] or 99) or ((a8[a9] or 99) == (a8[a_] or 99) and a9 < a_) end)
+  local a9 = {}
+  for a_, ba in ipairs(a7) do
+    local bb = a6[ba]
+    local bc = am('i_' .. ba .. '.tsv')
+    if bc then
+      bc = '\n' .. bc
+      for bd, be in ipairs(bb) do
+        local bf = bc:find('\n' .. be.id .. '\t', 1, true)
+        if bf then
+          local bg = au(ba, bc, bf + 1)
+          be.sub, be.badge, be.stat = bg.sub, bg.badge, bg.stat
         end
       end
     end
-    s = nil
-    gc()
-    table.sort(t, function(a, b) return lower(a.name) < lower(b.name) end)
-    items[#items + 1] = { head = true, name = cat_by_key[key] and cat_by_key[key].label or key, n = #t }
-    for _j, it in ipairs(t) do items[#items + 1] = it end
+    bc = nil
+    ao()
+    table.sort(bb, function(bd, be) return af(bd.name) < af(be.name) end)
+    a9[#a9 + 1] = { head = true, name = t[ba] and t[ba].label or ba, n = #bb }
+    for bd, be in ipairs(bb) do a9[#a9 + 1] = be end
   end
-  return items
+  return a9
 end
-local function open_saved()
-  leave_home()
-  set_items(saved_items())
-  list.kind, list.key, list.group, list.top, list.query = 'saved', nil, nil, 1, nil
-  list.title = 'Saved'
-  go('list')
+local function a6()
+  a3()
+  a2(a5())
+  B.kind, B.key, B.group, B.top, B.query = 'saved', nil, nil, 1, nil
+  B.title = 'Saved'
+  aZ('list')
 end
-local function refresh_saved()
-  if screen ~= 'list' or list.kind ~= 'saved' then return end
-  set_items(saved_items())
-  if list.top > list.n then list.top = math.max(1, list.top - list_rows()) end
+local function a7()
+  if y ~= 'list' or B.kind ~= 'saved' then return end
+  a2(a5())
+  if B.top > B.n then B.top = math.max(1, B.top - V()) end
 end
 
-local function search(q)
-  q = lower((q or ''):gsub('^%s+', ''):gsub('%s+$', ''))
-  if q == '' then return end
-  leave_home()
-  local found, more, nf = {}, false, 0
-  list.src, list.offs, list.items = nil, nil, nil
-  local where = {}
-  for _k, c in ipairs(cats) do where[#where + 1] = c end
-  if guide_cat then where[#where + 1] = guide_cat end
-  if atlas_cat then where[#where + 1] = atlas_cat end
-  if trade_cat then where[#where + 1] = trade_cat end
-  for _k, c in ipairs(where) do
-    local s, head = pkg_read('i_' .. c.key .. '.tsv') or '', nil
-    for _k, ls in ipairs(list.hits(c.key, s, q)) do
-      local line = s:sub(ls, (s:find('\n', ls, true) or (#s + 1)) - 1)
+local function a8(a9)
+  a9 = af((a9 or ''):gsub('^%s+', ''):gsub('%s+$', ''))
+  if a9 == '' then return end
+  a3()
+  local a_, ba, bb = {}, false, 0
+  B.src, B.offs, B.items = nil, nil, nil
+  local bc = {}
+  for bd, be in ipairs(s) do bc[#bc + 1] = be end
+  if w then bc[#bc + 1] = w end
+  if I then bc[#bc + 1] = I end
+  if J then bc[#bc + 1] = J end
+  for bd, be in ipairs(bc) do
+    local bf, bg = am('i_' .. be.key .. '.tsv') or '', nil
+    for bh, bi in ipairs(B.hits(be.key, bf, a9)) do
+      local bj = bf:sub(bi, (bf:find('\n', bi, true) or (#bf + 1)) - 1)
       do
-        if nf < SEARCH_MAX then
+        if bb < p then
           -- results grouped by kind under a heading with the count
-          if not head then head = { head = true, name = c.label, key = c.key, n = 0 }; found[#found + 1] = head end
-          head.n, nf = head.n + 1, nf + 1
-          local r = row_from(c.key, line)
-          r.own_sub = r.sub
-          found[#found + 1] = r
+          if not bg then bg = { head = true, name = be.label, key = be.key, n = 0 }; a_[#a_ + 1] = bg end
+          bg.n, bb = bg.n + 1, bb + 1
+          local bk = at(be.key, bj)
+          bk.own_sub = bk.sub
+          a_[#a_ + 1] = bk
         else
-          more = true
+          ba = true
         end
       end
     end
-    s = nil
-    gc()
+    bf = nil
+    ao()
   end
   -- two kinds or more: a row of chips first, one a kind with its count; a tap jumps to it
-  local heads = {}
-  for i, r in ipairs(found) do if r.head then heads[#heads + 1] = i + 1 end end
-  if #heads > 1 then table.insert(found, 1, { chips = heads, name = '', sub = '', stat = '', badge = '' }) end
-  set_items(found)
-  list.kind, list.key, list.group, list.top, list.query = 'search', nil, nil, 1, q
-  list.title, list.found = 'Search', nf
-  if screen == 'list' and list.kind == 'search' then status = nil else go('list') end
-  if nf == 0 then status = 'Nothing found for "' .. q .. '"'
-  elseif more then status = 'First ' .. SEARCH_MAX .. ' matches shown' end
+  local bd = {}
+  for be, bf in ipairs(a_) do if bf.head then bd[#bd + 1] = be + 1 end end
+  if #bd > 1 then table.insert(a_, 1, { chips = bd, name = '', sub = '', stat = '', badge = '' }) end
+  a2(a_)
+  B.kind, B.key, B.group, B.top, B.query = 'search', nil, nil, 1, a9
+  B.title, B.found = 'Search', bb
+  if y == 'list' and B.kind == 'search' then z = nil else aZ('list') end
+  if bb == 0 then z = 'Nothing found for "' .. a9 .. '"'
+  elseif ba then z = 'First ' .. p .. ' matches shown' end
 end
-list.B36 = '0123456789abcdefghijklmnopqrstuvwxyz'
+B.B36 = '0123456789abcdefghijklmnopqrstuvwxyz'
 -- where q is in a list's names or sub-lines: the start of each line, in order. Finds q in the
 -- lower-cased text rather than cutting out every line's name and sub-line: those few thousand short
 -- strings filled Lua's string table, which then doubled (32 KB) and stayed so
-list.hits = function(key, s, q)
-  local low, at = lower(s), {}
-  local function line_of(p)
-    local ls = p
-    while ls > 1 and low:byte(ls - 1) ~= 10 do ls = ls - 1 end
-    return ls
+B.hits = function(a9, a_, ba)
+  local bb, bc = af(a_), {}
+  local function bd(be)
+    local bf = be
+    while bf > 1 and bb:byte(bf - 1) ~= 10 do bf = bf - 1 end
+    return bf
   end
-  local function take(ls, a, b)
+  local function be(bf, bg, bh)
     -- only in field 2 (name) or 3 (sub-line)
-    local t1 = low:find('\t', ls, true)
-    local t3 = t1 and low:find('\t', (low:find('\t', t1 + 1, true) or #low) + 1, true)
-    local e = low:find('\n', ls, true) or (#low + 1)
-    if t1 and a > t1 and b < math.min(t3 or e, e) then at[ls] = true end
+    local bi = bb:find('\t', bf, true)
+    local bj = bi and bb:find('\t', (bb:find('\t', bi + 1, true) or #bb) + 1, true)
+    local bk = bb:find('\n', bf, true) or (#bb + 1)
+    if bi and bg > bi and bh < math.min(bj or bk, bk) then bc[bf] = true end
   end
-  local p = 1
+  local bf = 1
   while true do
-    local a, b = low:find(q, p, true)
-    if not a then break end
-    take(line_of(a), a, b)
-    p = a + 1
+    local bg, bh = bb:find(ba, bf, true)
+    if not bg then break end
+    be(bd(bg), bg, bh)
+    bf = bg + 1
   end
   -- sub-lines stored once (u_<key>.tsv): the lines that use a matching one
-  local u = pkg_read('u_' .. key .. '.tsv')
-  if u then
-    local n = 0
-    for l in (u .. '\n'):gmatch('([^\n]*)\n') do
-      if lower(l):find(q, 1, true) then
-        local code = '\t^' .. (n < 36 and list.B36:sub(n + 1, n + 1) or (list.B36:sub(idiv(n, 36) + 1, idiv(n, 36) + 1) .. list.B36:sub(n % 36 + 1, n % 36 + 1))) .. '\t'
-        local pp = 1
+  local bg = am('u_' .. a9 .. '.tsv')
+  if bg then
+    local bh = 0
+    for bi in (bg .. '\n'):gmatch('([^\n]*)\n') do
+      if af(bi):find(ba, 1, true) then
+        local bj = '\t^' .. (bh < 36 and B.B36:sub(bh + 1, bh + 1) or (B.B36:sub(a(bh, 36) + 1, a(bh, 36) + 1) .. B.B36:sub(bh % 36 + 1, bh % 36 + 1))) .. '\t'
+        local bk = 1
         while true do
-          local a, b = s:find(code, pp, true)
-          if not a then break end
-          take(line_of(a), a + 1, b - 1)
-          pp = a + 1
+          local bl, bm = a_:find(bj, bk, true)
+          if not bl then break end
+          be(bd(bl), bl + 1, bm - 1)
+          bk = bl + 1
         end
       end
-      n = n + 1
+      bh = bh + 1
     end
   end
-  local out = {}
-  for ls in pairs(at) do out[#out + 1] = ls end
-  table.sort(out)
-  return out
+  local bh = {}
+  for bi in pairs(bc) do bh[#bh + 1] = bi end
+  table.sort(bh)
+  return bh
 end
-local function ask_search()
-  local ok = pcall(function()
-    ctx.input:text({ title = 'Search ships, items and keys', text = '' }, function(_c, t)
-      search(t)
-      refresh()
+local function a9()
+  local a_ = pcall(function()
+    ctx.input:text({ title = 'Search ships, items and keys', text = '' }, function(a_, ba)
+      a8(ba)
+      ap()
     end)
   end)
-  if not ok then status = 'Keyboard not available' end
+  if not a_ then z = 'Keyboard not available' end
 end
 
-local function find_saved(v)
-  local s = pkg_read('i_' .. v.key .. '.tsv') or ''
-  local fallback = nil
-  for _k, off in ipairs(line_offsets(s)) do
-    local r = parse_row(v.key, s, off)
-    if r.name == v.name then
-      if r.sub == v.sub then return r end
-      fallback = fallback or r
+local function a_(ba)
+  local bb = am('i_' .. ba.key .. '.tsv') or ''
+  local bc = nil
+  for bd, be in ipairs(av(bb)) do
+    local bf = au(ba.key, bb, be)
+    if bf.name == ba.name then
+      if bf.sub == ba.sub then return bf end
+      bc = bc or bf
     end
   end
-  return fallback
+  return bc
 end
 
 ------------------------------------------------------------------ detail layout
 
 -- a keybind: "&Label=mode|Cap+Cap,mode|Cap=description" (mode: '', 'Hold', 'Double-tap', ...)
-local CAP_H = 28
+local ba = 28
 -- "26000 REM" -> "26,000 REM" (a whole number of five digits or more at the start)
-det.cm = function(v)
-  local n, rest = v:match('^(%d%d%d%d%d+)(.*)$')
-  if not n then return v end
-  return n:reverse():gsub('(%d%d%d)', '%1,'):reverse():gsub('^,', '') .. rest
+D.cm = function(bb)
+  local bc, bd = bb:match('^(%d%d%d%d%d+)(.*)$')
+  if not bc then return bb end
+  return bc:reverse():gsub('(%d%d%d)', '%1,'):reverse():gsub('^,', '') .. bd
 end
 -- a stat's label: words after the first in lower case ("Rate Of Fire" -> "Rate of fire")
-det.lab = function(l)
-  local first = true
-  return (l:gsub('%S+', function(w)
-    if first then first = false; return nil end
-    if w:match('^%u%l+$') then return w:lower() end
+D.lab = function(bb)
+  local bc = true
+  return (bb:gsub('%S+', function(bd)
+    if bc then bc = false; return nil end
+    if bd:match('^%u%l+$') then return bd:lower() end
     return nil
   end))
 end
-det.HOT = { Quantainium = 1, Riccite = 1, Stileron = 1, Taranite = 1, Bexalite = 1, Gold = 1, Hadanite = 1 }
-det.UNITS = { m = 1, km = 1, s = 1, ms = 1, kg = 1, rpm = 1, SCU = 1, MW = 1, kW = 1, W = 1, GJ = 1, MJ = 1 }
+D.HOT = { Quantainium = 1, Riccite = 1, Stileron = 1, Taranite = 1, Bexalite = 1, Gold = 1, Hadanite = 1 }
+D.UNITS = { m = 1, km = 1, s = 1, ms = 1, kg = 1, rpm = 1, SCU = 1, MW = 1, kW = 1, W = 1, GJ = 1, MJ = 1 }
 -- a stat's value: commas in big numbers, a space before the unit ("180m" -> "180 m"),
 -- a list as "a · b · c" ("Optics (S3), Barrel (S2)")
-det.val = function(v)
-  v = det.cm(v)
-  local n, u = v:match('^([%d%.,%-%+]+)(%a+)$')
-  if n and det.UNITS[u] then v = n .. ' ' .. u end
-  if v:find('%a') and v:find(', ', 1, true) and not v:find('. ', 1, true) then v = v:gsub(', ', ' · ') end
-  return v
+D.val = function(bb)
+  bb = D.cm(bb)
+  local bc, bd = bb:match('^([%d%.,%-%+]+)(%a+)$')
+  if bc and D.UNITS[bd] then bb = bc .. ' ' .. bd end
+  if bb:find('%a') and bb:find(', ', 1, true) and not bb:find('. ', 1, true) then bb = bb:gsub(', ', ' · ') end
+  return bb
 end
 -- the icon for a section heading, by its name (nil: none)
-det.hic = function(t)
-  local s = lower(t)
-  for _k, m in ipairs({ { 'shield', 'shield' }, { 'durab', 'shield' }, { 'armor', 'shield' }, { 'insur', 'shield' },
+D.hic = function(bb)
+  local bc = af(bb)
+  for bd, be in ipairs({ { 'shield', 'shield' }, { 'durab', 'shield' }, { 'armor', 'shield' }, { 'insur', 'shield' },
                         { 'flight', 'flight' }, { 'quantum', 'arrow' }, { 'missile', 'arrow' }, { 'weapon', 'target' },
                         { 'damage', 'target' }, { 'stats', 'bars' }, { 'overview', 'info' }, { 'mining', 'bars' } }) do
-    if s:find(m[1], 1, true) then return m[2] end
+    if bc:find(be[1], 1, true) then return be[2] end
   end
   return nil
 end
-local function cap_w(t) return width('small', t) + 18 end
-local function alt_w(a)
-  local w = (a.mode ~= '') and (width('small', a.mode) + 8) or 0
-  for j, c in ipairs(a.caps) do w = w + cap_w(c) + ((j > 1) and 18 or 0) end
-  return w
+local function bb(bc) return Z('small', bc) + 18 end
+local function bc(bd)
+  local be = (bd.mode ~= '') and (Z('small', bd.mode) + 8) or 0
+  for bf, bg in ipairs(bd.caps) do be = be + bb(bg) + ((bf > 1) and 18 or 0) end
+  return be
 end
-local function key_block(s)
-  local f = split(s, '=')
-  local label, desc = f[1] or '', f[3] or ''
-  local alts = {}
-  for _k, alt in ipairs(split(f[2] or '', ',')) do
-    local bar = alt:find('|', 1, true)
-    alts[#alts + 1] = { mode = bar and alt:sub(1, bar - 1) or '', caps = split(bar and alt:sub(bar + 1) or alt, '+') }
+local function bd(be)
+  local bf = ae(be, '=')
+  local bg, bh = bf[1] or '', bf[3] or ''
+  local bi = {}
+  for bj, bk in ipairs(ae(bf[2] or '', ',')) do
+    local bl = bk:find('|', 1, true)
+    bi[#bi + 1] = { mode = bl and bk:sub(1, bl - 1) or '', caps = ae(bl and bk:sub(bl + 1) or bk, '+') }
   end
   -- alternatives packed in rows ("or" between them)
-  local rows, row, rw = {}, {}, 0
-  local orw = width('small', 'or') + 16
-  for _k, a in ipairs(alts) do
-    local w = alt_w(a)
-    if #row > 0 and rw + orw + w > CW then rows[#rows + 1] = { alts = row, w = rw }; row, rw = {}, 0 end
-    if #row > 0 then rw = rw + orw end
-    row[#row + 1] = a
-    rw = rw + w
+  local bj, bk, bl = {}, {}, 0
+  local bm = Z('small', 'or') + 16
+  for bn, bo in ipairs(bi) do
+    local bp = bc(bo)
+    if #bk > 0 and bl + bm + bp > f then bj[#bj + 1] = { alts = bk, w = bl }; bk, bl = {}, 0 end
+    if #bk > 0 then bl = bl + bm end
+    bk[#bk + 1] = bo
+    bl = bl + bp
   end
-  if #row > 0 then rows[#rows + 1] = { alts = row, w = rw } end
-  local b = { k = 'key', rows = rows, label = label, raw = s }
-  if #rows == 1 and width('small', label) + 16 + rows[1].w <= CW then
-    b.lines, b.inline, b.h = { label }, true, 38
+  if #bk > 0 then bj[#bj + 1] = { alts = bk, w = bl } end
+  local bn = { k = 'key', rows = bj, label = bg, raw = be }
+  if #bj == 1 and Z('small', bg) + 16 + bj[1].w <= f then
+    bn.lines, bn.inline, bn.h = { bg }, true, 38
   else
-    b.lines, b.inline = wrap(label, 'small', CW), false
-    b.h = 8 + #b.lines * 24 + #rows * 34 + 4
+    bn.lines, bn.inline = ad(bg, 'small', f), false
+    bn.h = 8 + #bn.lines * 24 + #bj * 34 + 4
   end
-  b.desc = (desc ~= '') and wrap(desc, 'small', CW - 12) or {}
-  b.h = b.h + #b.desc * 22 + 6
-  return b
+  bn.desc = (bh ~= '') and ad(bh, 'small', f - 12) or {}
+  bn.h = bn.h + #bn.desc * 22 + 6
+  return bn
 end
-local function draw_alts(g, x, y, alts)
-  for i, a in ipairs(alts) do
-    if i > 1 then text(g, x + 8, y + 4, 'or', 'small'); x = x + width('small', 'or') + 16 end
-    if a.mode ~= '' then text(g, x, y + 4, a.mode, 'small'); x = x + width('small', a.mode) + 8 end
-    for j, c in ipairs(a.caps) do
-      if j > 1 then text(g, x + 4, y + 4, '+', 'small'); x = x + 18 end
-      local w = cap_w(c)
-      rrect(g, x, y, w, CAP_H, 6, { lw = 2 })
-      bold(g, x + 9, y + 4, c, 'small')
-      x = x + w
+local function be(bf, bg, bh, bi)
+  for bj, bk in ipairs(bi) do
+    if bj > 1 then aF(bf, bg + 8, bh + 4, 'or', 'small'); bg = bg + Z('small', 'or') + 16 end
+    if bk.mode ~= '' then aF(bf, bg, bh + 4, bk.mode, 'small'); bg = bg + Z('small', bk.mode) + 8 end
+    for bl, bm in ipairs(bk.caps) do
+      if bl > 1 then aF(bf, bg + 4, bh + 4, '+', 'small'); bg = bg + 18 end
+      local bn = bb(bm)
+      aK(bf, bg, bh, bn, ba, 6, { lw = 2 })
+      aG(bf, bg + 9, bh + 4, bm, 'small')
+      bg = bg + bn
     end
   end
 end
 
 -- blocks: { k = kind, h = height, ... }; pages: lists of block indexes
-local function detail_blocks(raw, title, sub, img)
-  local blocks = {}
-  local function add(b) blocks[#blocks + 1] = b end
-  if img then
-    local w, h = img_size(img)
-    if w > 0 then add({ k = 'img', h = h + 14, w = w, ih = h }) end
+local function bf(bg, bh, bi, bj)
+  local bk = {}
+  local function bl(bm) bk[#bk + 1] = bm end
+  if bj then
+    local bm, bn = aB(bj)
+    if bm > 0 then bl({ k = 'img', h = bn + 14, w = bm, ih = bn }) end
   end
-  local tl = wrap(title, 'large', CW)
-  add({ k = 'title', lines = tl, h = #tl * 32 + 2 })
-  if sub ~= '' then add({ k = 'sub', t = sub, h = 28 }) end
-  local tags, heroes, bars, peers, rest = {}, {}, {}, nil, {}
-  local lo_f = {}
-  local buy_f = nil
-  local shops = {}
-  for _k, field in ipairs(split(raw, '\t')) do
-    local c = field:sub(1, 1)
-    if c == '@' then
-      local solid = field:sub(2, 2) == '*'
-      tags[#tags + 1] = { t = field:sub(solid and 3 or 2), solid = solid }
-    elseif c == '!' then
-      local f = split(field:sub(2), '=')
-      heroes[#heroes + 1] = { l = f[1], v = f[2] or '', u = f[3] or '' }
-    elseif c == '%' then
-      local f = split(field:sub(2), '=')
-      bars[#bars + 1] = { l = f[1], v = det.cm(f[2] or ''), r = (tonumber(f[3]) or 0) / 1000 }
-    elseif c == '$' then
-      lo_f[#lo_f + 1] = field
-    elseif c == '^' then
-      peers = field:sub(2)
-    elseif c == '?' then
-      buy_f = field:sub(2)
+  local bm = ad(bh, 'large', f)
+  bl({ k = 'title', lines = bm, h = #bm * 32 + 2 })
+  if bi ~= '' then bl({ k = 'sub', t = bi, h = 28 }) end
+  local bn, bo, bp, bq, br = {}, {}, {}, nil, {}
+  local bs = {}
+  local bt = nil
+  local bu = {}
+  for bv, bw in ipairs(ae(bg, '\t')) do
+    local bx = bw:sub(1, 1)
+    if bx == '@' then
+      local by = bw:sub(2, 2) == '*'
+      bn[#bn + 1] = { t = bw:sub(by and 3 or 2), solid = by }
+    elseif bx == '!' then
+      local by = ae(bw:sub(2), '=')
+      bo[#bo + 1] = { l = by[1], v = by[2] or '', u = by[3] or '' }
+    elseif bx == '%' then
+      local by = ae(bw:sub(2), '=')
+      bp[#bp + 1] = { l = by[1], v = D.cm(by[2] or ''), r = (tonumber(by[3]) or 0) / 1000 }
+    elseif bx == '$' then
+      bs[#bs + 1] = bw
+    elseif bx == '^' then
+      bq = bw:sub(2)
+    elseif bx == '?' then
+      bt = bw:sub(2)
     else
-      rest[#rest + 1] = field
+      br[#br + 1] = bw
     end
   end
-  if #tags > 0 then
+  if #bn > 0 then
     -- one solid pill (the first solid tag, unless the line under the title already says it), the
     -- other tags as text after it: "Medium  Crew 3 · Pledge $110", wrapped between tags
-    local pk = nil
-    for k, t in ipairs(tags) do
-      if t.solid and not (#tags > 1 and (' ' .. sub .. ' '):find(' ' .. t.t .. ' ', 1, true)) then pk = k; break end
+    local bv = nil
+    for bw, bx in ipairs(bn) do
+      if bx.solid and not (#bn > 1 and (' ' .. bi .. ' '):find(' ' .. bx.t .. ' ', 1, true)) then bv = bw; break end
     end
-    if not pk then
-      for k, t in ipairs(tags) do if not t.solid then pk = k; break end end
+    if not bv then
+      for bw, bx in ipairs(bn) do if not bx.solid then bv = bw; break end end
     end
-    pk = pk or 1
-    local words = {}
-    for k, t in ipairs(tags) do
-      if k ~= pk and not (t.solid and (' ' .. sub .. ' '):find(' ' .. t.t .. ' ', 1, true)) then
-        words[#words + 1] = t.t:sub(1, 1) == '$' and ('Pledge ' .. t.t) or t.t
+    bv = bv or 1
+    local bw = {}
+    for bx, by in ipairs(bn) do
+      if bx ~= bv and not (by.solid and (' ' .. bi .. ' '):find(' ' .. by.t .. ' ', 1, true)) then
+        bw[#bw + 1] = by.t:sub(1, 1) == '$' and ('Pledge ' .. by.t) or by.t
       end
     end
-    local lines, line, room = {}, '', CW - pill_w(tags[pk].t) - 12
-    for _k, w in ipairs(words) do
-      local try = line == '' and w or (line .. ' · ' .. w)
-      if line ~= '' and width('small', try) > room then lines[#lines + 1] = line; line = w; room = CW else line = try end
+    local bx, by, bz = {}, '', f - aO(bn[bv].t) - 12
+    for bA, bB in ipairs(bw) do
+      local bC = by == '' and bB or (by .. ' · ' .. bB)
+      if by ~= '' and Z('small', bC) > bz then bx[#bx + 1] = by; by = bB; bz = f else by = bC end
     end
-    if line ~= '' then lines[#lines + 1] = line end
-    add({ k = 'tags', pill = tags[pk].t, lines = lines, h = 40 + math.max(0, #lines - 1) * 26 })
+    if by ~= '' then bx[#bx + 1] = by end
+    bl({ k = 'tags', pill = bn[bv].t, lines = bx, h = 40 + math.max(0, #bx - 1) * 26 })
   end
   -- a trade route: the profit first, then buy -> sell as a line of two stops, then the stock and
   -- demand as bars (in place of the Buy/Sell/Per SCU heroes and The run / Buy at / Sell at)
-  local route = nil
-  for _k, t in ipairs(tags) do if t.t == 'Trade route' or t.t == 'Party run' then route = {} end end
-  if route then
-    local keep, sec = {}, nil
-    for _k, field in ipairs(rest) do
-      local c = field:sub(1, 1)
-      if c == '#' then sec = field:sub(2) end
-      if sec == 'Who carries what' then
+  local bv = nil
+  for bw, bx in ipairs(bn) do if bx.t == 'Trade route' or bx.t == 'Party run' then bv = {} end end
+  if bv then
+    local bw, bx = {}, nil
+    for by, bz in ipairs(br) do
+      local bA = bz:sub(1, 1)
+      if bA == '#' then bx = bz:sub(2) end
+      if bx == 'Who carries what' then
         -- a hold's load: "name=149 of 696 SCU=214" (how full, out of 1000)
-        local f = split(field, '=')
-        if c ~= '#' and f[2] then
-          route.loads = route.loads or {}
-          route.loads[#route.loads + 1] = { l = f[1], v = f[2], r = f[3] and (tonumber(f[3]) or 0) / 1000 }
+        local bB = ae(bz, '=')
+        if bA ~= '#' and bB[2] then
+          bv.loads = bv.loads or {}
+          bv.loads[#bv.loads + 1] = { l = bB[1], v = bB[2], r = bB[3] and (tonumber(bB[3]) or 0) / 1000 }
         end
-      elseif sec == 'The run' or sec == 'Buy at' or sec == 'Sell at' then
-        local f = split(c == '>' and field:sub(2) or field, '=')
-        if c == '>' then
-          route[#route + 1] = { name = f[1] or '', sub = f[2] or '', target = f[3] or '', price = f[4] or '', note = f[5] or '' }
-        elseif f[2] then route[f[1]:match('^(%a+)')] = { l = f[1], v = f[2] } end
-      else keep[#keep + 1] = field end
+      elseif bx == 'The run' or bx == 'Buy at' or bx == 'Sell at' then
+        local bB = ae(bA == '>' and bz:sub(2) or bz, '=')
+        if bA == '>' then
+          bv[#bv + 1] = { name = bB[1] or '', sub = bB[2] or '', target = bB[3] or '', price = bB[4] or '', note = bB[5] or '' }
+        elseif bB[2] then bv[bB[1]:match('^(%a+)')] = { l = bB[1], v = bB[2] } end
+      else bw[#bw + 1] = bz end
     end
-    rest = keep
-    for j = #blocks, 1, -1 do if blocks[j].k == 'sub' then table.remove(blocks, j) end end   -- "A to B": the stops say it
-    local per = ''
-    for _k, hd in ipairs(heroes) do if hd.l == 'Per SCU' then per = hd.v end end
-    local pr = route.Profit
-    if pr then
-      add({ k = 'rhero', v = pr.v:gsub(' aUEC$', ''), h = 88,
-            t = (pr.l:gsub('^Profit for ', '')) .. (route.Each and (' · ' .. (route.Each.v:gsub(' aUEC$', '')) .. ' each of ' .. (route.Each.l:match('%d+') or '?')) or '')
-              .. (per ~= '' and (' · ' .. per .. '/SCU') or '') .. (route.Return and (' · ' .. route.Return.v .. ' return') or '') })
+    br = bw
+    for by = #bk, 1, -1 do if bk[by].k == 'sub' then table.remove(bk, by) end end   -- "A to B": the stops say it
+    local by = ''
+    for bz, bA in ipairs(bo) do if bA.l == 'Per SCU' then by = bA.v end end
+    local bz = bv.Profit
+    if bz then
+      bl({ k = 'rhero', v = bz.v:gsub(' aUEC$', ''), h = 88,
+            t = (bz.l:gsub('^Profit for ', '')) .. (bv.Each and (' · ' .. (bv.Each.v:gsub(' aUEC$', '')) .. ' each of ' .. (bv.Each.l:match('%d+') or '?')) or '')
+              .. (by ~= '' and (' · ' .. by .. '/SCU') or '') .. (bv.Return and (' · ' .. bv.Return.v .. ' return') or '') })
     end
-    if #route >= 2 then add({ k = 'journey', h = 196 }) end
-    if route.loads then
-      add({ k = 'head', t = 'Who carries what', h = 48, brk = true })
-      for _k, l in ipairs(route.loads) do add({ k = 'load', l = l.l, v = l.v, r = l.r, h = l.r and 58 or 36 }) end
+    if #bv >= 2 then bl({ k = 'journey', h = 196 }) end
+    if bv.loads then
+      bl({ k = 'head', t = 'Who carries what', h = 48, brk = true })
+      for bA, bB in ipairs(bv.loads) do bl({ k = 'load', l = bB.l, v = bB.v, r = bB.r, h = bB.r and 58 or 36 }) end
     end
-    local function n_of(e) local v = e and e.v:match('^([%d,]+)'); return v and tonumber((v:gsub(',', ''))) end
-    local st, dm = n_of(route.Stock), n_of(route.Demand)
-    local run_s = pr and pr.l:match('([%d,]+) SCU')
-    local run = run_s and tonumber((run_s:gsub(',', '')))
-    if st and dm then
-      local mx = math.max(st, dm, 1)
-      add({ k = 'fits', h = 196, rows = { { route.Stock.l, route.Stock.v, st / mx }, { route.Demand.l, route.Demand.v, dm / mx } },
-            note = run and (run < st and ('Capped at ' .. run_s .. ' SCU a run; more is in stock.')
-                            or ('The stock limits this run to ' .. run_s .. ' SCU.')) or '' })
+    local function bA(bB) local bC = bB and bB.v:match('^([%d,]+)'); return bC and tonumber((bC:gsub(',', ''))) end
+    local bB, bC = bA(bv.Stock), bA(bv.Demand)
+    local bD = bz and bz.l:match('([%d,]+) SCU')
+    local bE = bD and tonumber((bD:gsub(',', '')))
+    if bB and bC then
+      local bF = math.max(bB, bC, 1)
+      bl({ k = 'fits', h = 196, rows = { { bv.Stock.l, bv.Stock.v, bB / bF }, { bv.Demand.l, bv.Demand.v, bC / bF } },
+            note = bE and (bE < bB and ('Capped at ' .. bD .. ' SCU a run; more is in stock.')
+                            or ('The stock limits this run to ' .. bD .. ' SCU.')) or '' })
     end
-    det.route = route
-    heroes = {}
-  else det.route = nil end
+    D.route = bv
+    bo = {}
+  else D.route = nil end
   -- a commodity: the heroes become a price range (every buy price under a line, every sell price
   -- over it), and its best route moves up into a card
-  local comm = nil
-  if #heroes == 3 and heroes[1].l == 'Best buy' and heroes[2].l == 'Best sell' then
-    comm = { lo = nil, hi = nil, buys = {}, sells = {} }
-    local sec, keep = nil, {}
-    for _k, field in ipairs(rest) do
-      local c = field:sub(1, 1)
-      if c == '#' then sec = field:sub(2) end
-      local f = c == '>' and split(field:sub(2), '=')
-      local v = f and f[4] and tonumber((f[4]:gsub(',', '')))
-      if v and (sec == 'Buy at' or sec == 'Sell at') then
-        local t = sec == 'Buy at' and comm.buys or comm.sells
-        t[#t + 1] = v
-        if not comm.lo or v < comm.lo then comm.lo = v end
-        if not comm.hi or v > comm.hi then comm.hi = v end
+  local bw = nil
+  if #bo == 3 and bo[1].l == 'Best buy' and bo[2].l == 'Best sell' then
+    bw = { lo = nil, hi = nil, buys = {}, sells = {} }
+    local bx, by = nil, {}
+    for bz, bA in ipairs(br) do
+      local bB = bA:sub(1, 1)
+      if bB == '#' then bx = bA:sub(2) end
+      local bC = bB == '>' and ae(bA:sub(2), '=')
+      local bD = bC and bC[4] and tonumber((bC[4]:gsub(',', '')))
+      if bD and (bx == 'Buy at' or bx == 'Sell at') then
+        local bE = bx == 'Buy at' and bw.buys or bw.sells
+        bE[#bE + 1] = bD
+        if not bw.lo or bD < bw.lo then bw.lo = bD end
+        if not bw.hi or bD > bw.hi then bw.hi = bD end
       end
-      if f and sec == 'Best routes' and not comm.route then
-        comm.route = { name = f[1] or '', target = f[3] or '', gain = f[4] or '' }
-      else keep[#keep + 1] = field end
+      if bC and bx == 'Best routes' and not bw.route then
+        bw.route = { name = bC[1] or '', target = bC[3] or '', gain = bC[4] or '' }
+      else by[#by + 1] = bA end
     end
-    rest = keep
-    if comm.lo and comm.hi and comm.hi > comm.lo then
-      add({ k = 'range', h = 150, lo = heroes[1].v, hi = heroes[2].v, per = heroes[3].v, r = comm })
-      heroes = {}
+    br = by
+    if bw.lo and bw.hi and bw.hi > bw.lo then
+      bl({ k = 'range', h = 150, lo = bo[1].v, hi = bo[2].v, per = bo[3].v, r = bw })
+      bo = {}
     end
-    if comm.route then add({ k = 'rcard', h = 84, name = comm.route.name, target = comm.route.target, gain = comm.route.gain }) end
+    if bw.route then bl({ k = 'rcard', h = 84, name = bw.route.name, target = bw.route.target, gain = bw.route.gain }) end
   end
-  if #heroes > 0 then add({ k = 'heroes', list = heroes, h = 96 }) end
+  if #bo > 0 then bl({ k = 'heroes', list = bo, h = 96 }) end
   -- Loadout and Where to buy: full-width buttons, or two cards side by side when there are both
-  local lo_sum, lo_first = nil, nil
-  if #lo_f > 0 then
-    local bits = {}
-    for _k, f in ipairs(lo_f) do
-      local eq = f:find('=', 3, true)
-      if f:sub(2, 2) == 'H' and eq then bits[#bits + 1] = f:sub(eq + 1) .. ' ' .. f:sub(3, eq - 1) end
+  local bx, by = nil, nil
+  if #bs > 0 then
+    local bz = {}
+    for bA, bB in ipairs(bs) do
+      local bC = bB:find('=', 3, true)
+      if bB:sub(2, 2) == 'H' and bC then bz[#bz + 1] = bB:sub(bC + 1) .. ' ' .. bB:sub(3, bC - 1) end
     end
-    lo_sum, lo_first = table.concat(bits, ' · '), bits[1] or ''
+    bx, by = table.concat(bz, ' · '), bz[1] or ''
   end
-  local buy_sum, buy_short = nil, nil
-  if buy_f then
-    local n, low = buy_f:match('^(%d+)=([%d%.]+)')
-    if n then
-      local v = tonumber(low)
-      local s, k = tostring(math.floor(v + 0.5)), 0
-      repeat s, k = s:gsub('^(%d+)(%d%d%d)', '%1,%2') until k == 0
-      buy_sum = n == '1' and ('1 shop · ' .. s .. ' aUEC') or (n .. ' shops · from ' .. s .. ' aUEC')
-      local sh = v >= 1e6 and (string.format('%.1fM', v / 1e6):gsub('%.0M', 'M')) or v >= 1e4 and (math.floor(v / 1e3 + 0.5) .. 'k') or s
-      buy_short = (n == '1' and '1 shop · ' or (n .. ' shops · ')) .. sh
+  local bz, bA = nil, nil
+  if bt then
+    local bB, bC = bt:match('^(%d+)=([%d%.]+)')
+    if bB then
+      local bD = tonumber(bC)
+      local bE, bF = tostring(math.floor(bD + 0.5)), 0
+      repeat bE, bF = bE:gsub('^(%d+)(%d%d%d)', '%1,%2') until bF == 0
+      bz = bB == '1' and ('1 shop · ' .. bE .. ' aUEC') or (bB .. ' shops · from ' .. bE .. ' aUEC')
+      local bG = bD >= 1e6 and (string.format('%.1fM', bD / 1e6):gsub('%.0M', 'M')) or bD >= 1e4 and (math.floor(bD / 1e3 + 0.5) .. 'k') or bE
+      bA = (bB == '1' and '1 shop · ' or (bB .. ' shops · ')) .. bG
     end
   end
-  if lo_sum and buy_sum then
-    add({ k = 'btns2', h = 80, lo = lo_first, buy = buy_short, summary = buy_sum })
+  if bx and bz then
+    bl({ k = 'btns2', h = 80, lo = by, buy = bA, summary = bz })
   else
-    if lo_sum then add({ k = 'lobtn', h = 58, summary = lo_sum }) end
-    if buy_sum then add({ k = 'buybtn', h = 58, summary = buy_sum }) end
+    if bx then bl({ k = 'lobtn', h = 58, summary = bx }) end
+    if bz then bl({ k = 'buybtn', h = 58, summary = bz }) end
   end
-  if #bars > 0 then
-    add({ k = 'peers', t = 'Compared with ' .. (peers or 'similar items'), h = 34 })
-    for _k, b in ipairs(bars) do add({ k = 'bar', l = b.l, v = b.v, r = b.r, h = 50 }) end
+  if #bp > 0 then
+    bl({ k = 'peers', t = 'Compared with ' .. (bq or 'similar items'), h = 34 })
+    for bB, bC in ipairs(bp) do bl({ k = 'bar', l = bC.l, v = bC.v, r = bC.r, h = 50 }) end
   end
   -- a Guide topic (paragraphs and a Keys section): its keys in a card at the top
-  local hasp = false
-  for _k, f in ipairs(rest) do if f:sub(1, 1) == '~' then hasp = true end end
-  if hasp then
-    local keep, inkeys, kc = {}, false, {}
-    for _k, f in ipairs(rest) do
-      local c = f:sub(1, 1)
-      if f == '#Keys' then inkeys = true
-      elseif inkeys and c == '&' then kc[#kc + 1] = key_block(f:sub(2))
+  local bB = false
+  for bC, bD in ipairs(br) do if bD:sub(1, 1) == '~' then bB = true end end
+  if bB then
+    local bC, bD, bE = {}, false, {}
+    for bF, bG in ipairs(br) do
+      local bH = bG:sub(1, 1)
+      if bG == '#Keys' then bD = true
+      elseif bD and bH == '&' then bE[#bE + 1] = bd(bG:sub(2))
       else
-        if c == '#' or c == '~' then inkeys = false end
-        keep[#keep + 1] = f
+        if bH == '#' or bH == '~' then bD = false end
+        bC[#bC + 1] = bG
       end
     end
-    if #kc > 0 then rest = keep; add({ k = 'kcard', keys = kc, h = 52 + #kc * 36 }) end
+    if #bE > 0 then br = bC; bl({ k = 'kcard', keys = bE, h = 52 + #bE * 36 }) end
   end
-  local sec, same, skip = nil, nil, nil
-  local seen = {}      -- stats already shown (some sources list one twice)
-  for idx, field in ipairs(rest) do
-    if idx == skip then field = '' end
-    local c = field:sub(1, 1)
-    if c == '#' then
-      sec = field:sub(2)
-      local bar = sec:find('|', 1, true)       -- "#Ships|2 of yours": a note on the right
-      if bar then sec = field:sub(2, bar) end
+  local bC, bD, bE = nil, nil, nil
+  local bF = {}      -- stats already shown (some sources list one twice)
+  for bG, bH in ipairs(br) do
+    if bG == bE then bH = '' end
+    local bI = bH:sub(1, 1)
+    if bI == '#' then
+      bC = bH:sub(2)
+      local bJ = bC:find('|', 1, true)       -- "#Ships|2 of yours": a note on the right
+      if bJ then bC = bH:sub(2, bJ) end
       -- every place under it pays the same (raw ore at refineries): one price card, short rows
-      local n, p = 0, nil
-      same = nil
-      for j = idx + 1, #rest do
-        local f2 = rest[j]
-        if f2:sub(1, 1) ~= '>' then break end
-        local ff = split(f2:sub(2), '=')
-        if not ff[4] or ff[4] == '' or (ff[5] or '') ~= '' or (p and ff[4] ~= p) then n = -1; break end
-        p, n = ff[4], n + 1
+      local bK, bL = 0, nil
+      bD = nil
+      for bM = bG + 1, #br do
+        local bN = br[bM]
+        if bN:sub(1, 1) ~= '>' then break end
+        local bO = ae(bN:sub(2), '=')
+        if not bO[4] or bO[4] == '' or (bO[5] or '') ~= '' or (bL and bO[4] ~= bL) then bK = -1; break end
+        bL, bK = bO[4], bK + 1
       end
       -- "#Found at" then "*Mined by=Ship": the one way to mine it as a pill on the heading
-      local how = (rest[idx + 1] or ''):match('^%*Mined by=([^|]+)$')
-      if how then skip = idx + 1; how = how == 'Harvestables' and how or (how .. ' mining') end
-      if n >= 3 then
-        same = true
-        add({ k = 'same', t = sec:upper(), price = p, n = n, h = 120, brk = true })
+      local bM = (br[bG + 1] or ''):match('^%*Mined by=([^|]+)$')
+      if bM then bE = bG + 1; bM = bM == 'Harvestables' and bM or (bM .. ' mining') end
+      if bK >= 3 then
+        bD = true
+        bl({ k = 'same', t = bC:upper(), price = bL, n = bK, h = 120, brk = true })
       else
-        add({ k = 'head', t = sec, right = bar and field:sub(bar + 2) or nil, pill = how, ic = det.hic(sec), h = 48, brk = true })
+        bl({ k = 'head', t = bC, right = bJ and bH:sub(bJ + 2) or nil, pill = bM, ic = D.hic(bC), h = 48, brk = true })
       end
-    elseif c == '~' then
-      local t = field:sub(2):gsub('\\n', '\n')
-      for _j, l in ipairs(wrap(t, 'small', CW)) do add({ k = 'p', t = l, h = 25 }) end
-      add({ k = 'gap', h = 8 })
-    elseif c == '&' then
+    elseif bI == '~' then
+      local bJ = bH:sub(2):gsub('\\n', '\n')
+      for bK, bL in ipairs(ad(bJ, 'small', f)) do bl({ k = 'p', t = bL, h = 25 }) end
+      bl({ k = 'gap', h = 8 })
+    elseif bI == '&' then
       -- "Pitch up" then "Pitch down" (same keys row each, no notes): one row with both
-      local b, last = key_block(field:sub(2)), blocks[#blocks]
-      local base, d = nil, nil
-      if last and last.k == 'key' and last.inline and b.inline and #last.desc == 0 and #b.desc == 0
-        and last.rows[1].w <= CW - 196 and b.rows[1].w <= CW - 196 then
-        for _k, dd in ipairs({ { 'up', 'down' }, { 'left', 'right' }, { 'forward', 'backward' } }) do
-          local ba, ra = last.label:match('^(.-) ' .. dd[1] .. '(.*)$')
-          local bb, rb = b.label:match('^(.-) ' .. dd[2] .. '(.*)$')
-          if ba and ba == bb and ra == rb then base, d = ba .. ra, dd end
+      local bJ, bK = bd(bH:sub(2)), bk[#bk]
+      local bL, bM = nil, nil
+      if bK and bK.k == 'key' and bK.inline and bJ.inline and #bK.desc == 0 and #bJ.desc == 0
+        and bK.rows[1].w <= f - 196 and bJ.rows[1].w <= f - 196 then
+        for bN, bO in ipairs({ { 'up', 'down' }, { 'left', 'right' }, { 'forward', 'backward' } }) do
+          local bP, bQ = bK.label:match('^(.-) ' .. bO[1] .. '(.*)$')
+          local bR, bS = bJ.label:match('^(.-) ' .. bO[2] .. '(.*)$')
+          if bP and bP == bR and bQ == bS then bL, bM = bP .. bQ, bO end
         end
       end
-      if base then
-        blocks[#blocks] = { k = 'kpair', base = base, d1 = d[1], d2 = d[2], raw1 = last.raw, raw2 = b.raw, h = 72 }
-      else add(b) end
-    elseif c == '*' then
+      if bL then
+        bk[#bk] = { k = 'kpair', base = bL, d1 = bM[1], d2 = bM[2], raw1 = bK.raw, raw2 = bJ.raw, h = 72 }
+      else bl(bJ) end
+    elseif bI == '*' then
       -- a word list under a heading with its count (Atlas: mining resources, creatures):
       -- "Aluminum · Tin · Ouratite", wrapped between items
-      local eq = field:find('=', 1, true)
-      if eq then
+      local bJ = bH:find('=', 1, true)
+      if bJ then
         -- as pills, wrapped: black for the most valued, an arch for those only in caves
-        local items = split(field:sub(eq + 1), '|')
-        local cs, x, row = {}, 0, 0
-        for _j, t in ipairs(items) do
-          local nm, cave = t:gsub(' %(caves%)$', '')
-          local w = width('small', nm) + 24 + (cave > 0 and 32 or 0)
-          if x > 0 and x + w > CW then x, row = 0, row + 1 end
-          cs[#cs + 1] = { t = nm, cave = cave > 0, hot = det.HOT[nm], x = x, row = row, w = w }
-          x = x + w + 6
+        local bK = ae(bH:sub(bJ + 1), '|')
+        local bL, bM, bN = {}, 0, 0
+        for bO, bP in ipairs(bK) do
+          local bQ, bR = bP:gsub(' %(caves%)$', '')
+          local bS = Z('small', bQ) + 24 + (bR > 0 and 32 or 0)
+          if bM > 0 and bM + bS > f then bM, bN = 0, bN + 1 end
+          bL[#bL + 1] = { t = bQ, cave = bR > 0, hot = D.HOT[bQ], x = bM, row = bN, w = bS }
+          bM = bM + bS + 6
         end
-        add({ k = 'chips', label = field:sub(2, eq - 1), n = #items, cs = cs, h = 50 + (row + 1) * 36 })
+        bl({ k = 'chips', label = bH:sub(2, bJ - 1), n = #bK, cs = bL, h = 50 + (bN + 1) * 36 })
       end
-    elseif c == '>' or c == '+' then
+    elseif bI == '>' or bI == '+' then
       -- a link row: >Name=Sub=key:id (another entry or list:<id>:<type>), +Shop=Sub=items
-      local f = split(field:sub(2), '=')
-      local target = f[3] or ''
-      if c == '+' then
-        f[2] = (f[2] or ''):gsub('^1 commodities', '1 commodity'):gsub(' 1 commodities', ' 1 commodity')
-        shops[#shops + 1] = { name = f[1] or 'Shop', sub = f[2] or '', items = target }
-        target = 'shop:' .. #shops
+      local bJ = ae(bH:sub(2), '=')
+      local bK = bJ[3] or ''
+      if bI == '+' then
+        bJ[2] = (bJ[2] or ''):gsub('^1 commodities', '1 commodity'):gsub(' 1 commodities', ' 1 commodity')
+        bu[#bu + 1] = { name = bJ[1] or 'Shop', sub = bJ[2] or '', items = bK }
+        bK = 'shop:' .. #bu
       end
-      local b = { k = 'link', name = f[1] or '', sub = f[2] or '', target = target, price = f[4] or '', note = f[5] or '', h = 64 }
-      if same and c == '>' then b.price, b.short, b.h = '', true, 42 end
-      local v = comm and comm.hi and (sec == 'Buy at' or sec == 'Sell at') and tonumber((b.price:gsub(',', '')))
-      if v and comm.hi > comm.lo then
+      local bL = { k = 'link', name = bJ[1] or '', sub = bJ[2] or '', target = bK, price = bJ[4] or '', note = bJ[5] or '', h = 64 }
+      if bD and bI == '>' then bL.price, bL.short, bL.h = '', true, 42 end
+      local bM = bw and bw.hi and (bC == 'Buy at' or bC == 'Sell at') and tonumber((bL.price:gsub(',', '')))
+      if bM and bw.hi > bw.lo then
         -- a bar for where this price sits in the range; the stock moves onto the sub line
-        b.rb = (v - comm.lo) / (comm.hi - comm.lo)
-        if b.note ~= '' then b.sub, b.note = b.sub .. ' · ' .. b.note, '' end
+        bL.rb = (bM - bw.lo) / (bw.hi - bw.lo)
+        if bL.note ~= '' then bL.sub, bL.note = bL.sub .. ' · ' .. bL.note, '' end
       end
-      if c == '+' then
+      if bI == '+' then
         -- "Metro Center · 274 items: armor, attachments": the count big on the right, the kinds as pills
-        local where, rest2 = b.sub:match('^(.-) · (.*)$')
-        local cnt, kinds = (rest2 or b.sub):match('^(%d+) items?: (.*)$')
-        if cnt then
-          local ks = {}
-          for _j, k in ipairs(split(kinds, ', ')) do ks[#ks + 1] = k:sub(1, 1):upper() .. k:sub(2) end
-          b.shop, b.h = { where = where or '', n = cnt, kinds = ks }, 72
+        local bN, bO = bL.sub:match('^(.-) · (.*)$')
+        local bP, bQ = (bO or bL.sub):match('^(%d+) items?: (.*)$')
+        if bP then
+          local bR = {}
+          for bS, bT in ipairs(ae(bQ, ', ')) do bR[#bR + 1] = bT:sub(1, 1):upper() .. bT:sub(2) end
+          bL.shop, bL.h = { where = bN or '', n = bP, kinds = bR }, 72
         end
       end
-      add(b)
+      bl(bL)
     else
-      local eq = field:find('=', 1, true)
-      if eq then
+      local bJ = bH:find('=', 1, true)
+      if bJ then
         -- stats two to a row (label small over the value bold); a long value takes the whole row
-        local label, value = det.lab(field:sub(1, eq - 1)), det.val(field:sub(eq + 1))
-        local key = lower(label) .. '=' .. value
-        if not seen[key] then
-          seen[key] = true
-          local short = width('medium', value) <= idiv(CW, 2) - 26
-          local last = blocks[#blocks]
-          if short and last and last.k == 'kv2' and last.short and not last.b then
-            last.b = { l = label, v = value }
-          elseif short then
-            add({ k = 'kv2', short = true, a = { l = label, v = value }, h = 60 })
+        local bK, bL = D.lab(bH:sub(1, bJ - 1)), D.val(bH:sub(bJ + 1))
+        local bM = af(bK) .. '=' .. bL
+        if not bF[bM] then
+          bF[bM] = true
+          local bN = Z('medium', bL) <= a(f, 2) - 26
+          local bO = bk[#bk]
+          if bN and bO and bO.k == 'kv2' and bO.short and not bO.b then
+            bO.b = { l = bK, v = bL }
+          elseif bN then
+            bl({ k = 'kv2', short = true, a = { l = bK, v = bL }, h = 60 })
           else
-            local vl = wrap(value, 'medium', CW)
-            add({ k = 'kv2', a = { l = label, vl = vl }, h = 36 + #vl * 26 })
+            local bP = ad(bL, 'medium', f)
+            bl({ k = 'kv2', a = { l = bK, vl = bP }, h = 36 + #bP * 26 })
           end
         end
       end
     end
   end
-  blocks.loadout = lo_f
-  blocks.shops = shops
+  bk.loadout = bs
+  bk.shops = bu
   -- keys kept as their text and height; the page drawn builds them again (a Guide topic's keys as
   -- tables, with their caps and wrapped lines, held 30 KB and hundreds of short strings)
-  for i, b in ipairs(blocks) do
-    if b.k == 'key' then blocks[i] = { k = 'key', raw = b.raw, h = b.h }
-    elseif b.k == 'kcard' then for j, kb in ipairs(b.keys) do b.keys[j] = kb.raw end end
+  for bG, bH in ipairs(bk) do
+    if bH.k == 'key' then bk[bG] = { k = 'key', raw = bH.raw, h = bH.h }
+    elseif bH.k == 'kcard' then for bI, bJ in ipairs(bH.keys) do bH.keys[bI] = bJ.raw end end
   end
-  return blocks
+  return bk
 end
 
-local function paginate(blocks)
-  local pages, cur, y = {}, {}, 0
-  local room = BODY_BOTTOM - BODY_TOP
-  for i, b in ipairs(blocks) do
+local function bg(bh)
+  local bi, bj, bk = {}, {}, 0
+  local bl = o - n
+  for bm, bn in ipairs(bh) do
     -- a heading never ends a page: it starts the next one if fewer than two rows fit under it
-    local need = b.h + ((b.k == 'head') and 70 or 0)
-    if #cur > 0 and y + need > room then
-      pages[#pages + 1] = cur
-      cur, y = {}, 0
+    local bo = bn.h + ((bn.k == 'head') and 70 or 0)
+    if #bj > 0 and bk + bo > bl then
+      bi[#bi + 1] = bj
+      bj, bk = {}, 0
     end
-    cur[#cur + 1] = i
-    y = y + b.h
+    bj[#bj + 1] = bm
+    bk = bk + bn.h
   end
-  if #cur > 0 then pages[#pages + 1] = cur end
-  return pages
+  if #bj > 0 then bi[#bi + 1] = bj end
+  return bi
 end
 
-load_entry = function(r)
-  if r.fav then
-    r = find_saved(r)
-    if not r then status = 'This entry is no longer in the catalog'; return false end
+G = function(bh)
+  if bh.fav then
+    bh = a_(bh)
+    if not bh then z = 'This entry is no longer in the catalog'; return false end
   end
-  leave_home()
-  release(det.img); det.img = nil
-  gc()
-  local raw = r.rawf and r.rawf(r) or shard_line('d_' .. r.key .. '_' .. r.shard .. '.tsv', r.id)
-  gc()
-  if not raw then status = 'Entry not found'; return false end
-  det.key, det.id, det.title = r.key, r.id, r.name
-  det.sub = r.own_sub or r.sub
-  det.virt = r.rawf ~= nil      -- built by the app (a party run, a way to make money): no star or compare
-  det.cat = r.vcat or (cat_by_key[r.key] and cat_by_key[r.key].label or '')
-  det.img = load_picture(r.key, r.id, r.img)
-  det.row = r
-  det.blocks = detail_blocks(raw, det.title, det.sub, det.img)
-  det.loadout = det.blocks.loadout
-  det.shops = det.blocks.shops
-  det.pages = paginate(det.blocks)
-  det.page = 1
+  a3()
+  az(D.img); D.img = nil
+  ao()
+  local bi = bh.rawf and bh.rawf(bh) or ay('d_' .. bh.key .. '_' .. bh.shard .. '.tsv', bh.id)
+  ao()
+  if not bi then z = 'Entry not found'; return false end
+  D.key, D.id, D.title = bh.key, bh.id, bh.name
+  D.sub = bh.own_sub or bh.sub
+  D.virt = bh.rawf ~= nil      -- built by the app (a party run, a way to make money): no star or compare
+  D.cat = bh.vcat or (t[bh.key] and t[bh.key].label or '')
+  D.img = aA(bh.key, bh.id, bh.img)
+  D.row = bh
+  D.blocks = bf(bi, D.title, D.sub, D.img)
+  D.loadout = D.blocks.loadout
+  D.shops = D.blocks.shops
+  D.pages = bg(D.blocks)
+  D.page = 1
   return true
 end
-local function open_entry(r)
-  local snap = (screen == 'detail') and { row = det.row, page = det.page } or nil
-  if screen == 'list' and list.kind == 'cat' and list.src and list.key then
+local function bh(bi)
+  local bj = (y == 'detail') and { row = D.row, page = D.page } or nil
+  if y == 'list' and B.kind == 'cat' and B.src and B.key then
     -- the list's text (armor: 180 KB) is not needed on the entry: let it go, list_row reads it again
-    list.src, list.lazy = nil, list.key
-    gc()
+    B.src, B.lazy = nil, B.key
+    ao()
   end
-  if load_entry(r) then go('detail', snap) end
+  if G(bi) then aZ('detail', bj) end
 end
 
 ------------------------------------------------------------------ home
 
-local function load_featured()
+local function bi()
   -- ships with a picture, one featured a day (Another picks the next)
   -- only the count and the pick are kept: the line is found again in i_ships.tsv each time
-  local s, k, pick = pkg_read('i_ships.tsv') or '', 0, nil
-  for line in s:gmatch('[^\n]+') do
-    if (line:match('^[^\t]*\t[^\t]*\t[^\t]*\t[^\t]*\t[^\t]*\t([^\t]*)') or '') ~= '' then
-      k = k + 1
-      if k == feat.pick then pick = line end
+  local bj, bk, bl = am('i_ships.tsv') or '', 0, nil
+  for bm in bj:gmatch('[^\n]+') do
+    if (bm:match('^[^\t]*\t[^\t]*\t[^\t]*\t[^\t]*\t[^\t]*\t([^\t]*)') or '') ~= '' then
+      bk = bk + 1
+      if bk == E.pick then bl = bm end
     end
   end
-  s = nil
-  if feat.n == 0 and k > 0 then
-    feat.n, feat.pick = k, now_day() % k + 1
-    return load_featured()
+  bj = nil
+  if E.n == 0 and bk > 0 then
+    E.n, E.pick = bk, ar() % bk + 1
+    return bi()
   end
-  feat.n = k
-  if not pick then return end
-  feat.row = row_from('ships', pick)
-  release(feat.img); feat.img = nil
-  feat.img = load_picture('ships', feat.row.id, feat.row.img)
-  feat.heroes = {}
-  local raw = shard_line('d_ships_' .. feat.row.shard .. '.tsv', feat.row.id) or ''
-  for field in raw:gmatch('[^\t]+') do
-    if field:sub(1, 1) == '!' then
-      local f = split(field:sub(2), '=')
-      feat.heroes[#feat.heroes + 1] = f[1] .. ' ' .. (f[2] or '') .. ((f[3] or '') ~= '' and (' ' .. f[3]) or '')
+  E.n = bk
+  if not bl then return end
+  E.row = at('ships', bl)
+  az(E.img); E.img = nil
+  E.img = aA('ships', E.row.id, E.row.img)
+  E.heroes = {}
+  local bm = ay('d_ships_' .. E.row.shard .. '.tsv', E.row.id) or ''
+  for bn in bm:gmatch('[^\t]+') do
+    if bn:sub(1, 1) == '!' then
+      local bo = ae(bn:sub(2), '=')
+      E.heroes[#E.heroes + 1] = bo[1] .. ' ' .. (bo[2] or '') .. ((bo[3] or '') ~= '' and (' ' .. bo[3]) or '')
     end
   end
-  gc()
+  ao()
 end
 
 -- Home: the ship of the day (picture left, facts right), Play (the group tools), the catalog
-local FEAT_Y, FEAT_H = 68, 150
+local bj, bk = 68, 150
 -- (one table: the main chunk is near Lua's 200 locals)
-local HOME = { PLAY_Y = 262, PLAY_H = 58, GRID_Y = 432, TILE_H = 84, GAP = 8, ABOUT_X = W - M - 176 - 44 }
-local TAB_Y = 722
-local function tile_rect(k)
-  local tw = idiv((CW - 2 * HOME.GAP), 3)
-  local col, row = (k - 1) % 3, idiv((k - 1), 3)
-  return M + col * (tw + HOME.GAP), HOME.GRID_Y + row * (HOME.TILE_H + HOME.GAP), tw, HOME.TILE_H
+local bl = { PLAY_Y = 262, PLAY_H = 58, GRID_Y = 432, TILE_H = 84, GAP = 8, ABOUT_X = b - d - 176 - 44 }
+local bm = 722
+local function bn(bo)
+  local bp = a((f - 2 * bl.GAP), 3)
+  local bq, br = (bo - 1) % 3, a((bo - 1), 3)
+  return d + bq * (bp + bl.GAP), bl.GRID_Y + br * (bl.TILE_H + bl.GAP), bp, bl.TILE_H
 end
-local TABS = { { 'home', 'Home' }, { 'search', 'Search' }, { 'guide', 'Guide' }, { 'atlas', 'Atlas' }, { 'trade', 'Trade' }, { 'saved', 'Saved' } }
+local bo = { { 'home', 'Home' }, { 'search', 'Search' }, { 'guide', 'Guide' }, { 'atlas', 'Atlas' }, { 'trade', 'Trade' }, { 'saved', 'Saved' } }
 
-local function draw_tabs(g, active)
-  hrule(g, 0, TAB_Y, W, 2)
-  local tw = idiv(W, #TABS)
-  for k, t in ipairs(TABS) do
-    local cx = (k - 1) * tw + idiv(tw, 2)
-    TAB_ICONS[t[1]](g, cx - 14, TAB_Y + 10)
-    if t[1] == active then
-      bold(g, cx - idiv(width('small', t[2]), 2), TAB_Y + 44, t[2], 'small')
-      g:rect(cx - 18, TAB_Y + 68, 36, 4, { fill = true, radius = 2 })
+local function bp(bq, br)
+  aL(bq, 0, bm, b, 2)
+  local bs = a(b, #bo)
+  for bt, bu in ipairs(bo) do
+    local bv = (bt - 1) * bs + a(bs, 2)
+    aT[bu[1]](bq, bv - 14, bm + 10)
+    if bu[1] == br then
+      aG(bq, bv - a(Z('small', bu[2]), 2), bm + 44, bu[2], 'small')
+      bq:rect(bv - 18, bm + 68, 36, 4, { fill = true, radius = 2 })
     else
-      text_c(g, cx, TAB_Y + 44, t[2], 'small')
+      aI(bq, bv, bm + 44, bu[2], 'small')
     end
   end
 end
 
 -- tile labels: whole words, or a word hyphenated where it reads well when the device font is wide
-local HYPHENS = { Components = { 'Compo-', 'nents' }, Attachments = { 'Attach-', 'ments' },
+local bq = { Components = { 'Compo-', 'nents' }, Attachments = { 'Attach-', 'ments' },
                   Personal = { 'Perso-', 'nal' }, vehicles = { 'vehi-', 'cles' }, weapons = { 'wea-', 'pons' },
                   salvage = { 'sal-', 'vage' }, Missiles = { 'Mis-', 'siles' } }
-local function tile_lines(label, maxw)
-  local words = {}
-  for wd in label:gmatch('[^ ]+') do
-    local h = HYPHENS[wd]
-    if h and width('small', wd) + 1 > maxw then
-      words[#words + 1] = { h[1], glue = true }
-      words[#words + 1] = { h[2] }
+local function br(bs, bt)
+  local bu = {}
+  for bv in bs:gmatch('[^ ]+') do
+    local bw = bq[bv]
+    if bw and Z('small', bv) + 1 > bt then
+      bu[#bu + 1] = { bw[1], glue = true }
+      bu[#bu + 1] = { bw[2] }
     else
-      words[#words + 1] = { wd }
+      bu[#bu + 1] = { bv }
     end
   end
-  local lines, cur, prev_glue = {}, nil, false
-  for _k, wd in ipairs(words) do
-    local cand = cur and (cur .. (prev_glue and '' or ' ') .. wd[1]) or wd[1]
-    if cur and width('small', cand) + 1 > maxw then
-      lines[#lines + 1] = cur
-      cur = wd[1]
+  local bv, bw, bx = {}, nil, false
+  for by, bz in ipairs(bu) do
+    local bA = bw and (bw .. (bx and '' or ' ') .. bz[1]) or bz[1]
+    if bw and Z('small', bA) + 1 > bt then
+      bv[#bv + 1] = bw
+      bw = bz[1]
     else
-      cur = cand
+      bw = bA
     end
-    prev_glue = wd.glue or false
+    bx = bz.glue or false
   end
-  if cur then lines[#lines + 1] = cur end
-  return lines
+  if bw then bv[#bv + 1] = bw end
+  return bv
 end
 
 -- the four tools under Play (2 x 2): label, caption, what a tap opens
-HOME.PLAY = { { 'Party haul', 'Cargo run plan', function() party.open() end },
-               { 'Make money', 'Ways to earn', function() grp.open_money() end },
-               { 'Unlocks', nil, function() grp.open_unlocks() end },
-               { 'Op checklists', 'Before launch', function() grp.open_ops() end } }
-HOME.LABEL = { ground = 'Ground', mining = 'Mining', fpswpn = 'FPS weapons' }
-HOME.rect = function(k)
-  local cw = idiv(CW - HOME.GAP, 2)
-  return M + ((k - 1) % 2) * (cw + HOME.GAP), HOME.PLAY_Y + idiv(k - 1, 2) * (HOME.PLAY_H + HOME.GAP), cw, HOME.PLAY_H
+bl.PLAY = { { 'Party haul', 'Cargo run plan', function() T.open() end },
+               { 'Make money', 'Ways to earn', function() U.open_money() end },
+               { 'Unlocks', nil, function() U.open_unlocks() end },
+               { 'Op checklists', 'Before launch', function() U.open_ops() end } }
+bl.LABEL = { ground = 'Ground', mining = 'Mining', fpswpn = 'FPS weapons' }
+bl.rect = function(bs)
+  local bt = a(f - bl.GAP, 2)
+  return d + ((bs - 1) % 2) * (bt + bl.GAP), bl.PLAY_Y + a(bs - 1, 2) * (bl.PLAY_H + bl.GAP), bt, bl.PLAY_H
 end
 
-local function draw_home(g)
-  local tx = M
-  if can_quit() then chevron_left(g, M, 22, 10); tx = M + 22 end
-  bold(g, tx, 16, 'VERSE CODEX', 'large')
-  g:circle(HOME.ABOUT_X + 15, 33, 14, { line_width = 2 })
-  bold(g, HOME.ABOUT_X + 15 - idiv(width('medium', 'i'), 2), 21, 'i', 'medium')
-  grp.emerg_button(g)            -- Emergency, top right (49_group.lua)
-  hrule(g, M, RULE_Y - 8, CW, 3)
+local function bs(bt)
+  local bu = d
+  if aq() then aQ(bt, d, 22, 10); bu = d + 22 end
+  aG(bt, bu, 16, 'VERSE CODEX', 'large')
+  bt:circle(bl.ABOUT_X + 15, 33, 14, { line_width = 2 })
+  aG(bt, bl.ABOUT_X + 15 - a(Z('medium', 'i'), 2), 21, 'i', 'medium')
+  U.emerg_button(bt)            -- Emergency, top right (49_group.lua)
+  aL(bt, d, g - 8, f, 3)
   -- ship of the day: picture left, name and figures right; "Another" bottom right
-  rrect(g, M, FEAT_Y, CW, FEAT_H, 14, { lw = 2 })
-  local rx = M + 12
-  if feat.row then
-    if feat.img then
-      local w, h = img_size(feat.img)
-      local sw = math.min(w, 220)
-      local sh = idiv(h * sw, math.max(1, w))
-      if sh > 104 then sh = 104; sw = idiv(w * sh, math.max(1, h)) end
-      g:image(feat.img, M + 8 + idiv(220 - sw, 2), FEAT_Y + 10 + idiv(104 - sh, 2), { w = sw, h = sh })
-      rx = M + 240
+  aK(bt, d, bj, f, bk, 14, { lw = 2 })
+  local bv = d + 12
+  if E.row then
+    if E.img then
+      local bw, bx = aB(E.img)
+      local by = math.min(bw, 220)
+      local bz = a(bx * by, math.max(1, bw))
+      if bz > 104 then bz = 104; by = a(bw * bz, math.max(1, bx)) end
+      bt:image(E.img, d + 8 + a(220 - by, 2), bj + 10 + a(104 - bz, 2), { w = by, h = bz })
+      bv = d + 240
     end
-    text(g, M + 12, FEAT_Y + FEAT_H - 30, 'Ship of the day', 'small')
-    local nw = W - M - 12 - rx
-    local y = FEAT_Y + 12
-    for j, l in ipairs(wrap(feat.row.name, 'large', nw)) do
-      if j <= 2 then bold(g, rx, y, l, 'large'); y = y + 31 end
+    aF(bt, d + 12, bj + bk - 30, 'Ship of the day', 'small')
+    local bw = b - d - 12 - bv
+    local bx = bj + 12
+    for by, bz in ipairs(ad(E.row.name, 'large', bw)) do
+      if by <= 2 then aG(bt, bv, bx, bz, 'large'); bx = bx + 31 end
     end
-    text(g, rx, y + 4, fit(feat.row.sub, 'small', nw), 'small')
+    aF(bt, bv, bx + 4, ac(E.row.sub, 'small', bw), 'small')
     -- its first figures, one a line, while they fit above "Another"
-    for j, h in ipairs(feat.heroes or {}) do
-      local hy = y + 6 + j * 24
-      if hy > FEAT_Y + FEAT_H - 56 then break end
-      bold(g, rx, hy, fit(h, 'small', nw), 'small')
+    for by, bz in ipairs(E.heroes or {}) do
+      local bA = bx + 6 + by * 24
+      if bA > bj + bk - 56 then break end
+      aG(bt, bv, bA, ac(bz, 'small', bw), 'small')
     end
-    if feat.n > 1 then
-      text_r(g, W - M - 26, FEAT_Y + FEAT_H - 30, 'Another', 'small')
-      chevron_right(g, W - M - 18, FEAT_Y + FEAT_H - 26, 6)
+    if E.n > 1 then
+      aH(bt, b - d - 26, bj + bk - 30, 'Another', 'small')
+      aR(bt, b - d - 18, bj + bk - 26, 6)
     end
   else
-    text(g, M + 18, FEAT_Y + 20, 'No pictures in this build', 'small')
+    aF(bt, d + 18, bj + 20, 'No pictures in this build', 'small')
   end
   -- Play: the group tools
-  bold(g, M, HOME.PLAY_Y - 30, 'Play', 'medium')
-  for k, p in ipairs(HOME.PLAY) do
-    local x, y, w, h = HOME.rect(k)
-    rrect(g, x, y, w, h, 12, { lw = 2 })
-    bold(g, x + 12, y + 6, fit(p[1], 'medium', w - 36), 'medium')
-    local sub = p[2]
-    if not sub then
-      sub = grp.tools()[2].short
+  aG(bt, d, bl.PLAY_Y - 30, 'Play', 'medium')
+  for bw, bx in ipairs(bl.PLAY) do
+    local by, bz, bA, bB = bl.rect(bw)
+    aK(bt, by, bz, bA, bB, 12, { lw = 2 })
+    aG(bt, by + 12, bz + 6, ac(bx[1], 'medium', bA - 36), 'medium')
+    local bC = bx[2]
+    if not bC then
+      bC = U.tools()[2].short
     end
-    text(g, x + 12, y + 32, fit(sub, 'small', w - 36), 'small')
-    chevron_right(g, x + w - 18, y + 22, 6)
+    aF(bt, by + 12, bz + 32, ac(bC, 'small', bA - 36), 'small')
+    aR(bt, by + bA - 18, bz + 22, 6)
   end
   -- the catalog
-  bold(g, M, HOME.GRID_Y - 30, 'Catalog', 'medium')
-  for k, c in ipairs(cats) do
-    if k > 9 then break end
-    local x, y, w, h = tile_rect(k)
-    rrect(g, x, y, w, h, 12, { lw = 2 })
-    if ICONS[c.key] then ICONS[c.key](g, x + 10, y + 8) end
-    text_r(g, x + w - 10, y + 10, tostring(c.count), 'small')
-    bold(g, x + 10, y + h - 28, fit(HOME.LABEL[c.key] or c.label, 'small', w - 16), 'small')
+  aG(bt, d, bl.GRID_Y - 30, 'Catalog', 'medium')
+  for bw, bx in ipairs(s) do
+    if bw > 9 then break end
+    local by, bz, bA, bB = bn(bw)
+    aK(bt, by, bz, bA, bB, 12, { lw = 2 })
+    if ICONS[bx.key] then ICONS[bx.key](bt, by + 10, bz + 8) end
+    aH(bt, by + bA - 10, bz + 10, tostring(bx.count), 'small')
+    aG(bt, by + 10, bz + bB - 28, ac(bl.LABEL[bx.key] or bx.label, 'small', bA - 16), 'small')
   end
-  if status then text(g, M, TAB_Y - 24, fit(status, 'small', CW), 'small') end
-  draw_tabs(g, 'home')
+  if z then aF(bt, d, bm - 24, ac(z, 'small', f), 'small') end
+  bp(bt, 'home')
 end
 ------------------------------------------------------------------ sort and compare
 -- s_<key>.tsv (tools/build_data.py write_sorts): line 1 "#<TAB>label|better..." (better: + higher,
 -- - lower, = neither), then "id<TAB>value~display..." per entry. Only one category's file is held,
 -- as a plain string (no table per entry: the heap is small).
 
-local function page_of(top, n) local rs = list_rows(); return idiv((top - 1), rs) + 1, math.max(1, idiv((n + rs - 1), rs)) end
+local function bt(bu, bv) local bw = V(); return a((bu - 1), bw) + 1, math.max(1, a((bv + bw - 1), bw)) end
 
 -- sorted: the one column a sorted list shows ("\nid<TAB>value~display" lines), kept in place of the
 -- whole file so a big sorted list (armor) holds less; the file is read again when needed
-local stats = { key = nil, cols = nil, src = nil, sorted = nil }
+local bu = { key = nil, cols = nil, src = nil, sorted = nil }
 
-local function load_stats(key)
-  if stats.key == key then return stats.cols ~= nil end
-  stats.key, stats.cols, stats.src = key, nil, nil
-  gc()
-  local s = key and pkg_read('s_' .. key .. '.tsv')
-  if not s then return false end
-  local head = s:match('^#\t([^\n]*)')
-  if not head then return false end
-  local cols = {}
-  for _k, c in ipairs(split(head, '\t')) do
-    local bar = c:find('|', 1, true)
-    cols[#cols + 1] = { label = bar and c:sub(1, bar - 1) or c, better = bar and c:sub(bar + 1) or '+' }
+local function bv(bw)
+  if bu.key == bw then return bu.cols ~= nil end
+  bu.key, bu.cols, bu.src = bw, nil, nil
+  ao()
+  local bx = bw and am('s_' .. bw .. '.tsv')
+  if not bx then return false end
+  local by = bx:match('^#\t([^\n]*)')
+  if not by then return false end
+  local bz = {}
+  for bA, bB in ipairs(ae(by, '\t')) do
+    local bC = bB:find('|', 1, true)
+    bz[#bz + 1] = { label = bC and bB:sub(1, bC - 1) or bB, better = bC and bB:sub(bC + 1) or '+' }
   end
-  stats.cols, stats.src = cols, s
+  bu.cols, bu.src = bz, bx
   return true
 end
 
-local function drop_stats()
-  stats.key, stats.cols, stats.src, stats.sorted = nil, nil, nil, nil
+local function bw()
+  bu.key, bu.cols, bu.src, bu.sorted = nil, nil, nil, nil
 end
 
-local function cell_of(line, col)
-  local i = 0
-  for cell in (line .. '\t'):gmatch('([^\t]*)\t') do
-    i = i + 1
-    if i == col then
-      local t = cell:find('~', 1, true)
-      if not t then return nil end
+local function bx(by, bz)
+  local bA = 0
+  for bB in (by .. '\t'):gmatch('([^\t]*)\t') do
+    bA = bA + 1
+    if bA == bz then
+      local bC = bB:find('~', 1, true)
+      if not bC then return nil end
       -- "~15200 REM": the value is the number the text starts with (see apply_sort)
-      if t == 1 then return tonumber(cell:match('^~(%-?[%d%.]+)')), cell:sub(2) end
-      return tonumber(cell:sub(1, t - 1)), cell:sub(t + 1)
+      if bC == 1 then return tonumber(bB:match('^~(%-?[%d%.]+)')), bB:sub(2) end
+      return tonumber(bB:sub(1, bC - 1)), bB:sub(bC + 1)
     end
   end
   return nil
 end
 
 -- value (number) and display text of stat column col for entry id
-local function stat_cell(id, col)
-  local s = stats.src
-  if not s and stats.sorted and stats.sorted.col == col and stats.sorted.key == list.key then s, col = stats.sorted.src, 1 end
-  if not s or not id then return nil end
-  local a = s:find('\n' .. id .. '\t', 1, true)
-  if not a then return nil end
-  local b = s:find('\n', a + 1, true) or (#s + 1)
-  return cell_of(s:sub(a + #id + 2, b - 1), col)
+local function by(bz, bA)
+  local bB = bu.src
+  if not bB and bu.sorted and bu.sorted.col == bA and bu.sorted.key == B.key then bB, bA = bu.sorted.src, 1 end
+  if not bB or not bz then return nil end
+  local bC = bB:find('\n' .. bz .. '\t', 1, true)
+  if not bC then return nil end
+  local bD = bB:find('\n', bC + 1, true) or (#bB + 1)
+  return bx(bB:sub(bC + #bz + 2, bD - 1), bA)
 end
 
 -- reorder list.offs (already filtered by group) by list.sort; entries without the stat go last
-apply_sort = function()
-  list.smax = nil
-  if not list.sort or not list.offs or not list.src then return end
-  if not load_stats(list.key) then list.sort = nil; return end
+F = function()
+  B.smax = nil
+  if not B.sort or not B.offs or not B.src then return end
+  if not bv(B.key) then B.sort = nil; return end
   -- few short strings held at once: ids as numbers, kept lines joined a hundred at a time, and a
   -- collection every 200 lines (thousands of short strings make Lua's string table double, 32 KB,
   -- and it stays so)
-  local col, vals, keep, chunk, cnt = list.sort.col, {}, {}, {}, 0
-  for line in stats.src:gmatch('[^\n]+') do
-    local tab = line:find('\t', 1, true)
-    if tab and line:byte(1) ~= 35 then
-      local a = tab + 1
-      for _j = 2, col do
-        local nt = line:find('\t', a, true)
-        if not nt then a = nil; break end
-        a = nt + 1
+  local bz, bA, bB, bC, bD = B.sort.col, {}, {}, {}, 0
+  for bE in bu.src:gmatch('[^\n]+') do
+    local bF = bE:find('\t', 1, true)
+    if bF and bE:byte(1) ~= 35 then
+      local bG = bF + 1
+      for bH = 2, bz do
+        local bI = bE:find('\t', bG, true)
+        if not bI then bG = nil; break end
+        bG = bI + 1
       end
-      local cell = a and line:sub(a, (line:find('\t', a, true) or (#line + 1)) - 1) or ''
-      local t = cell:find('~', 1, true)
-      local v = t and (t == 1 and tonumber(cell:match('^~(%-?[%d%.]+)')) or tonumber(cell:sub(1, t - 1)))
-      if v then
-        vals[list.idn(line, 1)] = v
+      local bH = bG and bE:sub(bG, (bE:find('\t', bG, true) or (#bE + 1)) - 1) or ''
+      local bI = bH:find('~', 1, true)
+      local bJ = bI and (bI == 1 and tonumber(bH:match('^~(%-?[%d%.]+)')) or tonumber(bH:sub(1, bI - 1)))
+      if bJ then
+        bA[B.idn(bE, 1)] = bJ
         -- "15200~15200 REM" kept as "~15200 REM" (2,500 armor rows: 10 KB less)
-        local cv, cd = cell:sub(1, t - 1), cell:sub(t + 1)
-        if cv ~= '' and cd:sub(1, #cv) == cv and not cd:sub(#cv + 1, #cv + 1):match('[%d%.,]') then cell = '~' .. cd end
-        chunk[#chunk + 1] = line:sub(1, tab) .. cell
-        if #chunk >= 100 then keep[#keep + 1] = table.concat(chunk, '\n'); chunk = {} end
+        local bK, bL = bH:sub(1, bI - 1), bH:sub(bI + 1)
+        if bK ~= '' and bL:sub(1, #bK) == bK and not bL:sub(#bK + 1, #bK + 1):match('[%d%.,]') then bH = '~' .. bL end
+        bC[#bC + 1] = bE:sub(1, bF) .. bH
+        if #bC >= 100 then bB[#bB + 1] = table.concat(bC, '\n'); bC = {} end
       end
     end
-    cnt = cnt + 1
-    if cnt % 200 == 0 then gc() end
+    bD = bD + 1
+    if bD % 200 == 0 then ao() end
   end
-  if #chunk > 0 then keep[#keep + 1] = table.concat(chunk, '\n') end
-  chunk = nil
+  if #bC > 0 then bB[#bB + 1] = table.concat(bC, '\n') end
+  bC = nil
   -- keep just this column (the whole file is read again when another view needs it)
-  stats.sorted = { key = list.key, col = col, src = '\n' .. table.concat(keep, '\n') .. '\n' }
-  keep = nil
-  stats.key, stats.cols, stats.src = nil, nil, nil
-  local offs, keyv, src = {}, {}, list.src
-  for k = 1, list.n do offs[k] = list.oat(list.offs, k) end
-  for k, off in ipairs(offs) do keyv[k] = vals[list.idn(src, off)] end
-  vals = nil
-  local idx = {}
-  for k = 1, #offs do idx[k] = k end
-  local desc = list.sort.desc
-  table.sort(idx, function(a, b)
-    local va, vb = keyv[a], keyv[b]
-    if va == nil then return false end
-    if vb == nil then return true end
-    if va == vb then return a < b end
-    if desc then return va > vb end
-    return va < vb
+  bu.sorted = { key = B.key, col = bz, src = '\n' .. table.concat(bB, '\n') .. '\n' }
+  bB = nil
+  bu.key, bu.cols, bu.src = nil, nil, nil
+  local bE, bF, bG = {}, {}, B.src
+  for bH = 1, B.n do bE[bH] = B.oat(B.offs, bH) end
+  for bH, bI in ipairs(bE) do bF[bH] = bA[B.idn(bG, bI)] end
+  bA = nil
+  local bH = {}
+  for bI = 1, #bE do bH[bI] = bI end
+  local bI = B.sort.desc
+  table.sort(bH, function(bJ, bK)
+    local bL, bM = bF[bJ], bF[bK]
+    if bL == nil then return false end
+    if bM == nil then return true end
+    if bL == bM then return bJ < bK end
+    if bI then return bL > bM end
+    return bL < bM
   end)
-  local sorted, mx = {}, 0
-  for k, i in ipairs(idx) do
-    sorted[k] = offs[i]
-    local v = keyv[i]
-    if v and math.abs(v) > mx then mx = math.abs(v) end
+  local bJ, bK = {}, 0
+  for bL, bM in ipairs(bH) do
+    bJ[bL] = bE[bM]
+    local bN = bF[bM]
+    if bN and math.abs(bN) > bK then bK = math.abs(bN) end
   end
-  list.offs, list.smax = offs_pack(sorted), mx
-  sorted, offs = nil, nil
-  gc()
+  B.offs, B.smax = aw(bJ), bK
+  bJ, bE = nil, nil
+  ao()
 end
 
 -- the sort picker ("Sort ships by")
-local ssel = { rows = {}, top = 1 }
-local function open_sorts()
-  if not load_stats(list.key) then status = 'No stats to sort this list by'; return end
-  ssel.rows = { { label = 'Name (A-Z)' } }
-  for k, c in ipairs(stats.cols) do ssel.rows[#ssel.rows + 1] = { label = c.label, col = k, better = c.better } end
-  ssel.top = 1
-  ssel.desc = not list.sort or list.sort.desc
-  ssel.lay()
-  go('sorts')
+local bz = { rows = {}, top = 1 }
+local function bA()
+  if not bv(B.key) then z = 'No stats to sort this list by'; return end
+  bz.rows = { { label = 'Name (A-Z)' } }
+  for bB, bC in ipairs(bu.cols) do bz.rows[#bz.rows + 1] = { label = bC.label, col = bB, better = bC.better } end
+  bz.top = 1
+  bz.desc = not B.sort or B.sort.desc
+  bz.lay()
+  aZ('sorts')
 end
 
 -- the stats under headings by what they measure (the first heading a label matches)
-ssel.GROUPS = { { 'Toughness', 'shield', { 'hp', 'regen', 'reduction', 'radiation' } },
+bz.GROUPS = { { 'Toughness', 'shield', { 'hp', 'regen', 'reduction', 'radiation' } },
                 { 'Damage', 'target', { 'dps', 'damage', 'fire rate' } },
                 { 'Speed and range', 'arrow', { 'speed', '0 to scm', 'range' } },
                 { 'Size and crew', 'box', { 'cargo', 'crew', 'mass', 'size', 'carrying' } },
                 { 'Cost', 'coin', { 'price' } } }
 -- Name on a bar of its own, then each heading and its buttons, two a row: ssel.heads and ssel.hits
-ssel.lay = function()
-  local by, order = {}, {}
-  for i, r in ipairs(ssel.rows) do
-    if r.col then
-      local l, gi = lower(r.label), #ssel.GROUPS + 1
-      for j, gr in ipairs(ssel.GROUPS) do
-        for _k, w in ipairs(gr[3]) do if gi > #ssel.GROUPS and l:find(w, 1, true) then gi = j end end
+bz.lay = function()
+  local bB, bC = {}, {}
+  for bD, bE in ipairs(bz.rows) do
+    if bE.col then
+      local bF, bG = af(bE.label), #bz.GROUPS + 1
+      for bH, bI in ipairs(bz.GROUPS) do
+        for bJ, bK in ipairs(bI[3]) do if bG > #bz.GROUPS and bF:find(bK, 1, true) then bG = bH end end
       end
-      if not by[gi] then by[gi] = {}; order[#order + 1] = gi end
-      table.insert(by[gi], i)
+      if not bB[bG] then bB[bG] = {}; bC[#bC + 1] = bG end
+      table.insert(bB[bG], bD)
     end
   end
-  table.sort(order)
-  ssel.hits = { { x = M, y = 130, w = CW, h = 42, i = 1 } }
-  ssel.heads = {}
-  local y, bw = 186, idiv(CW - 10, 2)
-  for _k, gi in ipairs(order) do
-    local gr = ssel.GROUPS[gi] or { 'Performance', 'bars' }
-    ssel.heads[#ssel.heads + 1] = { t = gr[1], ic = gr[2], y = y }
-    y = y + 34
-    for n, i in ipairs(by[gi]) do
-      ssel.hits[#ssel.hits + 1] = { x = M + ((n - 1) % 2) * (bw + 10), y = y + idiv(n - 1, 2) * 48, w = bw, h = 40, i = i }
+  table.sort(bC)
+  bz.hits = { { x = d, y = 130, w = f, h = 42, i = 1 } }
+  bz.heads = {}
+  local bD, bE = 186, a(f - 10, 2)
+  for bF, bG in ipairs(bC) do
+    local bH = bz.GROUPS[bG] or { 'Performance', 'bars' }
+    bz.heads[#bz.heads + 1] = { t = bH[1], ic = bH[2], y = bD }
+    bD = bD + 34
+    for bI, bJ in ipairs(bB[bG]) do
+      bz.hits[#bz.hits + 1] = { x = d + ((bI - 1) % 2) * (bE + 10), y = bD + a(bI - 1, 2) * 48, w = bE, h = 40, i = bJ }
     end
-    y = y + idiv(#by[gi] + 1, 2) * 48 + 10
+    bD = bD + a(#bB[bG] + 1, 2) * 48 + 10
   end
 end
 
 -- a Highest first / Lowest first switch, then the stats as a grid of buttons (the current one black)
-ssel.SEG_Y, ssel.GY, ssel.GH, ssel.PER = 76, 132, 68, 18
-local function draw_sorts(g)
-  local cat = cat_by_key[list.key] and cat_by_key[list.key].label or ''
-  header(g, 'Sort ' .. cat:lower() .. ' by', nil, true)
-  local y, sw = ssel.SEG_Y, idiv(CW, 2)
-  rrect(g, M, y, CW, 42, 21, { lw = 2 })
-  for j = 0, 1 do
-    local on = (j == 0) == ssel.desc
-    local lab = j == 0 and 'Highest first' or 'Lowest first'
-    if on then
-      rrect(g, M + j * sw + 3, y + 3, sw - 6, 36, 18, { fill = true })
-      bold(g, M + j * sw + idiv(sw - width('small', lab), 2), y + 11, lab, 'small', WHITE)
-    else text_c(g, M + j * sw + idiv(sw, 2), y + 11, lab, 'small') end
+bz.SEG_Y, bz.GY, bz.GH, bz.PER = 76, 132, 68, 18
+local function bB(bC)
+  local bD = t[B.key] and t[B.key].label or ''
+  aU(bC, 'Sort ' .. bD:lower() .. ' by', nil, true)
+  local bE, bF = bz.SEG_Y, a(f, 2)
+  aK(bC, d, bE, f, 42, 21, { lw = 2 })
+  for bG = 0, 1 do
+    local bH = (bG == 0) == bz.desc
+    local bI = bG == 0 and 'Highest first' or 'Lowest first'
+    if bH then
+      aK(bC, d + bG * bF + 3, bE + 3, bF - 6, 36, 18, { fill = true })
+      aG(bC, d + bG * bF + a(bF - Z('small', bI), 2), bE + 11, bI, 'small', r)
+    else aI(bC, d + bG * bF + a(bF, 2), bE + 11, bI, 'small') end
   end
-  for _k, h in ipairs(ssel.heads or {}) do
-    det.hicon(g, M, h.y + 2, h.ic)
-    bold(g, M + 32, h.y + 2, h.t:upper(), 'small')
-    hrule(g, M, h.y + 26, CW, 2)
+  for bG, bH in ipairs(bz.heads or {}) do
+    D.hicon(bC, d, bH.y + 2, bH.ic)
+    aG(bC, d + 32, bH.y + 2, bH.t:upper(), 'small')
+    aL(bC, d, bH.y + 26, f, 2)
   end
-  for _k, h in ipairs(ssel.hits or {}) do
-    local r = ssel.rows[h.i]
-    local on = (r.col == nil and not list.sort) or (list.sort and list.sort.col == r.col)
-    if not r.col then
+  for bG, bH in ipairs(bz.hits or {}) do
+    local bI = bz.rows[bH.i]
+    local bJ = (bI.col == nil and not B.sort) or (B.sort and B.sort.col == bI.col)
+    if not bI.col then
       -- Name: a bar of its own; it always sorts A to Z
-      rrect(g, h.x, h.y, h.w, h.h, 21, on and { fill = true } or { lw = 2 })
-      bold(g, h.x + 20, h.y + 9, 'Name, A to Z', 'medium', on and WHITE or BLACK)
-      local nt = on and 'now' or 'always A to Z'
-      text(g, h.x + h.w - 20 - width('small', nt), h.y + 12, nt, 'small', on and WHITE or BLACK)
+      aK(bC, bH.x, bH.y, bH.w, bH.h, 21, bJ and { fill = true } or { lw = 2 })
+      aG(bC, bH.x + 20, bH.y + 9, 'Name, A to Z', 'medium', bJ and r or q)
+      local bK = bJ and 'now' or 'always A to Z'
+      aF(bC, bH.x + bH.w - 20 - Z('small', bK), bH.y + 12, bK, 'small', bJ and r or q)
     else
-      local lab = fit(r.label, 'medium', h.w - 20)
-      rrect(g, h.x, h.y, h.w, h.h, 20, on and { fill = true } or { lw = 2 })
-      if on then bold(g, h.x + idiv(h.w - width('medium', lab), 2), h.y + 9, lab, 'medium', WHITE)
-      else text_c(g, h.x + idiv(h.w, 2), h.y + 9, lab, 'medium') end
+      local bK = ac(bI.label, 'medium', bH.w - 20)
+      aK(bC, bH.x, bH.y, bH.w, bH.h, 20, bJ and { fill = true } or { lw = 2 })
+      if bJ then aG(bC, bH.x + a(bH.w - Z('medium', bK), 2), bH.y + 9, bK, 'medium', r)
+      else aI(bC, bH.x + a(bH.w, 2), bH.y + 9, bK, 'medium') end
     end
   end
-  footer(g, list.sort and fit('Now: ' .. list.sort.label .. ', ' .. (list.sort.desc and 'highest first' or 'lowest first'), 'small', CW)
+  aV(bC, B.sort and ac('Now: ' .. B.sort.label .. ', ' .. (B.sort.desc and 'highest first' or 'lowest first'), 'small', f)
     or 'Pick the order, then tap a stat')
 end
 
-local function tap_sorts(x, y)
-  if y >= ssel.SEG_Y and y < ssel.SEG_Y + 44 then
-    ssel.desc = x < M + idiv(CW, 2)
-    if list.sort and list.sort.desc ~= ssel.desc then
-      list.sort.desc = ssel.desc
-      list.top = 1
-      apply_group()
+local function bC(bD, bE)
+  if bE >= bz.SEG_Y and bE < bz.SEG_Y + 44 then
+    bz.desc = bD < d + a(f, 2)
+    if B.sort and B.sort.desc ~= bz.desc then
+      B.sort.desc = bz.desc
+      B.top = 1
+      a1()
     end
     return
   end
-  local r
-  for _k, h in ipairs(ssel.hits or {}) do
-    if x >= h.x and x < h.x + h.w and y >= h.y - 4 and y < h.y + h.h + 4 then r = ssel.rows[h.i] end
+  local bF
+  for bG, bH in ipairs(bz.hits or {}) do
+    if bD >= bH.x and bD < bH.x + bH.w and bE >= bH.y - 4 and bE < bH.y + bH.h + 4 then bF = bz.rows[bH.i] end
   end
-  if not r then return end
-  if not r.col then list.sort = nil
-  else list.sort = { col = r.col, label = r.label, desc = ssel.desc } end
-  list.top = 1
-  apply_group()
-  back()
+  if not bF then return end
+  if not bF.col then B.sort = nil
+  else B.sort = { col = bF.col, label = bF.label, desc = bz.desc } end
+  B.top = 1
+  a1()
+  a0()
 end
 
 ------------------------------------------------------------------ compare
 -- up to three entries of one category, kept in storage as cmp.txt ("key<TAB>name<TAB>sub" lines)
 
-local CMP_MAX = 3
-local cmp = { key = nil, items = {}, rows = {}, imgs = {}, page = 1 }
+local bD = 3
+local bE = { key = nil, items = {}, rows = {}, imgs = {}, page = 1 }
 
-local function cmp_save()
-  local out = {}
-  for _k, v in ipairs(cmp.items) do out[#out + 1] = table.concat({ v.key, v.name, v.sub }, '\t') end
-  store_write('cmp.txt', table.concat(out, '\n') .. '\n')
+local function bF()
+  local bG = {}
+  for bH, bI in ipairs(bE.items) do bG[#bG + 1] = table.concat({ bI.key, bI.name, bI.sub }, '\t') end
+  an('cmp.txt', table.concat(bG, '\n') .. '\n')
 end
 
-local function cmp_load()
-  cmp.key, cmp.items = nil, {}
-  for line in (store_read('cmp.txt') or ''):gmatch('[^\n]+') do
-    local f = split(line, '\t')
-    if #f >= 2 and #cmp.items < CMP_MAX then
-      cmp.key = f[1]
-      cmp.items[#cmp.items + 1] = { key = f[1], name = f[2], sub = f[3] or '' }
+local function bG()
+  bE.key, bE.items = nil, {}
+  for bH in (ah('cmp.txt') or ''):gmatch('[^\n]+') do
+    local bI = ae(bH, '\t')
+    if #bI >= 2 and #bE.items < bD then
+      bE.key = bI[1]
+      bE.items[#bE.items + 1] = { key = bI[1], name = bI[2], sub = bI[3] or '' }
     end
   end
 end
 
-local function cmp_index(key, name)
-  if cmp.key ~= key then return nil end
-  for k, v in ipairs(cmp.items) do if v.name == name then return k end end
+local function bH(bI, bJ)
+  if bE.key ~= bI then return nil end
+  for bK, bL in ipairs(bE.items) do if bL.name == bJ then return bK end end
   return nil
 end
 
-local function cmp_count(key)
-  return (cmp.key == key) and #cmp.items or 0
+local function bI(bJ)
+  return (bE.key == bJ) and #bE.items or 0
 end
 
-local function cmp_toggle()
-  local k = cmp_index(det.key, det.title)
-  if k then
-    table.remove(cmp.items, k)
-    status = 'Removed from compare'
+local function bJ()
+  local bK = bH(D.key, D.title)
+  if bK then
+    table.remove(bE.items, bK)
+    z = 'Removed from compare'
   else
-    if cmp.key ~= det.key then cmp.items = {}; cmp.key = det.key end
-    if #cmp.items >= CMP_MAX then table.remove(cmp.items, 1) end
-    cmp.items[#cmp.items + 1] = { key = det.key, name = det.title, sub = det.sub }
-    status = (#cmp.items > 1) and ('Comparing ' .. #cmp.items .. ': open Compare from the list') or 'Added: pin one more to compare'
+    if bE.key ~= D.key then bE.items = {}; bE.key = D.key end
+    if #bE.items >= bD then table.remove(bE.items, 1) end
+    bE.items[#bE.items + 1] = { key = D.key, name = D.title, sub = D.sub }
+    z = (#bE.items > 1) and ('Comparing ' .. #bE.items .. ': open Compare from the list') or 'Added: pin one more to compare'
   end
-  if #cmp.items == 0 then cmp.key = nil end
-  cmp_save()
+  if #bE.items == 0 then bE.key = nil end
+  bF()
 end
 
-local function cmp_release()
-  for k, im in pairs(cmp.imgs) do release(im); cmp.imgs[k] = nil end
-  gc()
+local function bK()
+  for bL, bM in pairs(bE.imgs) do az(bM); bE.imgs[bL] = nil end
+  ao()
 end
 
-local function cmp_pictures()
-  cmp_release()
-  for k, r in ipairs(cmp.rows) do cmp.imgs[k] = load_picture(r.key, r.id, r.img) end
+local function bL()
+  bK()
+  for bM, bN in ipairs(bE.rows) do bE.imgs[bM] = aA(bN.key, bN.id, bN.img) end
 end
 
-local function open_compare()
-  if #cmp.items == 0 then return end
-  leave_home()
-  release(det.img); det.img = nil
-  cmp.rows = {}
-  local keep = {}
-  for _k, v in ipairs(cmp.items) do
-    local r = find_saved(v)
-    if r then cmp.rows[#cmp.rows + 1] = r; keep[#keep + 1] = v end
+local function bM()
+  if #bE.items == 0 then return end
+  a3()
+  az(D.img); D.img = nil
+  bE.rows = {}
+  local bN = {}
+  for bO, bP in ipairs(bE.items) do
+    local bQ = a_(bP)
+    if bQ then bE.rows[#bE.rows + 1] = bQ; bN[#bN + 1] = bP end
   end
-  if #keep ~= #cmp.items then cmp.items = keep; cmp_save() end
-  if #cmp.rows == 0 then cmp.key = nil; status = 'Those entries are no longer in the catalog'; return end
-  load_stats(cmp.key)
-  cmp.page = 1
-  go('compare')
-  cmp_pictures()
+  if #bN ~= #bE.items then bE.items = bN; bF() end
+  if #bE.rows == 0 then bE.key = nil; z = 'Those entries are no longer in the catalog'; return end
+  bv(bE.key)
+  bE.page = 1
+  aZ('compare')
+  bL()
 end
 
-local CMP_ROW_H = 64
-local CMP_TOP = 252
-local function cmp_rows_per_page() return idiv((PAGER_Y - 8 - CMP_TOP), CMP_ROW_H) end
-local function cmp_pages()
-  local n = stats.cols and #stats.cols or 0
-  return math.max(1, idiv(n + cmp_rows_per_page() - 1, cmp_rows_per_page()))
+local bN = 64
+local bO = 252
+local function bP() return a((h - 8 - bO), bN) end
+local function bQ()
+  local bR = bu.cols and #bu.cols or 0
+  return math.max(1, a(bR + bP() - 1, bP()))
 end
 
 -- values of stat column c for each compared entry, and the best value (nil when fewer than two have it)
-cmp.best = function(c)
-  local col, vals, best, have = stats.cols[c], {}, nil, 0
-  for k, r in ipairs(cmp.rows) do
-    local v, d = stat_cell(r.id, c)
-    vals[k] = { v = v, d = d }
-    if v then
-      have = have + 1
-      if col.better == '+' and (not best or v > best) then best = v end
-      if col.better == '-' and (not best or v < best) then best = v end
+bE.best = function(bR)
+  local bS, bT, bU, bV = bu.cols[bR], {}, nil, 0
+  for bW, bX in ipairs(bE.rows) do
+    local bY, bZ = by(bX.id, bR)
+    bT[bW] = { v = bY, d = bZ }
+    if bY then
+      bV = bV + 1
+      if bS.better == '+' and (not bU or bY > bU) then bU = bY end
+      if bS.better == '-' and (not bU or bY < bU) then bU = bY end
     end
   end
-  if have < 2 or #cmp.rows < 2 then best = nil end
-  return vals, best
+  if bV < 2 or #bE.rows < 2 then bU = nil end
+  return bT, bU
 end
 
-local function draw_compare(g)
-  local n = #cmp.rows
-  header(g, 'Compare', 'Clear', true)
-  local colw = idiv(CW, math.max(1, n))
-  local cols = stats.cols or {}
-  local wins, most = {}, 0
-  for k = 1, n do wins[k] = 0 end
-  for c = 1, #cols do
-    local vals, best = cmp.best(c)
-    for k, cell in ipairs(vals) do
-      if best ~= nil and cell.v == best then wins[k] = wins[k] + 1 end
+local function bR(bS)
+  local bT = #bE.rows
+  aU(bS, 'Compare', 'Clear', true)
+  local bU = a(f, math.max(1, bT))
+  local bV = bu.cols or {}
+  local bW, bX = {}, 0
+  for bY = 1, bT do bW[bY] = 0 end
+  for bY = 1, #bV do
+    local bZ, b0 = bE.best(bY)
+    for b1, b2 in ipairs(bZ) do
+      if b0 ~= nil and b2.v == b0 then bW[b1] = bW[b1] + 1 end
     end
   end
-  for k = 1, n do if wins[k] > most then most = wins[k] end end
-  for k, r in ipairs(cmp.rows) do
-    local x = M + (k - 1) * colw
-    local cx = x + idiv(colw, 2)
-    local im = cmp.imgs[k]
-    if im then
-      local w, h = img_size(im)
-      if w > 0 then
-        local sw, sh = colw - 10, idiv(h * (colw - 10), w)
-        if sh > 70 then sh = 70; sw = idiv(w * 70, h) end
-        g:image(im, x + idiv((colw - sw), 2), 80 + idiv((70 - sh), 2), { w = sw, h = sh })
+  for bY = 1, bT do if bW[bY] > bX then bX = bW[bY] end end
+  for bY, bZ in ipairs(bE.rows) do
+    local b0 = d + (bY - 1) * bU
+    local b1 = b0 + a(bU, 2)
+    local b2 = bE.imgs[bY]
+    if b2 then
+      local b3, b4 = aB(b2)
+      if b3 > 0 then
+        local b5, b6 = bU - 10, a(b4 * (bU - 10), b3)
+        if b6 > 70 then b6 = 70; b5 = a(b3 * 70, b4) end
+        bS:image(b2, b0 + a((bU - b5), 2), 80 + a((70 - b6), 2), { w = b5, h = b6 })
       end
     end
-    local nm = fit(r.name, 'small', colw - 8)
-    bold(g, x + idiv(colw - width('small', nm), 2), 156, nm, 'small')
-    local who = fit((r.sub:match('^(.-) · ') or r.sub), 'small', colw - 8)
-    text_c(g, cx, 178, who, 'small')
-    if n > 1 and #cols > 0 then
-      local s = 'Best in ' .. wins[k]
-      pill(g, cx - idiv(pill_w(s), 2), 204, s, most > 0 and wins[k] == most)
+    local b3 = ac(bZ.name, 'small', bU - 8)
+    aG(bS, b0 + a(bU - Z('small', b3), 2), 156, b3, 'small')
+    local b4 = ac((bZ.sub:match('^(.-) · ') or bZ.sub), 'small', bU - 8)
+    aI(bS, b1, 178, b4, 'small')
+    if bT > 1 and #bV > 0 then
+      local b5 = 'Best in ' .. bW[bY]
+      aN(bS, b1 - a(aO(b5), 2), 204, b5, bX > 0 and bW[bY] == bX)
     end
   end
-  hrule(g, M, 242, CW, 2)
-  local per = cmp_rows_per_page()
-  local first = (cmp.page - 1) * per + 1
-  local y = CMP_TOP
-  for c = first, math.min(#cols, first + per - 1) do
-    text(g, M, y, cols[c].label, 'small')
-    local vals, best = cmp.best(c)
-    for k, cell in ipairs(vals) do
-      local cx = M + (k - 1) * colw + idiv(colw, 2)
-      local d = cell.d and fit(cell.d, 'medium', colw - 24) or '-'
-      if best ~= nil and cell.v == best then
-        pill(g, cx - idiv(pill_w(d, 'medium'), 2), y + 22, d, true, 'medium', 34)
+  aL(bS, d, 242, f, 2)
+  local bY = bP()
+  local bZ = (bE.page - 1) * bY + 1
+  local b0 = bO
+  for b1 = bZ, math.min(#bV, bZ + bY - 1) do
+    aF(bS, d, b0, bV[b1].label, 'small')
+    local b2, b3 = bE.best(b1)
+    for b4, b5 in ipairs(b2) do
+      local b6 = d + (b4 - 1) * bU + a(bU, 2)
+      local b7 = b5.d and ac(b5.d, 'medium', bU - 24) or '-'
+      if b3 ~= nil and b5.v == b3 then
+        aN(bS, b6 - a(aO(b7, 'medium'), 2), b0 + 22, b7, true, 'medium', 34)
       else
-        text_c(g, cx, y + 27, d, 'medium')
+        aI(bS, b6, b0 + 27, b7, 'medium')
       end
     end
-    dashed(g, M, y + CMP_ROW_H - 4, CW)
-    y = y + CMP_ROW_H
+    aM(bS, d, b0 + bN - 4, f)
+    b0 = b0 + bN
   end
-  if #cols == 0 then text(g, M, CMP_TOP + 10, 'No stats to compare in this category.', 'small') end
-  if status then text(g, M, PAGER_Y - 30, fit(status, 'small', CW), 'small')
-  elseif n == 1 then text(g, M, PAGER_Y - 30, 'Pin another entry (the bars icon) to compare.', 'small') end
-  pager(g, cmp.page, cmp_pages())
-  footer(g, n > 1 and 'Black: the best · tap a picture to open' or 'Tap the picture to open the entry')
+  if #bV == 0 then aF(bS, d, bO + 10, 'No stats to compare in this category.', 'small') end
+  if z then aF(bS, d, h - 30, ac(z, 'small', f), 'small')
+  elseif bT == 1 then aF(bS, d, h - 30, 'Pin another entry (the bars icon) to compare.', 'small') end
+  aW(bS, bE.page, bQ())
+  aV(bS, bT > 1 and 'Black: the best · tap a picture to open' or 'Tap the picture to open the entry')
 end
 
-local function tap_compare(x, y)
-  if y >= 70 and y < 200 then
-    local n = #cmp.rows
-    local k = idiv((x - M), idiv(CW, math.max(1, n))) + 1
-    local r = cmp.rows[k]
-    if r then
-      cmp_release()
-      open_entry(r)
+local function bS(bT, bU)
+  if bU >= 70 and bU < 200 then
+    local bV = #bE.rows
+    local bW = a((bT - d), a(f, math.max(1, bV))) + 1
+    local bX = bE.rows[bW]
+    if bX then
+      bK()
+      bh(bX)
     end
   end
 end
 
-local function cmp_clear()
-  cmp.items, cmp.key, cmp.rows = {}, nil, {}
-  cmp_save()
-  cmp_release()
+local function bT()
+  bE.items, bE.key, bE.rows = {}, nil, {}
+  bF()
+  bK()
 end
 
 -- the bars icon in an entry's header (outlined box around it when the entry is pinned)
-local function draw_cmp_icon(g, x, y, on)
-  g:rect(x + 5, y + 14, 5, 10, { fill = true })
-  g:rect(x + 13, y + 6, 5, 18, { fill = true })
-  g:rect(x + 21, y + 10, 5, 14, { fill = true })
-  if on then g:rect(x - 1, y - 1, 33, 31, { radius = 6, line_width = 3 }) end
+local function bU(bV, bW, bX, bY)
+  bV:rect(bW + 5, bX + 14, 5, 10, { fill = true })
+  bV:rect(bW + 13, bX + 6, 5, 18, { fill = true })
+  bV:rect(bW + 21, bX + 10, 5, 14, { fill = true })
+  if bY then bV:rect(bW - 1, bX - 1, 33, 31, { radius = 6, line_width = 3 }) end
 end
 ------------------------------------------------------------------ list screens
 
 
 -- Saved tab: [Saved n] [My fleet n]
-local function saved_pills(g)
-  local nf = 0
-  for _k, v in ipairs(fleet) do nf = nf + v.n end
-  local w1 = pill(g, M, 78, 'Saved  ' .. #favs, list.kind == 'saved')
-  local w2 = pill(g, M + w1 + 8, 78, 'My fleet  ' .. nf, list.kind == 'fleet')
-  list.chips = { { x = M, w = w1, act = 'saved' }, { x = M + w1 + 8, w = w2, act = 'fleet' } }
+local function bV(bW)
+  local bX = 0
+  for bY, bZ in ipairs(K) do bX = bX + bZ.n end
+  local bY = aN(bW, d, 78, 'Saved  ' .. #x, B.kind == 'saved')
+  local bZ = aN(bW, d + bY + 8, 78, 'My fleet  ' .. bX, B.kind == 'fleet')
+  B.chips = { { x = d, w = bY, act = 'saved' }, { x = d + bY + 8, w = bZ, act = 'fleet' } }
 end
 
 -- "223 m/s" -> 223, "m/s"; "100k HP" -> 100000, "HP"
-list.knum = function(n, k, u)
-  n = n and tonumber((n:gsub(',', '')))
-  if not n then return nil end
-  if k == 'k' then n = n * 1000 elseif k == 'M' then n = n * 1000000 elseif k ~= '' then u = k .. u end
-  return n, u
+B.knum = function(bW, bX, bY)
+  bW = bW and tonumber((bW:gsub(',', '')))
+  if not bW then return nil end
+  if bX == 'k' then bW = bW * 1000 elseif bX == 'M' then bW = bW * 1000000 elseif bX ~= '' then bY = bX .. bY end
+  return bW, bY
 end
 -- the bar for a row's key stat: cube root of its share (capital guns dwarf the rest) of the category's largest value with
 -- the same unit (found once per category in one pass over the index file)
-list.kbar = function(st)
-  if list.kkey ~= list.key then
-    list.kkey, list.kmax = list.key, {}
-    for n, k, u in (list.src or ''):gmatch('\t([%d%.,]+)(%a?)%s?([^\t\n]*)\n') do
-      local v, unit = list.knum(n, k, u)
-      if v and v > (list.kmax[unit] or 0) then list.kmax[unit] = v end
+B.kbar = function(bW)
+  if B.kkey ~= B.key then
+    B.kkey, B.kmax = B.key, {}
+    for bX, bY, bZ in (B.src or ''):gmatch('\t([%d%.,]+)(%a?)%s?([^\t\n]*)\n') do
+      local b0, b1 = B.knum(bX, bY, bZ)
+      if b0 and b0 > (B.kmax[b1] or 0) then B.kmax[b1] = b0 end
     end
   end
-  local v, u = list.knum(st:match('^([%d%.,]+)(%a?)%s?(.*)$'))
-  local mx = v and list.kmax[u]
-  return mx and mx > 0 and (v / mx) ^ (1 / 3) or nil
+  local bX, bY = B.knum(bW:match('^([%d%.,]+)(%a?)%s?(.*)$'))
+  local bZ = bX and B.kmax[bY]
+  return bZ and bZ > 0 and (bX / bZ) ^ (1 / 3) or nil
 end
 
 -- a Guide topic's 28 px line icon, picked from words in its name (keybind groups: a keyboard)
-list.gicon = function(g, x, y, r)
-  local n = lower(r.name)
-  local function has(w) return n:find(w, 1, true) end
-  if r.group == 'Keybinds' then
-    rrect(g, x, y + 4, 28, 20, 4, { lw = 2 })
-    for i = 0, 2 do g:rect(x + 6 + i * 7, y + 9, 3, 3, { fill = true }) end
-    g:rect(x + 8, y + 16, 12, 2, { fill = true })
-  elseif has('quantum') then
-    g:polyline({ x, y + 14, x + 26, y + 14 }); g:polyline({ x, y + 15, x + 26, y + 15 })
-    g:polyline({ x + 17, y + 6, x + 26, y + 14, x + 17, y + 23 })
-    g:polyline({ x, y + 6, x + 10, y + 6 }); g:polyline({ x, y + 22, x + 10, y + 22 })
-  elseif has('landing') or has('dock') then
-    g:rect(x, y + 25, 28, 3, { fill = true })
-    g:rect(x + 13, y, 3, 18, { fill = true })
-    g:polyline({ x + 6, y + 11, x + 14, y + 19, x + 22, y + 11 })
-  elseif has('scan') or has('radar') then
-    g:arc(x + 14, y + 16, 6, 200, 340, { line_width = 2 })
-    g:arc(x + 14, y + 16, 12, 200, 340, { line_width = 2 })
-    g:circle(x + 14, y + 16, 3, { fill = true })
-  elseif has('power') then
-    g:polygon({ x + 16, y, x + 4, y + 16, x + 13, y + 16, x + 10, y + 28, x + 24, y + 11, x + 15, y + 11 }, {})
-  elseif has('target') or has('countermeasure') then
-    g:circle(x + 14, y + 14, 11, { line_width = 2 })
-    g:line(x + 14, y, x + 14, y + 28); g:line(x, y + 14, x + 28, y + 14)
-  elseif has('throttle') or has('boost') or has('coupled') then
-    g:arc(x + 14, y + 18, 13, 180, 360, { line_width = 3 })
-    g:line(x + 14, y + 18, x + 22, y + 9); g:line(x + 15, y + 18, x + 23, y + 9)
+B.gicon = function(bW, bX, bY, bZ)
+  local b0 = af(bZ.name)
+  local function b1(b2) return b0:find(b2, 1, true) end
+  if bZ.group == 'Keybinds' then
+    aK(bW, bX, bY + 4, 28, 20, 4, { lw = 2 })
+    for b2 = 0, 2 do bW:rect(bX + 6 + b2 * 7, bY + 9, 3, 3, { fill = true }) end
+    bW:rect(bX + 8, bY + 16, 12, 2, { fill = true })
+  elseif b1('quantum') then
+    bW:polyline({ bX, bY + 14, bX + 26, bY + 14 }); bW:polyline({ bX, bY + 15, bX + 26, bY + 15 })
+    bW:polyline({ bX + 17, bY + 6, bX + 26, bY + 14, bX + 17, bY + 23 })
+    bW:polyline({ bX, bY + 6, bX + 10, bY + 6 }); bW:polyline({ bX, bY + 22, bX + 10, bY + 22 })
+  elseif b1('landing') or b1('dock') then
+    bW:rect(bX, bY + 25, 28, 3, { fill = true })
+    bW:rect(bX + 13, bY, 3, 18, { fill = true })
+    bW:polyline({ bX + 6, bY + 11, bX + 14, bY + 19, bX + 22, bY + 11 })
+  elseif b1('scan') or b1('radar') then
+    bW:arc(bX + 14, bY + 16, 6, 200, 340, { line_width = 2 })
+    bW:arc(bX + 14, bY + 16, 12, 200, 340, { line_width = 2 })
+    bW:circle(bX + 14, bY + 16, 3, { fill = true })
+  elseif b1('power') then
+    bW:polygon({ bX + 16, bY, bX + 4, bY + 16, bX + 13, bY + 16, bX + 10, bY + 28, bX + 24, bY + 11, bX + 15, bY + 11 }, {})
+  elseif b1('target') or b1('countermeasure') then
+    bW:circle(bX + 14, bY + 14, 11, { line_width = 2 })
+    bW:line(bX + 14, bY, bX + 14, bY + 28); bW:line(bX, bY + 14, bX + 28, bY + 14)
+  elseif b1('throttle') or b1('boost') or b1('coupled') then
+    bW:arc(bX + 14, bY + 18, 13, 180, 360, { line_width = 3 })
+    bW:line(bX + 14, bY + 18, bX + 22, bY + 9); bW:line(bX + 15, bY + 18, bX + 23, bY + 9)
   else
-    g:circle(x + 14, y + 14, 13, { line_width = 3 })
-    g:line(x + 14, y + 14, x + 22, y + 6); g:line(x + 15, y + 14, x + 23, y + 6)
+    bW:circle(bX + 14, bY + 14, 13, { line_width = 3 })
+    bW:line(bX + 14, bY + 14, bX + 22, bY + 6); bW:line(bX + 15, bY + 14, bX + 23, bY + 6)
   end
 end
 
-local function draw_list(g)
-  local right = list.kind == 'shop' and list.kinds and 'aUEC' or list.kind == 'buy' and (math.max(0, #(list.items or {}) - 3) .. (#(list.items or {}) == 4 and ' shop' or ' shops')) or list.kind == 'search' and ((list.found or 0) .. ' found')
-    or tostring(list.kind == 'saved' and #favs or (list.items and list.kind == 'cat') and list.found or list.n)
-  header(g, list.title, right, true)
+local function bW(bX)
+  local bY = B.kind == 'shop' and B.kinds and 'aUEC' or B.kind == 'buy' and (math.max(0, #(B.items or {}) - 3) .. (#(B.items or {}) == 4 and ' shop' or ' shops')) or B.kind == 'search' and ((B.found or 0) .. ' found')
+    or tostring(B.kind == 'saved' and #x or (B.items and B.kind == 'cat') and B.found or B.n)
+  aU(bX, B.title, bY, true)
   -- chips: the current filter (solid) and the action (outlined)
-  local cx = M
-  list.chips = {}
-  if list.kind == 'cat' then
+  local bZ = d
+  B.chips = {}
+  if B.kind == 'cat' then
     -- [group] [Filter >] [Sort: stat] [Compare n]; the group chip gives way when space runs out
-    local acts = {}
-    if #(groups_of[list.key] or {}) > 1 then acts[#acts + 1] = { 'filter', 'Filter      ' } end
-    if list.key ~= 'guide' and list.key ~= 'trade' then
-      acts[#acts + 1] = { 'sort', list.sort and ('Sort: ' .. fit(list.sort.label, 'small', 110)) or 'Sort' }
+    local b0 = {}
+    if #(u[B.key] or {}) > 1 then b0[#b0 + 1] = { 'filter', 'Filter      ' } end
+    if B.key ~= 'guide' and B.key ~= 'trade' then
+      b0[#b0 + 1] = { 'sort', B.sort and ('Sort: ' .. ac(B.sort.label, 'small', 110)) or 'Sort' }
     end
-    local nc = cmp_count(list.key)
-    if nc > 0 then acts[#acts + 1] = { 'compare', 'Compare ' .. nc } end
-    local used = 0
-    for _k, a in ipairs(acts) do used = used + pill_w(a[2]) + 8 end
-    local glabel = list.group or ('All ' .. (cat_by_key[list.key] and cat_by_key[list.key].label:lower() or ''))
-    glabel = fit(glabel, 'small', math.max(40, CW - used - 34))
-    cx = cx + pill(g, cx, 78, glabel, true) + 8
-    for _k, a in ipairs(acts) do
-      local w = pill(g, cx, 78, a[2], a[1] == 'compare')
-      if a[1] == 'filter' then chevron_right(g, cx + w - 22, 86, 6) end
-      list.chips[#list.chips + 1] = { x = cx, w = w, act = a[1] }
-      cx = cx + w + 8
+    local b1 = bI(B.key)
+    if b1 > 0 then b0[#b0 + 1] = { 'compare', 'Compare ' .. b1 } end
+    local b2 = 0
+    for b3, b4 in ipairs(b0) do b2 = b2 + aO(b4[2]) + 8 end
+    local b3 = B.group or ('All ' .. (t[B.key] and t[B.key].label:lower() or ''))
+    b3 = ac(b3, 'small', math.max(40, f - b2 - 34))
+    bZ = bZ + aN(bX, bZ, 78, b3, true) + 8
+    for b4, b5 in ipairs(b0) do
+      local b6 = aN(bX, bZ, 78, b5[2], b5[1] == 'compare')
+      if b5[1] == 'filter' then aR(bX, bZ + b6 - 22, 86, 6) end
+      B.chips[#B.chips + 1] = { x = bZ, w = b6, act = b5[1] }
+      bZ = bZ + b6 + 8
     end
-  elseif list.kind == 'search' then
+  elseif B.kind == 'search' then
     -- the query in a search box; tapping it asks for a new one
-    rrect(g, M, 72, CW, 46, 23, { lw = 3 })
-    g:circle(M + 26, 93, 9, { line_width = 3 })
-    g:line(M + 33, 100, M + 41, 108)
-    g:line(M + 34, 100, M + 42, 108)
-    local cw = width('small', 'Change')
-    bold(g, M + 54, 83, fit(list.query or '', 'medium', CW - 90 - cw), 'medium')
-    text(g, W - M - 18 - cw, 86, 'Change', 'small')
-  elseif list.kind == 'money' then
-    grp.draw_chips(g)
-  elseif list.kind == 'party' then
+    aK(bX, d, 72, f, 46, 23, { lw = 3 })
+    bX:circle(d + 26, 93, 9, { line_width = 3 })
+    bX:line(d + 33, 100, d + 41, 108)
+    bX:line(d + 34, 100, d + 42, 108)
+    local b0 = Z('small', 'Change')
+    aG(bX, d + 54, 83, ac(B.query or '', 'medium', f - 90 - b0), 'medium')
+    aF(bX, b - d - 18 - b0, 86, 'Change', 'small')
+  elseif B.kind == 'money' then
+    U.draw_chips(bX)
+  elseif B.kind == 'party' then
     -- the group's setup as chips; tapping them goes back to change it
-    local ew = width('small', 'Edit')
-    bold(g, W - M - ew - 1, 84, 'Edit', 'small')
-    for _k, c in ipairs(split(list.query or '', ' · ')) do
-      local w = pill_w(c)
-      if cx + w > W - M - ew - 10 then break end
-      cx = cx + pill(g, cx, 78, c, false) + 6
+    local b0 = Z('small', 'Edit')
+    aG(bX, b - d - b0 - 1, 84, 'Edit', 'small')
+    for b1, b2 in ipairs(ae(B.query or '', ' · ')) do
+      local b3 = aO(b2)
+      if bZ + b3 > b - d - b0 - 10 then break end
+      bZ = bZ + aN(bX, bZ, 78, b2, false) + 6
     end
-  elseif list.kind == 'shop' and list.tsegs then
+  elseif B.kind == 'shop' and B.tsegs then
     -- a trade terminal: a switch for the order, the current one a black pill inside
-    local n = #list.tsegs
-    local sw = idiv(CW, n)
-    rrect(g, M, 74, CW, 40, 20, { lw = 2 })
-    for j, lab in ipairs(list.tsegs) do
-      local x = M + (j - 1) * sw
-      if j == list.tm then
-        rrect(g, x + 3, 77, sw - 6, 34, 17, { fill = true })
-        bold(g, x + idiv(sw - width('small', lab), 2), 84, lab, 'small', WHITE)
-      else text_c(g, x + idiv(sw, 2), 84, lab, 'small') end
+    local b0 = #B.tsegs
+    local b1 = a(f, b0)
+    aK(bX, d, 74, f, 40, 20, { lw = 2 })
+    for b2, b3 in ipairs(B.tsegs) do
+      local b4 = d + (b2 - 1) * b1
+      if b2 == B.tm then
+        aK(bX, b4 + 3, 77, b1 - 6, 34, 17, { fill = true })
+        aG(bX, b4 + a(b1 - Z('small', b3), 2), 84, b3, 'small', r)
+      else aI(bX, b4 + a(b1, 2), 84, b3, 'small') end
     end
-  elseif list.kind == 'shop' and list.kinds then
+  elseif B.kind == 'shop' and B.kinds then
     -- All n, then each kind with its count; the current one solid
-    local x = M
-    list.chips = {}
-    local function chip(label, kf)
-      local w = pill_w(label)
-      if x + w > W - M then return end
-      pill(g, x, 78, label, list.kf == kf)
-      list.chips[#list.chips + 1] = { x = x, w = w, kf = kf }
-      x = x + w + 6
+    local b0 = d
+    B.chips = {}
+    local function b1(b2, b3)
+      local b4 = aO(b2)
+      if b0 + b4 > b - d then return end
+      aN(bX, b0, 78, b2, B.kf == b3)
+      B.chips[#B.chips + 1] = { x = b0, w = b4, kf = b3 }
+      b0 = b0 + b4 + 6
     end
-    chip('All ' .. #list.all, nil)
-    for _k, k in ipairs(list.kinds) do if #list.kinds > 1 then chip(k.label .. ' ' .. k.n, k.label) end end
-  elseif list.kind == 'shop' or list.kind == 'places' or list.kind == 'buy' then
-    pill(g, cx, 78, fit(list.query or list.title, 'small', CW - 30), true)
+    b1('All ' .. #B.all, nil)
+    for b2, b3 in ipairs(B.kinds) do if #B.kinds > 1 then b1(b3.label .. ' ' .. b3.n, b3.label) end end
+  elseif B.kind == 'shop' or B.kind == 'places' or B.kind == 'buy' then
+    aN(bX, bZ, 78, ac(B.query or B.title, 'small', f - 30), true)
   else
-    saved_pills(g)
+    bV(bX)
   end
-  local rh = list.row_h()
-  if rh > ROW_H and list.rmax_g ~= list.group then
+  local b0 = B.row_h()
+  if b0 > j and B.rmax_g ~= B.group then
     -- the best run in this group, for the bars
-    list.rmax, list.rmax_g = 1, list.group
-    for k = 1, list.n do
-      local r = list_row(k)
-      if r and r.run and r.run > list.rmax then list.rmax = r.run end
+    B.rmax, B.rmax_g = 1, B.group
+    for b1 = 1, B.n do
+      local b2 = ax(b1)
+      if b2 and b2.run and b2.run > B.rmax then B.rmax = b2.run end
     end
   end
-  for i = 0, list_rows() - 1 do
-    local r = list_row(list.top + i)
-    if not r then break end
-    local y = LIST_TOP + i * rh
-    local right_w = 0
-    local sv, sd = nil, nil
-    if list.sort and list.kind == 'cat' then sv, sd = stat_cell(r.id, list.sort.col) end
-    if r.card == 1 then
+  for b1 = 0, V() - 1 do
+    local b2 = ax(B.top + b1)
+    if not b2 then break end
+    local b3 = k + b1 * b0
+    local b4 = 0
+    local b5, b6 = nil, nil
+    if B.sort and B.kind == 'cat' then b5, b6 = by(b2.id, B.sort.col) end
+    if b2.card == 1 then
       -- Where to buy: the cheapest shop as a thick-outlined card over two rows
-      local b = r.best
-      rrect(g, M, y + 4, CW, 116, 14, { lw = 4 })
-      bold(g, M + 18, y + 16, 'CHEAPEST', 'small')
-      bold(g, M + 18, y + 44, b.badge, 40)
-      text(g, M + 26 + width(40, b.badge), y + 44 + line_h(40) - 22, 'aUEC', 'small')
-      bold_r(g, W - M - 18, y + 16, fit(b.name, 'medium', 170), 'medium')
-      text_r(g, W - M - 18, y + 48, fit((b.sub:match('^(.-) · ') or ''), 'small', 170), 'small')
-    elseif r.card then
-    elseif r.chips then
+      local b7 = b2.best
+      aK(bX, d, b3 + 4, f, 116, 14, { lw = 4 })
+      aG(bX, d + 18, b3 + 16, 'CHEAPEST', 'small')
+      aG(bX, d + 18, b3 + 44, b7.badge, 40)
+      aF(bX, d + 26 + Z(40, b7.badge), b3 + 44 + aa(40) - 22, 'aUEC', 'small')
+      aJ(bX, b - d - 18, b3 + 16, ac(b7.name, 'medium', 170), 'medium')
+      aH(bX, b - d - 18, b3 + 48, ac((b7.sub:match('^(.-) · ') or ''), 'small', 170), 'small')
+    elseif b2.card then
+    elseif b2.chips then
       -- Search: the kinds found, as chips with their counts; the first solid
-      local x = M
-      r.cx = {}
-      for j, at in ipairs(r.chips) do
-        local h = list.items[at]
-        local s = h.name .. ' ' .. h.n
-        if x + pill_w(s) > W - M then break end
-        local w = pill(g, x, y + 14, s, j == 1)
-        r.cx[#r.cx + 1] = { x, w, at }
-        x = x + w + 8
+      local b7 = d
+      b2.cx = {}
+      for b8, b9 in ipairs(b2.chips) do
+        local b_ = B.items[b9]
+        local ca = b_.name .. ' ' .. b_.n
+        if b7 + aO(ca) > b - d then break end
+        local cb = aN(bX, b7, b3 + 14, ca, b8 == 1)
+        b2.cx[#b2.cx + 1] = { b7, cb, b9 }
+        b7 = b7 + cb + 8
       end
-    elseif r.head and list.kind == 'search' then
+    elseif b2.head and B.kind == 'search' then
       -- Search: the kind's icon and name, the count right, a heavier rule
-      local ix = 0
-      if ICONS[r.key] then ix = 46; ICONS[r.key](g, M - 4, y + 18) end
-      bold(g, M + ix, y + 26, r.name, 'medium')
-      text_r(g, W - M, y + 30, tostring(r.n), 'small')
-      hrule(g, M, y + ROW_H - 4, CW, 2)
-    elseif r.head then
+      local b7 = 0
+      if ICONS[b2.key] then b7 = 46; ICONS[b2.key](bX, d - 4, b3 + 18) end
+      aG(bX, d + b7, b3 + 26, b2.name, 'medium')
+      aH(bX, b - d, b3 + 30, tostring(b2.n), 'small')
+      aL(bX, d, b3 + j - 4, f, 2)
+    elseif b2.head then
       -- a Saved group heading: air above, the kind and its count, a heavier rule
-      bold(g, M, y + 28, r.name:upper(), 'small')
-      text_r(g, W - M, y + 28, tostring(r.n), 'small')
-      hrule(g, M, y + ROW_H - 10, CW, 2)
-    elseif rh > ROW_H then
+      aG(bX, d, b3 + 28, b2.name:upper(), 'small')
+      aH(bX, b - d, b3 + 28, tostring(b2.n), 'small')
+      aL(bX, d, b3 + j - 10, f, 2)
+    elseif b0 > j then
       -- a route: the commodity and its profit per SCU, then from (a dot) and to (a ring) on lines of
       -- their own, and a bar for the run's profit against the best run here (the order)
-      local a, b = r.sub:match('^(.-) to (.*)$')
-      local s = r.stat:match('^(.-)/SCU$') or r.stat
-      local uw = width('small', '/SCU')
-      text_r(g, W - M, y + 10, '/SCU', 'small')
-      bold_r(g, W - M - uw - 6, y + 6, s, 'medium')
-      bold(g, M, y + 6, fit(r.name, 'medium', CW - uw - width('medium', s) - 16), 'medium')
-      g:circle(M + 7, y + 45, 5, { fill = true })
-      g:line(M + 7, y + 50, M + 7, y + 64)
-      g:line(M + 8, y + 50, M + 8, y + 64)
-      g:circle(M + 7, y + 70, 6, { line_width = 2 })
-      text(g, M + 24, y + 35, fit(a or r.sub, 'small', CW - 150), 'small')
-      if b then text(g, M + 24, y + 59, fit(b, 'small', CW - 150), 'small') end
-      if r.run then bar(g, W - M - 110, y + 50, 110, 12, r.run / (list.rmax or r.run)) end
-      hrule(g, M, y + rh - 4, CW, 1)
-    elseif list.sort and list.kind == 'cat' then
+      local b7, b8 = b2.sub:match('^(.-) to (.*)$')
+      local b9 = b2.stat:match('^(.-)/SCU$') or b2.stat
+      local b_ = Z('small', '/SCU')
+      aH(bX, b - d, b3 + 10, '/SCU', 'small')
+      aJ(bX, b - d - b_ - 6, b3 + 6, b9, 'medium')
+      aG(bX, d, b3 + 6, ac(b2.name, 'medium', f - b_ - Z('medium', b9) - 16), 'medium')
+      bX:circle(d + 7, b3 + 45, 5, { fill = true })
+      bX:line(d + 7, b3 + 50, d + 7, b3 + 64)
+      bX:line(d + 8, b3 + 50, d + 8, b3 + 64)
+      bX:circle(d + 7, b3 + 70, 6, { line_width = 2 })
+      aF(bX, d + 24, b3 + 35, ac(b7 or b2.sub, 'small', f - 150), 'small')
+      if b8 then aF(bX, d + 24, b3 + 59, ac(b8, 'small', f - 150), 'small') end
+      if b2.run then aP(bX, b - d - 110, b3 + 50, 110, 12, b2.run / (B.rmax or b2.run)) end
+      aL(bX, d, b3 + b0 - 4, f, 1)
+    elseif B.sort and B.kind == 'cat' then
       -- sorted: the stat on the right with a bar under it, in place of the badge and key stat
-      local d = sd or '-'
-      right_w = width('medium', d) + 14
-      bold_r(g, W - M, y + 6, d, 'medium')
-      if sv and list.smax and list.smax > 0 then
-        local ratio = math.sqrt(math.abs(sv) / list.smax)
-        bar(g, W - M - 110, y + 38, 110, 12, ratio)
+      local b7 = b6 or '-'
+      b4 = Z('medium', b7) + 14
+      aJ(bX, b - d, b3 + 6, b7, 'medium')
+      if b5 and B.smax and B.smax > 0 then
+        local b8 = math.sqrt(math.abs(b5) / B.smax)
+        aP(bX, b - d - 110, b3 + 38, 110, 12, b8)
       end
-      bold(g, M, y + 6, fit(r.name, 'medium', CW - right_w - 6), 'medium')
-      text(g, M, y + 36, fit(r.sub, 'small', CW - 124), 'small')
-      hrule(g, M, y + ROW_H - 2, CW, 1)
-    elseif list.kind == 'cat' or list.kind == 'search' or list.kind == 'saved' then
+      aG(bX, d, b3 + 6, ac(b2.name, 'medium', f - b4 - 6), 'medium')
+      aF(bX, d, b3 + 36, ac(b2.sub, 'small', f - 124), 'small')
+      aL(bX, d, b3 + j - 2, f, 1)
+    elseif B.kind == 'cat' or B.kind == 'search' or B.kind == 'saved' then
       -- catalog rows: the name with its size in an outlined pill, the key stat on the right with
       -- a bar (against the category's largest of the same unit) under it
-      local st, bd = r.stat, r.badge
-      right_w = st ~= '' and (width('medium', st) + 12) or 0
-      if st ~= '' then bold_r(g, W - M, y + 6, st, 'medium') end
-      local pw = bd ~= '' and math.min(pill_w(bd), 120) or 0
-      local ix = 0
-      if r.key == 'guide' then ix = 46; list.gicon(g, M + 2, y + 18, r)
-      elseif list.kind == 'saved' and ICONS[r.key] then ix = 46; ICONS[r.key](g, M - 4, y + 10) end
+      local b7, b8 = b2.stat, b2.badge
+      b4 = b7 ~= '' and (Z('medium', b7) + 12) or 0
+      if b7 ~= '' then aJ(bX, b - d, b3 + 6, b7, 'medium') end
+      local b9 = b8 ~= '' and math.min(aO(b8), 120) or 0
+      local b_ = 0
+      if b2.key == 'guide' then b_ = 46; B.gicon(bX, d + 2, b3 + 18, b2)
+      elseif B.kind == 'saved' and ICONS[b2.key] then b_ = 46; ICONS[b2.key](bX, d - 4, b3 + 10) end
       -- Saved: the whole name before the pill
-      if list.kind == 'saved' and pw > 0 and width('medium', r.name) + pw + 10 > CW - ix - right_w then pw = 0 end
-      local nm = fit(r.name, 'medium', CW - ix - right_w - (pw > 0 and pw + 10 or 0))
-      bold(g, M + ix, y + 6, nm, 'medium')
-      if list.kind == 'search' then
+      if B.kind == 'saved' and b9 > 0 and Z('medium', b2.name) + b9 + 10 > f - b_ - b4 then b9 = 0 end
+      local ca = ac(b2.name, 'medium', f - b_ - b4 - (b9 > 0 and b9 + 10 or 0))
+      aG(bX, d + b_, b3 + 6, ca, 'medium')
+      if B.kind == 'search' then
         -- the part that matched, underlined
-        local a, b = lower(nm):find(list.query or '', 1, true)
-        if a then g:rect(M + ix + width('medium', nm:sub(1, a - 1)), y + 32, width('medium', nm:sub(a, b)), 2, { fill = true }) end
+        local cb, cc = af(ca):find(B.query or '', 1, true)
+        if cb then bX:rect(d + b_ + Z('medium', ca:sub(1, cb - 1)), b3 + 32, Z('medium', ca:sub(cb, cc)), 2, { fill = true }) end
       end
-      if pw > 0 then pill(g, M + ix + width('medium', nm) + 10, y + 5, fit(bd, 'small', 96), false, 'small', 26) end
-      local ratio = list.kind == 'cat' and r.key ~= 'guide' and list.kbar(st)
-      text(g, M + ix, y + 36, fit(r.sub, 'small', (ratio and CW - 124 or CW) - ix), 'small')
-      if ratio then bar(g, W - M - 110, y + 40, 110, 10, ratio) end
-      hrule(g, M + (list.kind == 'saved' and ix or 0), y + ROW_H - 2, CW - (list.kind == 'saved' and ix or 0), 1)
-    elseif list.kind == 'party' then
+      if b9 > 0 then aN(bX, d + b_ + Z('medium', ca) + 10, b3 + 5, ac(b8, 'small', 96), false, 'small', 26) end
+      local cb = B.kind == 'cat' and b2.key ~= 'guide' and B.kbar(b7)
+      aF(bX, d + b_, b3 + 36, ac(b2.sub, 'small', (cb and f - 124 or f) - b_), 'small')
+      if cb then aP(bX, b - d - 110, b3 + 40, 110, 10, cb) end
+      aL(bX, d + (B.kind == 'saved' and b_ or 0), b3 + j - 2, f - (B.kind == 'saved' and b_ or 0), 1)
+    elseif B.kind == 'party' then
       -- a run: profit on the right with a bar against the best run, the share on the sub line
-      right_w = width('medium', r.badge) + 12
-      bold_r(g, W - M, y + 6, r.badge, 'medium')
-      bold(g, M, y + 6, fit(r.name, 'medium', CW - right_w), 'medium')
-      text(g, M, y + 36, fit(r.stat .. ' · ' .. r.sub, 'small', CW - 116), 'small')
-      bar(g, W - M - 100, y + 41, 100, 10, r.share or 0)
-      hrule(g, M, y + ROW_H - 2, CW, 1)
-    elseif r.best then
+      b4 = Z('medium', b2.badge) + 12
+      aJ(bX, b - d, b3 + 6, b2.badge, 'medium')
+      aG(bX, d, b3 + 6, ac(b2.name, 'medium', f - b4), 'medium')
+      aF(bX, d, b3 + 36, ac(b2.stat .. ' · ' .. b2.sub, 'small', f - 116), 'small')
+      aP(bX, b - d - 100, b3 + 41, 100, 10, b2.share or 0)
+      aL(bX, d, b3 + j - 2, f, 1)
+    elseif b2.best then
       -- a commodity a terminal buys: Best when no one pays more, else how far under the best it is
-      local p = tonumber(((r.stat:match('^[%d,]+') or ''):gsub(',', ''))) or 0
-      local bn = tonumber((r.best:gsub(',', ''))) or 1
-      local low = 'best ' .. r.best
-      if p >= bn then
-        right_w = pill_w('Best') + 8
-        pill(g, W - M - right_w + 8, y + 6, 'Best', true)
+      local b7 = tonumber(((b2.stat:match('^[%d,]+') or ''):gsub(',', ''))) or 0
+      local b8 = tonumber((b2.best:gsub(',', ''))) or 1
+      local b9 = 'best ' .. b2.best
+      if b7 >= b8 then
+        b4 = aO('Best') + 8
+        aN(bX, b - d - b4 + 8, b3 + 6, 'Best', true)
       else
-        local s = '-' .. math.max(1, idiv((bn - p) * 100 + bn - 1, bn)) .. '%'
-        right_w = width('medium', s) + 12
-        bold_r(g, W - M, y + 6, s, 'medium')
+        local b_ = '-' .. math.max(1, a((b8 - b7) * 100 + b8 - 1, b8)) .. '%'
+        b4 = Z('medium', b_) + 12
+        aJ(bX, b - d, b3 + 6, b_, 'medium')
       end
-      bold(g, M, y + 6, fit(r.name, 'medium', CW - right_w), 'medium')
-      local low_w = width('small', low) + 12
-      text(g, M, y + 36, fit((r.sub:match('^[^·]+') or ''):gsub(' $', '') .. ' · ' .. r.stat, 'small', CW - low_w), 'small')
-      text_r(g, W - M, y + 36, low, 'small')
-      hrule(g, M, y + ROW_H - 2, CW, 1)
-    elseif list.kind == 'money' then
+      aG(bX, d, b3 + 6, ac(b2.name, 'medium', f - b4), 'medium')
+      local b_ = Z('small', b9) + 12
+      aF(bX, d, b3 + 36, ac((b2.sub:match('^[^·]+') or ''):gsub(' $', '') .. ' · ' .. b2.stat, 'small', f - b_), 'small')
+      aH(bX, b - d, b3 + 36, b9, 'small')
+      aL(bX, d, b3 + j - 2, f, 1)
+    elseif B.kind == 'money' then
       -- a way to earn: the rate on the right, a bar for its rank and dots for the risk under it
-      local mx = 1
-      for _k, it in ipairs(list.items) do if it.srt > mx then mx = it.srt end end
-      right_w = width('medium', r.badge) + 12
-      bold_r(g, W - M, y + 6, r.badge, 'medium')
-      bold(g, M, y + 6, fit(r.name, 'medium', CW - right_w), 'medium')
-      text(g, M, y + 36, fit(r.sub, 'small', CW - 170), 'small')
-      bar(g, W - M - 160, y + 41, 76, 10, r.srt / mx)
-      local risk = grp.RISK[lower(r.stat)] or 2
-      for d = 0, 4 do
-        g:circle(W - M - 64 + d * 14, y + 46, 5, { line_width = 2, fill = d < risk })
+      local b7 = 1
+      for b8, b9 in ipairs(B.items) do if b9.srt > b7 then b7 = b9.srt end end
+      b4 = Z('medium', b2.badge) + 12
+      aJ(bX, b - d, b3 + 6, b2.badge, 'medium')
+      aG(bX, d, b3 + 6, ac(b2.name, 'medium', f - b4), 'medium')
+      aF(bX, d, b3 + 36, ac(b2.sub, 'small', f - 170), 'small')
+      aP(bX, b - d - 160, b3 + 41, 76, 10, b2.srt / b7)
+      local b8 = U.RISK[af(b2.stat)] or 2
+      for b9 = 0, 4 do
+        bX:circle(b - d - 64 + b9 * 14, b3 + 46, 5, { line_width = 2, fill = b9 < b8 })
       end
-      hrule(g, M, y + ROW_H - 2, CW, 1)
+      aL(bX, d, b3 + j - 2, f, 1)
     else
       -- runs, ways and shops: the badge in bold beside the name, the stat small under it
-      local top, low = r.badge, r.stat
-      if list.kind == 'cat' or list.kind == 'search' or list.kind == 'saved' then top, low = r.stat, r.badge end
-      if top == '' then top, low = low, '' end
-      local fx = r.fold and 18 or 0
-      right_w = (top ~= '' and (width('medium', top) + 12) or 0) + fx
-      if top ~= '' then bold_r(g, W - M - fx, y + 6, top, 'medium') end
-      if r.fold then
+      local b7, b8 = b2.badge, b2.stat
+      if B.kind == 'cat' or B.kind == 'search' or B.kind == 'saved' then b7, b8 = b2.stat, b2.badge end
+      if b7 == '' then b7, b8 = b8, '' end
+      local b9 = b2.fold and 18 or 0
+      b4 = (b7 ~= '' and (Z('medium', b7) + 12) or 0) + b9
+      if b7 ~= '' then aJ(bX, b - d - b9, b3 + 6, b7, 'medium') end
+      if b2.fold then
         -- colours folded into one row: how many, and a chevron to open them
-        local pl = #r.fold .. ' colors'
-        local nm = fit(r.name, 'medium', CW - right_w - pill_w(pl) - 10)
-        bold(g, M, y + 6, nm, 'medium')
-        pill(g, M + width('medium', nm) + 10, y + 5, pl, false, 'small', 26)
-        chevron_right(g, W - M - 8, y + 12, 7)
+        local b_ = #b2.fold .. ' colors'
+        local ca = ac(b2.name, 'medium', f - b4 - aO(b_) - 10)
+        aG(bX, d, b3 + 6, ca, 'medium')
+        aN(bX, d + Z('medium', ca) + 10, b3 + 5, b_, false, 'small', 26)
+        aR(bX, b - d - 8, b3 + 12, 7)
       else
-      bold(g, M, y + 6, fit(r.name, 'medium', CW - right_w), 'medium')
+      aG(bX, d, b3 + 6, ac(b2.name, 'medium', f - b4), 'medium')
       end
-      local low_w = low ~= '' and (width('small', low) + 12) or 0
-      text(g, M, y + 36, fit(r.sub, 'small', CW - low_w), 'small')
-      if low ~= '' then text_r(g, W - M, y + 36, low, 'small') end
-      hrule(g, M, y + ROW_H - 2, CW, 1)
+      local b_ = b8 ~= '' and (Z('small', b8) + 12) or 0
+      aF(bX, d, b3 + 36, ac(b2.sub, 'small', f - b_), 'small')
+      if b8 ~= '' then aH(bX, b - d, b3 + 36, b8, 'small') end
+      aL(bX, d, b3 + j - 2, f, 1)
     end
   end
-  if list.n == 0 and not status then
-    text(g, M, LIST_TOP + 16, list.kind == 'saved' and 'Nothing saved yet.' or 'Nothing here.', 'medium')
-    if list.kind == 'saved' then text(g, M, LIST_TOP + 48, 'Open an entry and tap the star to keep it here.', 'small') end
+  if B.n == 0 and not z then
+    aF(bX, d, k + 16, B.kind == 'saved' and 'Nothing saved yet.' or 'Nothing here.', 'medium')
+    if B.kind == 'saved' then aF(bX, d, k + 48, 'Open an entry and tap the star to keep it here.', 'small') end
   end
-  if status then text(g, M, PAGER_Y - 30, fit(status, 'small', CW), 'small') end
-  local p, n = page_of(list.top, list.n)
-  pager(g, p, n)
-  footer(g, list.up and 'Each color · tap one to open it' or list.folds and list.kind == 'shop' and not list.tsegs and 'Colors folded · tap a row to see them'
-    or list.kind == 'search' and ((list.items[1] or {}).chips and 'Tap a kind to jump · match underlined' or 'Tap a result to open it') or list.kind == 'buy' and 'Cheapest first · tap a shop for the Atlas'
-    or list.kind == 'party' and 'Profit for the group · tap a run for the plan'
-    or rh > ROW_H and 'Bar: profit for a full run · best first'
-    or list.tsegs and (list.tm == 2 and #list.tsegs == 3 and 'Best: no terminal pays more' or 'Tap a commodity to open it')
-    or list.kind == 'money' and (grp.mine and 'Yours first · bar: aUEC/h · dots: risk' or 'Bar: rough aUEC/h · dots: risk')
+  if z then aF(bX, d, h - 30, ac(z, 'small', f), 'small') end
+  local b1, b2 = bt(B.top, B.n)
+  aW(bX, b1, b2)
+  aV(bX, B.up and 'Each color · tap one to open it' or B.folds and B.kind == 'shop' and not B.tsegs and 'Colors folded · tap a row to see them'
+    or B.kind == 'search' and ((B.items[1] or {}).chips and 'Tap a kind to jump · match underlined' or 'Tap a result to open it') or B.kind == 'buy' and 'Cheapest first · tap a shop for the Atlas'
+    or B.kind == 'party' and 'Profit for the group · tap a run for the plan'
+    or b0 > j and 'Bar: profit for a full run · best first'
+    or B.tsegs and (B.tm == 2 and #B.tsegs == 3 and 'Best: no terminal pays more' or 'Tap a commodity to open it')
+    or B.kind == 'money' and (U.mine and 'Yours first · bar: aUEC/h · dots: risk' or 'Bar: rough aUEC/h · dots: risk')
     or 'Tap an entry')
 end
 
 -- Trade and Guide landings: tool cards two a row, then "Browse" with the groups as plain rows.
 -- -> tools, rows, the first page's row top and size, later pages' size, page count
-gsel.lay = function()
-  local tools, rows = {}, {}
-  for _k, r in ipairs(gsel.rows) do if r.tool then tools[#tools + 1] = r else rows[#rows + 1] = r end end
-  local th = idiv(#tools + 1, 2) * 76
-  if list.key == 'guide' and #tools == 3 then th = 110 + gsel.QK_H end     -- three tiles, then the quick keys
-  if gsel.best then th = th + gsel.BR_H end                                 -- Trade: the best run card
-  local top1 = 80 + th + (th > 0 and 6 or 0) + 38
-  local per1 = math.max(1, idiv(PAGER_Y - 8 - top1, 60))
-  local per = idiv(PAGER_Y - 8 - 118, 60)
-  return tools, rows, top1, per1, per, 1 + math.max(0, idiv(#rows - per1 + per - 1, per))
+C.lay = function()
+  local bX, bY = {}, {}
+  for bZ, b0 in ipairs(C.rows) do if b0.tool then bX[#bX + 1] = b0 else bY[#bY + 1] = b0 end end
+  local bZ = a(#bX + 1, 2) * 76
+  if B.key == 'guide' and #bX == 3 then bZ = 110 + C.QK_H end     -- three tiles, then the quick keys
+  if C.best then bZ = bZ + C.BR_H end                                 -- Trade: the best run card
+  local b0 = 80 + bZ + (bZ > 0 and 6 or 0) + 38
+  local b1 = math.max(1, a(h - 8 - b0, 60))
+  local b2 = a(h - 8 - 118, 60)
+  return bX, bY, b0, b1, b2, 1 + math.max(0, a(#bY - b1 + b2 - 1, b2))
 end
 -- the Guide's quick keys: key, what it does, the keybind topic a tap opens
-gsel.QK = { { 'F', 'Interact', '14' }, { 'F1', 'mobiGlas', 'j' }, { 'F2', 'Star map', 'j' },
+C.QK = { { 'F', 'Interact', '14' }, { 'F1', 'mobiGlas', 'j' }, { 'F2', 'Star map', 'j' },
             { 'N', 'Landing gear', 'd' }, { 'B', 'Master mode', 'd' }, { 'U', 'Power on', 'k' } }
-gsel.QK_H, gsel.QK_Y, gsel.BR_H = 196, 202, 138
+C.QK_H, C.QK_Y, C.BR_H = 196, 202, 138
 -- Trade's landing: the best run now, a thick card: profit per SCU big, then from (a dot) to (a ring)
-gsel.draw_best = function(g)
-  local r, y = gsel.best, 80
-  rrect(g, M, y, CW, gsel.BR_H - 10, 14, { lw = 3 })
-  bold(g, M + 16, y + 10, 'BEST RUN NOW', 'small')
-  text_r(g, W - M - 16, y + 10, (r.group:gsub('^Routes in ', ''):gsub('^Routes b', 'B')), 'small')
-  local s = r.stat:match('^(.-)/SCU$') or r.stat
-  bold(g, M + 16, y + 30, s, 40)
-  text(g, M + 24 + width(40, s), y + 30 + line_h(40) - 22, fit('aUEC/SCU · ' .. r.name, 'small', CW - 60 - width(40, s)), 'small')
-  chevron_right(g, W - M - 22, y + 42, 7)
-  local a, b = r.sub:match('^(.-) to (.*)$')
-  local ly = y + 86
-  g:circle(M + 22, ly, 5, { fill = true })
-  g:rect(M + 27, ly - 1, CW - 54, 3, { fill = true })
-  g:circle(W - M - 22, ly, 6, { line_width = 2 })
-  local hw = idiv(CW, 2) - 22
-  bold(g, M + 16, ly + 10, fit(a or r.sub, 'small', hw), 'small')
-  if b then bold_r(g, W - M - 16, ly + 10, fit(b, 'small', hw), 'small') end
+C.draw_best = function(bX)
+  local bY, bZ = C.best, 80
+  aK(bX, d, bZ, f, C.BR_H - 10, 14, { lw = 3 })
+  aG(bX, d + 16, bZ + 10, 'BEST RUN NOW', 'small')
+  aH(bX, b - d - 16, bZ + 10, (bY.group:gsub('^Routes in ', ''):gsub('^Routes b', 'B')), 'small')
+  local b0 = bY.stat:match('^(.-)/SCU$') or bY.stat
+  aG(bX, d + 16, bZ + 30, b0, 40)
+  aF(bX, d + 24 + Z(40, b0), bZ + 30 + aa(40) - 22, ac('aUEC/SCU · ' .. bY.name, 'small', f - 60 - Z(40, b0)), 'small')
+  aR(bX, b - d - 22, bZ + 42, 7)
+  local b1, b2 = bY.sub:match('^(.-) to (.*)$')
+  local b3 = bZ + 86
+  bX:circle(d + 22, b3, 5, { fill = true })
+  bX:rect(d + 27, b3 - 1, f - 54, 3, { fill = true })
+  bX:circle(b - d - 22, b3, 6, { line_width = 2 })
+  local b4 = a(f, 2) - 22
+  aG(bX, d + 16, b3 + 10, ac(b1 or bY.sub, 'small', b4), 'small')
+  if b2 then aJ(bX, b - d - 16, b3 + 10, ac(b2, 'small', b4), 'small') end
 end
 -- Trade's Browse rows: an icon by the group's name
-gsel.ticon = function(g, x, y, l)
-  if l:find('^Routes') then
-    g:circle(x + 4, y + 12, 4, { fill = true })
-    g:rect(x + 8, y + 11, 14, 2, { fill = true })
-    g:circle(x + 25, y + 12, 4, { line_width = 2 })
-  elseif l == 'Mining' then
-    g:arc(x + 14, y + 14, 13, 200, 340, { line_width = 3 })
-    g:line(x + 14, y + 3, x + 10, y + 24); g:line(x + 15, y + 3, x + 11, y + 24)
-  elseif l == 'Metals' then
-    g:polygon({ x + 5, y + 8, x + 23, y + 8, x + 28, y + 20, x, y + 20 }, { line_width = 2 })
-  elseif l == 'Minerals' then
-    g:polygon({ x + 5, y + 4, x + 23, y + 4, x + 28, y + 10, x + 14, y + 24, x, y + 10 }, { line_width = 2 })
-  elseif l == 'Gases' then
-    g:circle(x + 7, y + 15, 7, { line_width = 2 })
-    g:circle(x + 19, y + 11, 9, { line_width = 2 })
+C.ticon = function(bX, bY, bZ, b0)
+  if b0:find('^Routes') then
+    bX:circle(bY + 4, bZ + 12, 4, { fill = true })
+    bX:rect(bY + 8, bZ + 11, 14, 2, { fill = true })
+    bX:circle(bY + 25, bZ + 12, 4, { line_width = 2 })
+  elseif b0 == 'Mining' then
+    bX:arc(bY + 14, bZ + 14, 13, 200, 340, { line_width = 3 })
+    bX:line(bY + 14, bZ + 3, bY + 10, bZ + 24); bX:line(bY + 15, bZ + 3, bY + 11, bZ + 24)
+  elseif b0 == 'Metals' then
+    bX:polygon({ bY + 5, bZ + 8, bY + 23, bZ + 8, bY + 28, bZ + 20, bY, bZ + 20 }, { line_width = 2 })
+  elseif b0 == 'Minerals' then
+    bX:polygon({ bY + 5, bZ + 4, bY + 23, bZ + 4, bY + 28, bZ + 10, bY + 14, bZ + 24, bY, bZ + 10 }, { line_width = 2 })
+  elseif b0 == 'Gases' then
+    bX:circle(bY + 7, bZ + 15, 7, { line_width = 2 })
+    bX:circle(bY + 19, bZ + 11, 9, { line_width = 2 })
   else
-    for i = 0, 2 do g:rect(x + 2, y + 4 + i * 8, 24, 3, { fill = true }) end
+    for b1 = 0, 2 do bX:rect(bY + 2, bZ + 4 + b1 * 8, 24, 3, { fill = true }) end
   end
 end
-gsel.qk_cell = function(i)     -- x, y, w, h of quick key i
-  local cw = idiv(CW, 3)
-  return M + ((i - 1) % 3) * cw, gsel.QK_Y + 38 + idiv(i - 1, 3) * 76, cw, 72
+C.qk_cell = function(bX)     -- x, y, w, h of quick key i
+  local bY = a(f, 3)
+  return d + ((bX - 1) % 3) * bY, C.QK_Y + 38 + a(bX - 1, 3) * 76, bY, 72
 end
-gsel.GSUB = { All = 'Every guide, by section', ['How it works'] = 'The game\'s systems explained', Keybinds = 'Every default PC key' }
-gsel.gicon = function(g, x, y, kind)
-  if kind == 'money' then
-    for i = 0, 2 do rrect(g, x + 2, y + 18 - i * 8, 24, 9, 4, { lw = 2 }) end
-  elseif kind == 'unlocks' then
-    rrect(g, x + 2, y + 12, 24, 16, 3, { lw = 2 })
-    g:arc(x + 14, y + 12, 8, 180, 360, { line_width = 2 })
-  elseif kind == 'ops' or kind == 'Keybinds' then
-    if kind == 'ops' then
-      for i = 0, 2 do
-        rrect(g, x, y + 2 + i * 9, 6, 6, 1, { lw = 2 })
-        g:rect(x + 10, y + 4 + i * 9, 18, 2, { fill = true })
+C.GSUB = { All = 'Every guide, by section', ['How it works'] = 'The game\'s systems explained', Keybinds = 'Every default PC key' }
+C.gicon = function(bX, bY, bZ, b0)
+  if b0 == 'money' then
+    for b1 = 0, 2 do aK(bX, bY + 2, bZ + 18 - b1 * 8, 24, 9, 4, { lw = 2 }) end
+  elseif b0 == 'unlocks' then
+    aK(bX, bY + 2, bZ + 12, 24, 16, 3, { lw = 2 })
+    bX:arc(bY + 14, bZ + 12, 8, 180, 360, { line_width = 2 })
+  elseif b0 == 'ops' or b0 == 'Keybinds' then
+    if b0 == 'ops' then
+      for b1 = 0, 2 do
+        aK(bX, bY, bZ + 2 + b1 * 9, 6, 6, 1, { lw = 2 })
+        bX:rect(bY + 10, bZ + 4 + b1 * 9, 18, 2, { fill = true })
       end
     else
-      rrect(g, x, y + 6, 28, 18, 3, { lw = 2 })
-      for i = 0, 3 do g:rect(x + 4 + i * 6, y + 10, 3, 3, { fill = true }) end
-      g:rect(x + 8, y + 17, 12, 2, { fill = true })
+      aK(bX, bY, bZ + 6, 28, 18, 3, { lw = 2 })
+      for b1 = 0, 3 do bX:rect(bY + 4 + b1 * 6, bZ + 10, 3, 3, { fill = true }) end
+      bX:rect(bY + 8, bZ + 17, 12, 2, { fill = true })
     end
-  elseif kind == 'All' then
-    rrect(g, x, y + 3, 13, 22, 2, { lw = 2 })
-    rrect(g, x + 15, y + 3, 13, 22, 2, { lw = 2 })
+  elseif b0 == 'All' then
+    aK(bX, bY, bZ + 3, 13, 22, 2, { lw = 2 })
+    aK(bX, bY + 15, bZ + 3, 13, 22, 2, { lw = 2 })
   else
-    g:circle(x + 14, y + 14, 11, { line_width = 2 })
-    g:circle(x + 14, y + 14, 4, { fill = true })
+    bX:circle(bY + 14, bZ + 14, 11, { line_width = 2 })
+    bX:circle(bY + 14, bZ + 14, 4, { fill = true })
   end
 end
-gsel.card = function(k, n)
-  if list.key == 'guide' and n == 3 then      -- three tiles in a row
-    local tw = idiv(CW - 20, 3)
-    return M + (k - 1) * (tw + 10), 80, tw, 104
+C.card = function(bX, bY)
+  if B.key == 'guide' and bY == 3 then      -- three tiles in a row
+    local bZ = a(f - 20, 3)
+    return d + (bX - 1) * (bZ + 10), 80, bZ, 104
   end
-  local cw = idiv(CW - 10, 2)
-  local x, y = M + ((k - 1) % 2) * (cw + 10), 80 + (gsel.best and gsel.BR_H or 0) + idiv(k - 1, 2) * 76
-  if k == n and n % 2 == 1 then return x, y, CW, 68 end
-  return x, y, cw, 68
+  local bZ = a(f - 10, 2)
+  local b0, b1 = d + ((bX - 1) % 2) * (bZ + 10), 80 + (C.best and C.BR_H or 0) + a(bX - 1, 2) * 76
+  if bX == bY and bY % 2 == 1 then return b0, b1, f, 68 end
+  return b0, b1, bZ, 68
 end
-gsel.page_rows = function()     -- the groups on this landing page and the top of the first one
-  local tools, rows, top1, per1, per = gsel.lay()
-  local p = gsel.lp or 1
-  local from, cnt, top = 1, per1, top1
-  if p > 1 then from, cnt, top = per1 + (p - 2) * per + 1, per, 118 end
-  local out = {}
-  for i = from, math.min(#rows, from + cnt - 1) do out[#out + 1] = rows[i] end
-  return out, top, tools
+C.page_rows = function()     -- the groups on this landing page and the top of the first one
+  local bX, bY, bZ, b0, b1 = C.lay()
+  local b2 = C.lp or 1
+  local b3, b4, b5 = 1, b0, bZ
+  if b2 > 1 then b3, b4, b5 = b0 + (b2 - 2) * b1 + 1, b1, 118 end
+  local b6 = {}
+  for b7 = b3, math.min(#bY, b3 + b4 - 1) do b6[#b6 + 1] = bY[b7] end
+  return b6, b5, bX
 end
 
-local function draw_groups(g)
-  if gsel.landing then
-    local right = list.key == 'guide' and (meta.game and ('Game ' .. meta.game) or '') or (meta.trade_date and ('Prices ' .. meta.trade_date) or '')
-    header(g, cat_by_key[list.key] and cat_by_key[list.key].label or '', right, true)
-    local rows, top, tools = gsel.page_rows()
-    if (gsel.lp or 1) == 1 then
-      if gsel.best then gsel.draw_best(g) end
-      local tiles = list.key == 'guide' and #tools == 3
-      for k, r in ipairs(tools) do
-        local x, y, w, h = gsel.card(k, #tools)
-        rrect(g, x, y, w, h, 12, { lw = 2 })
-        if tiles then
+local function bX(bY)
+  if C.landing then
+    local bZ = B.key == 'guide' and (v.game and ('Game ' .. v.game) or '') or (v.trade_date and ('Prices ' .. v.trade_date) or '')
+    aU(bY, t[B.key] and t[B.key].label or '', bZ, true)
+    local b0, b1, b2 = C.page_rows()
+    if (C.lp or 1) == 1 then
+      if C.best then C.draw_best(bY) end
+      local b3 = B.key == 'guide' and #b2 == 3
+      for b4, b5 in ipairs(b2) do
+        local b6, b7, b8, b9 = C.card(b4, #b2)
+        aK(bY, b6, b7, b8, b9, 12, { lw = 2 })
+        if b3 then
           -- a tile: its icon, the name, the short line
-          gsel.gicon(g, x + 12, y + 12, r.tool)
-          bold(g, x + 12, y + 48, fit(r.tile or r.label, 'medium', w - 20), 'medium')
-          text(g, x + 12, y + 76, fit(r.short or r.sub, 'small', w - 20), 'small')
+          C.gicon(bY, b6 + 12, b7 + 12, b5.tool)
+          aG(bY, b6 + 12, b7 + 48, ac(b5.tile or b5.label, 'medium', b8 - 20), 'medium')
+          aF(bY, b6 + 12, b7 + 76, ac(b5.short or b5.sub, 'small', b8 - 20), 'small')
         else
-          bold(g, x + 14, y + 10, fit(r.label, 'medium', w - 40), 'medium')
-          text(g, x + 14, y + 38, fit(r.short or r.sub, 'small', w - 40), 'small')
-          chevron_right(g, x + w - 20, y + 26, 7)
+          aG(bY, b6 + 14, b7 + 10, ac(b5.label, 'medium', b8 - 40), 'medium')
+          aF(bY, b6 + 14, b7 + 38, ac(b5.short or b5.sub, 'small', b8 - 40), 'small')
+          aR(bY, b6 + b8 - 20, b7 + 26, 7)
         end
       end
-      if tiles then
+      if b3 then
         -- the keys used most, as keycaps; each opens its keybind topic
-        bold(g, M, gsel.QK_Y, 'QUICK KEYS', 'small')
-        text_r(g, W - M, gsel.QK_Y, 'Default PC', 'small')
-        hrule(g, M, gsel.QK_Y + 26, CW, 2)
-        for i, q in ipairs(gsel.QK) do
-          local x, y = gsel.qk_cell(i)
-          local kw = width('medium', q[1]) + 26
-          rrect(g, x, y, kw, 40, 8, { lw = 2 })
-          g:rect(x + 4, y + 38, kw - 8, 3, { fill = true })
-          bold(g, x + 13, y + 8, q[1], 'medium')
-          text(g, x, y + 46, fit(q[2], 'small', idiv(CW, 3) - 6), 'small')
+        aG(bY, d, C.QK_Y, 'QUICK KEYS', 'small')
+        aH(bY, b - d, C.QK_Y, 'Default PC', 'small')
+        aL(bY, d, C.QK_Y + 26, f, 2)
+        for b4, b5 in ipairs(C.QK) do
+          local b6, b7 = C.qk_cell(b4)
+          local b8 = Z('medium', b5[1]) + 26
+          aK(bY, b6, b7, b8, 40, 8, { lw = 2 })
+          bY:rect(b6 + 4, b7 + 38, b8 - 8, 3, { fill = true })
+          aG(bY, b6 + 13, b7 + 8, b5[1], 'medium')
+          aF(bY, b6, b7 + 46, ac(b5[2], 'small', a(f, 3) - 6), 'small')
         end
       end
     end
-    bold(g, M, top - 36, 'Browse', 'medium')
-    hrule(g, M, top - 6, CW, 2)
-    for i, r in ipairs(rows) do
-      local y = top + (i - 1) * 60
-      local gs = list.key == 'guide' and gsel.GSUB[r.label]
-      if gs then
+    aG(bY, d, b1 - 36, 'Browse', 'medium')
+    aL(bY, d, b1 - 6, f, 2)
+    for b3, b4 in ipairs(b0) do
+      local b5 = b1 + (b3 - 1) * 60
+      local b6 = B.key == 'guide' and C.GSUB[b4.label]
+      if b6 then
         -- the Guide's sections: an icon, the name and what is in it
-        gsel.gicon(g, M + 2, y + 16, r.label)
-        bold(g, M + 44, y + 6, fit(r.label, 'medium', CW - 120), 'medium')
-        text(g, M + 44, y + 34, fit(gs, 'small', CW - 120), 'small')
-      elseif list.key == 'trade' then
-        gsel.ticon(g, M, y + 16, r.label)
-        text(g, M + 44, y + 16, fit(r.label, 'medium', CW - 134), 'medium')
+        C.gicon(bY, d + 2, b5 + 16, b4.label)
+        aG(bY, d + 44, b5 + 6, ac(b4.label, 'medium', f - 120), 'medium')
+        aF(bY, d + 44, b5 + 34, ac(b6, 'small', f - 120), 'small')
+      elseif B.key == 'trade' then
+        C.ticon(bY, d, b5 + 16, b4.label)
+        aF(bY, d + 44, b5 + 16, ac(b4.label, 'medium', f - 134), 'medium')
       else
-        text(g, M, y + 16, fit(r.label, 'medium', CW - 90), 'medium')
+        aF(bY, d, b5 + 16, ac(b4.label, 'medium', f - 90), 'medium')
       end
-      text_r(g, W - M - 22, y + 18, tostring(r.count), 'small')
-      chevron_right(g, W - M - 8, y + 20, 7)
-      hrule(g, gs and M + 44 or M, y + 58, gs and CW - 44 or CW, 1)
+      aH(bY, b - d - 22, b5 + 18, tostring(b4.count), 'small')
+      aR(bY, b - d - 8, b5 + 20, 7)
+      aL(bY, b6 and d + 44 or d, b5 + 58, b6 and f - 44 or f, 1)
     end
-    local _t, _r, _a, _b, _c, np = gsel.lay()
-    pager(g, gsel.lp or 1, np)
-    footer(g, list.key == 'guide' and ((gsel.lp or 1) == 1 and 'Tap a key for its keybind topic' or 'Guides, keybinds and tools') or 'Prices from UEX players · aUEC per SCU')
+    local b3, b4, b5, b6, b7, b8 = C.lay()
+    aW(bY, C.lp or 1, b8)
+    aV(bY, B.key == 'guide' and ((C.lp or 1) == 1 and 'Tap a key for its keybind topic' or 'Guides, keybinds and tools') or 'Prices from UEX players · aUEC per SCU')
     return
   end
-  header(g, 'Filter', cat_by_key[list.key] and cat_by_key[list.key].label or '', true)
-  local all = gsel.rows[1]
-  local on = not list.group
-  rrect(g, M, 76, CW, 56, 14, on and { fill = true } or { lw = 3 })
-  local c = on and WHITE or BLACK
-  bold(g, M + 18, 92, 'All ' .. (cat_by_key[list.key] and cat_by_key[list.key].label or ''):lower(), 'medium', c)
-  local cs = tostring(all.count)
-  bold(g, W - M - 18 - width('medium', cs), 92, cs, 'medium', c)
-  local cw = idiv(CW - 12, 2)
-  local most = (gsel.rows[2] and gsel.rows[2].count or 1)
-  for k = 1, gsel.FPER do
-    local r = gsel.rows[gsel.top + k]
-    if not r then break end
-    local x, y = M + ((k - 1) % 2) * (cw + 12), gsel.FY + idiv(k - 1, 2) * gsel.FH
-    on = r.name == list.group
-    rrect(g, x, y, cw, gsel.FH - 10, 12, on and { fill = true } or { lw = 2 })
-    c = on and WHITE or BLACK
-    bold(g, x + 14, y + 10, fit(r.label, 'medium', cw - 26), 'medium', c)
-    local n = tostring(r.count)
-    bold(g, x + 14, y + 34, n, 40, c)
+  aU(bY, 'Filter', t[B.key] and t[B.key].label or '', true)
+  local bZ = C.rows[1]
+  local b0 = not B.group
+  aK(bY, d, 76, f, 56, 14, b0 and { fill = true } or { lw = 3 })
+  local b1 = b0 and r or q
+  aG(bY, d + 18, 92, 'All ' .. (t[B.key] and t[B.key].label or ''):lower(), 'medium', b1)
+  local b2 = tostring(bZ.count)
+  aG(bY, b - d - 18 - Z('medium', b2), 92, b2, 'medium', b1)
+  local b3 = a(f - 12, 2)
+  local b4 = (C.rows[2] and C.rows[2].count or 1)
+  for b5 = 1, C.FPER do
+    local b6 = C.rows[C.top + b5]
+    if not b6 then break end
+    local b7, b8 = d + ((b5 - 1) % 2) * (b3 + 12), C.FY + a(b5 - 1, 2) * C.FH
+    b0 = b6.name == B.group
+    aK(bY, b7, b8, b3, C.FH - 10, 12, b0 and { fill = true } or { lw = 2 })
+    b1 = b0 and r or q
+    aG(bY, b7 + 14, b8 + 10, ac(b6.label, 'medium', b3 - 26), 'medium', b1)
+    local b9 = tostring(b6.count)
+    aG(bY, b7 + 14, b8 + 34, b9, 40, b1)
     -- its share of the list, and a bar against the biggest group
-    local pct = math.floor(r.count * 100 / math.max(1, all.count) + 0.5)
-    text(g, x + 22 + width(40, n), y + 52, (pct < 1 and '<1' or tostring(pct)) .. '% of all', 'small', c)
-    if not on then bar(g, x + 14, y + 78, cw - 28, 10, r.count / math.max(1, most)) end
+    local b_ = math.floor(b6.count * 100 / math.max(1, bZ.count) + 0.5)
+    aF(bY, b7 + 22 + Z(40, b9), b8 + 52, (b_ < 1 and '<1' or tostring(b_)) .. '% of all', 'small', b1)
+    if not b0 then aP(bY, b7 + 14, b8 + 78, b3 - 28, 10, b6.count / math.max(1, b4)) end
   end
-  local n = #gsel.rows - 1
-  pager(g, idiv(gsel.top - 1, gsel.FPER) + 1, math.max(1, idiv(n + gsel.FPER - 1, gsel.FPER)))
-  footer(g, 'Biggest first · bar: against the biggest')
+  local b5 = #C.rows - 1
+  aW(bY, a(C.top - 1, C.FPER) + 1, math.max(1, a(b5 + C.FPER - 1, C.FPER)))
+  aV(bY, 'Biggest first · bar: against the biggest')
 end
-gsel.FPER, gsel.FY, gsel.FH = 10, 148, 106
+C.FPER, C.FY, C.FH = 10, 148, 106
 
 ------------------------------------------------------------------ loadout
 -- A ship's default equipment: the "$" fields of its detail line (tools/build_data.py lo_fields):
 --   $H<label>=<value>                         a big number (Pilot DPS, Turret DPS, Missiles)
 --   $C<kind>|<slot>|<item>|<size>|<key:id>    a card; key:id links to the item's own entry
-local lo, lo_pages, draw_lobtn, open_loadout, draw_loadout, tap_loadout, row_by_id
+local bY, bZ, b0, b1, b2, b3, b4
 do
 
-lo = { row = nil, title = '', heroes = {}, cards = {}, page = 1, ship_page = 1 }
-local LO_TOP, LO_ROW, LO_HEAD = 172, 56, 36
+bY = { row = nil, title = '', heroes = {}, cards = {}, page = 1, ship_page = 1 }
+local b5, b6, b7 = 172, 56, 36
 
 -- the parts as rows under WEAPONS and SYSTEMS, cut into pages: lo.pg = { { {y=, head=} or {y=, c=} }, ... }
-lo.paginate = function()
-  local weap, sys = {}, {}
-  for _k, c in ipairs(lo.cards) do
-    local t = (c.kind == 'gun' or c.kind == 'missile') and weap or sys
-    t[#t + 1] = c
+bY.paginate = function()
+  local b8, b9 = {}, {}
+  for b_, ca in ipairs(bY.cards) do
+    local cb = (ca.kind == 'gun' or ca.kind == 'missile') and b8 or b9
+    cb[#cb + 1] = ca
   end
-  local pages, pg, y = {}, {}, LO_TOP
-  local function put(it, h)
-    if y + h > PAGER_Y - 8 or (it.head and y + h + LO_ROW > PAGER_Y - 8) then pages[#pages + 1] = pg; pg, y = {}, LO_TOP end
-    it.y = y
-    pg[#pg + 1] = it
-    y = y + h
+  local b_, ca, cb = {}, {}, b5
+  local function cc(cd, ce)
+    if cb + ce > h - 8 or (cd.head and cb + ce + b6 > h - 8) then b_[#b_ + 1] = ca; ca, cb = {}, b5 end
+    cd.y = cb
+    ca[#ca + 1] = cd
+    cb = cb + ce
   end
-  for _k, grp in ipairs({ { 'WEAPONS', weap }, { 'SYSTEMS', sys } }) do
-    if #grp[2] > 0 then
-      put({ head = grp[1], n = #grp[2] }, LO_HEAD)
-      for _j, c in ipairs(grp[2]) do put({ c = c }, LO_ROW) end
+  for cd, ce in ipairs({ { 'WEAPONS', b8 }, { 'SYSTEMS', b9 } }) do
+    if #ce[2] > 0 then
+      cc({ head = ce[1], n = #ce[2] }, b7)
+      for cf, cg in ipairs(ce[2]) do cc({ c = cg }, b6) end
     end
   end
-  if #pg > 0 then pages[#pages + 1] = pg end
-  lo.pg = pages
+  if #ca > 0 then b_[#b_ + 1] = ca end
+  bY.pg = b_
 end
-lo_pages = function() return math.max(1, #(lo.pg or {})) end
+bZ = function() return math.max(1, #(bY.pg or {})) end
 
-local LO_ICONS = {
-  gun = function(g, x, y)
-    g:circle(x + 13, y + 13, 11, { line_width = 2 })
-    g:circle(x + 13, y + 13, 3, { fill = true })
+local b8 = {
+  gun = function(b8, b9, b_)
+    b8:circle(b9 + 13, b_ + 13, 11, { line_width = 2 })
+    b8:circle(b9 + 13, b_ + 13, 3, { fill = true })
   end,
-  missile = function(g, x, y)
-    g:polygon({ x + 2, y + 24, x + 20, y + 6, x + 26, y, x + 24, y + 8, x + 6, y + 26 }, { fill = true })
+  missile = function(b8, b9, b_)
+    b8:polygon({ b9 + 2, b_ + 24, b9 + 20, b_ + 6, b9 + 26, b_, b9 + 24, b_ + 8, b9 + 6, b_ + 26 }, { fill = true })
   end,
-  shield = function(g, x, y)
-    g:polygon({ x + 13, y + 1, x + 25, y + 6, x + 23, y + 17, x + 13, y + 26, x + 3, y + 17, x + 1, y + 6 }, {})
-    g:polyline({ x + 13, y + 1, x + 25, y + 6, x + 23, y + 17, x + 13, y + 26, x + 3, y + 17, x + 1, y + 6, x + 13, y + 1 })
+  shield = function(b8, b9, b_)
+    b8:polygon({ b9 + 13, b_ + 1, b9 + 25, b_ + 6, b9 + 23, b_ + 17, b9 + 13, b_ + 26, b9 + 3, b_ + 17, b9 + 1, b_ + 6 }, {})
+    b8:polyline({ b9 + 13, b_ + 1, b9 + 25, b_ + 6, b9 + 23, b_ + 17, b9 + 13, b_ + 26, b9 + 3, b_ + 17, b9 + 1, b_ + 6, b9 + 13, b_ + 1 })
   end,
-  power = function(g, x, y)
-    g:polygon({ x + 16, y, x + 4, y + 15, x + 12, y + 15, x + 9, y + 27, x + 22, y + 10, x + 14, y + 10 }, { fill = true })
+  power = function(b8, b9, b_)
+    b8:polygon({ b9 + 16, b_, b9 + 4, b_ + 15, b9 + 12, b_ + 15, b9 + 9, b_ + 27, b9 + 22, b_ + 10, b9 + 14, b_ + 10 }, { fill = true })
   end,
-  cool = function(g, x, y)
-    g:line(x + 13, y, x + 13, y + 26); g:line(x + 14, y, x + 14, y + 26)
-    g:line(x, y + 13, x + 26, y + 13); g:line(x, y + 14, x + 26, y + 14)
-    g:line(x + 4, y + 4, x + 22, y + 22); g:line(x + 22, y + 4, x + 4, y + 22)
+  cool = function(b8, b9, b_)
+    b8:line(b9 + 13, b_, b9 + 13, b_ + 26); b8:line(b9 + 14, b_, b9 + 14, b_ + 26)
+    b8:line(b9, b_ + 13, b9 + 26, b_ + 13); b8:line(b9, b_ + 14, b9 + 26, b_ + 14)
+    b8:line(b9 + 4, b_ + 4, b9 + 22, b_ + 22); b8:line(b9 + 22, b_ + 4, b9 + 4, b_ + 22)
   end,
-  qd = function(g, x, y)
-    g:circle(x + 13, y + 13, 8, { line_width = 2 })
-    g:rect(x - 1, y + 12, 28, 3, { fill = true })
+  qd = function(b8, b9, b_)
+    b8:circle(b9 + 13, b_ + 13, 8, { line_width = 2 })
+    b8:rect(b9 - 1, b_ + 12, 28, 3, { fill = true })
   end,
-  radar = function(g, x, y)
-    g:circle(x + 6, y + 20, 4, { fill = true })
-    g:polyline({ x + 10, y + 8, x + 16, y + 14, x + 18, y + 22 })
-    g:polyline({ x + 10, y + 2, x + 22, y + 10, x + 25, y + 24 })
+  radar = function(b8, b9, b_)
+    b8:circle(b9 + 6, b_ + 20, 4, { fill = true })
+    b8:polyline({ b9 + 10, b_ + 8, b9 + 16, b_ + 14, b9 + 18, b_ + 22 })
+    b8:polyline({ b9 + 10, b_ + 2, b9 + 22, b_ + 10, b9 + 25, b_ + 24 })
   end,
-  cm = function(g, x, y)
-    g:circle(x + 6, y + 20, 4, { fill = true }); g:circle(x + 14, y + 12, 4, { fill = true }); g:circle(x + 22, y + 4, 4, { fill = true })
+  cm = function(b8, b9, b_)
+    b8:circle(b9 + 6, b_ + 20, 4, { fill = true }); b8:circle(b9 + 14, b_ + 12, 4, { fill = true }); b8:circle(b9 + 22, b_ + 4, 4, { fill = true })
   end,
-  mining = function(g, x, y)
-    g:polygon({ x + 6, y + 2, x + 20, y + 2, x + 26, y + 10, x + 13, y + 26, x, y + 10 }, {})
-    g:polyline({ x + 6, y + 2, x + 20, y + 2, x + 26, y + 10, x + 13, y + 26, x, y + 10, x + 6, y + 2 })
+  mining = function(b8, b9, b_)
+    b8:polygon({ b9 + 6, b_ + 2, b9 + 20, b_ + 2, b9 + 26, b_ + 10, b9 + 13, b_ + 26, b9, b_ + 10 }, {})
+    b8:polyline({ b9 + 6, b_ + 2, b9 + 20, b_ + 2, b9 + 26, b_ + 10, b9 + 13, b_ + 26, b9, b_ + 10, b9 + 6, b_ + 2 })
   end,
-  other = function(g, x, y)
-    g:rect(x + 2, y + 2, 22, 22, { radius = 4, line_width = 2 })
-    g:rect(x + 9, y + 9, 8, 8, { fill = true })
+  other = function(b8, b9, b_)
+    b8:rect(b9 + 2, b_ + 2, 22, 22, { radius = 4, line_width = 2 })
+    b8:rect(b9 + 9, b_ + 9, 8, 8, { fill = true })
   end,
 }
 
-lo.icon = LO_ICONS.gun   -- for the Loadout card on an entry (50_detail)
+bY.icon = b8.gun   -- for the Loadout card on an entry (50_detail)
 
 -- the "Loadout" button on a ship's entry (a block from detail_blocks)
-draw_lobtn = function(g, b, y)
-  rrect(g, M, y + 6, CW, 44, 12, { lw = 2 })
-  LO_ICONS.gun(g, M + 12, y + 15)
-  bold(g, M + 48, y + 16, 'Loadout', 'medium')
-  local sx = M + 48 + width('medium', 'Loadout') + 14
-  if b.summary ~= '' then text(g, sx, y + 19, fit(b.summary, 'small', W - M - 34 - sx), 'small') end
-  chevron_right(g, W - M - 18, y + 20, 7)
+b0 = function(b9, b_, ca)
+  aK(b9, d, ca + 6, f, 44, 12, { lw = 2 })
+  b8.gun(b9, d + 12, ca + 15)
+  aG(b9, d + 48, ca + 16, 'Loadout', 'medium')
+  local cb = d + 48 + Z('medium', 'Loadout') + 14
+  if b_.summary ~= '' then aF(b9, cb, ca + 19, ac(b_.summary, 'small', b - d - 34 - cb), 'small') end
+  aR(b9, b - d - 18, ca + 20, 7)
 end
 
-open_loadout = function()
-  local fields = det.loadout
-  if not fields or #fields == 0 then return end
-  lo.row, lo.title, lo.ship_page = det.row, det.title, det.page
-  lo.heroes, lo.cards, lo.page = {}, {}, 1
-  for _k, f in ipairs(fields) do
-    local t = f:sub(2, 2)
-    if t == 'H' then
-      local eq = f:find('=', 3, true)
-      if eq then lo.heroes[#lo.heroes + 1] = { l = f:sub(3, eq - 1), v = f:sub(eq + 1) } end
-    elseif t == 'C' then
-      local p = split(f:sub(3), '|')
-      lo.cards[#lo.cards + 1] = { kind = p[1] or 'other', slot = p[2] or '', item = p[3] or '', size = p[4] or '', link = p[5] or '' }
+b1 = function()
+  local b9 = D.loadout
+  if not b9 or #b9 == 0 then return end
+  bY.row, bY.title, bY.ship_page = D.row, D.title, D.page
+  bY.heroes, bY.cards, bY.page = {}, {}, 1
+  for b_, ca in ipairs(b9) do
+    local cb = ca:sub(2, 2)
+    if cb == 'H' then
+      local cc = ca:find('=', 3, true)
+      if cc then bY.heroes[#bY.heroes + 1] = { l = ca:sub(3, cc - 1), v = ca:sub(cc + 1) } end
+    elseif cb == 'C' then
+      local cc = ae(ca:sub(3), '|')
+      bY.cards[#bY.cards + 1] = { kind = cc[1] or 'other', slot = cc[2] or '', item = cc[3] or '', size = cc[4] or '', link = cc[5] or '' }
     end
   end
-  lo.paginate()
-  go('loadout')
+  bY.paginate()
+  aZ('loadout')
 end
 
-draw_loadout = function(g)
-  header(g, 'Loadout', fit(lo.title, 'small', 200), true)
-  local n = #lo.heroes
-  if n > 0 then
-    local y, cw = 76, idiv(CW, n)
-    for j, hd in ipairs(lo.heroes) do
-      local x = M + (j - 1) * cw
-      if j > 1 then g:line(x, y + 8, x, y + 78) end
-      local tx = x + (j > 1 and 12 or 0)
-      local big = (width(40, hd.v) > cw - 20) and 30 or 40
-      bold(g, tx, y + 4, hd.v, big)
-      text(g, tx, y + 56, fit(hd.l, 'small', cw - 14), 'small')
+b2 = function(b9)
+  aU(b9, 'Loadout', ac(bY.title, 'small', 200), true)
+  local b_ = #bY.heroes
+  if b_ > 0 then
+    local ca, cb = 76, a(f, b_)
+    for cc, cd in ipairs(bY.heroes) do
+      local ce = d + (cc - 1) * cb
+      if cc > 1 then b9:line(ce, ca + 8, ce, ca + 78) end
+      local cf = ce + (cc > 1 and 12 or 0)
+      local cg = (Z(40, cd.v) > cb - 20) and 30 or 40
+      aG(b9, cf, ca + 4, cd.v, cg)
+      aF(b9, cf, ca + 56, ac(cd.l, 'small', cb - 14), 'small')
     end
-    hrule(g, M, y + 90, CW, 1)
+    aL(b9, d, ca + 90, f, 1)
   else
-    text(g, M, 96, 'No weapons fitted by default.', 'small')
+    aF(b9, d, 96, 'No weapons fitted by default.', 'small')
   end
-  for _k, it in ipairs((lo.pg or {})[lo.page] or {}) do
-    local y = it.y
-    if it.head then
-      bold(g, M, y + 8, it.head, 'small')
-      text_r(g, W - M, y + 8, tostring(it.n), 'small')
-      hrule(g, M, y + 32, CW, 2)
+  for ca, cb in ipairs((bY.pg or {})[bY.page] or {}) do
+    local cc = cb.y
+    if cb.head then
+      aG(b9, d, cc + 8, cb.head, 'small')
+      aH(b9, b - d, cc + 8, tostring(cb.n), 'small')
+      aL(b9, d, cc + 32, f, 2)
     else
       -- a part: its icon, the slot small, the item bold on one line, the size as a pill
-      local c = it.c
-      local icon = LO_ICONS[c.kind] or LO_ICONS.other
-      icon(g, M + 2, y + 15)
-      local pw = c.size ~= '' and pill_w(c.size) or 0
-      local room = CW - 42 - pw - (c.link ~= '' and 30 or 6)
-      text(g, M + 42, y + 4, fit(c.slot, 'small', room), 'small')
-      bold(g, M + 42, y + 25, fit(c.item, 'medium', room), 'medium')
-      if pw > 0 then pill(g, W - M - (c.link ~= '' and 26 or 0) - pw, y + 14, c.size, false) end
-      if c.link ~= '' then chevron_right(g, W - M - 8, y + 22, 6) end
-      hrule(g, M + 42, y + LO_ROW - 2, CW - 42, 1)
+      local cd = cb.c
+      local ce = b8[cd.kind] or b8.other
+      ce(b9, d + 2, cc + 15)
+      local cf = cd.size ~= '' and aO(cd.size) or 0
+      local cg = f - 42 - cf - (cd.link ~= '' and 30 or 6)
+      aF(b9, d + 42, cc + 4, ac(cd.slot, 'small', cg), 'small')
+      aG(b9, d + 42, cc + 25, ac(cd.item, 'medium', cg), 'medium')
+      if cf > 0 then aN(b9, b - d - (cd.link ~= '' and 26 or 0) - cf, cc + 14, cd.size, false) end
+      if cd.link ~= '' then aR(b9, b - d - 8, cc + 22, 6) end
+      aL(b9, d + 42, cc + b6 - 2, f - 42, 1)
     end
   end
-  if #lo.cards == 0 then text(g, M, LO_TOP + 10, 'No default equipment listed for this vehicle.', 'small') end
-  if status then text(g, M, PAGER_Y - 30, fit(status, 'small', CW), 'small') end
-  pager(g, lo.page, lo_pages())
-  footer(g, 'Tap a part to open it')
+  if #bY.cards == 0 then aF(b9, d, b5 + 10, 'No default equipment listed for this vehicle.', 'small') end
+  if z then aF(b9, d, h - 30, ac(z, 'small', f), 'small') end
+  aW(b9, bY.page, bZ())
+  aV(b9, 'Tap a part to open it')
 end
 
-row_by_id = function(key, id)
-  local s = pkg_read('i_' .. key .. '.tsv')
-  if not s then return nil end
-  local off = nil
-  if s:sub(1, #id + 1) == id .. '\t' then off = 1 else
-    local a = s:find('\n' .. id .. '\t', 1, true)
-    if a then off = a + 1 end
+b4 = function(b9, b_)
+  local ca = am('i_' .. b9 .. '.tsv')
+  if not ca then return nil end
+  local cb = nil
+  if ca:sub(1, #b_ + 1) == b_ .. '\t' then cb = 1 else
+    local cc = ca:find('\n' .. b_ .. '\t', 1, true)
+    if cc then cb = cc + 1 end
   end
-  return off and parse_row(key, s, off) or nil
+  return cb and au(b9, ca, cb) or nil
 end
 
-tap_loadout = function(x, y)
-  if y < LO_TOP then return end
-  local c = nil
-  for _k, it in ipairs((lo.pg or {})[lo.page] or {}) do
-    if it.c and y >= it.y and y < it.y + LO_ROW then c = it.c end
+b3 = function(b9, b_)
+  if b_ < b5 then return end
+  local ca = nil
+  for cb, cc in ipairs((bY.pg or {})[bY.page] or {}) do
+    if cc.c and b_ >= cc.y and b_ < cc.y + b6 then ca = cc.c end
   end
-  if not c then return end
-  local key, id = c.link:match('^(%w+):(%w+)$')
-  local r = key and row_by_id(key, id)
-  if r then open_entry(r) else status = c.item .. ' has no entry in the catalog' end
+  if not ca then return end
+  local cb, cc = ca.link:match('^(%w+):(%w+)$')
+  local cd = cb and b4(cb, cc)
+  if cd then bh(cd) else z = ca.item .. ' has no entry in the catalog' end
 end
 
 -- back from the loadout: the ship's entry again (an item opened from the loadout replaced it)
-local function restore_detail(r, pg)
-  local n = #stack
-  open_entry(r)
-  while #stack > n do table.remove(stack) end
-  screen = 'detail'
-  det.page = math.max(1, math.min(pg or 1, #det.pages))
+local function b9(b_, ca)
+  local cb = #A
+  bh(b_)
+  while #A > cb do table.remove(A) end
+  y = 'detail'
+  D.page = math.max(1, math.min(ca or 1, #D.pages))
 end
 end
 ------------------------------------------------------------------ atlas
 -- Star systems with an orbit diagram; places are entries of the hidden category "atlas"
 -- (tools/build_atlas.py). A place's links (>) open other places or lists; shops (+) open the
 -- items they sell as a list.
-local sysv, sys_pages, open_system, draw_system, tap_system, follow_link
+local b5, b6, b7, b8, b9, b_
 do
 
-sysv = { i = 1, rows = {}, page = 1, nodes = {}, chips = {} }
-local SYS_ORDER = { Stanton = 1, Pyro = 2, Nyx = 3 }
+b5 = { i = 1, rows = {}, page = 1, nodes = {}, chips = {} }
+local ca = { Stanton = 1, Pyro = 2, Nyx = 3 }
 -- page 1: the orbit diagram, then compact place rows; later pages: rows only
-local SYS = { LIST_Y = 424, H = 52, CY = 270, R = 110 }
-local SYS_ROWS_FIRST = idiv(PAGER_Y - 8 - SYS.LIST_Y, SYS.H)
-local SYS_ROWS = idiv(PAGER_Y - 8 - LIST_TOP, SYS.H)
+local cb = { LIST_Y = 424, H = 52, CY = 270, R = 110 }
+local cc = a(h - 8 - cb.LIST_Y, cb.H)
+local cd = a(h - 8 - k, cb.H)
 
-local function commas(n)
-  local s = string.format('%.0f', n)
-  local out = s:reverse():gsub('(%d%d%d)', '%1,'):reverse()
-  if out:sub(1, 1) == ',' then out = out:sub(2) end
-  return out
+local function ce(cf)
+  local cg = string.format('%.0f', cf)
+  local ch = cg:reverse():gsub('(%d%d%d)', '%1,'):reverse()
+  if ch:sub(1, 1) == ',' then ch = ch:sub(2) end
+  return ch
 end
 
-local function sorted_systems()
-  table.sort(atlas_sys, function(a, b) return (SYS_ORDER[a.name] or 9) < (SYS_ORDER[b.name] or 9) end)
-  return atlas_sys
+local function cf()
+  table.sort(W, function(cg, ch) return (ca[cg.name] or 9) < (ca[ch.name] or 9) end)
+  return W
 end
 
-sys_pages = function()
-  return 1 + math.max(0, idiv(#sysv.rows - SYS_ROWS_FIRST + SYS_ROWS - 1, SYS_ROWS))
+b6 = function()
+  return 1 + math.max(0, a(#b5.rows - cc + cd - 1, cd))
 end
 
 -- the link rows (>) of a place's detail line
-local function place_links(id)
-  local r = row_by_id('atlas', id)
-  if not r then return {} end
-  local raw = shard_line('d_atlas_' .. r.shard .. '.tsv', id) or ''
-  local rows, in_places = {}, false
-  for _k, f in ipairs(split(raw, '\t')) do
-    local c = f:sub(1, 1)
-    if c == '#' then in_places = (f == '#Places') end
-    if c == '>' and in_places then
-      local p = split(f:sub(2), '=')
-      rows[#rows + 1] = { name = p[1] or '', sub = p[2] or '', target = p[3] or '' }
+local function cg(ch)
+  local ci = b4('atlas', ch)
+  if not ci then return {} end
+  local cj = ay('d_atlas_' .. ci.shard .. '.tsv', ch) or ''
+  local ck, cl = {}, false
+  for cm, cn in ipairs(ae(cj, '\t')) do
+    local co = cn:sub(1, 1)
+    if co == '#' then cl = (cn == '#Places') end
+    if co == '>' and cl then
+      local cp = ae(cn:sub(2), '=')
+      ck[#ck + 1] = { name = cp[1] or '', sub = cp[2] or '', target = cp[3] or '' }
     end
   end
-  return rows
+  return ck
 end
 
-open_system = function(i)
-  local list_ = sorted_systems()
-  local sy = list_[i]
-  if not sy then status = 'No Atlas data in this build'; return end
-  leave_home()
-  sysv.i, sysv.page = i, 1
-  sysv.rows = place_links(sy.star)
-  gc()
-  if screen ~= 'system' then go('system') end
+b7 = function(ch)
+  local ci = cf()
+  local cj = ci[ch]
+  if not cj then z = 'No Atlas data in this build'; return end
+  a3()
+  b5.i, b5.page = ch, 1
+  b5.rows = cg(cj.star)
+  ao()
+  if y ~= 'system' then aZ('system') end
 end
 
 -- a place row: name bold, what it is beside it, the place count on the right
-local function sys_row(g, y, r)
-  local n = r.sub:match('(%d+) places?$')
-  local sub = n and r.sub:gsub('%s*·%s*%d+ places?$', '') or r.sub
-  local rw = n and (width('medium', n) + 30) or 24
-  local nw = math.min(width('medium', r.name) + 2, CW - rw - 80)
-  bold(g, M, y + 12, fit(r.name, 'medium', nw), 'medium')
-  text(g, M + nw + 14, y + 16, fit(sub, 'small', CW - nw - 14 - rw), 'small')
-  if n then bold_r(g, W - M - 22, y + 12, n, 'medium') end
-  chevron_right(g, W - M - 8, y + 18, 6)
-  hrule(g, M, y + SYS.H - 2, CW, 1)
+local function ch(ci, cj, ck)
+  local cl = ck.sub:match('(%d+) places?$')
+  local cm = cl and ck.sub:gsub('%s*·%s*%d+ places?$', '') or ck.sub
+  local cn = cl and (Z('medium', cl) + 30) or 24
+  local co = math.min(Z('medium', ck.name) + 2, f - cn - 80)
+  aG(ci, d, cj + 12, ac(ck.name, 'medium', co), 'medium')
+  aF(ci, d + co + 14, cj + 16, ac(cm, 'small', f - co - 14 - cn), 'small')
+  if cl then aJ(ci, b - d - 22, cj + 12, cl, 'medium') end
+  aR(ci, b - d - 8, cj + 18, 6)
+  aL(ci, d, cj + cb.H - 2, f, 1)
 end
 
 -- a segmented control of the systems (sysv.chips keeps each segment for taps)
-local function sys_seg(g)
-  sysv.chips = {}
-  rrect(g, M, 76, CW, 40, 20, { lw = 2 })
-  local sw = idiv(CW, #atlas_sys)
-  for k, sy in ipairs(atlas_sys) do
-    local x = M + (k - 1) * sw
-    if k == sysv.i then
-      rrect(g, x + 3, 79, sw - 6, 34, 17, { fill = true })
-      bold(g, x + idiv(sw - width('small', sy.name), 2), 86, sy.name, 'small', WHITE)
+local function ci(cj)
+  b5.chips = {}
+  aK(cj, d, 76, f, 40, 20, { lw = 2 })
+  local ck = a(f, #W)
+  for cl, cm in ipairs(W) do
+    local cn = d + (cl - 1) * ck
+    if cl == b5.i then
+      aK(cj, cn + 3, 79, ck - 6, 34, 17, { fill = true })
+      aG(cj, cn + a(ck - Z('small', cm.name), 2), 86, cm.name, 'small', r)
     else
-      text_c(g, x + idiv(sw, 2), 86, sy.name, 'small')
+      aI(cj, cn + a(ck, 2), 86, cm.name, 'small')
     end
-    sysv.chips[#sysv.chips + 1] = { x = x, w = sw, i = k }
+    b5.chips[#b5.chips + 1] = { x = cn, w = ck, i = cl }
   end
 end
 
-draw_system = function(g)
-  local sy = atlas_sys[sysv.i]
-  header(g, sy and sy.name or 'Atlas', 'Star system', true)
-  sys_seg(g)
-  sysv.nodes = {}
-  if sysv.page == 1 and sy then
+b8 = function(cj)
+  local ck = W[b5.i]
+  aU(cj, ck and ck.name or 'Atlas', 'Star system', true)
+  ci(cj)
+  b5.nodes = {}
+  if b5.page == 1 and ck then
     -- orbit diagram: the star, planets on rings in order (not to scale), each name outside the
     -- rings on a leader line; jump points at the four corners
-    local cx, cy, maxr = idiv(W, 2), SYS.CY, SYS.R
-    g:circle(cx, cy, 9, { fill = true })
-    local planets, gates = {}, {}
-    for _k, b in ipairs(sy.bodies) do
-      if b.kind == 'P' then planets[#planets + 1] = b else gates[#gates + 1] = b end
+    local cl, cm, cn = a(b, 2), cb.CY, cb.R
+    cj:circle(cl, cm, 9, { fill = true })
+    local co, cp = {}, {}
+    for cq, cr in ipairs(ck.bodies) do
+      if cr.kind == 'P' then co[#co + 1] = cr else cp[#cp + 1] = cr end
     end
-    table.sort(planets, function(a, b) return a.ring < b.ring end)
-    local n = #planets
-    local labels = { {}, {} }
-    for k, b in ipairs(planets) do
-      local r = 24 + idiv(k * (maxr - 24), math.max(1, n))
-      g:circle(cx, cy, r, { line_width = 1 })
-      local a = math.rad((k * 137.5 + 25) % 360)
-      local px, py = cx + math.floor(r * math.cos(a) + 0.5), cy + math.floor(r * math.sin(a) + 0.5)
-      local side = px >= cx and 2 or 1
-      local t = labels[side]
-      t[#t + 1] = { px = px, py = py, y = py, name = b.name }
-      sysv.nodes[#sysv.nodes + 1] = { x = px, y = py, id = b.id }
+    table.sort(co, function(cq, cr) return cq.ring < cr.ring end)
+    local cq = #co
+    local cr = { {}, {} }
+    for cs, ct in ipairs(co) do
+      local cu = 24 + a(cs * (cn - 24), math.max(1, cq))
+      cj:circle(cl, cm, cu, { line_width = 1 })
+      local cv = math.rad((cs * 137.5 + 25) % 360)
+      local cw, cx = cl + math.floor(cu * math.cos(cv) + 0.5), cm + math.floor(cu * math.sin(cv) + 0.5)
+      local cy = cw >= cl and 2 or 1
+      local cz = cr[cy]
+      cz[#cz + 1] = { px = cw, py = cx, y = cx, name = ct.name }
+      b5.nodes[#b5.nodes + 1] = { x = cw, y = cx, id = ct.id }
     end
-    for side = 1, 2 do
-      local t = labels[side]
-      table.sort(t, function(a, b) return a.py < b.py end)
-      for k = 2, #t do if t[k].y < t[k - 1].y + 24 then t[k].y = t[k - 1].y + 24 end end
-      local lx = side == 2 and (cx + maxr + 14) or (cx - maxr - 14)
-      for _k, l in ipairs(t) do
-        g:line(l.px, l.py, lx, l.y)
-        local name = fit(l.name, 'small', side == 2 and (W - 4 - lx - 6) or (lx - 10))
-        if side == 2 then bold(g, lx + 6, l.y - 11, name, 'small')
-        else bold(g, lx - 6 - width('small', name) - 1, l.y - 11, name, 'small') end
+    for cs = 1, 2 do
+      local ct = cr[cs]
+      table.sort(ct, function(cu, cv) return cu.py < cv.py end)
+      for cu = 2, #ct do if ct[cu].y < ct[cu - 1].y + 24 then ct[cu].y = ct[cu - 1].y + 24 end end
+      local cu = cs == 2 and (cl + cn + 14) or (cl - cn - 14)
+      for cv, cw in ipairs(ct) do
+        cj:line(cw.px, cw.py, cu, cw.y)
+        local cx = ac(cw.name, 'small', cs == 2 and (b - 4 - cu - 6) or (cu - 10))
+        if cs == 2 then aG(cj, cu + 6, cw.y - 11, cx, 'small')
+        else aG(cj, cu - 6 - Z('small', cx) - 1, cw.y - 11, cx, 'small') end
       end
-      for _k, l in ipairs(t) do
-        g:circle(l.px, l.py, 7, { fill = true })
+      for cv, cw in ipairs(ct) do
+        cj:circle(cw.px, cw.py, 7, { fill = true })
       end
     end
-    for k, b in ipairs(gates) do
-      local c = ({ { -1, -1 }, { 1, -1 }, { 1, 1 }, { -1, 1 } })[(k - 1) % 4 + 1]
-      local px = c[1] < 0 and (M + 10) or (W - M - 10)
-      local py = c[2] < 0 and (cy - maxr - 6) or (cy + maxr + 6)
-      g:polyline({ px, py - 8, px + 8, py, px, py + 8, px - 8, py, px, py - 8 })
-      local short = 'to ' .. b.name:gsub(' Gateway', '')
-      if c[1] < 0 then text(g, px + 14, py - 10, short, 'small') else text_r(g, px - 14, py - 10, short, 'small') end
-      sysv.nodes[#sysv.nodes + 1] = { x = px, y = py, id = b.id }
+    for cs, ct in ipairs(cp) do
+      local cu = ({ { -1, -1 }, { 1, -1 }, { 1, 1 }, { -1, 1 } })[(cs - 1) % 4 + 1]
+      local cv = cu[1] < 0 and (d + 10) or (b - d - 10)
+      local cw = cu[2] < 0 and (cm - cn - 6) or (cm + cn + 6)
+      cj:polyline({ cv, cw - 8, cv + 8, cw, cv, cw + 8, cv - 8, cw, cv, cw - 8 })
+      local cx = 'to ' .. ct.name:gsub(' Gateway', '')
+      if cu[1] < 0 then aF(cj, cv + 14, cw - 10, cx, 'small') else aH(cj, cv - 14, cw - 10, cx, 'small') end
+      b5.nodes[#b5.nodes + 1] = { x = cv, y = cw, id = ct.id }
     end
-    hrule(g, M, SYS.LIST_Y - 2, CW, 2)
-    for k = 1, math.min(SYS_ROWS_FIRST, #sysv.rows) do sys_row(g, SYS.LIST_Y + (k - 1) * SYS.H, sysv.rows[k]) end
+    aL(cj, d, cb.LIST_Y - 2, f, 2)
+    for cs = 1, math.min(cc, #b5.rows) do ch(cj, cb.LIST_Y + (cs - 1) * cb.H, b5.rows[cs]) end
   else
-    local first = SYS_ROWS_FIRST + (sysv.page - 2) * SYS_ROWS + 1
-    for k = first, math.min(#sysv.rows, first + SYS_ROWS - 1) do sys_row(g, LIST_TOP + (k - first) * SYS.H, sysv.rows[k]) end
+    local cl = cc + (b5.page - 2) * cd + 1
+    for cm = cl, math.min(#b5.rows, cl + cd - 1) do ch(cj, k + (cm - cl) * cb.H, b5.rows[cm]) end
   end
-  if status then text(g, M, PAGER_Y - 30, fit(status, 'small', CW), 'small') end
-  pager(g, sysv.page, sys_pages())
-  footer(g, sysv.page == 1 and 'Orbit order, not to scale · tap a planet' or 'Tap a place to open it')
+  if z then aF(cj, d, h - 30, ac(z, 'small', f), 'small') end
+  aW(cj, b5.page, b6())
+  aV(cj, b5.page == 1 and 'Orbit order, not to scale · tap a planet' or 'Tap a place to open it')
 end
 
 
-tap_system = function(x, y)
-  if y >= 72 and y < 120 then
-    for _k, c in ipairs(sysv.chips) do
-      if x >= c.x - 4 and x < c.x + c.w + 4 then open_system(c.i); return end
+b9 = function(cj, ck)
+  if ck >= 72 and ck < 120 then
+    for cl, cm in ipairs(b5.chips) do
+      if cj >= cm.x - 4 and cj < cm.x + cm.w + 4 then b7(cm.i); return end
     end
     return
   end
-  local rows_y, idx0, per
-  if sysv.page == 1 then
-    local best, bd = nil, 30 * 30
-    for _k, nd in ipairs(sysv.nodes) do
-      local d = (nd.x - x) * (nd.x - x) + (nd.y - y) * (nd.y - y)
-      if d < bd then best, bd = nd, d end
+  local cl, cm, cn
+  if b5.page == 1 then
+    local co, cp = nil, 30 * 30
+    for cq, cr in ipairs(b5.nodes) do
+      local cs = (cr.x - cj) * (cr.x - cj) + (cr.y - ck) * (cr.y - ck)
+      if cs < cp then co, cp = cr, cs end
     end
-    if best and y < SYS.LIST_Y then
-      local r = row_by_id('atlas', best.id)
-      if r then open_entry(r) end
+    if co and ck < cb.LIST_Y then
+      local cq = b4('atlas', co.id)
+      if cq then bh(cq) end
       return
     end
-    rows_y, idx0, per = SYS.LIST_Y, 1, SYS_ROWS_FIRST
+    cl, cm, cn = cb.LIST_Y, 1, cc
   else
-    rows_y, idx0, per = LIST_TOP, SYS_ROWS_FIRST + (sysv.page - 2) * SYS_ROWS + 1, SYS_ROWS
+    cl, cm, cn = k, cc + (b5.page - 2) * cd + 1, cd
   end
-  if y < rows_y then return end
-  local k = idiv(y - rows_y, SYS.H)
-  local r = k < per and sysv.rows[idx0 + k]
-  if r then follow_link(r.target) end
+  if ck < cl then return end
+  local co = a(ck - cl, cb.H)
+  local cp = co < cn and b5.rows[cm + co]
+  if cp then b_(cp.target) end
 end
 
 -- a shop's items as a list, with the price on the right
-local function open_shop(n)
-  local sh = det.shops and det.shops[n]
-  if not sh then return end
-  local want = {}
-  for _k, it in ipairs(split(sh.items, ',')) do
-    local key, id, price = it:match('^(%w+):(%w+)~(.+)$')
-    if key then
-      want[key] = want[key] or {}
-      want[key][list.idn(id, 1)] = tonumber(price)      -- ids as numbers: no string a line below
+local function cj(ck)
+  local cl = D.shops and D.shops[ck]
+  if not cl then return end
+  local cm = {}
+  for cn, co in ipairs(ae(cl.items, ',')) do
+    local cp, cq, cr = co:match('^(%w+):(%w+)~(.+)$')
+    if cp then
+      cm[cp] = cm[cp] or {}
+      cm[cp][B.idn(cq, 1)] = tonumber(cr)      -- ids as numbers: no string a line below
     end
   end
-  local rows = {}
+  local cn = {}
   -- a trade terminal that buys: each commodity carries the best price paid anywhere (its index stat)
-  local bought = want.trade and next(want, nil) == 'trade' and next(want, 'trade') == nil and sh.name:lower():find('bought', 1, true)
-  for key, ids in pairs(want) do
-    local s = pkg_read('i_' .. key .. '.tsv') or ''
-    local label = cat_by_key[key] and cat_by_key[key].label or key
-    for _k, off in ipairs(line_offsets(s)) do
-      local price = ids[list.idn(s, off)]
-      if price then
+  local co = cm.trade and next(cm, nil) == 'trade' and next(cm, 'trade') == nil and cl.name:lower():find('bought', 1, true)
+  for cp, cq in pairs(cm) do
+    local cr = am('i_' .. cp .. '.tsv') or ''
+    local cs = t[cp] and t[cp].label or cp
+    for ct, cu in ipairs(av(cr)) do
+      local cv = cq[B.idn(cr, cu)]
+      if cv then
         -- one string per item (a table each took 140 KB for a big shop); list_row unpacks it
-        local r = parse_row(key, s, off)
-        rows[#rows + 1] = table.concat({ r.name, key, r.id, r.sub, r.shard, r.img,
-                                         commas(price) .. (key == 'trade' and ' /SCU' or ''),
-                                         bought and r.stat or '', label }, '\t')
-        if #rows % 100 == 0 then gc() end      -- see list.fold
+        local cw = au(cp, cr, cu)
+        cn[#cn + 1] = table.concat({ cw.name, cp, cw.id, cw.sub, cw.shard, cw.img,
+                                         ce(cv) .. (cp == 'trade' and ' /SCU' or ''),
+                                         co and cw.stat or '', cs }, '\t')
+        if #cn % 100 == 0 then ao() end      -- see list.fold
       end
     end
-    s = nil
-    gc()
+    cr = nil
+    ao()
   end
-  table.sort(rows, function(a, b) return lower(a) < lower(b) end)
-  local nall = #rows
-  list.folds = nil
-  if not (want.trade and next(want, 'trade') == nil and next(want) == 'trade') then rows = list.fold(rows) end
+  table.sort(cn, function(cp, cq) return af(cp) < af(cq) end)
+  local cp = #cn
+  B.folds = nil
+  if not (cm.trade and next(cm, 'trade') == nil and next(cm) == 'trade') then cn = B.fold(cn) end
   -- the kinds it sells, for the chips (most items first)
-  local kinds, by = {}, {}
-  for _k, r in ipairs(rows) do
-    local kd = r:match('([^\t]*)$')
-    if not by[kd] then by[kd] = { label = kd, n = 0 }; kinds[#kinds + 1] = by[kd] end
-    by[kd].n = by[kd].n + 1
+  local cq, cr = {}, {}
+  for cs, ct in ipairs(cn) do
+    local cu = ct:match('([^\t]*)$')
+    if not cr[cu] then cr[cu] = { label = cu, n = 0 }; cq[#cq + 1] = cr[cu] end
+    cr[cu].n = cr[cu].n + 1
   end
-  table.sort(kinds, function(a, b) return a.n > b.n end)
-  set_items(rows)
-  list.kind, list.key, list.group, list.top, list.sort = 'shop', nil, nil, 1, nil
-  list.title = sh.name
-  list.all, list.kinds, list.kf = rows, kinds, nil
-  list.query = (sh.sub ~= '' and sh.sub) or (nall .. ' items')
+  table.sort(cq, function(cs, ct) return cs.n > ct.n end)
+  a2(cn)
+  B.kind, B.key, B.group, B.top, B.sort = 'shop', nil, nil, 1, nil
+  B.title = cl.name
+  B.all, B.kinds, B.kf = cn, cq, nil
+  B.query = (cl.sub ~= '' and cl.sub) or (cp .. ' items')
   -- a trade terminal sorts with a switch in place of the kind chips
-  list.tsegs = want.trade and #kinds == 1 and (bought and { 'A - Z', 'Best paid', 'Price' } or { 'A - Z', 'Cheapest' }) or nil
-  if list.tsegs then list.tsort(bought and 2 or 1) end
-  go('list')
+  B.tsegs = cm.trade and #cq == 1 and (co and { 'A - Z', 'Best paid', 'Price' } or { 'A - Z', 'Cheapest' }) or nil
+  if B.tsegs then B.tsort(co and 2 or 1) end
+  aZ('list')
   -- the place page is read again on Back: let its blocks go while the shop is open
-  det.blocks, det.pages, det.row, det.shops, det.loadout = nil, nil, nil, nil, nil
-  gc()
+  D.blocks, D.pages, D.row, D.shops, D.loadout = nil, nil, nil, nil, nil
+  ao()
 end
 
 -- a shop's colours folded: rows of one kind and sub-line whose names share two words or more and
 -- differ only in words with no digits ("ADP Arms Black", "ADP Arms Dark Green") become one row
 -- "ADP Arms" with the price (or range); list.folds[row] holds the rows it stands for
-list.fold = function(rows)
-  local out, folds = {}, {}
-  local function words(s) local t = {}; for w in s:gmatch('%S+') do t[#t + 1] = w end; return t end
-  local i = 1
-  while i <= #rows do
+B.fold = function(ck)
+  local cl, cm = {}, {}
+  local function cn(co) local cp = {}; for cq in co:gmatch('%S+') do cp[#cp + 1] = cq end; return cp end
+  local co = 1
+  while co <= #ck do
     -- a collection now and then: thousands of short strings make Lua's string table double
-    if i % 60 == 0 then gc() end
-    local f = split(rows[i], '\t')
-    local base, j = words(f[1]), i
-    local common = #base
-    while rows[j + 1] do
-      local g = split(rows[j + 1], '\t')
-      if g[2] ~= f[2] or g[4] ~= f[4] then break end
-      local w, c = words(g[1]), 0
-      while c < math.min(common, #w) and w[c + 1] == base[c + 1] do c = c + 1 end
-      if c < 2 then break end
-      local rest = table.concat(w, ' ', c + 1)
-      if rest:find('[%d%(]') then break end
-      common, j = c, j + 1
+    if co % 60 == 0 then ao() end
+    local cp = ae(ck[co], '\t')
+    local cq, cr = cn(cp[1]), co
+    local cs = #cq
+    while ck[cr + 1] do
+      local ct = ae(ck[cr + 1], '\t')
+      if ct[2] ~= cp[2] or ct[4] ~= cp[4] then break end
+      local cu, cv = cn(ct[1]), 0
+      while cv < math.min(cs, #cu) and cu[cv + 1] == cq[cv + 1] do cv = cv + 1 end
+      if cv < 2 then break end
+      local cw = table.concat(cu, ' ', cv + 1)
+      if cw:find('[%d%(]') then break end
+      cs, cr = cv, cr + 1
     end
-    if j > i and not table.concat(base, ' ', common + 1):find('[%d%(]') then
-      local lo, hi = nil, nil
-      local vs = {}
-      for k = i, j do
-        vs[#vs + 1] = rows[k]
-        local pr = tonumber(((split(rows[k], '\t')[7] or ''):gsub(',', '')))
-        if pr then lo, hi = math.min(lo or pr, pr), math.max(hi or pr, pr) end
+    if cr > co and not table.concat(cq, ' ', cs + 1):find('[%d%(]') then
+      local ct, cu = nil, nil
+      local cv = {}
+      for cw = co, cr do
+        cv[#cv + 1] = ck[cw]
+        local cx = tonumber(((ae(ck[cw], '\t')[7] or ''):gsub(',', '')))
+        if cx then ct, cu = math.min(ct or cx, cx), math.max(cu or cx, cx) end
       end
-      local price = lo and (lo == hi and commas(lo) or (commas(lo) .. ' - ' .. commas(hi))) or ''
-      local r = table.concat({ table.concat(base, ' ', 1, common), f[2], f[3], f[4], f[5], f[6], price, '', f[9] }, '\t')
-      out[#out + 1] = r
-      folds[r] = vs
-      i = j + 1
+      local cw = ct and (ct == cu and ce(ct) or (ce(ct) .. ' - ' .. ce(cu))) or ''
+      local cx = table.concat({ table.concat(cq, ' ', 1, cs), cp[2], cp[3], cp[4], cp[5], cp[6], cw, '', cp[9] }, '\t')
+      cl[#cl + 1] = cx
+      cm[cx] = cv
+      co = cr + 1
     else
-      out[#out + 1] = rows[i]
-      i = i + 1
+      cl[#cl + 1] = ck[co]
+      co = co + 1
     end
   end
-  list.folds = next(folds) and folds or nil
-  return out
+  B.folds = next(cm) and cm or nil
+  return cl
 end
 -- a folded row opened: its colours as the list; Back returns to the shop as it was
-list.unfold_open = function(r)
-  list.up = { items = list.items, all = list.all, kinds = list.kinds, kf = list.kf, title = list.title, top = list.top, n = list.n }
-  list.items, list.all, list.kinds, list.n, list.top, list.title = r.fold, nil, nil, #r.fold, 1, r.name
+B.unfold_open = function(ck)
+  B.up = { items = B.items, all = B.all, kinds = B.kinds, kf = B.kf, title = B.title, top = B.top, n = B.n }
+  B.items, B.all, B.kinds, B.n, B.top, B.title = ck.fold, nil, nil, #ck.fold, 1, ck.name
 end
-list.unfold_close = function()
-  local u = list.up
-  list.up = nil
-  list.items, list.all, list.kinds, list.kf, list.title, list.top, list.n = u.items, u.all, u.kinds, u.kf, u.title, u.top, u.n
+B.unfold_close = function()
+  local ck = B.up
+  B.up = nil
+  B.items, B.all, B.kinds, B.kf, B.title, B.top, B.n = ck.items, ck.all, ck.kinds, ck.kf, ck.title, ck.top, ck.n
 end
 
 -- a trade terminal's order: 1 by name, 2 by price against the best anywhere, 3 by price
 -- (highest first where it buys, lowest first where it sells)
-list.tsort = function(m)
-  list.tm = m
-  local function num(r, i) return tonumber((((split(r, '\t')[i] or ''):match('^[%d,%.]+') or ''):gsub(',', ''))) or 0 end
-  local function key(r)
-    if m == 1 then return 0 end
-    local p = num(r, 7)
-    if #list.tsegs == 2 then return p end
-    if m == 2 then local b = num(r, 8); return b > 0 and -p / b or 0 end
-    return -p
+B.tsort = function(ck)
+  B.tm = ck
+  local function cl(cm, cn) return tonumber((((ae(cm, '\t')[cn] or ''):match('^[%d,%.]+') or ''):gsub(',', ''))) or 0 end
+  local function cm(cn)
+    if ck == 1 then return 0 end
+    local co = cl(cn, 7)
+    if #B.tsegs == 2 then return co end
+    if ck == 2 then local cp = cl(cn, 8); return cp > 0 and -co / cp or 0 end
+    return -co
   end
-  local ks = {}
-  for _k, r in ipairs(list.all) do ks[r] = key(r) end
-  table.sort(list.all, function(a, b)
-    if ks[a] ~= ks[b] then return ks[a] < ks[b] end
-    return lower(a) < lower(b)
+  local cn = {}
+  for co, cp in ipairs(B.all) do cn[cp] = cm(cp) end
+  table.sort(B.all, function(co, cp)
+    if cn[co] ~= cn[cp] then return cn[co] < cn[cp] end
+    return af(co) < af(cp)
   end)
-  list.items, list.n, list.top = list.all, #list.all, 1
+  B.items, B.n, B.top = B.all, #B.all, 1
 end
 
 -- Where to buy the entry being shown: every Atlas shop whose items include it, cheapest first.
 -- Each row is the shop's place (it opens in the Atlas), the shop's name in its sub line.
-local function open_buy()
-  local link = (det.key or '') .. ':' .. (det.id or '')
-  local pat = '[=,]' .. link .. '~([%d%.]+)'
-  local found, by_pid = {}, {}
-  for n = 0, 31 do
-    local s = pkg_read('d_atlas_' .. n .. '.tsv')
-    if not s then break end
-    for line in s:gmatch('[^\n]+') do
-      if line:find(link .. '~', 1, true) then
-        local pid = line:match('^([^\t]*)')
-        for field in line:gmatch('\t(%+[^\t]*)') do
-          local price = field:match(pat)
-          if price then
-            local sname = field:match('^%+([^=]*)') or 'Shop'
-            found[#found + 1] = { pid = pid, shop = sname, price = tonumber(price) or 0 }
-            by_pid[pid] = true
+local function ck()
+  local cl = (D.key or '') .. ':' .. (D.id or '')
+  local cm = '[=,]' .. cl .. '~([%d%.]+)'
+  local cn, co = {}, {}
+  for cp = 0, 31 do
+    local cq = am('d_atlas_' .. cp .. '.tsv')
+    if not cq then break end
+    for cr in cq:gmatch('[^\n]+') do
+      if cr:find(cl .. '~', 1, true) then
+        local cs = cr:match('^([^\t]*)')
+        for ct in cr:gmatch('\t(%+[^\t]*)') do
+          local cu = ct:match(cm)
+          if cu then
+            local cv = ct:match('^%+([^=]*)') or 'Shop'
+            cn[#cn + 1] = { pid = cs, shop = cv, price = tonumber(cu) or 0 }
+            co[cs] = true
           end
         end
       end
     end
-    s = nil
-    gc()
+    cq = nil
+    ao()
   end
-  local places = {}
-  local s = pkg_read('i_atlas.tsv') or ''
-  for line in s:gmatch('[^\n]+') do
-    local pid = line:match('^([^\t]*)')
-    if by_pid[pid] then places[pid] = line end
+  local cp = {}
+  local cq = am('i_atlas.tsv') or ''
+  for cr in cq:gmatch('[^\n]+') do
+    local cs = cr:match('^([^\t]*)')
+    if co[cs] then cp[cs] = cr end
   end
-  s = nil
-  gc()
-  local rows = {}
-  for _k, f in ipairs(found) do
-    local line = places[f.pid]
-    if line then
-      local r = row_from('atlas', line)
-      r.own_sub = r.sub
-      r.sub = f.shop .. ' · ' .. r.sub
-      r.badge = commas(f.price)
-      r.stat = ''
-      r.price = f.price
-      rows[#rows + 1] = r
+  cq = nil
+  ao()
+  local cr = {}
+  for cs, ct in ipairs(cn) do
+    local cu = cp[ct.pid]
+    if cu then
+      local cv = at('atlas', cu)
+      cv.own_sub = cv.sub
+      cv.sub = ct.shop .. ' · ' .. cv.sub
+      cv.badge = ce(ct.price)
+      cv.stat = ''
+      cv.price = ct.price
+      cr[#cr + 1] = cv
     end
   end
-  table.sort(rows, function(a, b)
-    if a.price ~= b.price then return a.price < b.price end
-    return lower(a.name) < lower(b.name)
+  table.sort(cr, function(cs, ct)
+    if cs.price ~= ct.price then return cs.price < ct.price end
+    return af(cs.name) < af(ct.name)
   end)
-  local title = det.title
-  if #rows > 0 then
-    for _k, r in ipairs(rows) do
-      r.stat = r.price == rows[1].price and 'cheapest' or ('+' .. commas(r.price - rows[1].price))
+  local cs = D.title
+  if #cr > 0 then
+    for ct, cu in ipairs(cr) do
+      cu.stat = cu.price == cr[1].price and 'cheapest' or ('+' .. ce(cu.price - cr[1].price))
     end
     -- the cheapest as a card two rows tall, then the shops under a heading
-    table.insert(rows, 1, { head = true, card = 2, name = '' })
-    table.insert(rows, 1, { head = true, card = 1, name = '', best = rows[2] })
-    table.insert(rows, 3, { head = true, name = 'All shops', n = #rows - 2 })
+    table.insert(cr, 1, { head = true, card = 2, name = '' })
+    table.insert(cr, 1, { head = true, card = 1, name = '', best = cr[2] })
+    table.insert(cr, 3, { head = true, name = 'All shops', n = #cr - 2 })
   end
-  set_items(rows)
-  list.kind, list.key, list.group, list.top, list.sort = 'buy', nil, nil, 1, nil
-  list.title = 'Where to buy'
-  list.query = title
-  go('list')
-  if #rows == 0 then status = 'No shop in the Atlas sells this' end
+  a2(cr)
+  B.kind, B.key, B.group, B.top, B.sort = 'buy', nil, nil, 1, nil
+  B.title = 'Where to buy'
+  B.query = cs
+  aZ('list')
+  if #cr == 0 then z = 'No shop in the Atlas sells this' end
 end
 
 -- the places of one type inside a place (list:<id>:<type>), e.g. a planet's outposts
-local function open_place_list(pid, kind)
-  local s = pkg_read('i_atlas.tsv') or ''
-  local rows = {}
-  for _k, off in ipairs(line_offsets(s)) do
-    local e = s:find('\n', off, true) or (#s + 1)
-    local f = split(s:sub(off, e - 1), '\t')
-    if f[7] == kind and f[9] == pid then rows[#rows + 1] = row_from('atlas', s:sub(off, e - 1)) end
+local function cl(cm, cn)
+  local co = am('i_atlas.tsv') or ''
+  local cp = {}
+  for cq, cr in ipairs(av(co)) do
+    local cs = co:find('\n', cr, true) or (#co + 1)
+    local ct = ae(co:sub(cr, cs - 1), '\t')
+    if ct[7] == cn and ct[9] == cm then cp[#cp + 1] = at('atlas', co:sub(cr, cs - 1)) end
   end
-  s = nil
-  gc()
-  set_items(rows)
-  list.kind, list.key, list.group, list.top, list.sort = 'places', nil, nil, 1, nil
-  list.title = kind == 'Outpost' and 'Outposts' or (kind .. 's')
-  list.query = det.title ~= '' and ('In ' .. det.title) or list.title
-  go('list')
+  co = nil
+  ao()
+  a2(cp)
+  B.kind, B.key, B.group, B.top, B.sort = 'places', nil, nil, 1, nil
+  B.title = cn == 'Outpost' and 'Outposts' or (cn .. 's')
+  B.query = D.title ~= '' and ('In ' .. D.title) or B.title
+  aZ('list')
 end
 
-follow_link = function(target)
-  if not target or target == '' then return end
-  if target == 'buy' then open_buy(); return end
-  if target == 'split' then party.open_split(det.row and det.row.run); return end
-  if target == 'party' then party.open(); return end
-  local uid = target:match('^unlock:(%w+)$')
-  if uid then grp.open_unlock(uid); return end
-  local n = target:match('^shop:(%d+)$')
-  if n then open_shop(tonumber(n)); return end
-  local pid, kind = target:match('^list:([^:]+):(.+)$')
-  if pid then open_place_list(pid, kind); return end
-  local key, id = target:match('^(%w+):(%w+)$')
-  local r = key and row_by_id(key, id)
-  if r then open_entry(r) else status = 'Not in this catalog' end
+b_ = function(cm)
+  if not cm or cm == '' then return end
+  if cm == 'buy' then ck(); return end
+  if cm == 'split' then T.open_split(D.row and D.row.run); return end
+  if cm == 'party' then T.open(); return end
+  local cn = cm:match('^unlock:(%w+)$')
+  if cn then U.open_unlock(cn); return end
+  local co = cm:match('^shop:(%d+)$')
+  if co then cj(tonumber(co)); return end
+  local cp, cq = cm:match('^list:([^:]+):(.+)$')
+  if cp then cl(cp, cq); return end
+  local cr, cs = cm:match('^(%w+):(%w+)$')
+  local ct = cr and b4(cr, cs)
+  if ct then bh(ct) else z = 'Not in this catalog' end
 end
 end
 ------------------------------------------------------------------ my fleet
@@ -2905,251 +2905,251 @@ end
 -- top, then one row per ship with - / + for how many are owned.
 do
 
-local FL_BAND = LIST_TOP - 6               -- the totals band
-local FL_TOP = LIST_TOP + 218              -- first ship row (under the totals and Can do)
+local ca = k - 6               -- the totals band
+local cb = k + 218              -- first ship row (under the totals and Can do)
 -- jobs the fleet can do, found in the ships' roles; the ones nothing covers are named
-local JOBS = { { 'cargo', { 'freight', 'cargo', 'transport' }, 'Cargo' }, { 'mining', { 'mining' }, 'Mining' },
+local cc = { { 'cargo', { 'freight', 'cargo', 'transport' }, 'Cargo' }, { 'mining', { 'mining' }, 'Mining' },
                { 'fighting', { 'fighter', 'combat', 'gunship', 'bomber', 'interceptor' }, 'Fighting' },
                { 'salvage', { 'salvage' }, 'Salvage' }, { 'medical', { 'medical' }, 'Medical' }, { 'refuel', { 'refuel' }, 'Refuel' } }
-local tot = nil
+local cd = nil
 
-local function save_fleet()
-  local out = {}
-  for _k, v in ipairs(fleet) do out[#out + 1] = table.concat({ v.key, v.id, v.name, v.sub, tostring(v.n) }, '\t') end
-  store_write('fleet.txt', table.concat(out, '\n') .. '\n')
+local function ce()
+  local cf = {}
+  for cg, ch in ipairs(K) do cf[#cf + 1] = table.concat({ ch.key, ch.id, ch.name, ch.sub, tostring(ch.n) }, '\t') end
+  an('fleet.txt', table.concat(cf, '\n') .. '\n')
 end
 
-load_fleet = function()
-  for k = #fleet, 1, -1 do fleet[k] = nil end
-  for line in (store_read('fleet.txt') or ''):gmatch('[^\n]+') do
-    local f = split(line, '\t')
-    if #f >= 3 then
-      fleet[#fleet + 1] = { key = f[1], id = f[2], name = f[3], sub = f[4] or '', n = math.max(1, math.floor(tonumber(f[5] or '1') or 1)) }
+N = function()
+  for cf = #K, 1, -1 do K[cf] = nil end
+  for cf in (ah('fleet.txt') or ''):gmatch('[^\n]+') do
+    local cg = ae(cf, '\t')
+    if #cg >= 3 then
+      K[#K + 1] = { key = cg[1], id = cg[2], name = cg[3], sub = cg[4] or '', n = math.max(1, math.floor(tonumber(cg[5] or '1') or 1)) }
     end
   end
 end
 
-fleet_index = function(key, name)
-  for k, v in ipairs(fleet) do if v.key == key and v.name == name then return k end end
+L = function(cf, cg)
+  for ch, ci in ipairs(K) do if ci.key == cf and ci.name == cg then return ch end end
   return nil
 end
 
-fleet_toggle = function()
-  local k = fleet_index(det.key, det.title)
-  if k then
-    table.remove(fleet, k)
+M = function()
+  local cf = L(D.key, D.title)
+  if cf then
+    table.remove(K, cf)
   else
-    fleet[#fleet + 1] = { key = det.key, id = det.id, name = det.title, sub = det.sub, n = 1 }
+    K[#K + 1] = { key = D.key, id = D.id, name = D.title, sub = D.sub, n = 1 }
   end
-  save_fleet()
+  ce()
 end
 
-local function commas(n)
-  local s = tostring(math.floor(n + 0.5))
-  local k
-  repeat s, k = s:gsub('^(-?%d+)(%d%d%d)', '%1,%2') until k == 0
-  return s
+local function cf(cg)
+  local ch = tostring(math.floor(cg + 0.5))
+  local ci
+  repeat ch, ci = ch:gsub('^(-?%d+)(%d%d%d)', '%1,%2') until ci == 0
+  return ch
 end
 
 -- the index row named name in the index file s (the name is the second field)
-local function row_named(key, s, name)
-  local p = 1
+local function cg(ch, ci, cj)
+  local ck = 1
   while true do
-    local a = s:find('\t' .. name .. '\t', p, true)
-    if not a then return nil end
-    local ls = a
-    while ls > 1 and s:sub(ls - 1, ls - 1) ~= '\n' do ls = ls - 1 end
-    local r = parse_row(key, s, ls)
-    if r.name == name then return r end
-    p = a + 1
+    local cl = ci:find('\t' .. cj .. '\t', ck, true)
+    if not cl then return nil end
+    local cm = cl
+    while cm > 1 and ci:sub(cm - 1, cm - 1) ~= '\n' do cm = cm - 1 end
+    local cn = au(ch, ci, cm)
+    if cn.name == cj then return cn end
+    ck = cl + 1
   end
 end
 
 -- the fleet as list rows (by name) and its totals
-local function fleet_build()
-  local items = {}
-  tot = { ships = 0, scu = 0, crew = 0, usd = 0, jobs = {} }
-  local keys = {}
-  for _k, v in ipairs(fleet) do if not keys[v.key] then keys[v.key] = true; keys[#keys + 1] = v.key end end
-  for _k, key in ipairs(keys) do
-    local idx = pkg_read('i_' .. key .. '.tsv') or ''
-    local st = pkg_read('s_' .. key .. '.tsv') or ''
-    local col, i = {}, 0
-    for c in ((st:match('^#\t([^\n]*)') or '') .. '\t'):gmatch('([^\t]*)\t') do
-      i = i + 1
-      col[c:match('^([^|]*)')] = i
+local function ch()
+  local ci = {}
+  cd = { ships = 0, scu = 0, crew = 0, usd = 0, jobs = {} }
+  local cj = {}
+  for ck, cl in ipairs(K) do if not cj[cl.key] then cj[cl.key] = true; cj[#cj + 1] = cl.key end end
+  for ck, cl in ipairs(cj) do
+    local cm = am('i_' .. cl .. '.tsv') or ''
+    local cn = am('s_' .. cl .. '.tsv') or ''
+    local co, cp = {}, 0
+    for cq in ((cn:match('^#\t([^\n]*)') or '') .. '\t'):gmatch('([^\t]*)\t') do
+      cp = cp + 1
+      co[cq:match('^([^|]*)')] = cp
     end
-    for _j, v in ipairs(fleet) do
-      if v.key == key then
-        local r = row_named(key, idx, v.name)
-        local it
-        if r then
-          it = r
-          local line = nil
-          local a = st:find('\n' .. r.id .. '\t', 1, true)
-          if a then line = st:sub(a + #r.id + 2, (st:find('\n', a + 1, true) or (#st + 1)) - 1) end
-          local function num(label)
-            if not line or not col[label] then return 0 end
-            return (cell_of(line, col[label])) or 0
+    for cq, cr in ipairs(K) do
+      if cr.key == cl then
+        local cs = cg(cl, cm, cr.name)
+        local ct
+        if cs then
+          ct = cs
+          local cu = nil
+          local cv = cn:find('\n' .. cs.id .. '\t', 1, true)
+          if cv then cu = cn:sub(cv + #cs.id + 2, (cn:find('\n', cv + 1, true) or (#cn + 1)) - 1) end
+          local function cw(cx)
+            if not cu or not co[cx] then return 0 end
+            return (bx(cu, co[cx])) or 0
           end
-          local scu, crew, usd = num('Cargo'), num('Crew'), num('Pledge price')
-          it.scu, it.crew = scu, crew
-          tot.scu = tot.scu + scu * v.n
-          tot.crew = tot.crew + crew * v.n
-          tot.usd = tot.usd + usd * v.n
-          it.stat = scu > 0 and (commas(scu) .. ' SCU') or (crew > 0 and (commas(crew) .. ' crew') or '')
-          local role = lower(r.sub .. ' ' .. r.group)
-          for _q, jb in ipairs(JOBS) do
-            for _w, word in ipairs(jb[2]) do if role:find(word, 1, true) then tot.jobs[jb[1]] = true end end
+          local cx, cy, cz = cw('Cargo'), cw('Crew'), cw('Pledge price')
+          ct.scu, ct.crew = cx, cy
+          cd.scu = cd.scu + cx * cr.n
+          cd.crew = cd.crew + cy * cr.n
+          cd.usd = cd.usd + cz * cr.n
+          ct.stat = cx > 0 and (cf(cx) .. ' SCU') or (cy > 0 and (cf(cy) .. ' crew') or '')
+          local cA = af(cs.sub .. ' ' .. cs.group)
+          for cB, cC in ipairs(cc) do
+            for cD, cE in ipairs(cC[2]) do if cA:find(cE, 1, true) then cd.jobs[cC[1]] = true end end
           end
         else
-          it = { key = key, id = v.id, name = v.name, sub = 'Not in this data', group = '', shard = '0', img = '', badge = '', stat = '', missing = true }
+          ct = { key = cl, id = cr.id, name = cr.name, sub = 'Not in this data', group = '', shard = '0', img = '', badge = '', stat = '', missing = true }
         end
-        it.n, it.fleet = v.n, true
-        tot.ships = tot.ships + v.n
-        items[#items + 1] = it
+        ct.n, ct.fleet = cr.n, true
+        cd.ships = cd.ships + cr.n
+        ci[#ci + 1] = ct
       end
     end
-    idx, st = nil, nil
-    gc()
+    cm, cn = nil, nil
+    ao()
   end
-  table.sort(items, function(a, b) return lower(a.name) < lower(b.name) end)
-  return items
+  table.sort(ci, function(ck, cl) return af(ck.name) < af(cl.name) end)
+  return ci
 end
 
-party.fleet_items = fleet_build
+T.fleet_items = ch
 
-show_fleet = function()
-  set_items(fleet_build())
-  list.kind, list.key, list.group, list.top, list.query = 'fleet', nil, nil, 1, nil
-  list.title = 'Saved'
+O = function()
+  a2(ch())
+  B.kind, B.key, B.group, B.top, B.query = 'fleet', nil, nil, 1, nil
+  B.title = 'Saved'
 end
 
-refresh_fleet = function()
-  if screen ~= 'list' or list.kind ~= 'fleet' then return end
-  local top = list.top
-  set_items(fleet_build())
-  list.top = top
-  while list.top > 1 and list.top > list.n do list.top = math.max(1, list.top - FLEET_ROWS) end
+P = function()
+  if y ~= 'list' or B.kind ~= 'fleet' then return end
+  local ci = B.top
+  a2(ch())
+  B.top = ci
+  while B.top > 1 and B.top > B.n do B.top = math.max(1, B.top - m) end
 end
 
 -- a hangar: an arched roof over a door (filled when the ship is in the fleet)
-draw_hangar = function(g, x, y, on)
-  local pts = {}
-  for k = 0, 8 do
-    local a = math.pi + k * math.pi / 8
-    pts[#pts + 1] = math.floor(x + 15 + 14 * math.cos(a) + 0.5)
-    pts[#pts + 1] = math.floor(y + 16 + 13 * math.sin(a) + 0.5)
+S = function(ci, cj, ck, cl)
+  local cm = {}
+  for cn = 0, 8 do
+    local co = math.pi + cn * math.pi / 8
+    cm[#cm + 1] = math.floor(cj + 15 + 14 * math.cos(co) + 0.5)
+    cm[#cm + 1] = math.floor(ck + 16 + 13 * math.sin(co) + 0.5)
   end
-  g:polyline(pts)
-  for k = 2, #pts, 2 do pts[k] = pts[k] + 1 end
-  g:polyline(pts)
-  g:rect(x, y + 16, 3, 12, { fill = true })
-  g:rect(x + 27, y + 16, 3, 12, { fill = true })
-  g:rect(x - 2, y + 26, 34, 3, { fill = true })
-  if on then
-    g:rect(x + 9, y + 12, 12, 15, { fill = true })
-    g:rect(x - 5, y - 1, 41, 33, { radius = 6, line_width = 3 })
+  ci:polyline(cm)
+  for cn = 2, #cm, 2 do cm[cn] = cm[cn] + 1 end
+  ci:polyline(cm)
+  ci:rect(cj, ck + 16, 3, 12, { fill = true })
+  ci:rect(cj + 27, ck + 16, 3, 12, { fill = true })
+  ci:rect(cj - 2, ck + 26, 34, 3, { fill = true })
+  if cl then
+    ci:rect(cj + 9, ck + 12, 12, 15, { fill = true })
+    ci:rect(cj - 5, ck - 1, 41, 33, { radius = 6, line_width = 3 })
   else
-    g:rect(x + 9, y + 12, 12, 15, { line_width = 2 })
+    ci:rect(cj + 9, ck + 12, 12, 15, { line_width = 2 })
   end
 end
 
-local function stepper(g, cx, cy, plus)
-  g:circle(cx, cy, 14, { line_width = 2 })
-  g:rect(cx - 6, cy - 1, 13, 3, { fill = true })
-  if plus then g:rect(cx - 1, cy - 6, 3, 13, { fill = true }) end
+local function ci(cj, ck, cl, cm)
+  cj:circle(ck, cl, 14, { line_width = 2 })
+  cj:rect(ck - 6, cl - 1, 13, 3, { fill = true })
+  if cm then cj:rect(ck - 1, cl - 6, 3, 13, { fill = true }) end
 end
 
 -- Can do: a pill per job, solid when a ship covers it, outlined and struck through when not
-local function draw_jobs(g, y)
-  bold(g, M, y, 'CAN DO', 'small')
-  local x, ry = M, y + 24
-  for _q, jb in ipairs(JOBS) do
-    local w = pill_w(jb[3])
-    if x + w > W - M then x, ry = M, ry + 36 end
-    local have = tot.jobs[jb[1]]
-    pill(g, x, ry, jb[3], have)
-    if not have then g:line(x + 10, ry + 15, x + w - 10, ry + 15); g:line(x + 10, ry + 16, x + w - 10, ry + 16) end
-    x = x + w + 8
+local function cj(ck, cl)
+  aG(ck, d, cl, 'CAN DO', 'small')
+  local cm, cn = d, cl + 24
+  for co, cp in ipairs(cc) do
+    local cq = aO(cp[3])
+    if cm + cq > b - d then cm, cn = d, cn + 36 end
+    local cr = cd.jobs[cp[1]]
+    aN(ck, cm, cn, cp[3], cr)
+    if not cr then ck:line(cm + 10, cn + 15, cm + cq - 10, cn + 15); ck:line(cm + 10, cn + 16, cm + cq - 10, cn + 16) end
+    cm = cm + cq + 8
   end
 end
 
-draw_fleet = function(g)
-  header(g, 'Saved', nil, true)
-  saved_pills(g)
-  if list.n == 0 then
-    text(g, M, LIST_TOP + 16, 'Your fleet is empty.', 'medium')
-    text(g, M, LIST_TOP + 48, 'Open a ship or vehicle and tap the hangar', 'small')
-    text(g, M, LIST_TOP + 72, 'at the top to add it here.', 'small')
-    footer(g, 'Ships you own, with their totals')
+Q = function(ck)
+  aU(ck, 'Saved', nil, true)
+  bV(ck)
+  if B.n == 0 then
+    aF(ck, d, k + 16, 'Your fleet is empty.', 'medium')
+    aF(ck, d, k + 48, 'Open a ship or vehicle and tap the hangar', 'small')
+    aF(ck, d, k + 72, 'at the top to add it here.', 'small')
+    aV(ck, 'Ships you own, with their totals')
     return
   end
   -- totals: ships, cargo, crew seats, then pledge value and the jobs nothing covers
-  local y = FL_BAND
-  hrule(g, M, y, CW, 1)
-  local cw = idiv(CW, 3)
-  for j, hd in ipairs({ { commas(tot.ships), tot.ships == 1 and 'Ship' or 'Ships' }, { commas(tot.scu), 'SCU cargo' }, { commas(tot.crew), 'Crew seats' } }) do
-    local x = M + (j - 1) * cw
-    if j > 1 then g:line(x, y + 10, x, y + 76) end
-    local tx = x + (j > 1 and 12 or 0)
-    local big = 40
-    if width(big, hd[1]) > cw - 20 then big = 30 end
-    bold(g, tx, y + 8, hd[1], big)
-    text(g, tx, y + 58, hd[2], 'small')
+  local cl = ca
+  aL(ck, d, cl, f, 1)
+  local cm = a(f, 3)
+  for cn, co in ipairs({ { cf(cd.ships), cd.ships == 1 and 'Ship' or 'Ships' }, { cf(cd.scu), 'SCU cargo' }, { cf(cd.crew), 'Crew seats' } }) do
+    local cp = d + (cn - 1) * cm
+    if cn > 1 then ck:line(cp, cl + 10, cp, cl + 76) end
+    local cq = cp + (cn > 1 and 12 or 0)
+    local cr = 40
+    if Z(cr, co[1]) > cm - 20 then cr = 30 end
+    aG(ck, cq, cl + 8, co[1], cr)
+    aF(ck, cq, cl + 58, co[2], 'small')
   end
-  hrule(g, M, y + 86, CW, 1)
-  draw_jobs(g, y + 96)
-  text(g, M, y + 192, 'Pledge value $' .. commas(tot.usd), 'small')
-  hrule(g, M, FL_TOP - 4, CW, 2)
+  aL(ck, d, cl + 86, f, 1)
+  cj(ck, cl + 96)
+  aF(ck, d, cl + 192, 'Pledge value $' .. cf(cd.usd), 'small')
+  aL(ck, d, cb - 4, f, 2)
   -- the ships: name, then its cargo or crew and what it is; - count + on the right
-  for i = 0, FLEET_ROWS - 1 do
-    local r = list_row(list.top + i)
-    if not r then break end
-    local ry = FL_TOP + i * ROW_H
-    bold(g, M, ry + 6, fit(r.name, 'medium', CW - 120), 'medium')
-    text(g, M, ry + 36, fit((r.stat ~= '' and (r.stat .. ' · ') or '') .. r.sub, 'small', CW - 120), 'small')
-    stepper(g, W - M - 84, ry + 30, false)
-    text_c(g, W - M - 49, ry + 18, tostring(r.n), 'medium')
-    stepper(g, W - M - 14, ry + 30, true)
-    hrule(g, M, ry + ROW_H - 2, CW, 1)
+  for cn = 0, m - 1 do
+    local co = ax(B.top + cn)
+    if not co then break end
+    local cp = cb + cn * j
+    aG(ck, d, cp + 6, ac(co.name, 'medium', f - 120), 'medium')
+    aF(ck, d, cp + 36, ac((co.stat ~= '' and (co.stat .. ' · ') or '') .. co.sub, 'small', f - 120), 'small')
+    ci(ck, b - d - 84, cp + 30, false)
+    aI(ck, b - d - 49, cp + 18, tostring(co.n), 'medium')
+    ci(ck, b - d - 14, cp + 30, true)
+    aL(ck, d, cp + j - 2, f, 1)
   end
-  if status then text(g, M, PAGER_Y - 30, fit(status, 'small', CW), 'small') end
-  pager(g, idiv(list.top - 1, FLEET_ROWS) + 1, math.max(1, idiv(list.n + FLEET_ROWS - 1, FLEET_ROWS)))
-  footer(g, 'Tap a ship to open it')
+  if z then aF(ck, d, h - 30, ac(z, 'small', f), 'small') end
+  aW(ck, a(B.top - 1, m) + 1, math.max(1, a(B.n + m - 1, m)))
+  aV(ck, 'Tap a ship to open it')
 end
 
-tap_fleet = function(x, y)
-  if y < FL_TOP then return end
-  local i = idiv(y - FL_TOP, ROW_H)
-  if i >= FLEET_ROWS then return end
-  local r = list_row(list.top + i)
-  if not r then return end
-  if x >= W - M - 104 and x < W - M - 34 then
+R = function(ck, cl)
+  if cl < cb then return end
+  local cm = a(cl - cb, j)
+  if cm >= m then return end
+  local cn = ax(B.top + cm)
+  if not cn then return end
+  if ck >= b - d - 104 and ck < b - d - 34 then
     -- the - and + buttons (and the count between them)
-    local k = fleet_index(r.key, r.name)
-    if not k then return end
-    if x < W - M - 64 then
-      if fleet[k].n <= 1 then
-        table.remove(fleet, k)
-        status = r.name .. ' removed from your fleet'
+    local co = L(cn.key, cn.name)
+    if not co then return end
+    if ck < b - d - 64 then
+      if K[co].n <= 1 then
+        table.remove(K, co)
+        z = cn.name .. ' removed from your fleet'
       else
-        fleet[k].n = fleet[k].n - 1
+        K[co].n = K[co].n - 1
       end
     else
       return
     end
-    save_fleet()
-    refresh_fleet()
+    ce()
+    P()
     return
   end
-  if x >= W - M - 34 then
-    local k = fleet_index(r.key, r.name)
-    if k then fleet[k].n = math.min(99, fleet[k].n + 1); save_fleet(); refresh_fleet() end
+  if ck >= b - d - 34 then
+    local co = L(cn.key, cn.name)
+    if co then K[co].n = math.min(99, K[co].n + 1); ce(); P() end
     return
   end
-  if r.missing then status = 'Not in this catalog'; return end
-  open_entry(r)
+  if cn.missing then z = 'Not in this catalog'; return end
+  bh(cn)
 end
 
 end
@@ -3161,656 +3161,656 @@ end
 -- Op checklists: one list per kind of op; the ticks live only until the app closes.
 do
 
-for k, v in pairs({ pl = 3, mine = true, have = nil, U = nil, O = nil, ticks = nil, cur = nil, upage = 1, spage = 1,
-                    op = 1, opt = {}, chips = {} }) do grp[k] = v end
-local K = { PL = { { 'Solo', 1, 1 }, { '2-3', 2, 3 }, { '4+', 4, 99 } }, U_TOP = 80, U_H = 82, U_ROWS = 7,
+for ca, cb in pairs({ pl = 3, mine = true, have = nil, U = nil, O = nil, ticks = nil, cur = nil, upage = 1, spage = 1,
+                    op = 1, opt = {}, chips = {} }) do U[ca] = cb end
+local ca = { PL = { { 'Solo', 1, 1 }, { '2-3', 2, 3 }, { '4+', 4, 99 } }, U_TOP = 80, U_H = 82, U_ROWS = 7,
             S_TOP = 340, S_H = 44, CARD_Y = 170, CARD_H = 154, CHIP_Y = 76, OP_TOP = 180, OP_H = 50, BTN_Y = 660 }
-K.S_ROWS = idiv(PAGER_Y - 8 - K.S_TOP, K.S_H)
+ca.S_ROWS = a(h - 8 - ca.S_TOP, ca.S_H)
 
 -- the fields of every p_group.tsv line of one kind (M, U or O)
-local function lines_of(kind)
-  local s = pkg_read('p_group.tsv') or ''
-  local out = {}
-  for line in s:gmatch('\n' .. kind .. '\t([^\n]*)') do out[#out + 1] = split(line, '\t') end
-  return out
+local function cb(cc)
+  local cd = am('p_group.tsv') or ''
+  local ce = {}
+  for cf in cd:gmatch('\n' .. cc .. '\t([^\n]*)') do ce[#ce + 1] = ae(cf, '\t') end
+  return ce
 end
 
-local function list_of(s)
-  if not s or s == '' then return {} end
-  return split(s, ',')
+local function cc(cd)
+  if not cd or cd == '' then return {} end
+  return ae(cd, ',')
 end
 
-local function check_box(g, x, y, on)
-  rrect(g, x, y, 26, 26, 5, { lw = 2 })
-  if on then
-    for d = 0, 2 do
-      g:line(x + 5, y + 12 + d, x + 11, y + 18 + d)
-      g:line(x + 11, y + 18 + d, x + 21, y + 6 + d)
+local function cd(ce, cf, cg, ch)
+  aK(ce, cf, cg, 26, 26, 5, { lw = 2 })
+  if ch then
+    for ci = 0, 2 do
+      ce:line(cf + 5, cg + 12 + ci, cf + 11, cg + 18 + ci)
+      ce:line(cf + 11, cg + 18 + ci, cf + 21, cg + 6 + ci)
     end
   end
 end
 
 ------ unlocks: data and saved ticks
-local function load_unlocks()
-  if grp.U then return end
-  grp.U, grp.ticks = {}, {}
-  for _k, f in ipairs(lines_of('U')) do
-    local u = { id = f[1], name = f[2] or '', sub = f[3] or '', reward = f[4] or '', steps = {} }
-    for i = 5, #f do
-      local n, how = f[i]:match('^([^~]*)~(.*)$')
-      u.steps[#u.steps + 1] = { n = n or f[i], how = how or '' }
+local function ce()
+  if U.U then return end
+  U.U, U.ticks = {}, {}
+  for cf, cg in ipairs(cb('U')) do
+    local ch = { id = cg[1], name = cg[2] or '', sub = cg[3] or '', reward = cg[4] or '', steps = {} }
+    for ci = 5, #cg do
+      local cj, ck = cg[ci]:match('^([^~]*)~(.*)$')
+      ch.steps[#ch.steps + 1] = { n = cj or cg[ci], how = ck or '' }
     end
-    grp.U[#grp.U + 1] = u
+    U.U[#U.U + 1] = ch
   end
-  for line in (store_read('ticks.txt') or ''):gmatch('[^\n]+') do
-    local id, bits = line:match('^([^\t]+)\t([01]*)')
-    if id then grp.ticks[id] = bits end
+  for cf in (ah('ticks.txt') or ''):gmatch('[^\n]+') do
+    local cg, ch = cf:match('^([^\t]+)\t([01]*)')
+    if cg then U.ticks[cg] = ch end
   end
 end
-local function save_unlocks()
-  local out = {}
-  for id, bits in pairs(grp.ticks) do if bits:find('1', 1, true) then out[#out + 1] = id .. '\t' .. bits end end
-  table.sort(out)
-  store_write('ticks.txt', table.concat(out, '\n') .. '\n')
+local function cf()
+  local cg = {}
+  for ch, ci in pairs(U.ticks) do if ci:find('1', 1, true) then cg[#cg + 1] = ch .. '\t' .. ci end end
+  table.sort(cg)
+  an('ticks.txt', table.concat(cg, '\n') .. '\n')
 end
-local function ticked(u, i) return (grp.ticks[u.id] or ''):sub(i, i) == '1' end
-local function done_of(u)
-  local n = 0
-  for i = 1, #u.steps do if ticked(u, i) then n = n + 1 end end
-  return n
+local function cg(ch, ci) return (U.ticks[ch.id] or ''):sub(ci, ci) == '1' end
+local function ch(ci)
+  local cj = 0
+  for ck = 1, #ci.steps do if cg(ci, ck) then cj = cj + 1 end end
+  return cj
 end
-local function unlock_by_id(id)
-  load_unlocks()
-  for _k, u in ipairs(grp.U) do if u.id == id then return u end end
+local function ci(cj)
+  ce()
+  for ck, cl in ipairs(U.U) do if cl.id == cj then return cl end end
   return nil
 end
 
 -- the Guide landing's tool rows
-grp.tools = function()
-  load_unlocks()
-  local all = 0
-  for _k, u in ipairs(grp.U) do if #u.steps > 0 and done_of(u) == #u.steps then all = all + 1 end end
-  local nu = #grp.U
-  grp.U = nil          -- only counted here; Unlocks reads them again when opened (18 KB)
+U.tools = function()
+  ce()
+  local cj = 0
+  for ck, cl in ipairs(U.U) do if #cl.steps > 0 and ch(cl) == #cl.steps then cj = cj + 1 end end
+  local ck = #U.U
+  U.U = nil          -- only counted here; Unlocks reads them again when opened (18 KB)
   return { { tool = 'money', label = 'Make money', tile = 'Money', sub = 'Ways to earn aUEC, solo or as a group', short = 'Ways to earn' },
-           { tool = 'unlocks', label = 'Unlocks', sub = 'Hangars, keycards, reputation · ' .. all .. ' of ' .. nu .. ' done',
-             short = all .. ' of ' .. nu .. ' done' },
+           { tool = 'unlocks', label = 'Unlocks', sub = 'Hangars, keycards, reputation · ' .. cj .. ' of ' .. ck .. ' done',
+             short = cj .. ' of ' .. ck .. ' done' },
            { tool = 'ops', label = 'Op checklists', tile = 'Op checks', sub = 'Before you launch with friends', short = 'Before launch' } }
 end
 
 ------ make money
 -- risk words in p_group.tsv as 1..5 dots on the list
-grp.RISK = { ['low risk'] = 1, ['cargo risk'] = 2, volatile = 3, combat = 3, pvp = 4 }
-local function load_have()
-  grp.have = {}
-  for _k, it in ipairs(party.fleet_items()) do
-    if not it.missing then
-      grp.have[#grp.have + 1] = { name = it.name, key = it.key, id = it.id, scu = it.scu or 0,
-                                  role = lower((it.sub or '') .. ' ' .. (it.group or '')) }
+U.RISK = { ['low risk'] = 1, ['cargo risk'] = 2, volatile = 3, combat = 3, pvp = 4 }
+local function cj()
+  U.have = {}
+  for ck, cl in ipairs(T.fleet_items()) do
+    if not cl.missing then
+      U.have[#U.have + 1] = { name = cl.name, key = cl.key, id = cl.id, scu = cl.scu or 0,
+                                  role = af((cl.sub or '') .. ' ' .. (cl.group or '')) }
     end
   end
-  gc()
+  ao()
 end
 
 -- the fleet ships a way to make money can use
-local function owned(tokens)
-  local out = {}
-  for _k, h in ipairs(grp.have or {}) do
-    for _j, t in ipairs(tokens) do
-      local n = tonumber(t:match('^cargo:(%d+)$') or '')
-      local role = t:match('^role:(.+)$')
-      if (t == 'any' and h.key == 'ships') or (n and h.scu >= n) or (role and h.role:find(role, 1, true))
-        or h.name == t or h.name:sub(1, #t + 1) == t .. ' ' then
-        out[#out + 1] = h
+local function ck(cl)
+  local cm = {}
+  for cn, co in ipairs(U.have or {}) do
+    for cp, cq in ipairs(cl) do
+      local cr = tonumber(cq:match('^cargo:(%d+)$') or '')
+      local cs = cq:match('^role:(.+)$')
+      if (cq == 'any' and co.key == 'ships') or (cr and co.scu >= cr) or (cs and co.role:find(cs, 1, true))
+        or co.name == cq or co.name:sub(1, #cq + 1) == cq .. ' ' then
+        cm[#cm + 1] = co
         break
       end
     end
   end
-  return out
+  return cm
 end
 
-local function players_s(a, b)
-  if a == b then return a == 1 and 'Solo' or (a .. ' players') end
-  if b >= 99 then return a .. '+ players' end
-  return a .. '-' .. b .. ' players'
+local function cl(cm, cn)
+  if cm == cn then return cm == 1 and 'Solo' or (cm .. ' players') end
+  if cn >= 99 then return cm .. '+ players' end
+  return cm .. '-' .. cn .. ' players'
 end
 
-local function money_rows()
-  local P = K.PL[grp.pl]
-  local rows = {}
-  for _k, f in ipairs(lines_of('M')) do
-    local a, b = tonumber(f[4]) or 1, tonumber(f[5]) or 1
-    if a <= P[3] and b >= P[2] then
-      local own = owned(list_of(f[11]))
-      local sub
-      if grp.mine then
-        sub = #own > 0 and ('You have: ' .. own[1].name .. (#own > 1 and (' +' .. (#own - 1)) or '')) or ('Needs: ' .. (f[9] or ''))
+local function cm()
+  local cn = ca.PL[U.pl]
+  local co = {}
+  for cp, cq in ipairs(cb('M')) do
+    local cr, cs = tonumber(cq[4]) or 1, tonumber(cq[5]) or 1
+    if cr <= cn[3] and cs >= cn[2] then
+      local ct = ck(cc(cq[11]))
+      local cu
+      if U.mine then
+        cu = #ct > 0 and ('You have: ' .. ct[1].name .. (#ct > 1 and (' +' .. (#ct - 1)) or '')) or ('Needs: ' .. (cq[9] or ''))
       else
-        local ships = list_of(f[10])
-        sub = (#ships > 0 and (ships[1] .. (ships[2] and (', ' .. ships[2]) or '')) or (f[9] or '')) .. ' · ' .. players_s(a, b)
+        local cv = cc(cq[10])
+        cu = (#cv > 0 and (cv[1] .. (cv[2] and (', ' .. cv[2]) or '')) or (cq[9] or '')) .. ' · ' .. cl(cr, cs)
       end
-      rows[#rows + 1] = { key = 'money', rawf = grp.raw, vcat = 'Make money', id = f[1], name = f[2] or '', sub = sub, own_sub = f[3],
-                          group = '', shard = '0', img = '', badge = f[6] or '', stat = f[8] or '',
-                          own = #own > 0, srt = tonumber(f[7]) or 0 }
+      co[#co + 1] = { key = 'money', rawf = U.raw, vcat = 'Make money', id = cq[1], name = cq[2] or '', sub = cu, own_sub = cq[3],
+                          group = '', shard = '0', img = '', badge = cq[6] or '', stat = cq[8] or '',
+                          own = #ct > 0, srt = tonumber(cq[7]) or 0 }
     end
   end
-  table.sort(rows, function(x, y)
-    if grp.mine and x.own ~= y.own then return x.own end
-    if x.srt ~= y.srt then return x.srt > y.srt end
-    return x.name < y.name
+  table.sort(co, function(cp, cq)
+    if U.mine and cp.own ~= cq.own then return cp.own end
+    if cp.srt ~= cq.srt then return cp.srt > cq.srt end
+    return cp.name < cq.name
   end)
-  return rows
+  return co
 end
 
-local function show_money()
-  set_items(money_rows())
-  list.kind, list.key, list.group, list.top, list.sort = 'money', nil, nil, 1, nil
-  list.title = 'Make money'
+local function cn()
+  a2(cm())
+  B.kind, B.key, B.group, B.top, B.sort = 'money', nil, nil, 1, nil
+  B.title = 'Make money'
 end
 
-grp.open_money = function()
-  load_have()
-  show_money()
-  go('list')
+U.open_money = function()
+  cj()
+  cn()
+  aZ('list')
 end
 
 -- [Solo] [2-3] [4+]   [My fleet] [Any ship]
-grp.draw_chips = function(g)
-  local x = M
-  list.chips = {}
-  for k, p in ipairs(K.PL) do
-    local w = pill(g, x, 78, p[1], grp.pl == k)
-    list.chips[#list.chips + 1] = { x = x, w = w, act = 'pl', v = k }
-    x = x + w + 6
+U.draw_chips = function(co)
+  local cp = d
+  B.chips = {}
+  for cq, cr in ipairs(ca.PL) do
+    local cs = aN(co, cp, 78, cr[1], U.pl == cq)
+    B.chips[#B.chips + 1] = { x = cp, w = cs, act = 'pl', v = cq }
+    cp = cp + cs + 6
   end
-  x = x + 14
-  for _k, c in ipairs({ { 'My fleet', true }, { 'Any ship', false } }) do
-    local w = pill(g, x, 78, c[1], grp.mine == c[2])
-    list.chips[#list.chips + 1] = { x = x, w = w, act = 'mine', v = c[2] }
-    x = x + w + 6
+  cp = cp + 14
+  for cq, cr in ipairs({ { 'My fleet', true }, { 'Any ship', false } }) do
+    local cs = aN(co, cp, 78, cr[1], U.mine == cr[2])
+    B.chips[#B.chips + 1] = { x = cp, w = cs, act = 'mine', v = cr[2] }
+    cp = cp + cs + 6
   end
 end
 
-grp.chip = function(x)
-  for _k, c in ipairs(list.chips or {}) do
-    if x >= c.x - 3 and x < c.x + c.w + 3 then
-      if c.act == 'pl' then grp.pl = c.v else grp.mine = c.v end
-      if not grp.have then load_have() end
-      show_money()
+U.chip = function(co)
+  for cp, cq in ipairs(B.chips or {}) do
+    if co >= cq.x - 3 and co < cq.x + cq.w + 3 then
+      if cq.act == 'pl' then U.pl = cq.v else U.mine = cq.v end
+      if not U.have then cj() end
+      cn()
       return
     end
   end
 end
 
 -- the rows of the ships and ground vehicles named in names, by name
-local function rows_named(names)
-  local want, out = {}, {}
-  for _k, n in ipairs(names) do want[n] = true end
-  for _k, key in ipairs({ 'ships', 'ground' }) do
-    local s = pkg_read('i_' .. key .. '.tsv') or ''
-    for _j, off in ipairs(line_offsets(s)) do
-      local nm = s:match('^[^\t]*\t([^\t]*)', off)
-      if want[nm] and not out[nm] then out[nm] = parse_row(key, s, off) end
+local function co(cp)
+  local cq, cr = {}, {}
+  for cs, ct in ipairs(cp) do cq[ct] = true end
+  for cs, ct in ipairs({ 'ships', 'ground' }) do
+    local cu = am('i_' .. ct .. '.tsv') or ''
+    for cv, cw in ipairs(av(cu)) do
+      local cx = cu:match('^[^\t]*\t([^\t]*)', cw)
+      if cq[cx] and not cr[cx] then cr[cx] = au(ct, cu, cw) end
     end
-    s = nil
-    gc()
+    cu = nil
+    ao()
   end
-  return out
+  return cr
 end
 
 -- a way to make money as an entry (load_entry calls this for its rows)
-grp.raw = function(r)
-  local s = pkg_read('p_group.tsv') or ''
-  local line = s:match('\nM\t' .. r.id .. '\t([^\n]*)')
-  s = nil
-  if not line then return nil end
-  local f = split(r.id .. '\t' .. line, '\t')     -- the same fields as money_rows reads
-  if not grp.have then load_have() end
-  local a, b = tonumber(f[4]) or 1, tonumber(f[5]) or 1
-  local inc = (f[6] or ''):gsub('/h$', '')
-  local out = { '@*Make money', '@' .. (f[8] or ''), '@' .. players_s(a, b),
-                '!aUEC an hour=' .. inc .. '=' }
-  local ships = list_of(f[10])
-  local own = owned(list_of(f[11]))
-  local mine = {}
-  for _k, h in ipairs(own) do mine[h.name] = h end
+U.raw = function(cp)
+  local cq = am('p_group.tsv') or ''
+  local cr = cq:match('\nM\t' .. cp.id .. '\t([^\n]*)')
+  cq = nil
+  if not cr then return nil end
+  local cs = ae(cp.id .. '\t' .. cr, '\t')     -- the same fields as money_rows reads
+  if not U.have then cj() end
+  local ct, cu = tonumber(cs[4]) or 1, tonumber(cs[5]) or 1
+  local cv = (cs[6] or ''):gsub('/h$', '')
+  local cw = { '@*Make money', '@' .. (cs[8] or ''), '@' .. cl(ct, cu),
+                '!aUEC an hour=' .. cv .. '=' }
+  local cx = cc(cs[10])
+  local cy = ck(cc(cs[11]))
+  local cz = {}
+  for cA, cB in ipairs(cy) do cz[cB.name] = cB end
   -- the ships: yours first (a Yours pill), then the others
-  local rows = rows_named(ships)
-  local shown, yours, others = {}, {}, {}
-  for _k, n in ipairs(ships) do
-    local rr = rows[n]
-    local h = mine[n]
-    if not h then
-      for _j, o in ipairs(own) do if o.name:sub(1, #n + 1) == n .. ' ' then h = o end end
+  local cA = co(cx)
+  local cB, cC, cD = {}, {}, {}
+  for cE, cF in ipairs(cx) do
+    local cG = cA[cF]
+    local cH = cz[cF]
+    if not cH then
+      for cI, cJ in ipairs(cy) do if cJ.name:sub(1, #cF + 1) == cF .. ' ' then cH = cJ end end
     end
-    if rr then
-      local t = h and yours or others
-      t[#t + 1] = '>' .. n .. '=' .. rr.sub .. '=' .. rr.key .. ':' .. rr.id .. '==' .. (h and 'Yours' or '')
-      shown[n] = true
-      if h then shown[h.name] = true end
-    end
-  end
-  local extra = 0
-  for _k, h in ipairs(own) do
-    if not shown[h.name] and extra < 3 then
-      extra = extra + 1
-      yours[#yours + 1] = '>' .. h.name .. '=Fits this job=' .. h.key .. ':' .. h.id .. '==Yours'
+    if cG then
+      local cI = cH and cC or cD
+      cI[#cI + 1] = '>' .. cF .. '=' .. cG.sub .. '=' .. cG.key .. ':' .. cG.id .. '==' .. (cH and 'Yours' or '')
+      cB[cF] = true
+      if cH then cB[cH.name] = true end
     end
   end
-  out[#out + 1] = '#Ships' .. (#yours > 0 and ('|' .. #yours .. ' of yours') or '')
-  for _k, l in ipairs(yours) do out[#out + 1] = l end
-  for _k, l in ipairs(others) do out[#out + 1] = l end
-  if #ships == 0 and extra == 0 then out[#out + 1] = 'Needs=' .. (f[9] or '') end
-  for i = 12, #f do out[#out + 1] = f[i] end
-  out[#out + 1] = '~Earnings are rough community estimates for Star Citizen 4.10; they change with every patch.'
-  return table.concat(out, '\t')
+  local cE = 0
+  for cF, cG in ipairs(cy) do
+    if not cB[cG.name] and cE < 3 then
+      cE = cE + 1
+      cC[#cC + 1] = '>' .. cG.name .. '=Fits this job=' .. cG.key .. ':' .. cG.id .. '==Yours'
+    end
+  end
+  cw[#cw + 1] = '#Ships' .. (#cC > 0 and ('|' .. #cC .. ' of yours') or '')
+  for cF, cG in ipairs(cC) do cw[#cw + 1] = cG end
+  for cF, cG in ipairs(cD) do cw[#cw + 1] = cG end
+  if #cx == 0 and cE == 0 then cw[#cw + 1] = 'Needs=' .. (cs[9] or '') end
+  for cF = 12, #cs do cw[#cw + 1] = cs[cF] end
+  cw[#cw + 1] = '~Earnings are rough community estimates for Star Citizen 4.10; they change with every patch.'
+  return table.concat(cw, '\t')
 end
 
 ------ unlocks and op checklists: screens
-grp.open_unlocks = function()
-  load_unlocks()
-  grp.upage = 1
-  go('unlocks')
+U.open_unlocks = function()
+  ce()
+  U.upage = 1
+  aZ('unlocks')
 end
 
-grp.open_unlock = function(id)
-  local u = unlock_by_id(id)
-  if not u then status = 'Not in this build'; return end
-  grp.cur, grp.spage = u, 1
-  go('unlock')
+U.open_unlock = function(cp)
+  local cq = ci(cp)
+  if not cq then z = 'Not in this build'; return end
+  U.cur, U.spage = cq, 1
+  aZ('unlock')
 end
 
-grp.open_ops = function()
-  if not grp.O then
-    grp.O = {}
-    for _k, f in ipairs(lines_of('O')) do
-      local o = { id = f[1], label = f[2] or '', items = {} }
-      for i = 3, #f do o.items[#o.items + 1] = f[i] end
-      grp.O[#grp.O + 1] = o
+U.open_ops = function()
+  if not U.O then
+    U.O = {}
+    for cp, cq in ipairs(cb('O')) do
+      local cr = { id = cq[1], label = cq[2] or '', items = {} }
+      for cs = 3, #cq do cr.items[#cr.items + 1] = cq[cs] end
+      U.O[#U.O + 1] = cr
     end
   end
-  go('ops')
+  aZ('ops')
 end
 
-grp.open_tool = function(t)
-  if t == 'money' then grp.open_money()
-  elseif t == 'unlocks' then grp.open_unlocks()
-  elseif t == 'ops' then grp.open_ops() end
+U.open_tool = function(cp)
+  if cp == 'money' then U.open_money()
+  elseif cp == 'unlocks' then U.open_unlocks()
+  elseif cp == 'ops' then U.open_ops() end
 end
 
-local function pages_of(n, per) return math.max(1, idiv(n + per - 1, per)) end
+local function cp(cq, cr) return math.max(1, a(cq + cr - 1, cr)) end
 
-grp.turn = function(delta)
-  if screen == 'unlocks' then
-    grp.upage = math.max(1, math.min(pages_of(#grp.U, K.U_ROWS), grp.upage + delta))
-  elseif grp.cur then
-    grp.spage = math.max(1, math.min(pages_of(#grp.cur.steps, K.S_ROWS), grp.spage + delta))
+U.turn = function(cq)
+  if y == 'unlocks' then
+    U.upage = math.max(1, math.min(cp(#U.U, ca.U_ROWS), U.upage + cq))
+  elseif U.cur then
+    U.spage = math.max(1, math.min(cp(#U.cur.steps, ca.S_ROWS), U.spage + cq))
   end
 end
 
-local function draw_unlocks(g)
-  local all = 0
-  for _k, u in ipairs(grp.U) do if done_of(u) == #u.steps then all = all + 1 end end
-  header(g, 'Unlocks', all .. ' of ' .. #grp.U .. ' done', true)
-  for i = 0, K.U_ROWS - 1 do
-    local u = grp.U[(grp.upage - 1) * K.U_ROWS + i + 1]
-    if not u then break end
-    local y = K.U_TOP + i * K.U_H
-    local d, n = done_of(u), #u.steps
-    local right = d == n and 'Done' or (d .. ' / ' .. n)
-    bold_r(g, W - M - 18, y + 4, right, 'medium')
-    bold(g, M, y + 4, fit(u.name, 'medium', CW - width('medium', right) - 30), 'medium')
-    text(g, M, y + 32, fit(u.sub, 'small', CW - 30), 'small')
-    bar(g, M, y + 58, CW - 30, 12, n > 0 and d / n or 0)
-    chevron_right(g, W - M - 8, y + 20, 7)
-    hrule(g, M, y + K.U_H - 2, CW, 1)
+local function cq(cr)
+  local cs = 0
+  for ct, cu in ipairs(U.U) do if ch(cu) == #cu.steps then cs = cs + 1 end end
+  aU(cr, 'Unlocks', cs .. ' of ' .. #U.U .. ' done', true)
+  for ct = 0, ca.U_ROWS - 1 do
+    local cu = U.U[(U.upage - 1) * ca.U_ROWS + ct + 1]
+    if not cu then break end
+    local cv = ca.U_TOP + ct * ca.U_H
+    local cw, cx = ch(cu), #cu.steps
+    local cy = cw == cx and 'Done' or (cw .. ' / ' .. cx)
+    aJ(cr, b - d - 18, cv + 4, cy, 'medium')
+    aG(cr, d, cv + 4, ac(cu.name, 'medium', f - Z('medium', cy) - 30), 'medium')
+    aF(cr, d, cv + 32, ac(cu.sub, 'small', f - 30), 'small')
+    aP(cr, d, cv + 58, f - 30, 12, cx > 0 and cw / cx or 0)
+    aR(cr, b - d - 8, cv + 20, 7)
+    aL(cr, d, cv + ca.U_H - 2, f, 1)
   end
-  pager(g, grp.upage, pages_of(#grp.U, K.U_ROWS))
-  footer(g, 'Your ticks are kept on this device')
+  aW(cr, U.upage, cp(#U.U, ca.U_ROWS))
+  aV(cr, 'Your ticks are kept on this device')
 end
 
 -- the first step not ticked yet (nil when all are done)
-grp.next_step = function(u)
-  for k = 1, #u.steps do if not ticked(u, k) then return k end end
+U.next_step = function(cr)
+  for cs = 1, #cr.steps do if not cg(cr, cs) then return cs end end
   return nil
 end
 
-local function draw_unlock(g)
-  local u = grp.cur
-  local d, n = done_of(u), #u.steps
-  header(g, 'Unlocks', d .. ' of ' .. n, true)
-  bold(g, M, 78, fit(u.name, 'large', CW), 'large')
-  text(g, M, 112, fit('Reward: ' .. u.reward:gsub('^[Rr]eward: ', ''), 'small', CW), 'small')
+local function cr(cs)
+  local ct = U.cur
+  local cu, cv = ch(ct), #ct.steps
+  aU(cs, 'Unlocks', cu .. ' of ' .. cv, true)
+  aG(cs, d, 78, ac(ct.name, 'large', f), 'large')
+  aF(cs, d, 112, ac('Reward: ' .. ct.reward:gsub('^[Rr]eward: ', ''), 'small', f), 'small')
   -- one cell per step, filled as they are ticked
-  local cw = idiv(CW - (n - 1) * 4, math.max(1, n))
-  for k = 1, n do rrect(g, M + (k - 1) * (cw + 4), 142, cw, 12, 6, { fill = ticked(u, k), lw = 2 }) end
+  local cw = a(f - (cv - 1) * 4, math.max(1, cv))
+  for cx = 1, cv do aK(cs, d + (cx - 1) * (cw + 4), 142, cw, 12, 6, { fill = cg(ct, cx), lw = 2 }) end
   -- the next step in a thick card with its full how-to and a Tick it button
-  local y, nk = K.CARD_Y, grp.next_step(u)
-  rrect(g, M, y, CW, K.CARD_H, 14, { lw = 4 })
-  if nk then
-    local st = u.steps[nk]
-    bold(g, M + 16, y + 12, 'NEXT  ·  STEP ' .. nk, 'small')
-    rrect(g, W - M - 118, y + 8, 104, 30, 15, { fill = true })
-    bold(g, W - M - 66 - idiv(width('small', 'Tick it'), 2), y + 13, 'Tick it', 'small', WHITE)
-    bold(g, M + 16, y + 42, fit(st.n, 'medium', CW - 32), 'medium')
-    for j, l in ipairs(wrap(st.how, 'small', CW - 32)) do
-      if j > 3 then break end
-      text(g, M + 16, y + 74 + (j - 1) * 22, l, 'small')
+  local cx, cy = ca.CARD_Y, U.next_step(ct)
+  aK(cs, d, cx, f, ca.CARD_H, 14, { lw = 4 })
+  if cy then
+    local cz = ct.steps[cy]
+    aG(cs, d + 16, cx + 12, 'NEXT  ·  STEP ' .. cy, 'small')
+    aK(cs, b - d - 118, cx + 8, 104, 30, 15, { fill = true })
+    aG(cs, b - d - 66 - a(Z('small', 'Tick it'), 2), cx + 13, 'Tick it', 'small', r)
+    aG(cs, d + 16, cx + 42, ac(cz.n, 'medium', f - 32), 'medium')
+    for cA, cB in ipairs(ad(cz.how, 'small', f - 32)) do
+      if cA > 3 then break end
+      aF(cs, d + 16, cx + 74 + (cA - 1) * 22, cB, 'small')
     end
   else
-    bold(g, M + 16, y + 20, 'All done', 'large')
-    text(g, M + 16, y + 62, fit('Every step is ticked. Tap a step to untick it.', 'small', CW - 32), 'small')
+    aG(cs, d + 16, cx + 20, 'All done', 'large')
+    aF(cs, d + 16, cx + 62, ac('Every step is ticked. Tap a step to untick it.', 'small', f - 32), 'small')
   end
   -- every step on one line: a solid box and struck through when ticked
-  for i = 0, K.S_ROWS - 1 do
-    local k = (grp.spage - 1) * K.S_ROWS + i + 1
-    local st = u.steps[k]
-    if not st then break end
-    local sy = K.S_TOP + i * K.S_H
-    local s = fit(st.n, 'medium', CW - 40)
-    if ticked(u, k) then
-      rrect(g, M, sy + 9, 24, 24, 5, { fill = true })
-      text(g, M + 36, sy + 8, s, 'medium')
-      hrule(g, M + 36, sy + 20, width('medium', s), 2)
+  for cz = 0, ca.S_ROWS - 1 do
+    local cA = (U.spage - 1) * ca.S_ROWS + cz + 1
+    local cB = ct.steps[cA]
+    if not cB then break end
+    local cC = ca.S_TOP + cz * ca.S_H
+    local cD = ac(cB.n, 'medium', f - 40)
+    if cg(ct, cA) then
+      aK(cs, d, cC + 9, 24, 24, 5, { fill = true })
+      aF(cs, d + 36, cC + 8, cD, 'medium')
+      aL(cs, d + 36, cC + 20, Z('medium', cD), 2)
     else
-      rrect(g, M, sy + 9, 24, 24, 5, { lw = 2 })
-      if k == nk then bold(g, M + 36, sy + 8, s, 'medium') else text(g, M + 36, sy + 8, s, 'medium') end
+      aK(cs, d, cC + 9, 24, 24, 5, { lw = 2 })
+      if cA == cy then aG(cs, d + 36, cC + 8, cD, 'medium') else aF(cs, d + 36, cC + 8, cD, 'medium') end
     end
-    hrule(g, M, sy + K.S_H - 2, CW, 1)
+    aL(cs, d, cC + ca.S_H - 2, f, 1)
   end
-  pager(g, grp.spage, pages_of(n, K.S_ROWS))
-  footer(g, 'Tap a step to tick it')
+  aW(cs, U.spage, cp(cv, ca.S_ROWS))
+  aV(cs, 'Tap a step to tick it')
 end
 
-local function draw_ops(g)
-  header(g, 'Op checklists', nil, true)
-  local x = M
-  grp.chips = {}
-  for k, o in ipairs(grp.O) do
-    local w = pill(g, x, K.CHIP_Y, o.label, grp.op == k)
-    grp.chips[#grp.chips + 1] = { x = x, w = w, v = k }
-    x = x + w + 6
+local function cs(ct)
+  aU(ct, 'Op checklists', nil, true)
+  local cu = d
+  U.chips = {}
+  for cv, cw in ipairs(U.O) do
+    local cx = aN(ct, cu, ca.CHIP_Y, cw.label, U.op == cv)
+    U.chips[#U.chips + 1] = { x = cu, w = cx, v = cv }
+    cu = cu + cx + 6
   end
-  local o = grp.O[grp.op]
-  if not o then footer(g, 'No checklists in this build'); return end
-  local t = grp.opt[o.id] or {}
-  local n = 0
-  for i = 1, #o.items do if t[i] then n = n + 1 end end
-  bold(g, M, K.OP_TOP - 62, o.label .. ' op', 'medium')
-  bold_r(g, W - M, K.OP_TOP - 58, n .. ' of ' .. #o.items .. ' ready', 'small')
+  local cv = U.O[U.op]
+  if not cv then aV(ct, 'No checklists in this build'); return end
+  local cw = U.opt[cv.id] or {}
+  local cx = 0
+  for cy = 1, #cv.items do if cw[cy] then cx = cx + 1 end end
+  aG(ct, d, ca.OP_TOP - 62, cv.label .. ' op', 'medium')
+  aJ(ct, b - d, ca.OP_TOP - 58, cx .. ' of ' .. #cv.items .. ' ready', 'small')
   -- one cell per line, filled as they are ticked
-  local cn = #o.items
-  local cw = idiv(CW - (cn - 1) * 5, math.max(1, cn))
-  for i = 1, cn do rrect(g, M + (i - 1) * (cw + 5), K.OP_TOP - 26, cw, 12, 6, { fill = i <= n, lw = 2 }) end
-  for i, it in ipairs(o.items) do
-    local y = K.OP_TOP + (i - 1) * K.OP_H
-    local s = fit(it, 'medium', CW - 40)
-    if t[i] then
+  local cy = #cv.items
+  local cz = a(f - (cy - 1) * 5, math.max(1, cy))
+  for cA = 1, cy do aK(ct, d + (cA - 1) * (cz + 5), ca.OP_TOP - 26, cz, 12, 6, { fill = cA <= cx, lw = 2 }) end
+  for cA, cB in ipairs(cv.items) do
+    local cC = ca.OP_TOP + (cA - 1) * ca.OP_H
+    local cD = ac(cB, 'medium', f - 40)
+    if cw[cA] then
       -- done: a solid box with a white tick, the line struck through
-      rrect(g, M, y + 10, 26, 26, 5, { fill = true })
-      for d = 0, 2 do
-        g:line(M + 5, y + 22 + d, M + 11, y + 28 + d, { color = WHITE })
-        g:line(M + 11, y + 28 + d, M + 21, y + 16 + d, { color = WHITE })
+      aK(ct, d, cC + 10, 26, 26, 5, { fill = true })
+      for cE = 0, 2 do
+        ct:line(d + 5, cC + 22 + cE, d + 11, cC + 28 + cE, { color = r })
+        ct:line(d + 11, cC + 28 + cE, d + 21, cC + 16 + cE, { color = r })
       end
-      text(g, M + 40, y + 12, s, 'medium')
-      hrule(g, M + 40, y + 24, width('medium', s), 2)
+      aF(ct, d + 40, cC + 12, cD, 'medium')
+      aL(ct, d + 40, cC + 24, Z('medium', cD), 2)
     else
-      check_box(g, M, y + 10, false)
-      text(g, M + 40, y + 12, s, 'medium')
+      cd(ct, d, cC + 10, false)
+      aF(ct, d + 40, cC + 12, cD, 'medium')
     end
-    hrule(g, M, y + K.OP_H - 2, CW, 1)
+    aL(ct, d, cC + ca.OP_H - 2, f, 1)
   end
-  rrect(g, M, K.BTN_Y, 160, 40, 20, { lw = 2 })
-  bold(g, M + 80 - idiv(width('small', 'Untick all'), 2), K.BTN_Y + 10, 'Untick all', 'small')
-  text_r(g, W - M, K.BTN_Y + 11, 'Ticks clear when the app closes', 'small')
-  footer(g, 'Tap a line to tick it')
+  aK(ct, d, ca.BTN_Y, 160, 40, 20, { lw = 2 })
+  aG(ct, d + 80 - a(Z('small', 'Untick all'), 2), ca.BTN_Y + 10, 'Untick all', 'small')
+  aH(ct, b - d, ca.BTN_Y + 11, 'Ticks clear when the app closes', 'small')
+  aV(ct, 'Tap a line to tick it')
 end
 
-grp.draw = function(g)
-  if screen == 'unlocks' then draw_unlocks(g)
-  elseif screen == 'unlock' then draw_unlock(g)
-  else draw_ops(g) end
+U.draw = function(ct)
+  if y == 'unlocks' then cq(ct)
+  elseif y == 'unlock' then cr(ct)
+  else cs(ct) end
 end
 
-grp.tap = function(x, y)
-  if screen == 'unlocks' then
-    if y >= K.U_TOP then
-      local u = grp.U[(grp.upage - 1) * K.U_ROWS + idiv(y - K.U_TOP, K.U_H) + 1]
-      if u and idiv(y - K.U_TOP, K.U_H) < K.U_ROWS then grp.cur, grp.spage = u, 1; go('unlock') end
+U.tap = function(ct, cu)
+  if y == 'unlocks' then
+    if cu >= ca.U_TOP then
+      local cv = U.U[(U.upage - 1) * ca.U_ROWS + a(cu - ca.U_TOP, ca.U_H) + 1]
+      if cv and a(cu - ca.U_TOP, ca.U_H) < ca.U_ROWS then U.cur, U.spage = cv, 1; aZ('unlock') end
     end
-  elseif screen == 'unlock' then
-    local u = grp.cur
-    local k = nil
-    if y >= K.CARD_Y and y < K.CARD_Y + K.CARD_H then k = grp.next_step(u)      -- the card ticks the next step
-    elseif y >= K.S_TOP and idiv(y - K.S_TOP, K.S_H) < K.S_ROWS then
-      k = (grp.spage - 1) * K.S_ROWS + idiv(y - K.S_TOP, K.S_H) + 1
+  elseif y == 'unlock' then
+    local cv = U.cur
+    local cw = nil
+    if cu >= ca.CARD_Y and cu < ca.CARD_Y + ca.CARD_H then cw = U.next_step(cv)      -- the card ticks the next step
+    elseif cu >= ca.S_TOP and a(cu - ca.S_TOP, ca.S_H) < ca.S_ROWS then
+      cw = (U.spage - 1) * ca.S_ROWS + a(cu - ca.S_TOP, ca.S_H) + 1
     end
-    if k then
-      if u.steps[k] then
-        local bits = grp.ticks[u.id] or ''
-        while #bits < #u.steps do bits = bits .. '0' end
-        bits = bits:sub(1, k - 1) .. (bits:sub(k, k) == '1' and '0' or '1') .. bits:sub(k + 1)
-        grp.ticks[u.id] = bits
-        save_unlocks()
+    if cw then
+      if cv.steps[cw] then
+        local cx = U.ticks[cv.id] or ''
+        while #cx < #cv.steps do cx = cx .. '0' end
+        cx = cx:sub(1, cw - 1) .. (cx:sub(cw, cw) == '1' and '0' or '1') .. cx:sub(cw + 1)
+        U.ticks[cv.id] = cx
+        cf()
       end
     end
   else
-    if y >= K.CHIP_Y - 6 and y < K.CHIP_Y + 38 then
-      for _k, c in ipairs(grp.chips) do if x >= c.x - 3 and x < c.x + c.w + 3 then grp.op = c.v end end
+    if cu >= ca.CHIP_Y - 6 and cu < ca.CHIP_Y + 38 then
+      for cv, cw in ipairs(U.chips) do if ct >= cw.x - 3 and ct < cw.x + cw.w + 3 then U.op = cw.v end end
       return
     end
-    local o = grp.O[grp.op]
-    if not o then return end
-    grp.opt[o.id] = grp.opt[o.id] or {}
-    if y >= K.OP_TOP and y < K.OP_TOP + #o.items * K.OP_H then
-      local i = idiv(y - K.OP_TOP, K.OP_H) + 1
-      grp.opt[o.id][i] = not grp.opt[o.id][i] or nil
-    elseif y >= K.BTN_Y and y < K.BTN_Y + 40 and x < M + 160 then
-      grp.opt[o.id] = {}
+    local cv = U.O[U.op]
+    if not cv then return end
+    U.opt[cv.id] = U.opt[cv.id] or {}
+    if cu >= ca.OP_TOP and cu < ca.OP_TOP + #cv.items * ca.OP_H then
+      local cw = a(cu - ca.OP_TOP, ca.OP_H) + 1
+      U.opt[cv.id][cw] = not U.opt[cv.id][cw] or nil
+    elseif cu >= ca.BTN_Y and cu < ca.BTN_Y + 40 and ct < d + 160 then
+      U.opt[cv.id] = {}
     end
   end
 end
 
 ------ emergency (on Home): checklists by section, then one step per screen
 -- E lines: id, section, name, what you notice, then "step~key~how" fields
-local E = { TOP = 78, BOTTOM = PAGER_Y - 8, HEAD = 32, ROW = 58, BTN_Y = PAGER_Y - 82 }
+local ct = { TOP = 78, BOTTOM = h - 8, HEAD = 32, ROW = 58, BTN_Y = h - 82 }
 
-E.warn = function(g, x, y, s)
-  local h = idiv(s, 2)
-  for d = 0, 1 do
-    g:line(x + h, y + d, x + s - d, y + s - 1)
-    g:line(x + h, y + d, x + d, y + s - 1)
-    g:line(x, y + s - 1 - d, x + s, y + s - 1 - d)
+ct.warn = function(cu, cv, cw, cx)
+  local cy = a(cx, 2)
+  for cz = 0, 1 do
+    cu:line(cv + cy, cw + cz, cv + cx - cz, cw + cx - 1)
+    cu:line(cv + cy, cw + cz, cv + cz, cw + cx - 1)
+    cu:line(cv, cw + cx - 1 - cz, cv + cx, cw + cx - 1 - cz)
   end
-  bold(g, x + h - idiv(width('small', '!'), 2), y + idiv(s, 2) - 7, '!', 'small')
+  aG(cu, cv + cy - a(Z('small', '!'), 2), cw + a(cx, 2) - 7, '!', 'small')
 end
 
-grp.emerg_button = function(g)
-  local x = W - M - 176
-  rrect(g, x, 12, 176, 42, 21, { lw = 3 })
-  E.warn(g, x + 12, 20, 24)
-  bold(g, x + 46, 21, 'Emergency', 'medium')
+U.emerg_button = function(cu)
+  local cv = b - d - 176
+  aK(cu, cv, 12, 176, 42, 21, { lw = 3 })
+  ct.warn(cu, cv + 12, 20, 24)
+  aG(cu, cv + 46, 21, 'Emergency', 'medium')
 end
 
-E.load = function()
-  if grp.E then return end
-  grp.E = {}
-  for _k, f in ipairs(lines_of('E')) do
-    local e = { id = f[1], sec = f[2] or '', name = f[3] or '', sym = f[4] or '', steps = {} }
-    for i = 5, #f do
-      local st = split(f[i], '~')
-      e.steps[#e.steps + 1] = { t = st[1] or '', key = st[2] or '', how = st[3] or '' }
+ct.load = function()
+  if U.E then return end
+  U.E = {}
+  for cu, cv in ipairs(cb('E')) do
+    local cw = { id = cv[1], sec = cv[2] or '', name = cv[3] or '', sym = cv[4] or '', steps = {} }
+    for cx = 5, #cv do
+      local cy = ae(cv[cx], '~')
+      cw.steps[#cw.steps + 1] = { t = cy[1] or '', key = cy[2] or '', how = cy[3] or '' }
     end
-    grp.E[#grp.E + 1] = e
+    U.E[#U.E + 1] = cw
   end
   -- rows (a section heading before each new section) cut into pages that fit
-  grp.erows, grp.epages = {}, {}
-  local sec, y, pg = nil, E.TOP, {}
-  local function add(r, h)
-    if y + h > E.BOTTOM or (r.head and y + h + E.ROW > E.BOTTOM) then
-      grp.epages[#grp.epages + 1] = pg
-      pg, y = {}, E.TOP
+  U.erows, U.epages = {}, {}
+  local cu, cv, cw = nil, ct.TOP, {}
+  local function cx(cy, cz)
+    if cv + cz > ct.BOTTOM or (cy.head and cv + cz + ct.ROW > ct.BOTTOM) then
+      U.epages[#U.epages + 1] = cw
+      cw, cv = {}, ct.TOP
     end
-    r.y = y
-    pg[#pg + 1] = r
-    y = y + h
+    cy.y = cv
+    cw[#cw + 1] = cy
+    cv = cv + cz
   end
-  for _k, e in ipairs(grp.E) do
-    if e.sec ~= sec then sec = e.sec; add({ head = sec }, E.HEAD) end
-    add({ e = e }, E.ROW)
+  for cy, cz in ipairs(U.E) do
+    if cz.sec ~= cu then cu = cz.sec; cx({ head = cu }, ct.HEAD) end
+    cx({ e = cz }, ct.ROW)
   end
-  if #pg > 0 then grp.epages[#grp.epages + 1] = pg end
+  if #cw > 0 then U.epages[#U.epages + 1] = cw end
 end
 
-grp.open_emerg = function()
-  E.load()
-  grp.epage = 1
-  leave_home()
-  go('emerg')
+U.open_emerg = function()
+  ct.load()
+  U.epage = 1
+  a3()
+  aZ('emerg')
 end
 
-E.open = function(e)
-  grp.ecur, grp.estep = e, 1
-  go('estep')
+ct.open = function(cu)
+  U.ecur, U.estep = cu, 1
+  aZ('estep')
 end
 
-grp.open_emergency = function(id)     -- for tests and links: one emergency by id
-  E.load()
-  for _k, e in ipairs(grp.E) do if e.id == id then E.open(e); return end end
+U.open_emergency = function(cu)     -- for tests and links: one emergency by id
+  ct.load()
+  for cv, cw in ipairs(U.E) do if cw.id == cu then ct.open(cw); return end end
 end
 
-E.draw_list = function(g)
-  header(g, 'Emergency', meta.game and ('Game ' .. meta.game) or nil, true)
-  for _k, r in ipairs(grp.epages[grp.epage] or {}) do
-    local y = r.y
-    if r.head then
-      bold(g, M, y + 6, r.head:upper(), 'small')
-      hrule(g, M, y + 28, CW, 2)
+ct.draw_list = function(cu)
+  aU(cu, 'Emergency', v.game and ('Game ' .. v.game) or nil, true)
+  for cv, cw in ipairs(U.epages[U.epage] or {}) do
+    local cx = cw.y
+    if cw.head then
+      aG(cu, d, cx + 6, cw.head:upper(), 'small')
+      aL(cu, d, cx + 28, f, 2)
     else
-      E.warn(g, M, y + 16, 24)
-      bold(g, M + 36, y + 4, fit(r.e.name, 'medium', CW - 60), 'medium')
-      text(g, M + 36, y + 31, fit(r.e.sym, 'small', CW - 60), 'small')
-      chevron_right(g, W - M - 8, y + 20, 7)
-      hrule(g, M, y + E.ROW - 2, CW, 1)
+      ct.warn(cu, d, cx + 16, 24)
+      aG(cu, d + 36, cx + 4, ac(cw.e.name, 'medium', f - 60), 'medium')
+      aF(cu, d + 36, cx + 31, ac(cw.e.sym, 'small', f - 60), 'small')
+      aR(cu, b - d - 8, cx + 20, 7)
+      aL(cu, d, cx + ct.ROW - 2, f, 1)
     end
   end
-  pager(g, grp.epage, #grp.epages)
-  footer(g, 'Pick what is happening')
+  aW(cu, U.epage, #U.epages)
+  aV(cu, 'Pick what is happening')
 end
 
-E.BACK_W = 132
-E.draw_step = function(g)
-  local e = grp.ecur
-  local n, k = #e.steps, grp.estep
-  local st = e.steps[k]
-  header(g, e.name, 'Step ' .. k .. ' of ' .. n, true)
+ct.BACK_W = 132
+ct.draw_step = function(cu)
+  local cv = U.ecur
+  local cw, cx = #cv.steps, U.estep
+  local cy = cv.steps[cx]
+  aU(cu, cv.name, 'Step ' .. cx .. ' of ' .. cw, true)
   -- the steps as numbered circles on a line: done ticked, this one black, the rest outlined
-  local gap = n > 1 and (CW - 40) / (n - 1) or 0
-  for j = 1, n do
-    local cx = math.floor(M + 20 + (j - 1) * gap + 0.5)
-    if j < n then g:rect(cx + 18, 95, math.floor(gap) - 36, 2, { fill = true }) end
-    if j == k then
-      g:circle(cx, 96, 18, { fill = true })
-      bold(g, cx - idiv(width('medium', tostring(j)), 2), 84, tostring(j), 'medium', WHITE)
+  local cz = cw > 1 and (f - 40) / (cw - 1) or 0
+  for cA = 1, cw do
+    local cB = math.floor(d + 20 + (cA - 1) * cz + 0.5)
+    if cA < cw then cu:rect(cB + 18, 95, math.floor(cz) - 36, 2, { fill = true }) end
+    if cA == cx then
+      cu:circle(cB, 96, 18, { fill = true })
+      aG(cu, cB - a(Z('medium', tostring(cA)), 2), 84, tostring(cA), 'medium', r)
     else
-      g:circle(cx, 96, 16, { line_width = 2 })
-      if j < k then
-        g:polyline({ cx - 7, 96, cx - 2, 102, cx + 8, 89 })
-        g:polyline({ cx - 7, 97, cx - 2, 103, cx + 8, 90 })
-      else text_c(g, cx, 85, tostring(j), 'small') end
+      cu:circle(cB, 96, 16, { line_width = 2 })
+      if cA < cx then
+        cu:polyline({ cB - 7, 96, cB - 2, 102, cB + 8, 89 })
+        cu:polyline({ cB - 7, 97, cB - 2, 103, cB + 8, 90 })
+      else aI(cu, cB, 85, tostring(cA), 'small') end
     end
   end
-  local y = 132
-  for j, l in ipairs(wrap(st.t, 44, CW)) do
-    if j <= 3 then bold(g, M, y, l, 44); y = y + 54 end
+  local cA = 132
+  for cB, cC in ipairs(ad(cy.t, 44, f)) do
+    if cB <= 3 then aG(cu, d, cA, cC, 44); cA = cA + 54 end
   end
-  y = y + 10
-  if st.key ~= '' then
+  cA = cA + 10
+  if cy.key ~= '' then
     -- the keys drawn as big keycaps (centred) in a card headed PRESS, "Hold" under them
-    local main, rest = st.key:match('^([^,]*),?%s*(.*)$')
-    local top = y
-    bold(g, M + 16, y + 10, 'PRESS', 'small')
-    y = y + 36
-    local mode = ''
-    if lower(main):match(' hold$') then main, mode = main:sub(1, -6), 'Hold' end
-    local caps, tw = split(main, '+'), 0
-    for j, c in ipairs(caps) do caps[j] = { t = c, w = math.max(76, width('large', c) + 40) }; tw = tw + caps[j].w + (j > 1 and 34 or 0) end
-    local x = idiv(W - tw, 2)
-    for j, c in ipairs(caps) do
-      if j > 1 then text_c(g, x + 17, y + 26, '+', 'large'); x = x + 34 end
-      rrect(g, x, y, c.w, 76, 14, { lw = 4 })
-      hrule(g, x + 8, y + 64, c.w - 16, 2)
-      bold(g, x + idiv(c.w - width('large', c.t), 2), y + 18, c.t, 'large')
-      x = x + c.w
+    local cB, cC = cy.key:match('^([^,]*),?%s*(.*)$')
+    local cD = cA
+    aG(cu, d + 16, cA + 10, 'PRESS', 'small')
+    cA = cA + 36
+    local cE = ''
+    if af(cB):match(' hold$') then cB, cE = cB:sub(1, -6), 'Hold' end
+    local cF, cG = ae(cB, '+'), 0
+    for cH, cI in ipairs(cF) do cF[cH] = { t = cI, w = math.max(76, Z('large', cI) + 40) }; cG = cG + cF[cH].w + (cH > 1 and 34 or 0) end
+    local cH = a(b - cG, 2)
+    for cI, cJ in ipairs(cF) do
+      if cI > 1 then aI(cu, cH + 17, cA + 26, '+', 'large'); cH = cH + 34 end
+      aK(cu, cH, cA, cJ.w, 76, 14, { lw = 4 })
+      aL(cu, cH + 8, cA + 64, cJ.w - 16, 2)
+      aG(cu, cH + a(cJ.w - Z('large', cJ.t), 2), cA + 18, cJ.t, 'large')
+      cH = cH + cJ.w
     end
-    y = y + 84
-    local under = mode .. ((mode ~= '' and rest ~= '') and ', then ' or '') .. rest
-    if under ~= '' then
-      local u = fit(under:sub(1, 1):upper() .. under:sub(2), 'medium', CW)
-      bold(g, idiv(W - width('medium', u), 2), y, u, 'medium')
-      y = y + 30
+    cA = cA + 84
+    local cI = cE .. ((cE ~= '' and cC ~= '') and ', then ' or '') .. cC
+    if cI ~= '' then
+      local cJ = ac(cI:sub(1, 1):upper() .. cI:sub(2), 'medium', f)
+      aG(cu, a(b - Z('medium', cJ), 2), cA, cJ, 'medium')
+      cA = cA + 30
     end
-    y = y + 8
-    rrect(g, M, top, CW, y - top, 14, { lw = 3 })
-    y = y + 16
+    cA = cA + 8
+    aK(cu, d, cD, f, cA - cD, 14, { lw = 3 })
+    cA = cA + 16
   end
-  for j, l in ipairs(wrap(st.how, 'small', CW)) do
-    if y + 24 > E.BTN_Y - 8 then break end
-    text(g, M, y, l, 'small')
-    y = y + 24
+  for cB, cC in ipairs(ad(cy.how, 'small', f)) do
+    if cA + 24 > ct.BTN_Y - 8 then break end
+    aF(cu, d, cA, cC, 'small')
+    cA = cA + 24
   end
   -- the steps still to come, as many as fit above the button
-  if k < n and y + 30 + 40 <= E.BTN_Y - 8 then
-    y = y + 14
-    bold(g, M, y, 'NEXT', 'small')
-    hrule(g, M, y + 24, CW, 2)
-    y = y + 32
-    for j = k + 1, n do
-      if y + 38 > E.BTN_Y - 8 then break end
-      g:circle(M + 12, y + 14, 12, { line_width = 2 })
-      text_c(g, M + 12, y + 3, tostring(j), 'small')
-      text(g, M + 36, y + 2, fit(e.steps[j].t, 'medium', CW - 36), 'medium')
-      y = y + 40
+  if cx < cw and cA + 30 + 40 <= ct.BTN_Y - 8 then
+    cA = cA + 14
+    aG(cu, d, cA, 'NEXT', 'small')
+    aL(cu, d, cA + 24, f, 2)
+    cA = cA + 32
+    for cB = cx + 1, cw do
+      if cA + 38 > ct.BTN_Y - 8 then break end
+      cu:circle(d + 12, cA + 14, 12, { line_width = 2 })
+      aI(cu, d + 12, cA + 3, tostring(cB), 'small')
+      aF(cu, d + 36, cA + 2, ac(cv.steps[cB].t, 'medium', f - 36), 'medium')
+      cA = cA + 40
     end
   end
   -- Back (from step 2 on) beside the main button
-  local bx = M
-  if k > 1 then
-    rrect(g, M, E.BTN_Y, E.BACK_W, 62, 31, { lw = 3 })
-    chevron_left(g, M + 26, E.BTN_Y + 22, 9)
-    bold(g, M + 50, E.BTN_Y + 17, 'Back', 'medium')
-    bx = M + E.BACK_W + 12
+  local cB = d
+  if cx > 1 then
+    aK(cu, d, ct.BTN_Y, ct.BACK_W, 62, 31, { lw = 3 })
+    aQ(cu, d + 26, ct.BTN_Y + 22, 9)
+    aG(cu, d + 50, ct.BTN_Y + 17, 'Back', 'medium')
+    cB = d + ct.BACK_W + 12
   end
-  rrect(g, bx, E.BTN_Y, W - M - bx, 62, 31, { fill = true })
-  local label = k < n and 'Done, next step' or 'Done'
-  local lf = width('large', label) <= W - M - bx - 30 and 'large' or 'medium'
-  bold(g, bx + idiv(W - M - bx - width(lf, label), 2), E.BTN_Y + (lf == 'large' and 15 or 19), label, lf, WHITE)
-  pager(g, k, n)
-  footer(g, e.sym)
+  aK(cu, cB, ct.BTN_Y, b - d - cB, 62, 31, { fill = true })
+  local cC = cx < cw and 'Done, next step' or 'Done'
+  local cD = Z('large', cC) <= b - d - cB - 30 and 'large' or 'medium'
+  aG(cu, cB + a(b - d - cB - Z(cD, cC), 2), ct.BTN_Y + (cD == 'large' and 15 or 19), cC, cD, r)
+  aW(cu, cx, cw)
+  aV(cu, cv.sym)
 end
 
-E.g_draw, E.g_tap, E.g_turn = grp.draw, grp.tap, grp.turn
-grp.draw = function(g)
-  if screen == 'emerg' then E.draw_list(g)
-  elseif screen == 'estep' then E.draw_step(g)
-  else E.g_draw(g) end
+ct.g_draw, ct.g_tap, ct.g_turn = U.draw, U.tap, U.turn
+U.draw = function(cu)
+  if y == 'emerg' then ct.draw_list(cu)
+  elseif y == 'estep' then ct.draw_step(cu)
+  else ct.g_draw(cu) end
 end
-grp.tap = function(x, y)
-  if screen == 'emerg' then
-    for _k, r in ipairs(grp.epages[grp.epage] or {}) do
-      if r.e and y >= r.y and y < r.y + E.ROW then E.open(r.e); return end
+U.tap = function(cu, cv)
+  if y == 'emerg' then
+    for cw, cx in ipairs(U.epages[U.epage] or {}) do
+      if cx.e and cv >= cx.y and cv < cx.y + ct.ROW then ct.open(cx.e); return end
     end
-  elseif screen == 'estep' then
-    if y >= E.BTN_Y and y < E.BTN_Y + 62 then
-      if grp.estep > 1 and x < M + E.BACK_W + 6 then grp.estep = grp.estep - 1
-      elseif grp.estep < #grp.ecur.steps then grp.estep = grp.estep + 1 else back() end
+  elseif y == 'estep' then
+    if cv >= ct.BTN_Y and cv < ct.BTN_Y + 62 then
+      if U.estep > 1 and cu < d + ct.BACK_W + 6 then U.estep = U.estep - 1
+      elseif U.estep < #U.ecur.steps then U.estep = U.estep + 1 else a0() end
     end
-  else E.g_tap(x, y) end
+  else ct.g_tap(cu, cv) end
 end
-grp.turn = function(delta)
-  if screen == 'emerg' then grp.epage = math.max(1, math.min(#grp.epages, grp.epage + delta))
-  elseif screen == 'estep' then grp.estep = math.max(1, math.min(#grp.ecur.steps, grp.estep + delta))
-  else E.g_turn(delta) end
+U.turn = function(cu)
+  if y == 'emerg' then U.epage = math.max(1, math.min(#U.epages, U.epage + cu))
+  elseif y == 'estep' then U.estep = math.max(1, math.min(#U.ecur.steps, U.estep + cu))
+  else ct.g_turn(cu) end
 end
 
 end
@@ -3822,737 +3822,737 @@ end
 -- Split the take: takings minus costs, an optional cut for the ship owner, the rest shared.
 do
 
-for k, v in pairs({ players = 4, budget = 0, extra = 0, sys = 'Stanton', ships = {}, page = 1, loaded = false, chips = {},
-          split = { takings = 0, cargo = 0, fuel = 0, refinery = 0, players = 4, cut = 0 } }) do party[k] = v end
-local sp = party.split
+for ca, cb in pairs({ players = 4, budget = 0, extra = 0, sys = 'Stanton', ships = {}, page = 1, loaded = false, chips = {},
+          split = { takings = 0, cargo = 0, fuel = 0, refinery = 0, players = 4, cut = 0 } }) do T[ca] = cb end
+local ca = T.split
 -- layout and limits (one table: the main chunk is near Lua's 200 locals)
-local K = { SYSTEMS = { 'Any', 'Stanton', 'Pyro', 'Nyx' }, CARD_TOP = 80, WHERE_Y = 252, SHIP_TOP = 360, SHIP_ROWS = 5, SHIP_H = 60, BTN_Y = 672,
+local cb = { SYSTEMS = { 'Any', 'Stanton', 'Pyro', 'Nyx' }, CARD_TOP = 80, WHERE_Y = 252, SHIP_TOP = 360, SHIP_ROWS = 5, SHIP_H = 60, BTN_Y = 672,
             RUNS_MAX = 40, AMT_TOP = 476, AMT_H = 52 }
-K.AMOUNTS = { { 'takings', 'Takings', 'What the run sold for' }, { 'cargo', 'Cargo bought', '' },
+cb.AMOUNTS = { { 'takings', 'Takings', 'What the run sold for' }, { 'cargo', 'Cargo bought', '' },
               { 'fuel', 'Fuel & repairs', '' }, { 'refinery', 'Refinery fee', '' } }
 -- Split the take: the answer card first, then players and cut, then the money
-K.CARD_Y = 80
-K.SP_Y = K.CARD_Y + 230
+cb.CARD_Y = 80
+cb.SP_Y = cb.CARD_Y + 230
 
-local function commas(n)
-  local s = tostring(math.floor(math.abs(n) + 0.5))
-  local k
-  repeat s, k = s:gsub('^(%d+)(%d%d%d)', '%1,%2') until k == 0
-  return (n < 0 and '-' or '') .. s
+local function cc(cd)
+  local ce = tostring(math.floor(math.abs(cd) + 0.5))
+  local cf
+  repeat ce, cf = ce:gsub('^(%d+)(%d%d%d)', '%1,%2') until cf == 0
+  return (cd < 0 and '-' or '') .. ce
 end
 
 -- 864k, 1.2M
-local function short_n(n)
-  local a = math.abs(n)
-  local s
-  if a >= 1e6 then s = (string.format('%.1fM', a / 1e6):gsub('%.0M', 'M'))
-  elseif a >= 1e4 then s = math.floor(a / 1e3 + 0.5) .. 'k'
-  else s = commas(a) end
-  return (n < 0 and '-' or '') .. s
+local function cd(ce)
+  local cf = math.abs(ce)
+  local cg
+  if cf >= 1e6 then cg = (string.format('%.1fM', cf / 1e6):gsub('%.0M', 'M'))
+  elseif cf >= 1e4 then cg = math.floor(cf / 1e3 + 0.5) .. 'k'
+  else cg = cc(cf) end
+  return (ce < 0 and '-' or '') .. cg
 end
 
 -- "800k", "1.2m", "1,562,616" -> a whole number of aUEC (nil when it is not a number)
-local function parse_amount(t)
-  t = lower(t or ''):gsub('[,%s]', '')
-  local v, suf = t:match('^(%d+%.?%d*)([km]?)')
-  if not v then return nil end
-  v = tonumber(v) * (suf == 'k' and 1000 or (suf == 'm' and 1000000 or 1))
-  return math.floor(v + 0.5)
+local function ce(cf)
+  cf = af(cf or ''):gsub('[,%s]', '')
+  local cg, ch = cf:match('^(%d+%.?%d*)([km]?)')
+  if not cg then return nil end
+  cg = tonumber(cg) * (ch == 'k' and 1000 or (ch == 'm' and 1000000 or 1))
+  return math.floor(cg + 0.5)
 end
 
-local function save_party()
-  store_write('party.txt', table.concat({ party.players, party.budget, party.extra, party.sys,
-    sp.takings, sp.cargo, sp.fuel, sp.refinery, sp.players, sp.cut }, '\t') .. '\n')
+local function cf()
+  an('party.txt', table.concat({ T.players, T.budget, T.extra, T.sys,
+    ca.takings, ca.cargo, ca.fuel, ca.refinery, ca.players, ca.cut }, '\t') .. '\n')
 end
-local function load_party()
-  if party.loaded then return end
-  party.loaded = true
-  local f = split(((store_read('party.txt') or ''):gsub('\n', '')), '\t')
-  local function n(i, d) return math.floor(tonumber(f[i] or '') or d) end
-  party.players, party.budget, party.extra = math.max(1, n(1, 4)), n(2, 0), n(3, 0)
-  party.sys = f[4] and f[4] ~= '' and f[4] or 'Stanton'
-  sp.takings, sp.cargo, sp.fuel, sp.refinery = n(5, 0), n(6, 0), n(7, 0), n(8, 0)
-  sp.players, sp.cut = math.max(1, n(9, 4)), n(10, 0)
+local function cg()
+  if T.loaded then return end
+  T.loaded = true
+  local ch = ae(((ah('party.txt') or ''):gsub('\n', '')), '\t')
+  local function ci(cj, ck) return math.floor(tonumber(ch[cj] or '') or ck) end
+  T.players, T.budget, T.extra = math.max(1, ci(1, 4)), ci(2, 0), ci(3, 0)
+  T.sys = ch[4] and ch[4] ~= '' and ch[4] or 'Stanton'
+  ca.takings, ca.cargo, ca.fuel, ca.refinery = ci(5, 0), ci(6, 0), ci(7, 0), ci(8, 0)
+  ca.players, ca.cut = math.max(1, ci(9, 4)), ci(10, 0)
 end
 
-local function ask_number(title, cur, set)
+local function ch(ci, cj, ck)
   local ok = pcall(function()
-    ctx.input:text({ title = title, text = (cur and cur > 0) and tostring(cur) or '' }, function(_c, t)
-      local v = parse_amount(t)
-      if v then set(v); save_party() else status = 'Type a number, like 800k or 1,500,000' end
-      refresh()
+    ctx.input:text({ title = ci, text = (cj and cj > 0) and tostring(cj) or '' }, function(cl, cm)
+      local cn = ce(cm)
+      if cn then ck(cn); cf() else z = 'Type a number, like 800k or 1,500,000' end
+      ap()
     end)
   end)
-  if not ok then status = 'Keyboard not available' end
+  if not ok then z = 'Keyboard not available' end
 end
 
-local function party_scu()
-  local t = party.extra
-  for _k, s in ipairs(party.ships) do t = t + s.scu * s.n end
-  return t
+local function ci()
+  local cj = T.extra
+  for ck, cl in ipairs(T.ships) do cj = cj + cl.scu * cl.n end
+  return cj
 end
-local function ship_pages() return math.max(1, idiv(#party.ships + K.SHIP_ROWS - 1, K.SHIP_ROWS)) end
+local function cj() return math.max(1, a(#T.ships + cb.SHIP_ROWS - 1, cb.SHIP_ROWS)) end
 
-party.open = function()
-  load_party()
-  party.ships = {}
-  for _k, it in ipairs(party.fleet_items()) do
-    if (it.scu or 0) > 0 then party.ships[#party.ships + 1] = { name = it.name, scu = it.scu, own = it.n, n = it.n } end
+T.open = function()
+  cg()
+  T.ships = {}
+  for ck, cl in ipairs(T.fleet_items()) do
+    if (cl.scu or 0) > 0 then T.ships[#T.ships + 1] = { name = cl.name, scu = cl.scu, own = cl.n, n = cl.n } end
   end
-  gc()
-  party.page = 1
-  go('party')
+  ao()
+  T.page = 1
+  aZ('party')
 end
 
-party.turn = function(delta)
-  party.page = math.max(1, math.min(ship_pages(), party.page + delta))
+T.turn = function(ck)
+  T.page = math.max(1, math.min(cj(), T.page + ck))
 end
 
 -- drawing pieces shared by the two forms
-local function stepper_btn(g, cx, cy, plus)
-  g:circle(cx, cy, 14, { line_width = 2 })
-  g:rect(cx - 6, cy - 1, 13, 3, { fill = true })
-  if plus then g:rect(cx - 1, cy - 6, 3, 13, { fill = true }) end
+local function ck(cl, cm, cn, co)
+  cl:circle(cm, cn, 14, { line_width = 2 })
+  cl:rect(cm - 6, cn - 1, 13, 3, { fill = true })
+  if co then cl:rect(cm - 1, cn - 6, 3, 13, { fill = true }) end
 end
-local function step_row(g, y, label, sub, val)
-  bold(g, M, y + 8, label, 'medium')
-  if sub then text(g, M, y + 36, fit(sub, 'small', CW - 140), 'small') end
-  stepper_btn(g, W - M - 110, y + 22, false)
-  text_c(g, W - M - 62, y + 10, val, 'medium')
-  stepper_btn(g, W - M - 14, y + 22, true)
-  hrule(g, M, y + 62, CW, 1)
+local function cl(cm, cn, co, cp, cq)
+  aG(cm, d, cn + 8, co, 'medium')
+  if cp then aF(cm, d, cn + 36, ac(cp, 'small', f - 140), 'small') end
+  ck(cm, b - d - 110, cn + 22, false)
+  aI(cm, b - d - 62, cn + 10, cq, 'medium')
+  ck(cm, b - d - 14, cn + 22, true)
+  aL(cm, d, cn + 62, f, 1)
 end
 -- which button of a step row a tap is on: -1, 1 or nil
-local function step_hit(x)
-  if x >= W - M - 130 and x < W - M - 86 then return -1 end
-  if x >= W - M - 36 then return 1 end
+local function cm(cn)
+  if cn >= b - d - 130 and cn < b - d - 86 then return -1 end
+  if cn >= b - d - 36 then return 1 end
   return nil
 end
-local function value_box(g, y, label, sub, val)
-  bold(g, M, y + 8, label, 'medium')
-  if sub then text(g, M, y + 36, fit(sub, 'small', CW - 190), 'small') end
-  rrect(g, W - M - 180, y + 6, 180, 42, 8, { lw = 2 })
-  bold_r(g, W - M - 12, y + 14, fit(val, 'medium', 160), 'medium')
-  hrule(g, M, y + 62, CW, 1)
+local function cn(co, cp, cq, cr, cs)
+  aG(co, d, cp + 8, cq, 'medium')
+  if cr then aF(co, d, cp + 36, ac(cr, 'small', f - 190), 'small') end
+  aK(co, b - d - 180, cp + 6, 180, 42, 8, { lw = 2 })
+  aJ(co, b - d - 12, cp + 14, ac(cs, 'medium', 160), 'medium')
+  aL(co, d, cp + 62, f, 1)
 end
 
 -- Group card: three hero figures (players with - and +, budget, the hold), friends' SCU under them;
 -- then where (a segmented control), the ships flying (steppers, paged) and a black Find runs button.
-K.seg = function(g, y, items, cur)
-  rrect(g, M, y, CW, 40, 20, { lw = 2 })
-  local sw = idiv(CW, #items)
-  for i, s in ipairs(items) do
-    local xc = M + (i - 1) * sw + idiv(sw, 2)
-    if s == cur then
-      rrect(g, M + (i - 1) * sw + 3, y + 3, sw - 6, 34, 17, { fill = true })
-      bold(g, xc - idiv(width('small', s), 2), y + 10, s, 'small', WHITE)
+cb.seg = function(co, cp, cq, cr)
+  aK(co, d, cp, f, 40, 20, { lw = 2 })
+  local cs = a(f, #cq)
+  for ct, cu in ipairs(cq) do
+    local cv = d + (ct - 1) * cs + a(cs, 2)
+    if cu == cr then
+      aK(co, d + (ct - 1) * cs + 3, cp + 3, cs - 6, 34, 17, { fill = true })
+      aG(co, cv - a(Z('small', cu), 2), cp + 10, cu, 'small', r)
     else
-      text_c(g, xc, y + 10, s, 'small')
+      aI(co, cv, cp + 10, cu, 'small')
     end
   end
 end
-party.draw = function(g)
-  header(g, 'Party haul', nil, true)
-  local cw = idiv(CW, 3)
-  rrect(g, M, K.CARD_TOP, CW, 156, 14, { lw = 2 })
-  local heroes = { { tostring(party.players), 'Players' }, { party.budget > 0 and short_n(party.budget) or nil, 'Budget' },
-                   { short_n(party_scu()), 'SCU hold' } }
-  for j, h in ipairs(heroes) do
-    local xc = M + (j - 1) * cw + idiv(cw, 2)
-    if j > 1 then g:line(M + (j - 1) * cw, K.CARD_TOP + 16, M + (j - 1) * cw, K.CARD_TOP + 96) end
-    if h[1] then bold(g, xc - idiv(width(40, h[1]), 2), K.CARD_TOP + 8, h[1], 40)
-    else bold(g, xc - idiv(width('large', 'No limit'), 2), K.CARD_TOP + 18, 'No limit', 'large') end
-    text_c(g, xc, K.CARD_TOP + 56, h[2], 'small')
+T.draw = function(co)
+  aU(co, 'Party haul', nil, true)
+  local cp = a(f, 3)
+  aK(co, d, cb.CARD_TOP, f, 156, 14, { lw = 2 })
+  local cq = { { tostring(T.players), 'Players' }, { T.budget > 0 and cd(T.budget) or nil, 'Budget' },
+                   { cd(ci()), 'SCU hold' } }
+  for cr, cs in ipairs(cq) do
+    local ct = d + (cr - 1) * cp + a(cp, 2)
+    if cr > 1 then co:line(d + (cr - 1) * cp, cb.CARD_TOP + 16, d + (cr - 1) * cp, cb.CARD_TOP + 96) end
+    if cs[1] then aG(co, ct - a(Z(40, cs[1]), 2), cb.CARD_TOP + 8, cs[1], 40)
+    else aG(co, ct - a(Z('large', 'No limit'), 2), cb.CARD_TOP + 18, 'No limit', 'large') end
+    aI(co, ct, cb.CARD_TOP + 56, cs[2], 'small')
   end
-  local c1 = M + idiv(cw, 2)
-  stepper_btn(g, c1 - 30, K.CARD_TOP + 92, false)
-  stepper_btn(g, c1 + 30, K.CARD_TOP + 92, true)
-  text_c(g, M + cw + idiv(cw, 2), K.CARD_TOP + 80, 'tap to type', 'small')
-  text_c(g, M + 2 * cw + idiv(cw, 2), K.CARD_TOP + 80, 'from ships', 'small')
-  hrule(g, M + 14, K.CARD_TOP + 112, CW - 28, 1)
-  text(g, M + 14, K.CARD_TOP + 124, "Friends' ships add", 'small')
-  bold_r(g, M + CW - 14, K.CARD_TOP + 122, commas(party.extra) .. ' SCU', 'medium')
-  bold(g, M, K.WHERE_Y, 'WHERE', 'small')
-  K.seg(g, K.WHERE_Y + 24, K.SYSTEMS, party.sys)
-  local np = ship_pages()
-  bold(g, M, K.SHIP_TOP - 28, 'SHIPS FLYING', 'small')
-  text_r(g, W - M, K.SHIP_TOP - 28, 'from My fleet', 'small')
-  hrule(g, M, K.SHIP_TOP - 4, CW, 2)
-  if #party.ships == 0 then
-    text(g, M, K.SHIP_TOP + 10, 'No ship with cargo space in My fleet.', 'small')
-    text(g, M, K.SHIP_TOP + 34, 'Tap the hangar on a ship page to add it,', 'small')
-    text(g, M, K.SHIP_TOP + 58, "or count your ships under Friends' ships.", 'small')
+  local cr = d + a(cp, 2)
+  ck(co, cr - 30, cb.CARD_TOP + 92, false)
+  ck(co, cr + 30, cb.CARD_TOP + 92, true)
+  aI(co, d + cp + a(cp, 2), cb.CARD_TOP + 80, 'tap to type', 'small')
+  aI(co, d + 2 * cp + a(cp, 2), cb.CARD_TOP + 80, 'from ships', 'small')
+  aL(co, d + 14, cb.CARD_TOP + 112, f - 28, 1)
+  aF(co, d + 14, cb.CARD_TOP + 124, "Friends' ships add", 'small')
+  aJ(co, d + f - 14, cb.CARD_TOP + 122, cc(T.extra) .. ' SCU', 'medium')
+  aG(co, d, cb.WHERE_Y, 'WHERE', 'small')
+  cb.seg(co, cb.WHERE_Y + 24, cb.SYSTEMS, T.sys)
+  local cs = cj()
+  aG(co, d, cb.SHIP_TOP - 28, 'SHIPS FLYING', 'small')
+  aH(co, b - d, cb.SHIP_TOP - 28, 'from My fleet', 'small')
+  aL(co, d, cb.SHIP_TOP - 4, f, 2)
+  if #T.ships == 0 then
+    aF(co, d, cb.SHIP_TOP + 10, 'No ship with cargo space in My fleet.', 'small')
+    aF(co, d, cb.SHIP_TOP + 34, 'Tap the hangar on a ship page to add it,', 'small')
+    aF(co, d, cb.SHIP_TOP + 58, "or count your ships under Friends' ships.", 'small')
   end
-  for i = 0, K.SHIP_ROWS - 1 do
-    local s = party.ships[(party.page - 1) * K.SHIP_ROWS + i + 1]
-    if not s then break end
-    local y = K.SHIP_TOP + i * K.SHIP_H
-    bold(g, M, y + 4, fit(s.name, 'medium', CW - 150), 'medium')
-    text(g, M, y + 32, commas(s.scu) .. ' SCU' .. (s.n == 0 and ' · stays home' or (' · you own ' .. s.own)), 'small')
-    stepper_btn(g, W - M - 110, y + 20, false)
-    text_c(g, W - M - 62, y + 8, tostring(s.n), 'medium')
-    stepper_btn(g, W - M - 14, y + 20, true)
-    hrule(g, M, y + K.SHIP_H - 2, CW, 1)
+  for ct = 0, cb.SHIP_ROWS - 1 do
+    local cu = T.ships[(T.page - 1) * cb.SHIP_ROWS + ct + 1]
+    if not cu then break end
+    local cv = cb.SHIP_TOP + ct * cb.SHIP_H
+    aG(co, d, cv + 4, ac(cu.name, 'medium', f - 150), 'medium')
+    aF(co, d, cv + 32, cc(cu.scu) .. ' SCU' .. (cu.n == 0 and ' · stays home' or (' · you own ' .. cu.own)), 'small')
+    ck(co, b - d - 110, cv + 20, false)
+    aI(co, b - d - 62, cv + 8, tostring(cu.n), 'medium')
+    ck(co, b - d - 14, cv + 20, true)
+    aL(co, d, cv + cb.SHIP_H - 2, f, 1)
   end
-  rrect(g, M, K.BTN_Y, CW, 48, 14, { fill = true })
-  bold(g, idiv(W, 2) - idiv(width('medium', 'Find runs'), 2), K.BTN_Y + 12, 'Find runs', 'medium', WHITE)
-  if status then text(g, M, K.BTN_Y + 52, fit(status, 'small', CW), 'small') end
-  pager(g, party.page, np)
-  footer(g, 'Set the group, then Find runs')
+  aK(co, d, cb.BTN_Y, f, 48, 14, { fill = true })
+  aG(co, a(b, 2) - a(Z('medium', 'Find runs'), 2), cb.BTN_Y + 12, 'Find runs', 'medium', r)
+  if z then aF(co, d, cb.BTN_Y + 52, ac(z, 'small', f), 'small') end
+  aW(co, T.page, cs)
+  aV(co, 'Set the group, then Find runs')
 end
 
 -- the best run per commodity for the group, most profit first, as list rows
-local function find_runs()
-  local cap = party_scu()
-  if cap <= 0 then status = 'Add ships or cargo space first'; return end
-  local s = pkg_read('p_trade.tsv')
-  if not s then status = 'No price table in this build'; return end
-  local terms = {}
-  for id, name, wh, sys, pid in s:gmatch('\nT\t([^\t]*)\t([^\t]*)\t([^\t]*)\t([^\t]*)\t([^\t\n]*)') do
-    terms[id] = { name = name, where = wh, sys = sys, pid = pid }
+local function co()
+  local cp = ci()
+  if cp <= 0 then z = 'Add ships or cargo space first'; return end
+  local cq = am('p_trade.tsv')
+  if not cq then z = 'No price table in this build'; return end
+  local cr = {}
+  for cs, ct, cu, cv, cw in cq:gmatch('\nT\t([^\t]*)\t([^\t]*)\t([^\t]*)\t([^\t]*)\t([^\t\n]*)') do
+    cr[cs] = { name = ct, where = cu, sys = cv, pid = cw }
   end
-  local any = party.sys == 'Any'
-  local runs = {}
-  for name, cid, bl, sl in s:gmatch('\nC\t([^\t]*)\t([^\t]*)\t([^\t]*)\t([^\t\n]*)') do
-    local sells = {}
-    for t, p in sl:gmatch('([^~,]+)~([%d%.]+)') do
-      local ts = terms[t]
-      if ts and (any or ts.sys == party.sys) then sells[#sells + 1] = { t = t, p = tonumber(p), ts = ts } end
+  local cs = T.sys == 'Any'
+  local ct = {}
+  for cu, cv, cw, cx in cq:gmatch('\nC\t([^\t]*)\t([^\t]*)\t([^\t]*)\t([^\t\n]*)') do
+    local cy = {}
+    for cz, cA in cx:gmatch('([^~,]+)~([%d%.]+)') do
+      local cB = cr[cz]
+      if cB and (cs or cB.sys == T.sys) then cy[#cy + 1] = { t = cz, p = tonumber(cA), ts = cB } end
     end
-    local best = nil
-    for t, p, st in bl:gmatch('([^~,]+)~([%d%.]+)~(%d+)') do
-      local tb = terms[t]
-      p, st = tonumber(p), tonumber(st)
-      if tb and p and p > 0 and (any or tb.sys == party.sys) then
-        local scu = math.min(cap, st)
-        if party.budget > 0 then scu = math.min(scu, math.floor(party.budget / p)) end
-        if scu > 0 then
-          for _k, sv in ipairs(sells) do
-            local total = (sv.p - p) * scu
-            if sv.t ~= t and total > 0 and (not best or total > best.total) then
-              best = { name = name, cid = cid, tb = tb, ts = sv.ts, pb = p, ps = sv.p, stock = st, scu = scu, total = total }
+    local cz = nil
+    for cA, cB, cC in cw:gmatch('([^~,]+)~([%d%.]+)~(%d+)') do
+      local cD = cr[cA]
+      cB, cC = tonumber(cB), tonumber(cC)
+      if cD and cB and cB > 0 and (cs or cD.sys == T.sys) then
+        local cE = math.min(cp, cC)
+        if T.budget > 0 then cE = math.min(cE, math.floor(T.budget / cB)) end
+        if cE > 0 then
+          for cF, cG in ipairs(cy) do
+            local cH = (cG.p - cB) * cE
+            if cG.t ~= cA and cH > 0 and (not cz or cH > cz.total) then
+              cz = { name = cu, cid = cv, tb = cD, ts = cG.ts, pb = cB, ps = cG.p, stock = cC, scu = cE, total = cH }
             end
           end
         end
       end
     end
-    if best then runs[#runs + 1] = best end
+    if cz then ct[#ct + 1] = cz end
   end
-  s = nil
-  gc()
-  table.sort(runs, function(a, b) return a.total > b.total end)
-  local rows = {}
-  for k = 1, math.min(#runs, K.RUNS_MAX) do
-    local b = runs[k]
-    rows[k] = { key = 'party', rawf = party.raw, vcat = 'Party haul', id = 'run' .. k, name = b.name, sub = b.tb.name .. ' > ' .. b.ts.name, group = '', shard = '0', img = '', share = b.total / runs[1].total,
-                badge = '+' .. short_n(b.total), stat = short_n(b.total / party.players) .. ' each', run = b }
+  cq = nil
+  ao()
+  table.sort(ct, function(cu, cv) return cu.total > cv.total end)
+  local cu = {}
+  for cv = 1, math.min(#ct, cb.RUNS_MAX) do
+    local cw = ct[cv]
+    cu[cv] = { key = 'party', rawf = T.raw, vcat = 'Party haul', id = 'run' .. cv, name = cw.name, sub = cw.tb.name .. ' > ' .. cw.ts.name, group = '', shard = '0', img = '', share = cw.total / ct[1].total,
+                badge = '+' .. cd(cw.total), stat = cd(cw.total / T.players) .. ' each', run = cw }
   end
-  set_items(rows)
-  list.kind, list.key, list.group, list.top, list.sort = 'party', nil, nil, 1, nil
-  list.title = 'Party haul'
-  list.query = party.players .. ' players · ' .. commas(cap) .. ' SCU · ' ..
-    (party.budget > 0 and (short_n(party.budget) .. ' budget') or 'no budget limit') .. ' · ' .. (any and 'Any system' or party.sys)
-  go('list')
-  if #rows == 0 then status = 'No profitable run for this group' end
+  a2(cu)
+  B.kind, B.key, B.group, B.top, B.sort = 'party', nil, nil, 1, nil
+  B.title = 'Party haul'
+  B.query = T.players .. ' players · ' .. cc(cp) .. ' SCU · ' ..
+    (T.budget > 0 and (cd(T.budget) .. ' budget') or 'no budget limit') .. ' · ' .. (cs and 'Any system' or T.sys)
+  aZ('list')
+  if #cu == 0 then z = 'No profitable run for this group' end
 end
 
-party.tap = function(x, y)
-  local cw = idiv(CW, 3)
-  local top = K.CARD_TOP
-  if y >= top and y < top + 112 and x >= M and x < M + CW then
-    local col = idiv(x - M, cw)
-    if col == 0 and y >= top + 66 then
-      party.players = math.max(1, math.min(50, party.players + (x < M + idiv(cw, 2) and -1 or 1))); save_party()
-    elseif col == 1 then
-      ask_number('Budget for cargo (aUEC, 0 = no limit)', party.budget, function(v) party.budget = v end)
+T.tap = function(cp, cq)
+  local cr = a(f, 3)
+  local cs = cb.CARD_TOP
+  if cq >= cs and cq < cs + 112 and cp >= d and cp < d + f then
+    local ct = a(cp - d, cr)
+    if ct == 0 and cq >= cs + 66 then
+      T.players = math.max(1, math.min(50, T.players + (cp < d + a(cr, 2) and -1 or 1))); cf()
+    elseif ct == 1 then
+      ch('Budget for cargo (aUEC, 0 = no limit)', T.budget, function(cu) T.budget = cu end)
     end
-  elseif y >= top + 112 and y < top + 156 then
-    ask_number("Friends' cargo space (SCU)", party.extra, function(v) party.extra = math.min(v, 100000) end)
-  elseif y >= K.WHERE_Y + 18 and y < K.WHERE_Y + 70 and x >= M and x < M + CW then
-    local i = math.min(#K.SYSTEMS, idiv(x - M, idiv(CW, #K.SYSTEMS)) + 1)
-    party.sys = K.SYSTEMS[i]; save_party()
-  elseif y >= K.SHIP_TOP and y < K.SHIP_TOP + K.SHIP_ROWS * K.SHIP_H then
-    local s = party.ships[(party.page - 1) * K.SHIP_ROWS + idiv(y - K.SHIP_TOP, K.SHIP_H) + 1]
-    local d = s and step_hit(x)
-    if d then s.n = math.max(0, math.min(99, s.n + d)) end
-  elseif y >= K.BTN_Y and y < K.BTN_Y + 48 then
-    status = nil
-    find_runs()
+  elseif cq >= cs + 112 and cq < cs + 156 then
+    ch("Friends' cargo space (SCU)", T.extra, function(ct) T.extra = math.min(ct, 100000) end)
+  elseif cq >= cb.WHERE_Y + 18 and cq < cb.WHERE_Y + 70 and cp >= d and cp < d + f then
+    local ct = math.min(#cb.SYSTEMS, a(cp - d, a(f, #cb.SYSTEMS)) + 1)
+    T.sys = cb.SYSTEMS[ct]; cf()
+  elseif cq >= cb.SHIP_TOP and cq < cb.SHIP_TOP + cb.SHIP_ROWS * cb.SHIP_H then
+    local ct = T.ships[(T.page - 1) * cb.SHIP_ROWS + a(cq - cb.SHIP_TOP, cb.SHIP_H) + 1]
+    local cu = ct and cm(cp)
+    if cu then ct.n = math.max(0, math.min(99, ct.n + cu)) end
+  elseif cq >= cb.BTN_Y and cq < cb.BTN_Y + 48 then
+    z = nil
+    co()
   end
 end
 
 -- a run as an entry (load_entry calls this for key 'party')
-party.raw = function(r)
-  local b = r.run
-  if not b then return nil end
-  local np = party.players
-  local f = { '@*Party run', '@' .. (party.sys == 'Any' and 'Any system' or party.sys), '@' .. np .. ' players',
-              '!Per SCU=+' .. commas(b.ps - b.pb) .. '=', '#The run',
-              'Profit for ' .. commas(b.scu) .. ' SCU=+' .. commas(b.total) .. ' aUEC',
-              'Each of ' .. np .. '=' .. short_n(b.total / np) .. ' aUEC',
-              'Return=' .. math.floor((b.ps - b.pb) * 100 / math.max(1, b.pb) + 0.5) .. '%', '#Buy at' }
+T.raw = function(cp)
+  local cq = cp.run
+  if not cq then return nil end
+  local cr = T.players
+  local cs = { '@*Party run', '@' .. (T.sys == 'Any' and 'Any system' or T.sys), '@' .. cr .. ' players',
+              '!Per SCU=+' .. cc(cq.ps - cq.pb) .. '=', '#The run',
+              'Profit for ' .. cc(cq.scu) .. ' SCU=+' .. cc(cq.total) .. ' aUEC',
+              'Each of ' .. cr .. '=' .. cd(cq.total / cr) .. ' aUEC',
+              'Return=' .. math.floor((cq.ps - cq.pb) * 100 / math.max(1, cq.pb) + 0.5) .. '%', '#Buy at' }
   -- shown like a trade route: the profit first, buy and sell joined by a line, then each hold's load
-  f[#f + 1] = '>' .. b.tb.name .. '=' .. b.tb.where .. '=' .. (b.tb.pid ~= '' and ('atlas:' .. b.tb.pid) or '') ..
-    '=' .. commas(b.pb) .. '=' .. commas(b.stock) .. ' SCU'
-  f[#f + 1] = '#Sell at'
-  f[#f + 1] = '>' .. b.ts.name .. '=' .. b.ts.where .. '=' .. (b.ts.pid ~= '' and ('atlas:' .. b.ts.pid) or '') ..
-    '=' .. commas(b.ps) .. '='
+  cs[#cs + 1] = '>' .. cq.tb.name .. '=' .. cq.tb.where .. '=' .. (cq.tb.pid ~= '' and ('atlas:' .. cq.tb.pid) or '') ..
+    '=' .. cc(cq.pb) .. '=' .. cc(cq.stock) .. ' SCU'
+  cs[#cs + 1] = '#Sell at'
+  cs[#cs + 1] = '>' .. cq.ts.name .. '=' .. cq.ts.where .. '=' .. (cq.ts.pid ~= '' and ('atlas:' .. cq.ts.pid) or '') ..
+    '=' .. cc(cq.ps) .. '='
   -- who carries what: the biggest holds fill first
-  local units = {}
-  for _k, s in ipairs(party.ships) do
-    for _j = 1, s.n do units[#units + 1] = { name = s.name, scu = s.scu } end
+  local ct = {}
+  for cu, cv in ipairs(T.ships) do
+    for cw = 1, cv.n do ct[#ct + 1] = { name = cv.name, scu = cv.scu } end
   end
-  if party.extra > 0 then units[#units + 1] = { name = "Friends' ships", scu = party.extra } end
-  table.sort(units, function(a, c) return a.scu > c.scu end)
-  f[#f + 1] = '#Who carries what'
-  local left = b.scu
-  for k, u in ipairs(units) do
-    if k > 12 then f[#f + 1] = 'More=' .. (#units - 12) .. ' more ships'; break end
-    local take = math.min(u.scu, left)
-    left = left - take
-    f[#f + 1] = u.name .. '=' .. (take == 0 and 'empty' or
-      (take == u.scu and (commas(take) .. ' SCU, full') or (commas(take) .. ' of ' .. commas(u.scu) .. ' SCU'))) ..
-      '=' .. math.floor(take * 1000 / math.max(1, u.scu))
+  if T.extra > 0 then ct[#ct + 1] = { name = "Friends' ships", scu = T.extra } end
+  table.sort(ct, function(cu, cv) return cu.scu > cv.scu end)
+  cs[#cs + 1] = '#Who carries what'
+  local cu = cq.scu
+  for cv, cw in ipairs(ct) do
+    if cv > 12 then cs[#cs + 1] = 'More=' .. (#ct - 12) .. ' more ships'; break end
+    local cx = math.min(cw.scu, cu)
+    cu = cu - cx
+    cs[#cs + 1] = cw.name .. '=' .. (cx == 0 and 'empty' or
+      (cx == cw.scu and (cc(cx) .. ' SCU, full') or (cc(cx) .. ' of ' .. cc(cw.scu) .. ' SCU'))) ..
+      '=' .. math.floor(cx * 1000 / math.max(1, cw.scu))
   end
-  f[#f + 1] = '#Money'
-  f[#f + 1] = 'Limited by=' .. ((b.scu >= party_scu()) and 'your cargo space' or
-    ((b.scu >= b.stock) and 'the stock at the terminal' or 'your budget'))
-  f[#f + 1] = 'Buy ' .. commas(b.scu) .. ' SCU at ' .. commas(b.pb) .. '=' .. commas(b.scu * b.pb) .. ' aUEC'
-  f[#f + 1] = 'Sell at ' .. commas(b.ps) .. '=' .. commas(b.scu * b.ps) .. ' aUEC'
-  f[#f + 1] = 'Profit=' .. commas(b.total) .. ' aUEC'
-  f[#f + 1] = 'Each of ' .. np .. '=' .. commas(math.floor(b.total / np)) .. ' aUEC'
-  f[#f + 1] = '>Split this take=Takings and cost filled in; add fuel, repairs, a cut=split'
-  f[#f + 1] = '~Prices are a snapshot from UEX players (' .. (meta.trade_date or '?') .. '): check the terminal before you buy. ' ..
+  cs[#cs + 1] = '#Money'
+  cs[#cs + 1] = 'Limited by=' .. ((cq.scu >= ci()) and 'your cargo space' or
+    ((cq.scu >= cq.stock) and 'the stock at the terminal' or 'your budget'))
+  cs[#cs + 1] = 'Buy ' .. cc(cq.scu) .. ' SCU at ' .. cc(cq.pb) .. '=' .. cc(cq.scu * cq.pb) .. ' aUEC'
+  cs[#cs + 1] = 'Sell at ' .. cc(cq.ps) .. '=' .. cc(cq.scu * cq.ps) .. ' aUEC'
+  cs[#cs + 1] = 'Profit=' .. cc(cq.total) .. ' aUEC'
+  cs[#cs + 1] = 'Each of ' .. cr .. '=' .. cc(math.floor(cq.total / cr)) .. ' aUEC'
+  cs[#cs + 1] = '>Split this take=Takings and cost filled in; add fuel, repairs, a cut=split'
+  cs[#cs + 1] = '~Prices are a snapshot from UEX players (' .. (v.trade_date or '?') .. '): check the terminal before you buy. ' ..
     'The stock is what one stop usually has; the budget and your holds limit the rest.'
-  return table.concat(f, '\t')
+  return table.concat(cs, '\t')
 end
 
 ------ split the take
-party.open_split = function(run)
-  load_party()
-  if run then
-    sp.takings = math.floor(run.scu * run.ps + 0.5)
-    sp.cargo = math.floor(run.scu * run.pb + 0.5)
-    sp.fuel, sp.refinery = 0, 0
-    sp.players = party.players
-    save_party()
+T.open_split = function(cp)
+  cg()
+  if cp then
+    ca.takings = math.floor(cp.scu * cp.ps + 0.5)
+    ca.cargo = math.floor(cp.scu * cp.pb + 0.5)
+    ca.fuel, ca.refinery = 0, 0
+    ca.players = T.players
+    cf()
   end
-  go('split')
+  aZ('split')
 end
 
-local function split_math()
-  local profit = sp.takings - sp.cargo - sp.fuel - sp.refinery
-  local cut = profit > 0 and math.floor(profit * sp.cut / 100) or 0
-  local shared = profit - cut
-  return profit, cut, shared
+local function cp()
+  local cq = ca.takings - ca.cargo - ca.fuel - ca.refinery
+  local cr = cq > 0 and math.floor(cq * ca.cut / 100) or 0
+  local cs = cq - cr
+  return cq, cr, cs
 end
 
-party.draw_split = function(g)
-  header(g, 'Split the take', nil, true)
-  for k, a in ipairs(K.AMOUNTS) do
-    local y = K.AMT_TOP + (k - 1) * K.AMT_H
-    local v = sp[a[1]]
-    text(g, M, y + 12, a[2], 'medium')
-    rrect(g, W - M - 200, y + 4, 200, 42, 8, { lw = 2 })
-    bold_r(g, W - M - 12, y + 12, (k > 1 and v > 0) and ('- ' .. commas(v)) or commas(v), 'medium')
+T.draw_split = function(cq)
+  aU(cq, 'Split the take', nil, true)
+  for cr, cs in ipairs(cb.AMOUNTS) do
+    local ct = cb.AMT_TOP + (cr - 1) * cb.AMT_H
+    local cu = ca[cs[1]]
+    aF(cq, d, ct + 12, cs[2], 'medium')
+    aK(cq, b - d - 200, ct + 4, 200, 42, 8, { lw = 2 })
+    aJ(cq, b - d - 12, ct + 12, (cr > 1 and cu > 0) and ('- ' .. cc(cu)) or cc(cu), 'medium')
   end
-  step_row(g, K.SP_Y, 'Players', 'Everyone shares equally', tostring(sp.players))
-  step_row(g, K.SP_Y + 64, 'Ship owner cut', 'Off the top, for the owner', sp.cut .. '%')
-  bold(g, M, K.AMT_TOP - 26, 'MONEY', 'small')
-  local profit, cut, shared = split_math()
-  local y = K.CARD_Y
-  rrect(g, M, y, CW, 218, 14, { lw = 3 })
-  if profit >= 0 then
-    text(g, M + 18, y + 12, 'Each player gets', 'small')
-    local v = commas(math.floor(shared / sp.players))
-    bold(g, M + 18, y + 36, v, 40)
-    text(g, M + 26 + width(40, v), y + 54, 'aUEC', 'small')
-    bold_r(g, W - M - 18, y + 20, 'x ' .. sp.players, 'large')
-    party.money_bar(g, y + 98, { { 'Costs', sp.cargo + sp.fuel + sp.refinery, 'hatch' }, { 'Owner cut', cut, 'dots' },
-                                 { 'Shares', shared, 'solid' } })
+  cl(cq, cb.SP_Y, 'Players', 'Everyone shares equally', tostring(ca.players))
+  cl(cq, cb.SP_Y + 64, 'Ship owner cut', 'Off the top, for the owner', ca.cut .. '%')
+  aG(cq, d, cb.AMT_TOP - 26, 'MONEY', 'small')
+  local cr, cs, ct = cp()
+  local cu = cb.CARD_Y
+  aK(cq, d, cu, f, 218, 14, { lw = 3 })
+  if cr >= 0 then
+    aF(cq, d + 18, cu + 12, 'Each player gets', 'small')
+    local cv = cc(math.floor(ct / ca.players))
+    aG(cq, d + 18, cu + 36, cv, 40)
+    aF(cq, d + 26 + Z(40, cv), cu + 54, 'aUEC', 'small')
+    aJ(cq, b - d - 18, cu + 20, 'x ' .. ca.players, 'large')
+    T.money_bar(cq, cu + 98, { { 'Costs', ca.cargo + ca.fuel + ca.refinery, 'hatch' }, { 'Owner cut', cs, 'dots' },
+                                 { 'Shares', ct, 'solid' } })
   else
-    text(g, M + 18, y + 12, 'Each player covers', 'small')
-    local v = commas(math.ceil(-profit / sp.players))
-    bold(g, M + 18, y + 36, v, 40)
-    text(g, M + 26 + width(40, v), y + 54, 'aUEC', 'small')
-    hrule(g, M + 18, y + 98, CW - 36, 1)
-    text(g, M + 18, y + 108, 'The run lost ' .. commas(-profit) .. ' aUEC', 'small')
+    aF(cq, d + 18, cu + 12, 'Each player covers', 'small')
+    local cv = cc(math.ceil(-cr / ca.players))
+    aG(cq, d + 18, cu + 36, cv, 40)
+    aF(cq, d + 26 + Z(40, cv), cu + 54, 'aUEC', 'small')
+    aL(cq, d + 18, cu + 98, f - 36, 1)
+    aF(cq, d + 18, cu + 108, 'The run lost ' .. cc(-cr) .. ' aUEC', 'small')
   end
-  if status then text(g, M, PAGER_Y - 10, fit(status, 'small', CW), 'small') end
-  footer(g, profit >= 0 and 'Bar: where the takings go · tap an amount' or 'Tap an amount to type it')
+  if z then aF(cq, d, h - 10, ac(z, 'small', f), 'small') end
+  aV(cq, cr >= 0 and 'Bar: where the takings go · tap an amount' or 'Tap an amount to type it')
 end
 
 -- where the takings go: one bar in parts (hatched, dotted, solid), then each part with its share
-party.money_bar = function(g, y, parts)
-  local tot = 0
-  for _k, p in ipairs(parts) do tot = tot + math.max(0, p[2]) end
-  if tot <= 0 then return end
-  local bx, bw, bh = M + 18, CW - 36, 26
-  local x = bx
-  for k, p in ipairs(parts) do
-    local w = k == #parts and (bx + bw - x) or math.floor(bw * math.max(0, p[2]) / tot + 0.5)
-    if w > 0 then
-      if p[3] == 'solid' then g:rect(x, y, w, bh, { fill = true })
-      elseif p[3] == 'hatch' then
-        for d = 6, w + bh, 8 do
-          local x1, y1, x2, y2 = x + d, y, x + d - bh, y + bh
-          if x1 > x + w then y1 = y + (x1 - x - w); x1 = x + w end
-          if x2 < x then y2 = y + bh - (x - x2); x2 = x end
-          if y2 > y1 then g:line(x1, y1, x2, y2) end
+T.money_bar = function(cq, cr, cs)
+  local ct = 0
+  for cu, cv in ipairs(cs) do ct = ct + math.max(0, cv[2]) end
+  if ct <= 0 then return end
+  local cu, cv, cw = d + 18, f - 36, 26
+  local cx = cu
+  for cy, cz in ipairs(cs) do
+    local cA = cy == #cs and (cu + cv - cx) or math.floor(cv * math.max(0, cz[2]) / ct + 0.5)
+    if cA > 0 then
+      if cz[3] == 'solid' then cq:rect(cx, cr, cA, cw, { fill = true })
+      elseif cz[3] == 'hatch' then
+        for cB = 6, cA + cw, 8 do
+          local cC, cD, cE, cF = cx + cB, cr, cx + cB - cw, cr + cw
+          if cC > cx + cA then cD = cr + (cC - cx - cA); cC = cx + cA end
+          if cE < cx then cF = cr + cw - (cx - cE); cE = cx end
+          if cF > cD then cq:line(cC, cD, cE, cF) end
         end
       else
-        for yy = y + 5, y + bh - 4, 7 do for xx = x + 4, x + w - 3, 7 do g:rect(xx, yy, 2, 2, { fill = true }) end end
+        for cB = cr + 5, cr + cw - 4, 7 do for cC = cx + 4, cx + cA - 3, 7 do cq:rect(cC, cB, 2, 2, { fill = true }) end end
       end
-      g:rect(x, y, w, bh, { line_width = 2 })
+      cq:rect(cx, cr, cA, cw, { line_width = 2 })
     end
-    x = x + w
+    cx = cx + cA
   end
-  for k, p in ipairs(parts) do
-    local ly = y + 36 + (k - 1) * 26
-    g:rect(M + 18, ly + 3, 14, 14, { line_width = 2, fill = p[3] == 'solid' })
-    if p[3] == 'hatch' then g:line(M + 18, ly + 17, M + 32, ly + 3) elseif p[3] == 'dots' then g:rect(M + 24, ly + 9, 3, 3, { fill = true }) end
-    text(g, M + 42, ly, p[1], 'small')
-    bold_r(g, W - M - 70, ly, commas(math.max(0, p[2])), 'small')
-    text_r(g, W - M - 18, ly, math.floor(math.max(0, p[2]) * 100 / tot + 0.5) .. '%', 'small')
+  for cy, cz in ipairs(cs) do
+    local cA = cr + 36 + (cy - 1) * 26
+    cq:rect(d + 18, cA + 3, 14, 14, { line_width = 2, fill = cz[3] == 'solid' })
+    if cz[3] == 'hatch' then cq:line(d + 18, cA + 17, d + 32, cA + 3) elseif cz[3] == 'dots' then cq:rect(d + 24, cA + 9, 3, 3, { fill = true }) end
+    aF(cq, d + 42, cA, cz[1], 'small')
+    aJ(cq, b - d - 70, cA, cc(math.max(0, cz[2])), 'small')
+    aH(cq, b - d - 18, cA, math.floor(math.max(0, cz[2]) * 100 / ct + 0.5) .. '%', 'small')
   end
 end
 
-party.tap_split = function(x, y)
-  if y >= K.AMT_TOP and y < K.AMT_TOP + #K.AMOUNTS * K.AMT_H then
-    local a = K.AMOUNTS[idiv(y - K.AMT_TOP, K.AMT_H) + 1]
-    ask_number(a[2] .. ' (aUEC)', sp[a[1]], function(v) sp[a[1]] = v end)
-  elseif y >= K.SP_Y and y < K.SP_Y + 64 then
-    local d = step_hit(x)
-    if d then sp.players = math.max(1, math.min(50, sp.players + d)); save_party() end
-  elseif y >= K.SP_Y + 64 and y < K.SP_Y + 128 then
-    local d = step_hit(x)
-    if d then sp.cut = math.max(0, math.min(50, sp.cut + 5 * d)); save_party() end
+T.tap_split = function(cq, cr)
+  if cr >= cb.AMT_TOP and cr < cb.AMT_TOP + #cb.AMOUNTS * cb.AMT_H then
+    local cs = cb.AMOUNTS[a(cr - cb.AMT_TOP, cb.AMT_H) + 1]
+    ch(cs[2] .. ' (aUEC)', ca[cs[1]], function(ct) ca[cs[1]] = ct end)
+  elseif cr >= cb.SP_Y and cr < cb.SP_Y + 64 then
+    local cs = cm(cq)
+    if cs then ca.players = math.max(1, math.min(50, ca.players + cs)); cf() end
+  elseif cr >= cb.SP_Y + 64 and cr < cb.SP_Y + 128 then
+    local cs = cm(cq)
+    if cs then ca.cut = math.max(0, math.min(50, ca.cut + 5 * cs)); cf() end
   end
 end
 
 end
 ------------------------------------------------------------------ detail screen
 
-local function draw_block(g, b, y)
-  if b.k == 'img' then
-    g:image(det.img, M + idiv((CW - b.w), 2), y + 4)
-  elseif b.k == 'title' then
-    for j, l in ipairs(b.lines) do bold(g, M, y + (j - 1) * 32, l, 'large') end
-  elseif b.k == 'sub' then
-    text(g, M, y + 2, fit(b.t, 'small', CW), 'small')
-  elseif b.k == 'tags' then
-    local pw = pill(g, M, y + 4, b.pill, true)
-    for j, l in ipairs(b.lines) do
-      if j == 1 then text(g, M + pw + 12, y + 9, fit(l, 'small', CW - pw - 12), 'small')
-      else text(g, M, y + 40 + (j - 2) * 26, fit(l, 'small', CW), 'small') end
+local function ca(cb, cc, cd)
+  if cc.k == 'img' then
+    cb:image(D.img, d + a((f - cc.w), 2), cd + 4)
+  elseif cc.k == 'title' then
+    for ce, cf in ipairs(cc.lines) do aG(cb, d, cd + (ce - 1) * 32, cf, 'large') end
+  elseif cc.k == 'sub' then
+    aF(cb, d, cd + 2, ac(cc.t, 'small', f), 'small')
+  elseif cc.k == 'tags' then
+    local ce = aN(cb, d, cd + 4, cc.pill, true)
+    for cf, cg in ipairs(cc.lines) do
+      if cf == 1 then aF(cb, d + ce + 12, cd + 9, ac(cg, 'small', f - ce - 12), 'small')
+      else aF(cb, d, cd + 40 + (cf - 2) * 26, ac(cg, 'small', f), 'small') end
     end
-  elseif b.k == 'heroes' then
-    local n = #b.list
-    local cw = idiv(CW, n)
-    hrule(g, M, y + 4, CW, 1)
-    for j, hd in ipairs(b.list) do
-      local x = M + (j - 1) * cw
-      if j > 1 then g:line(x, y + 16, x, y + 82) end
-      local tx = x + (j > 1 and 12 or 0)
-      local big = 40
-      local vw = width(big, hd.v)
-      if vw > cw - 24 then big = 30; vw = width(big, hd.v) end
-      bold(g, tx, y + 14, hd.v, big)
-      if hd.u ~= '' then text(g, tx + vw + 5, y + 14 + line_h(big) - 22, fit(hd.u, 'small', cw - vw - 20), 'small') end
-      text(g, tx, y + 64, fit(hd.l, 'small', cw - 14), 'small')
+  elseif cc.k == 'heroes' then
+    local ce = #cc.list
+    local cf = a(f, ce)
+    aL(cb, d, cd + 4, f, 1)
+    for cg, ch in ipairs(cc.list) do
+      local ci = d + (cg - 1) * cf
+      if cg > 1 then cb:line(ci, cd + 16, ci, cd + 82) end
+      local cj = ci + (cg > 1 and 12 or 0)
+      local ck = 40
+      local cl = Z(ck, ch.v)
+      if cl > cf - 24 then ck = 30; cl = Z(ck, ch.v) end
+      aG(cb, cj, cd + 14, ch.v, ck)
+      if ch.u ~= '' then aF(cb, cj + cl + 5, cd + 14 + aa(ck) - 22, ac(ch.u, 'small', cf - cl - 20), 'small') end
+      aF(cb, cj, cd + 64, ac(ch.l, 'small', cf - 14), 'small')
     end
-    hrule(g, M, y + 92, CW, 1)
-  elseif b.k == 'rhero' then
-    local vw = width(40, b.v)
-    bold(g, M, y + 6, b.v, 40)
-    text(g, M + vw + 8, y + 6 + line_h(40) - 22, 'aUEC', 'small')
-    text(g, M, y + 58, fit(b.t, 'small', CW), 'small')
-  elseif b.k == 'journey' then
+    aL(cb, d, cd + 92, f, 1)
+  elseif cc.k == 'rhero' then
+    local ce = Z(40, cc.v)
+    aG(cb, d, cd + 6, cc.v, 40)
+    aF(cb, d + ce + 8, cd + 6 + aa(40) - 22, 'aUEC', 'small')
+    aF(cb, d, cd + 58, ac(cc.t, 'small', f), 'small')
+  elseif cc.k == 'journey' then
     -- buy (a filled dot) joined by a line to sell (an open dot)
-    g:rect(M + 11, y + 36, 3, 82, { fill = true })
-    for j = 1, 2 do
-      local s, sy = det.route[j], y + 8 + (j - 1) * 100
-      g:circle(M + 12, sy + 20, 11, { line_width = 3, fill = j == 1 })
-      bold(g, M + 36, sy, j == 1 and 'BUY' or 'SELL', 'small')
-      local pw = width('medium', s.price) + 34
-      bold(g, M + 36, sy + 22, fit(s.name, 'medium', CW - 36 - pw), 'medium')
-      bold_r(g, W - M - 22, sy + 22, s.price, 'medium')
-      local note = s.note ~= '' and (j == 1 and (s.note .. ' in stock') or ('wants ' .. s.note)) or ''
-      text(g, M + 36, sy + 50, fit(s.sub .. (note ~= '' and (' · ' .. note) or ''), 'small', CW - 60), 'small')
-      if s.target ~= '' then chevron_right(g, W - M - 10, sy + 28, 7) end
+    cb:rect(d + 11, cd + 36, 3, 82, { fill = true })
+    for ce = 1, 2 do
+      local cf, cg = D.route[ce], cd + 8 + (ce - 1) * 100
+      cb:circle(d + 12, cg + 20, 11, { line_width = 3, fill = ce == 1 })
+      aG(cb, d + 36, cg, ce == 1 and 'BUY' or 'SELL', 'small')
+      local ch = Z('medium', cf.price) + 34
+      aG(cb, d + 36, cg + 22, ac(cf.name, 'medium', f - 36 - ch), 'medium')
+      aJ(cb, b - d - 22, cg + 22, cf.price, 'medium')
+      local ci = cf.note ~= '' and (ce == 1 and (cf.note .. ' in stock') or ('wants ' .. cf.note)) or ''
+      aF(cb, d + 36, cg + 50, ac(cf.sub .. (ci ~= '' and (' · ' .. ci) or ''), 'small', f - 60), 'small')
+      if cf.target ~= '' then aR(cb, b - d - 10, cg + 28, 7) end
     end
-    hrule(g, M, y + b.h - 2, CW, 2)
-  elseif b.k == 'fits' then
-    bold(g, M, y + 14, 'How much fits', 'medium')
-    for j, r in ipairs(b.rows) do
-      local ry = y + 52 + (j - 1) * 56
-      text(g, M, ry, r[1], 'small')
-      bold_r(g, W - M, ry - 2, r[2], 'medium')
-      bar(g, M, ry + 28, CW, 12, r[3])
+    aL(cb, d, cd + cc.h - 2, f, 2)
+  elseif cc.k == 'fits' then
+    aG(cb, d, cd + 14, 'How much fits', 'medium')
+    for ce, cf in ipairs(cc.rows) do
+      local cg = cd + 52 + (ce - 1) * 56
+      aF(cb, d, cg, cf[1], 'small')
+      aJ(cb, b - d, cg - 2, cf[2], 'medium')
+      aP(cb, d, cg + 28, f, 12, cf[3])
     end
-    text(g, M, y + 166, fit(b.note, 'small', CW), 'small')
-  elseif b.k == 'range' then
+    aF(cb, d, cd + 166, ac(cc.note, 'small', f), 'small')
+  elseif cc.k == 'range' then
     -- buy prices as dots under the line, sell prices as rings over it
-    bold(g, M, y + 6, 'PRICE RANGE', 'small')
-    text_r(g, W - M, y + 6, 'aUEC per SCU', 'small')
-    local lx, lw, ly = M + 10, CW - 20, y + 74
-    hrule(g, lx, ly - 1, lw, 3)
-    local r = b.r
-    for _k, v in ipairs(r.buys) do g:circle(lx + math.floor((v - r.lo) / (r.hi - r.lo) * lw), ly + 11, 5, { fill = true }) end
-    for _k, v in ipairs(r.sells) do g:circle(lx + math.floor((v - r.lo) / (r.hi - r.lo) * lw), ly - 11, 5, { line_width = 2 }) end
-    text_r(g, W - M, y + 32, 'Sell up to ' .. b.hi, 'small')
-    text(g, M, y + 92, 'Buy from ' .. b.lo, 'small')
-    local s = b.per .. ' per SCU at best'
-    bold(g, idiv(W - width('medium', s), 2), y + 116, s, 'medium')
-  elseif b.k == 'load' then
-    text(g, M, y + 6, fit(b.l, 'small', CW - width('medium', b.v) - 16), 'small')
-    bold_r(g, W - M, y + 4, b.v, 'medium')
-    if b.r then bar(g, M, y + 34, CW, 12, b.r) end
-  elseif b.k == 'rcard' then
-    rrect(g, M, y + 6, CW, 68, 12, { lw = 2 })
-    bold(g, M + 14, y + 14, 'Best route', 'medium')
-    if b.gain ~= '' then bold_r(g, W - M - 34, y + 14, b.gain, 'medium') end
-    text(g, M + 14, y + 44, fit(b.name, 'small', CW - 60), 'small')
-    chevron_right(g, W - M - 16, y + 32, 7)
-  elseif b.k == 'peers' then
-    text(g, M, y + 8, fit(b.t, 'small', CW), 'small')
-  elseif b.k == 'bar' then
-    text(g, M, y + 2, b.l, 'small')
-    bold_r(g, W - M, y, fit(b.v, 'medium', idiv(CW, 2)), 'medium')
-    bar(g, M, y + 28, CW, 14, b.r)
-  elseif b.k == 'head' then
-    local ix = 0
-    if b.ic then ix = 32; det.hicon(g, M, y + 16, b.ic) end
-    bold(g, M + ix, y + 14, b.t, 'medium')
-    if b.right then bold_r(g, W - M, y + 18, b.right, 'small') end
-    if b.pill then pill(g, W - M - pill_w(b.pill), y + 10, b.pill, true) end
-    hrule(g, M, y + 42, CW, 2)
-  elseif b.k == 'same' then
+    aG(cb, d, cd + 6, 'PRICE RANGE', 'small')
+    aH(cb, b - d, cd + 6, 'aUEC per SCU', 'small')
+    local ce, cf, cg = d + 10, f - 20, cd + 74
+    aL(cb, ce, cg - 1, cf, 3)
+    local ch = cc.r
+    for ci, cj in ipairs(ch.buys) do cb:circle(ce + math.floor((cj - ch.lo) / (ch.hi - ch.lo) * cf), cg + 11, 5, { fill = true }) end
+    for ci, cj in ipairs(ch.sells) do cb:circle(ce + math.floor((cj - ch.lo) / (ch.hi - ch.lo) * cf), cg - 11, 5, { line_width = 2 }) end
+    aH(cb, b - d, cd + 32, 'Sell up to ' .. cc.hi, 'small')
+    aF(cb, d, cd + 92, 'Buy from ' .. cc.lo, 'small')
+    local ci = cc.per .. ' per SCU at best'
+    aG(cb, a(b - Z('medium', ci), 2), cd + 116, ci, 'medium')
+  elseif cc.k == 'load' then
+    aF(cb, d, cd + 6, ac(cc.l, 'small', f - Z('medium', cc.v) - 16), 'small')
+    aJ(cb, b - d, cd + 4, cc.v, 'medium')
+    if cc.r then aP(cb, d, cd + 34, f, 12, cc.r) end
+  elseif cc.k == 'rcard' then
+    aK(cb, d, cd + 6, f, 68, 12, { lw = 2 })
+    aG(cb, d + 14, cd + 14, 'Best route', 'medium')
+    if cc.gain ~= '' then aJ(cb, b - d - 34, cd + 14, cc.gain, 'medium') end
+    aF(cb, d + 14, cd + 44, ac(cc.name, 'small', f - 60), 'small')
+    aR(cb, b - d - 16, cd + 32, 7)
+  elseif cc.k == 'peers' then
+    aF(cb, d, cd + 8, ac(cc.t, 'small', f), 'small')
+  elseif cc.k == 'bar' then
+    aF(cb, d, cd + 2, cc.l, 'small')
+    aJ(cb, b - d, cd, ac(cc.v, 'medium', a(f, 2)), 'medium')
+    aP(cb, d, cd + 28, f, 14, cc.r)
+  elseif cc.k == 'head' then
+    local ce = 0
+    if cc.ic then ce = 32; D.hicon(cb, d, cd + 16, cc.ic) end
+    aG(cb, d + ce, cd + 14, cc.t, 'medium')
+    if cc.right then aJ(cb, b - d, cd + 18, cc.right, 'small') end
+    if cc.pill then aN(cb, b - d - aO(cc.pill), cd + 10, cc.pill, true) end
+    aL(cb, d, cd + 42, f, 2)
+  elseif cc.k == 'same' then
     -- one price for every place under it: the price big, "the same at all n" on the right
-    rrect(g, M, y + 10, CW, 100, 14, { lw = 4 })
-    bold(g, M + 18, y + 22, fit(b.t, 'small', CW - 150), 'small')
-    bold(g, M + 18, y + 46, b.price, 40)
-    text(g, M + 26 + width(40, b.price), y + 46 + line_h(40) - 22, '/SCU', 'small')
-    text_r(g, W - M - 18, y + 26, 'the same at', 'small')
-    bold_r(g, W - M - 18, y + 52, 'all ' .. b.n, 'large')
-  elseif b.k == 'kv2' then
+    aK(cb, d, cd + 10, f, 100, 14, { lw = 4 })
+    aG(cb, d + 18, cd + 22, ac(cc.t, 'small', f - 150), 'small')
+    aG(cb, d + 18, cd + 46, cc.price, 40)
+    aF(cb, d + 26 + Z(40, cc.price), cd + 46 + aa(40) - 22, '/SCU', 'small')
+    aH(cb, b - d - 18, cd + 26, 'the same at', 'small')
+    aJ(cb, b - d - 18, cd + 52, 'all ' .. cc.n, 'large')
+  elseif cc.k == 'kv2' then
     -- two stats side by side, a thin line between them; or one long one across
-    local cw = idiv(CW, 2)
-    text(g, M, y + 4, fit(b.a.l, 'small', b.short and cw - 14 or CW), 'small')
-    if b.a.vl then
-      for j, l in ipairs(b.a.vl) do bold(g, M, y + 26 + (j - 1) * 26, l, 'medium') end
-    else bold(g, M, y + 26, fit(b.a.v, 'medium', cw - 14), 'medium') end
-    if b.b then
-      g:line(M + cw, y + 6, M + cw, y + b.h - 10)
-      text(g, M + cw + 14, y + 4, fit(b.b.l, 'small', cw - 14), 'small')
-      bold(g, M + cw + 14, y + 26, fit(b.b.v, 'medium', cw - 14), 'medium')
+    local ce = a(f, 2)
+    aF(cb, d, cd + 4, ac(cc.a.l, 'small', cc.short and ce - 14 or f), 'small')
+    if cc.a.vl then
+      for cf, cg in ipairs(cc.a.vl) do aG(cb, d, cd + 26 + (cf - 1) * 26, cg, 'medium') end
+    else aG(cb, d, cd + 26, ac(cc.a.v, 'medium', ce - 14), 'medium') end
+    if cc.b then
+      cb:line(d + ce, cd + 6, d + ce, cd + cc.h - 10)
+      aF(cb, d + ce + 14, cd + 4, ac(cc.b.l, 'small', ce - 14), 'small')
+      aG(cb, d + ce + 14, cd + 26, ac(cc.b.v, 'medium', ce - 14), 'medium')
     end
-    dashed(g, M, y + b.h - 4, CW)
-  elseif b.k == 'p' then
-    text(g, M, y + 2, b.t, 'small')
-  elseif b.k == 'lobtn' then
-    draw_lobtn(g, b, y)
-  elseif b.k == 'btns2' then
+    aM(cb, d, cd + cc.h - 4, f)
+  elseif cc.k == 'p' then
+    aF(cb, d, cd + 2, cc.t, 'small')
+  elseif cc.k == 'lobtn' then
+    b0(cb, cc, cd)
+  elseif cc.k == 'btns2' then
     -- Loadout and Where to buy as two cards: icon and label, the summary under them
-    local cw = idiv(CW - 10, 2)
-    for j = 0, 1 do
-      local x = M + j * (cw + 10)
-      rrect(g, x, y + 6, cw, 66, 12, { lw = 2 })
-      if j == 0 then lo.icon(g, x + 10, y + 14)
+    local ce = a(f - 10, 2)
+    for cf = 0, 1 do
+      local cg = d + cf * (ce + 10)
+      aK(cb, cg, cd + 6, ce, 66, 12, { lw = 2 })
+      if cf == 0 then bY.icon(cb, cg + 10, cd + 14)
       else
-        local tx, ty = x + 10, y + 15
-        g:polyline({ tx + 2, ty + 4, tx + 13, ty + 4, tx + 24, ty + 13, tx + 13, ty + 24, tx + 2, ty + 13, tx + 2, ty + 4 })
-        g:polyline({ tx + 3, ty + 5, tx + 13, ty + 5, tx + 23, ty + 13, tx + 13, ty + 23, tx + 3, ty + 13, tx + 3, ty + 5 })
-        g:circle(tx + 8, ty + 10, 2, { fill = true })
+        local ch, ci = cg + 10, cd + 15
+        cb:polyline({ ch + 2, ci + 4, ch + 13, ci + 4, ch + 24, ci + 13, ch + 13, ci + 24, ch + 2, ci + 13, ch + 2, ci + 4 })
+        cb:polyline({ ch + 3, ci + 5, ch + 13, ci + 5, ch + 23, ci + 13, ch + 13, ci + 23, ch + 3, ci + 13, ch + 3, ci + 5 })
+        cb:circle(ch + 8, ci + 10, 2, { fill = true })
       end
-      local label = j == 0 and 'Loadout' or 'Where to buy'
-      bold(g, x + 42, y + 15, fit(label, 'medium', cw - 64), 'medium')
-      text(g, x + 12, y + 44, fit(j == 0 and b.lo or b.buy, 'small', cw - 24), 'small')
-      chevron_right(g, x + cw - 16, y + 20, 6)
+      local ch = cf == 0 and 'Loadout' or 'Where to buy'
+      aG(cb, cg + 42, cd + 15, ac(ch, 'medium', ce - 64), 'medium')
+      aF(cb, cg + 12, cd + 44, ac(cf == 0 and cc.lo or cc.buy, 'small', ce - 24), 'small')
+      aR(cb, cg + ce - 16, cd + 20, 6)
     end
-  elseif b.k == 'buybtn' then
+  elseif cc.k == 'buybtn' then
     -- the Where to buy button: a price tag, the label, how many shops and the cheapest price
-    rrect(g, M, y + 6, CW, 44, 12, { lw = 2 })
-    local tx, ty = M + 12, y + 15
-    g:polyline({ tx + 2, ty + 4, tx + 13, ty + 4, tx + 24, ty + 13, tx + 13, ty + 24, tx + 2, ty + 13, tx + 2, ty + 4 })
-    g:polyline({ tx + 3, ty + 5, tx + 13, ty + 5, tx + 23, ty + 13, tx + 13, ty + 23, tx + 3, ty + 13, tx + 3, ty + 5 })
-    g:circle(tx + 8, ty + 10, 2, { fill = true })
-    bold(g, M + 48, y + 16, 'Where to buy', 'medium')
-    local sx = M + 48 + width('medium', 'Where to buy') + 14
-    text(g, sx, y + 19, fit(b.summary, 'small', W - M - 34 - sx), 'small')
-    chevron_right(g, W - M - 18, y + 20, 7)
-  elseif b.k == 'chips' then
-    bold(g, M, y + 4, b.label, 'medium')
-    text_r(g, W - M, y + 8, tostring(b.n), 'small')
-    hrule(g, M, y + 32, CW, 2)
-    for _j, c in ipairs(b.cs) do
-      local cx, cy = M + c.x, y + 40 + c.row * 36
-      if c.hot then pill(g, cx, cy, c.t, true, 'small', 28)
+    aK(cb, d, cd + 6, f, 44, 12, { lw = 2 })
+    local ce, cf = d + 12, cd + 15
+    cb:polyline({ ce + 2, cf + 4, ce + 13, cf + 4, ce + 24, cf + 13, ce + 13, cf + 24, ce + 2, cf + 13, ce + 2, cf + 4 })
+    cb:polyline({ ce + 3, cf + 5, ce + 13, cf + 5, ce + 23, cf + 13, ce + 13, cf + 23, ce + 3, cf + 13, ce + 3, cf + 5 })
+    cb:circle(ce + 8, cf + 10, 2, { fill = true })
+    aG(cb, d + 48, cd + 16, 'Where to buy', 'medium')
+    local cg = d + 48 + Z('medium', 'Where to buy') + 14
+    aF(cb, cg, cd + 19, ac(cc.summary, 'small', b - d - 34 - cg), 'small')
+    aR(cb, b - d - 18, cd + 20, 7)
+  elseif cc.k == 'chips' then
+    aG(cb, d, cd + 4, cc.label, 'medium')
+    aH(cb, b - d, cd + 8, tostring(cc.n), 'small')
+    aL(cb, d, cd + 32, f, 2)
+    for ce, cf in ipairs(cc.cs) do
+      local cg, ch = d + cf.x, cd + 40 + cf.row * 36
+      if cf.hot then aN(cb, cg, ch, cf.t, true, 'small', 28)
       else
-        rrect(g, cx, cy, c.w, 28, 14, { lw = 2 })
-        text(g, cx + 12, cy + 4, c.t, 'small')
+        aK(cb, cg, ch, cf.w, 28, 14, { lw = 2 })
+        aF(cb, cg + 12, ch + 4, cf.t, 'small')
       end
-      if c.cave then
+      if cf.cave then
         -- a cave: an arch on the ground
-        local ax = cx + c.w - 30
-        g:arc(ax + 9, cy + 14, 8, 180, 360, { line_width = 2 })
-        g:line(ax + 1, cy + 14, ax + 1, cy + 22); g:line(ax + 17, cy + 14, ax + 17, cy + 22)
-        g:line(ax - 1, cy + 22, ax + 19, cy + 22)
+        local ci = cg + cf.w - 30
+        cb:arc(ci + 9, ch + 14, 8, 180, 360, { line_width = 2 })
+        cb:line(ci + 1, ch + 14, ci + 1, ch + 22); cb:line(ci + 17, ch + 14, ci + 17, ch + 22)
+        cb:line(ci - 1, ch + 22, ci + 19, ch + 22)
       end
-      if c.hot or c.cave then det.leg_on = true end
+      if cf.hot or cf.cave then D.leg_on = true end
     end
-  elseif b.k == 'kcard' then
-    rrect(g, M, y + 4, CW, b.h - 14, 12, { lw = 2 })
-    bold(g, M + 14, y + 14, 'KEYS', 'small')
-    for j, raw in ipairs(b.keys) do
-      local kb = key_block(raw)
-      local r = kb.rows[1]
-      local ky = y + 42 + (j - 1) * 36
-      if r then draw_alts(g, W - M - 14 - r.w, ky, r.alts) end
-      text(g, M + 14, ky + 4, fit(kb.label, 'small', CW - 40 - (r and r.w or 0)), 'small')
+  elseif cc.k == 'kcard' then
+    aK(cb, d, cd + 4, f, cc.h - 14, 12, { lw = 2 })
+    aG(cb, d + 14, cd + 14, 'KEYS', 'small')
+    for ce, cf in ipairs(cc.keys) do
+      local cg = bd(cf)
+      local ch = cg.rows[1]
+      local ci = cd + 42 + (ce - 1) * 36
+      if ch then be(cb, b - d - 14 - ch.w, ci, ch.alts) end
+      aF(cb, d + 14, ci + 4, ac(cg.label, 'small', f - 40 - (ch and ch.w or 0)), 'small')
     end
-  elseif b.k == 'kpair' then
-    bold(g, M, y + 20, fit(b.base, 'medium', 130), 'medium')
-    text(g, M + 140, y + 9, b.d1, 'small')
-    text(g, M + 140, y + 41, b.d2, 'small')
-    local r1, r2 = key_block(b.raw1).rows[1], key_block(b.raw2).rows[1]
-    draw_alts(g, W - M - r1.w, y + 5, r1.alts)
-    draw_alts(g, W - M - r2.w, y + 37, r2.alts)
-    dashed(g, M, y + b.h - 3, CW)
-  elseif b.k == 'link' and b.shop then
-    local s = b.shop
-    bold(g, M, y + 6, fit(b.name, 'medium', CW - 100), 'medium')
-    bold_r(g, W - M - 24, y + 2, s.n, 'large')
-    text_r(g, W - M - 24, y + 38, 'items', 'small')
-    local x = M
-    if s.where ~= '' then
-      local wt = fit(s.where, 'small', 180)
-      text(g, x, y + 40, wt, 'small')
-      x = x + width('small', wt) + 10
+  elseif cc.k == 'kpair' then
+    aG(cb, d, cd + 20, ac(cc.base, 'medium', 130), 'medium')
+    aF(cb, d + 140, cd + 9, cc.d1, 'small')
+    aF(cb, d + 140, cd + 41, cc.d2, 'small')
+    local ce, cf = bd(cc.raw1).rows[1], bd(cc.raw2).rows[1]
+    be(cb, b - d - ce.w, cd + 5, ce.alts)
+    be(cb, b - d - cf.w, cd + 37, cf.alts)
+    aM(cb, d, cd + cc.h - 3, f)
+  elseif cc.k == 'link' and cc.shop then
+    local ce = cc.shop
+    aG(cb, d, cd + 6, ac(cc.name, 'medium', f - 100), 'medium')
+    aJ(cb, b - d - 24, cd + 2, ce.n, 'large')
+    aH(cb, b - d - 24, cd + 38, 'items', 'small')
+    local cf = d
+    if ce.where ~= '' then
+      local cg = ac(ce.where, 'small', 180)
+      aF(cb, cf, cd + 40, cg, 'small')
+      cf = cf + Z('small', cg) + 10
     end
-    for _j, k in ipairs(s.kinds) do
-      local w = width('small', k) + 18
-      if x + w > W - M - 80 then break end
-      rrect(g, x, y + 38, w, 24, 12, { lw = 2 })
-      text(g, x + 9, y + 40, k, 'small')
-      x = x + w + 6
+    for cg, ch in ipairs(ce.kinds) do
+      local ci = Z('small', ch) + 18
+      if cf + ci > b - d - 80 then break end
+      aK(cb, cf, cd + 38, ci, 24, 12, { lw = 2 })
+      aF(cb, cf + 9, cd + 40, ch, 'small')
+      cf = cf + ci + 6
     end
-    chevron_right(g, W - M - 10, y + 26, 7)
-    hrule(g, M, y + b.h - 2, CW, 1)
-  elseif b.k == 'link' and b.short then
+    aR(cb, b - d - 10, cd + 26, 7)
+    aL(cb, d, cd + cc.h - 2, f, 1)
+  elseif cc.k == 'link' and cc.short then
     -- one line: the name and a chevron (the price is in the card above)
-    bold(g, M, y + 8, fit(b.name, 'medium', CW - 30), 'medium')
-    if b.target ~= '' then chevron_right(g, W - M - 10, y + 18, 7) end
-    dashed(g, M, y + b.h - 3, CW)
-  elseif b.k == 'link' then
+    aG(cb, d, cd + 8, ac(cc.name, 'medium', f - 30), 'medium')
+    if cc.target ~= '' then aR(cb, b - d - 10, cd + 18, 7) end
+    aM(cb, d, cd + cc.h - 3, f)
+  elseif cc.k == 'link' then
     -- a price on the right (Trade: aUEC per SCU, with the stock under it)
-    local go_on = b.target ~= ''
-    local rx = W - M - (go_on and 22 or 0)
-    local pw = (b.price ~= '') and (width('medium', b.price) + 12) or 0
-    local yours = b.note == 'Yours'
-    local nw = (b.note ~= '' and not yours) and (width('small', b.note) + 12) or 0
-    local nm = fit(b.name, 'medium', CW - 30 - pw - (yours and 80 or 0))
-    bold(g, M, y + 6, nm, 'medium')
-    if yours then pill(g, M + width('medium', nm) + 10, y + 5, 'Yours', true, 'small', 26) end
-    text(g, M, y + 36, fit(b.sub, 'small', CW - 30 - nw - (b.rb and 110 or 0)), 'small')
-    if pw > 0 then bold_r(g, rx, y + 6, b.price, 'medium') end
-    if nw > 0 then text_r(g, rx, y + 36, b.note, 'small') end
-    if yours then nw = 0 end
-    if go_on then chevron_right(g, W - M - 10, y + 24, 7) end
-    if b.rb then bar(g, rx - 100, y + 40, 100, 10, b.rb) end
-    hrule(g, M, y + b.h - 2, CW, 1)
-  elseif b.k == 'key' then
-    b = key_block(b.raw)
-    local dy
-    if b.inline then
-      text(g, M, y + 9, b.lines[1], 'small')
-      draw_alts(g, W - M - b.rows[1].w, y + 5, b.rows[1].alts)
-      dy = y + 38
+    local ce = cc.target ~= ''
+    local cf = b - d - (ce and 22 or 0)
+    local cg = (cc.price ~= '') and (Z('medium', cc.price) + 12) or 0
+    local ch = cc.note == 'Yours'
+    local ci = (cc.note ~= '' and not ch) and (Z('small', cc.note) + 12) or 0
+    local cj = ac(cc.name, 'medium', f - 30 - cg - (ch and 80 or 0))
+    aG(cb, d, cd + 6, cj, 'medium')
+    if ch then aN(cb, d + Z('medium', cj) + 10, cd + 5, 'Yours', true, 'small', 26) end
+    aF(cb, d, cd + 36, ac(cc.sub, 'small', f - 30 - ci - (cc.rb and 110 or 0)), 'small')
+    if cg > 0 then aJ(cb, cf, cd + 6, cc.price, 'medium') end
+    if ci > 0 then aH(cb, cf, cd + 36, cc.note, 'small') end
+    if ch then ci = 0 end
+    if ce then aR(cb, b - d - 10, cd + 24, 7) end
+    if cc.rb then aP(cb, cf - 100, cd + 40, 100, 10, cc.rb) end
+    aL(cb, d, cd + cc.h - 2, f, 1)
+  elseif cc.k == 'key' then
+    cc = bd(cc.raw)
+    local ce
+    if cc.inline then
+      aF(cb, d, cd + 9, cc.lines[1], 'small')
+      be(cb, b - d - cc.rows[1].w, cd + 5, cc.rows[1].alts)
+      ce = cd + 38
     else
-      for j, l in ipairs(b.lines) do text(g, M, y + 8 + (j - 1) * 24, l, 'small') end
-      local ry = y + 8 + #b.lines * 24 + 2
-      for j, r in ipairs(b.rows) do draw_alts(g, M, ry + (j - 1) * 34, r.alts) end
-      dy = ry + #b.rows * 34 + 2
+      for cf, cg in ipairs(cc.lines) do aF(cb, d, cd + 8 + (cf - 1) * 24, cg, 'small') end
+      local cf = cd + 8 + #cc.lines * 24 + 2
+      for cg, ch in ipairs(cc.rows) do be(cb, d, cf + (cg - 1) * 34, ch.alts) end
+      ce = cf + #cc.rows * 34 + 2
     end
-    for j, l in ipairs(b.desc) do text(g, M + 12, dy + (j - 1) * 22, l, 'small') end
-    dashed(g, M, y + b.h - 3, CW)
+    for cf, cg in ipairs(cc.desc) do aF(cb, d + 12, ce + (cf - 1) * 22, cg, 'small') end
+    aM(cb, d, cd + cc.h - 3, f)
   end
 end
 
 -- section heading icons, 22 px: shield, flight (a delta), arrow, target, bars, info
-det.hicon = function(g, x, y, k)
-  if k == 'shield' then
-    g:polygon({ x + 11, y, x + 22, y + 4, x + 19, y + 16, x + 11, y + 22, x + 3, y + 16, x, y + 4 }, { line_width = 2 })
-  elseif k == 'flight' then
-    g:polygon({ x + 11, y, x + 22, y + 22, x + 11, y + 16, x, y + 22 }, { line_width = 2 })
-  elseif k == 'arrow' then
-    g:rect(x, y + 10, 20, 3, { fill = true })
-    g:polyline({ x + 13, y + 3, x + 21, y + 11, x + 13, y + 19 })
-    g:polyline({ x + 13, y + 4, x + 20, y + 11, x + 13, y + 18 })
-  elseif k == 'target' then
-    g:circle(x + 11, y + 11, 10, { line_width = 2 })
-    g:circle(x + 11, y + 11, 3, { fill = true })
-  elseif k == 'box' then
-    g:rect(x + 1, y + 4, 20, 17, { line_width = 2 })
-    g:rect(x + 1, y + 10, 20, 2, { fill = true })
-  elseif k == 'coin' then
-    g:circle(x + 11, y + 11, 10, { line_width = 2 })
-    g:rect(x + 8, y + 6, 7, 2, { fill = true }); g:rect(x + 8, y + 10, 7, 2, { fill = true }); g:rect(x + 8, y + 14, 7, 2, { fill = true })
-    g:rect(x + 7, y + 6, 2, 6, { fill = true }); g:rect(x + 14, y + 10, 2, 6, { fill = true })
-  elseif k == 'bars' then
-    for i = 0, 2 do g:rect(x + 2 + i * 7, y + 14 - i * 6, 5, 8 + i * 6, { fill = true }) end
+D.hicon = function(cb, cc, cd, ce)
+  if ce == 'shield' then
+    cb:polygon({ cc + 11, cd, cc + 22, cd + 4, cc + 19, cd + 16, cc + 11, cd + 22, cc + 3, cd + 16, cc, cd + 4 }, { line_width = 2 })
+  elseif ce == 'flight' then
+    cb:polygon({ cc + 11, cd, cc + 22, cd + 22, cc + 11, cd + 16, cc, cd + 22 }, { line_width = 2 })
+  elseif ce == 'arrow' then
+    cb:rect(cc, cd + 10, 20, 3, { fill = true })
+    cb:polyline({ cc + 13, cd + 3, cc + 21, cd + 11, cc + 13, cd + 19 })
+    cb:polyline({ cc + 13, cd + 4, cc + 20, cd + 11, cc + 13, cd + 18 })
+  elseif ce == 'target' then
+    cb:circle(cc + 11, cd + 11, 10, { line_width = 2 })
+    cb:circle(cc + 11, cd + 11, 3, { fill = true })
+  elseif ce == 'box' then
+    cb:rect(cc + 1, cd + 4, 20, 17, { line_width = 2 })
+    cb:rect(cc + 1, cd + 10, 20, 2, { fill = true })
+  elseif ce == 'coin' then
+    cb:circle(cc + 11, cd + 11, 10, { line_width = 2 })
+    cb:rect(cc + 8, cd + 6, 7, 2, { fill = true }); cb:rect(cc + 8, cd + 10, 7, 2, { fill = true }); cb:rect(cc + 8, cd + 14, 7, 2, { fill = true })
+    cb:rect(cc + 7, cd + 6, 2, 6, { fill = true }); cb:rect(cc + 14, cd + 10, 2, 6, { fill = true })
+  elseif ce == 'bars' then
+    for cf = 0, 2 do cb:rect(cc + 2 + cf * 7, cd + 14 - cf * 6, 5, 8 + cf * 6, { fill = true }) end
   else
-    g:circle(x + 11, y + 11, 10, { line_width = 2 })
-    g:rect(x + 10, y + 9, 3, 8, { fill = true })
-    g:rect(x + 10, y + 4, 3, 3, { fill = true })
+    cb:circle(cc + 11, cd + 11, 10, { line_width = 2 })
+    cb:rect(cc + 10, cd + 9, 3, 8, { fill = true })
+    cb:rect(cc + 10, cd + 4, 3, 3, { fill = true })
   end
 end
 
-local function draw_detail(g)
-  local saved = fav_index(det.key, det.title) ~= nil
-  header(g, det.cat, nil, true)
-  if not det.virt then star(g, W - M - 14, 34, 14, saved) end
-  if det.key ~= 'guide' and det.key ~= 'atlas' and det.key ~= 'trade' and not det.virt then draw_cmp_icon(g, W - M - 82, 19, cmp_index(det.key, det.title) ~= nil) end
-  if det.key == 'ships' or det.key == 'ground' then draw_hangar(g, W - M - 150, 20, fleet_index(det.key, det.title) ~= nil) end
+local function cb(cc)
+  local cd = aE(D.key, D.title) ~= nil
+  aU(cc, D.cat, nil, true)
+  if not D.virt then aS(cc, b - d - 14, 34, 14, cd) end
+  if D.key ~= 'guide' and D.key ~= 'atlas' and D.key ~= 'trade' and not D.virt then bU(cc, b - d - 82, 19, bH(D.key, D.title) ~= nil) end
+  if D.key == 'ships' or D.key == 'ground' then S(cc, b - d - 150, 20, L(D.key, D.title) ~= nil) end
   -- page segments under the rule
-  local n = #det.pages
-  if n > 1 then
-    local sw = idiv((CW - (n - 1) * 6), n)
-    for k = 1, n do
-      rrect(g, M + (k - 1) * (sw + 6), 74, sw, 8, 4, { fill = k <= det.page, lw = 2 })
+  local ce = #D.pages
+  if ce > 1 then
+    local cf = a((f - (ce - 1) * 6), ce)
+    for cg = 1, ce do
+      aK(cc, d + (cg - 1) * (cf + 6), 74, cf, 8, 4, { fill = cg <= D.page, lw = 2 })
     end
   end
-  local y = BODY_TOP
-  det.hits = {}
-  for _k, i in ipairs(det.pages[det.page] or {}) do
-    local b = det.blocks[i]
-    if b.k == 'lobtn' then det.hits[#det.hits + 1] = { y = y + 6, h = 44, act = 'loadout' } end
-    if b.k == 'buybtn' then det.hits[#det.hits + 1] = { y = y + 6, h = 44, act = 'link', target = 'buy' } end
-    if b.k == 'btns2' then
-      local cw = idiv(CW - 10, 2)
-      det.hits[#det.hits + 1] = { y = y + 6, h = 66, x = M, w = cw + 5, act = 'loadout' }
-      det.hits[#det.hits + 1] = { y = y + 6, h = 66, x = M + cw + 5, w = cw + 5, act = 'link', target = 'buy' }
+  local cf = n
+  D.hits = {}
+  for cg, ch in ipairs(D.pages[D.page] or {}) do
+    local ci = D.blocks[ch]
+    if ci.k == 'lobtn' then D.hits[#D.hits + 1] = { y = cf + 6, h = 44, act = 'loadout' } end
+    if ci.k == 'buybtn' then D.hits[#D.hits + 1] = { y = cf + 6, h = 44, act = 'link', target = 'buy' } end
+    if ci.k == 'btns2' then
+      local cj = a(f - 10, 2)
+      D.hits[#D.hits + 1] = { y = cf + 6, h = 66, x = d, w = cj + 5, act = 'loadout' }
+      D.hits[#D.hits + 1] = { y = cf + 6, h = 66, x = d + cj + 5, w = cj + 5, act = 'link', target = 'buy' }
     end
-    if b.k == 'rcard' and b.target ~= '' then det.hits[#det.hits + 1] = { y = y + 6, h = 68, act = 'link', target = b.target } end
-    if b.k == 'journey' then
-      for j = 1, 2 do
-        local t = det.route[j].target
-        if t ~= '' then det.hits[#det.hits + 1] = { y = y + 8 + (j - 1) * 100, h = 90, act = 'link', target = t } end
+    if ci.k == 'rcard' and ci.target ~= '' then D.hits[#D.hits + 1] = { y = cf + 6, h = 68, act = 'link', target = ci.target } end
+    if ci.k == 'journey' then
+      for cj = 1, 2 do
+        local ck = D.route[cj].target
+        if ck ~= '' then D.hits[#D.hits + 1] = { y = cf + 8 + (cj - 1) * 100, h = 90, act = 'link', target = ck } end
       end
     end
-    if b.k == 'link' and b.target ~= '' then det.hits[#det.hits + 1] = { y = y, h = b.h, act = 'link', target = b.target } end
-    draw_block(g, b, y)
-    y = y + b.h
+    if ci.k == 'link' and ci.target ~= '' then D.hits[#D.hits + 1] = { y = cf, h = ci.h, act = 'link', target = ci.target } end
+    ca(cc, ci, cf)
+    cf = cf + ci.h
   end
-  if status then text(g, M, PAGER_Y - 30, fit(status, 'small', CW), 'small') end
-  pager(g, det.page, math.max(1, n))
-  local owned = (det.key == 'ships' or det.key == 'ground') and fleet_index(det.key, det.title) ~= nil
-  footer(g, det.key == 'party' and 'Tap a terminal for the Atlas'
-    or det.key == 'money' and 'Tap a ship for its page'
-    or det.route and 'Tap a terminal to open it'
-    or det.leg_on and 'Black: high value · arch: only in caves'
-    or owned and 'In My fleet (Saved tab) · hangar to remove' or saved and 'Saved · tap the star to remove' or 'Tap the star to save')
-  det.leg_on = nil
+  if z then aF(cc, d, h - 30, ac(z, 'small', f), 'small') end
+  aW(cc, D.page, math.max(1, ce))
+  local cg = (D.key == 'ships' or D.key == 'ground') and L(D.key, D.title) ~= nil
+  aV(cc, D.key == 'party' and 'Tap a terminal for the Atlas'
+    or D.key == 'money' and 'Tap a ship for its page'
+    or D.route and 'Tap a terminal to open it'
+    or D.leg_on and 'Black: high value · arch: only in caves'
+    or cg and 'In My fleet (Saved tab) · hangar to remove' or cd and 'Saved · tap the star to remove' or 'Tap the star to save')
+  D.leg_on = nil
 end
 
 ------------------------------------------------------------------ updates
@@ -4560,601 +4560,614 @@ end
 -- On the X4 Pro (net permission) the app downloads the changed data files into its own storage and
 -- reads them in place of the package's; the app's code itself is updated by the store. A host that
 -- can update the whole app (the KOReader plugin: ctx.host_update) does it its own way.
-local upd, can_update, load_overrides, check_update, download_update
+local cc, cd, ce, cf, cg
 do
 
-local UPDATE_URL = 'https://raw.githubusercontent.com/DanZ0RR/versecodex.koplugin/main/'
-local DATA_FORMAT = 3      -- 3: repeated sub-lines stored once (u_<key>.tsv)
-upd = { state = 'idle', text = nil, btn = nil }
+local ch = 'https://raw.githubusercontent.com/DanZ0RR/versecodex.koplugin/main/'
+local ci = 3      -- 3: repeated sub-lines stored once (u_<key>.tsv)
+cc = { state = 'idle', text = nil, btn = nil }
 
-can_update = function()
-  local ok, f = pcall(function() return ctx.host_update end)
-  if ok and type(f) == 'function' then return 'host' end
-  local ok2, n = pcall(function() return ctx.net end)
-  if ok2 and n ~= nil then return 'net' end
+cd = function()
+  local cj, ck = pcall(function() return ctx.host_update end)
+  if cj and type(ck) == 'function' then return 'host' end
+  local cl, cm = pcall(function() return ctx.net end)
+  if cl and cm ~= nil then return 'net' end
   return nil
 end
 
-local function parse_manifest(s)
-  local m = { files = {}, order = {} }
-  for line in (s or ''):gmatch('[^\n]+') do
-    local f = split(line, '\t')
-    if f[1] == 'V' and f[2] == 'app' then m.app = f[3]
-    elseif f[1] == 'V' and f[2] == 'data' then m.stamp, m.game, m.format = f[3] or '', f[4] or '', tonumber(f[5]) or 0
-    elseif f[1] == 'F' and f[2] then
-      m.files[f[2]] = { size = tonumber(f[3]) or -1, sha1 = f[4] or '' }
-      m.order[#m.order + 1] = f[2]
+local function cj(ck)
+  local cl = { files = {}, order = {} }
+  for cm in (ck or ''):gmatch('[^\n]+') do
+    local cn = ae(cm, '\t')
+    if cn[1] == 'V' and cn[2] == 'app' then cl.app = cn[3]
+    elseif cn[1] == 'V' and cn[2] == 'data' then cl.stamp, cl.game, cl.format = cn[3] or '', cn[4] or '', tonumber(cn[5]) or 0
+    elseif cn[1] == 'F' and cn[2] then
+      cl.files[cn[2]] = { size = tonumber(cn[3]) or -1, sha1 = cn[4] or '' }
+      cl.order[#cl.order + 1] = cn[2]
     end
   end
-  return m
+  return cl
 end
 
-local function newer(a, b)   -- version a > version b ("1.10.0" > "1.9.2")
-  local x, y = split(a or '0', '.'), split(b or '0', '.')
-  for i = 1, math.max(#x, #y) do
-    local p, q = tonumber(x[i]) or 0, tonumber(y[i]) or 0
-    if p ~= q then return p > q end
+local function ck(cl, cm)   -- version a > version b ("1.10.0" > "1.9.2")
+  local cn, co = ae(cl or '0', '.'), ae(cm or '0', '.')
+  for cp = 1, math.max(#cn, #co) do
+    local cq, cr = tonumber(cn[cp]) or 0, tonumber(co[cp]) or 0
+    if cq ~= cr then return cq > cr end
   end
   return false
 end
 
 -- which downloaded files to use; a package at least as new as the download (a store update) wins
-load_overrides = function()
-  override, override_sha, override_stamp, override_gen = {}, {}, nil, nil
-  local s = store_read('active.tsv')
-  if not s then return end
-  local own = parse_manifest(pkg_read_raw('update.tsv'))
-  local stamp, gen, map, shas = nil, nil, {}, {}
-  for line in s:gmatch('[^\n]+') do
-    local f = split(line, '\t')
-    if f[1] == 'S' then stamp, gen = f[2], f[3]
-    elseif f[1] == 'O' and f[3] then map[f[2]] = f[3]; shas[f[2]] = f[4] or '' end
+ce = function()
+  ai, aj, ak, al = {}, {}, nil, nil
+  local cl = ah('active.tsv')
+  if not cl then return end
+  local cm = cj(ag('update.tsv'))
+  local cn, co, cp, cq = nil, nil, {}, {}
+  for cr in cl:gmatch('[^\n]+') do
+    local cs = ae(cr, '\t')
+    if cs[1] == 'S' then cn, co = cs[2], cs[3]
+    elseif cs[1] == 'O' and cs[3] then cp[cs[2]] = cs[3]; cq[cs[2]] = cs[4] or '' end
   end
-  if not stamp or (own.stamp and own.stamp >= stamp) then
-    for _n, st in pairs(map) do pcall(function() ctx.storage:remove(st) end) end
+  if not cn or (cm.stamp and cm.stamp >= cn) then
+    for cr, cs in pairs(cp) do pcall(function() ctx.storage:remove(cs) end) end
     pcall(function() ctx.storage:remove('active.tsv') end)
     return
   end
-  override, override_sha, override_stamp, override_gen = map, shas, stamp, gen
+  ai, aj, ak, al = cp, cq, cn, co
 end
 
-local function http_get(url, fn)
+local function cl(cm, cn)
   local ok, e = pcall(function()
-    ctx.net:request({ url = url, method = 'GET', timeout_ms = 30000 }, function(_c, resp)
-      local code = (type(resp) == 'table') and tonumber(resp.status or resp.status_code or resp.code) or nil
-      local body = (type(resp) == 'table') and resp.body or nil
-      if type(body) == 'string' and (code == nil or code == 200) then fn(body)
-      else fn(nil, code and ('HTTP ' .. code) or 'no answer') end
+    ctx.net:request({ url = cm, method = 'GET', timeout_ms = 30000 }, function(co, cp)
+      local cq = (type(cp) == 'table') and tonumber(cp.status or cp.status_code or cp.code) or nil
+      local cr = (type(cp) == 'table') and cp.body or nil
+      if type(cr) == 'string' and (cq == nil or cq == 200) then cn(cr)
+      else cn(nil, cq and ('HTTP ' .. cq) or 'no answer') end
     end)
   end)
-  if not ok then fn(nil, tostring(e)) end
+  if not ok then cn(nil, tostring(e)) end
 end
 
-local function sha1_of(s)
-  local ok, h = pcall(function() return ctx.hash:sha1(s) end)
-  if not ok or type(h) ~= 'string' then return nil end
-  if #h == 20 then h = h:gsub('.', function(c) return string.format('%02x', c:byte()) end) end
-  return h:lower()
+local function cm(cn)
+  local co, cp = pcall(function() return ctx.hash:sha1(cn) end)
+  if not co or type(cp) ~= 'string' then return nil end
+  if #cp == 20 then cp = cp:gsub('.', function(cq) return string.format('%02x', cq:byte()) end) end
+  return cp:lower()
 end
 
-local function mb(n)
-  if n < 1e6 then return math.max(1, math.floor(n / 1000 + 0.5)) .. ' KB' end
-  return string.format('%.1f MB', n / 1e6)
+local function cn(co)
+  if co < 1e6 then return math.max(1, math.floor(co / 1000 + 0.5)) .. ' KB' end
+  return string.format('%.1f MB', co / 1e6)
 end
 
-local function upd_fail(msg) upd.state, upd.text = 'error', msg; refresh() end
+local function co(cp) cc.state, cc.text = 'error', cp; ap() end
 
-check_update = function()
-  if can_update() == 'host' then pcall(function() ctx:host_update() end); return end
-  upd.state, upd.text = 'checking', 'Checking for a new catalog...'
-  refresh()
+cf = function()
+  if cd() == 'host' then pcall(function() ctx:host_update() end); return end
+  cc.state, cc.text = 'checking', 'Checking for a new catalog...'
+  ap()
   pcall(function() ctx.net:keep_wifi(120000) end)
-  http_get(UPDATE_URL .. 'update.tsv', function(body, err)
-    if not body then upd_fail('No connection (' .. tostring(err) .. ').'); return end
-    local remote = parse_manifest(body)
-    local own = parse_manifest(pkg_read_raw('update.tsv'))
-    local cur = override_stamp or own.stamp or ''
-    local app_note = (remote.app and own.app and newer(remote.app, own.app)) and (' App ' .. remote.app .. ' is out: update it from the store.') or ''
-    if not remote.stamp then upd_fail('The update list could not be read.'); return end
-    if (remote.format or 0) > DATA_FORMAT then
-      upd_fail('The new catalog needs a newer app.' .. app_note)
+  cl(ch .. 'update.tsv', function(cp, cq)
+    if not cp then co('No connection (' .. tostring(cq) .. ').'); return end
+    local cr = cj(cp)
+    local cs = cj(ag('update.tsv'))
+    local ct = ak or cs.stamp or ''
+    local cu = (cr.app and cs.app and ck(cr.app, cs.app)) and (' App ' .. cr.app .. ' is out: update it from the store.') or ''
+    if not cr.stamp then co('The update list could not be read.'); return end
+    if (cr.format or 0) > ci then
+      co('The new catalog needs a newer app.' .. cu)
       return
     end
-    if remote.stamp <= cur then
-      upd.state, upd.text = 'idle', 'The catalog is up to date (' .. (meta.game or '') .. ').' .. app_note
-      refresh()
+    if cr.stamp <= ct then
+      cc.state, cc.text = 'idle', 'The catalog is up to date (' .. (v.game or '') .. ').' .. cu
+      ap()
       return
     end
-    local todo, bytes = {}, 0
-    for _k, path in ipairs(remote.order) do
-      local name = path:match('^data/([^/]+)$')
-      if name and name ~= 'update.tsv' then
-        local f = remote.files[path]
-        local have = override_sha[name] or (own.files[path] and own.files[path].sha1)
-        if have ~= f.sha1 then todo[#todo + 1] = { name = name, size = f.size, sha1 = f.sha1 }; bytes = bytes + math.max(0, f.size) end
+    local cv, cw = {}, 0
+    for cx, cy in ipairs(cr.order) do
+      local cz = cy:match('^data/([^/]+)$')
+      if cz and cz ~= 'update.tsv' then
+        local cA = cr.files[cy]
+        local cB = aj[cz] or (cs.files[cy] and cs.files[cy].sha1)
+        if cB ~= cA.sha1 then cv[#cv + 1] = { name = cz, size = cA.size, sha1 = cA.sha1 }; cw = cw + math.max(0, cA.size) end
       end
     end
-    upd.remote, upd.todo = remote, todo
-    upd.state = 'ready'
-    upd.text = 'New catalog for Star Citizen ' .. remote.game .. ': ' .. #todo .. ' files, ' .. mb(bytes) .. '.'
-    refresh()
+    cc.remote, cc.todo = cr, cv
+    cc.state = 'ready'
+    cc.text = 'New catalog for Star Citizen ' .. cr.game .. ': ' .. #cv .. ' files, ' .. cn(cw) .. '.'
+    ap()
   end)
 end
 
-local function finish_update(remote, got, gen)
-  local lines, keep = { 'S\t' .. remote.stamp .. '\t' .. gen }, {}
-  for _k, path in ipairs(remote.order) do
-    local name = path:match('^data/([^/]+)$')
-    if name and name ~= 'update.tsv' then
-      local f = remote.files[path]
-      if got[name] then
-        lines[#lines + 1] = 'O\t' .. name .. '\t' .. got[name] .. '\t' .. f.sha1
-        keep[got[name]] = true
-      elseif override[name] and override_sha[name] == f.sha1 then
-        lines[#lines + 1] = 'O\t' .. name .. '\t' .. override[name] .. '\t' .. f.sha1
-        keep[override[name]] = true
+local function cp(cq, cr, cs)
+  local ct, cu = { 'S\t' .. cq.stamp .. '\t' .. cs }, {}
+  for cv, cw in ipairs(cq.order) do
+    local cx = cw:match('^data/([^/]+)$')
+    if cx and cx ~= 'update.tsv' then
+      local cy = cq.files[cw]
+      if cr[cx] then
+        ct[#ct + 1] = 'O\t' .. cx .. '\t' .. cr[cx] .. '\t' .. cy.sha1
+        cu[cr[cx]] = true
+      elseif ai[cx] and aj[cx] == cy.sha1 then
+        ct[#ct + 1] = 'O\t' .. cx .. '\t' .. ai[cx] .. '\t' .. cy.sha1
+        cu[ai[cx]] = true
       end
     end
   end
-  local ok, w = pcall(function() return ctx.storage:write('active.tsv', table.concat(lines, '\n') .. '\n') end)
-  if not ok or w == false then upd_fail('Could not save the update.'); return end
-  for _n, st in pairs(override) do
-    if not keep[st] then pcall(function() ctx.storage:remove(st) end) end
+  local cv, cw = pcall(function() return ctx.storage:write('active.tsv', table.concat(ct, '\n') .. '\n') end)
+  if not cv or cw == false then co('Could not save the update.'); return end
+  for cx, cy in pairs(ai) do
+    if not cu[cy] then pcall(function() ctx.storage:remove(cy) end) end
   end
-  load_overrides()
-  load_cats()
-  upd.state, upd.text, upd.todo, upd.remote = 'done', 'Catalog updated to Star Citizen ' .. (meta.game or remote.game) .. '.', nil, nil
-  refresh()
+  ce()
+  as()
+  cc.state, cc.text, cc.todo, cc.remote = 'done', 'Catalog updated to Star Citizen ' .. (v.game or cq.game) .. '.', nil, nil
+  ap()
 end
 
-download_update = function()
-  local todo, remote = upd.todo or {}, upd.remote
-  if not remote then return end
-  local gen = 'u' .. (remote.stamp:gsub('%D', '')):sub(3, 14)   -- a fresh prefix per update
-  local got, i = {}, 0
-  release(det.img); det.img = nil
-  release(feat.img); feat.img = nil
-  gc()
-  upd.state = 'busy'
-  local function step()
-    i = i + 1
-    if i > #todo then finish_update(remote, got, gen); return end
-    local t = todo[i]
-    upd.text = 'Downloading ' .. i .. ' of ' .. #todo .. '...'
-    refresh()
+cg = function()
+  local cq, cr = cc.todo or {}, cc.remote
+  if not cr then return end
+  local cs = 'u' .. (cr.stamp:gsub('%D', '')):sub(3, 14)   -- a fresh prefix per update
+  local ct, cu = {}, 0
+  az(D.img); D.img = nil
+  az(E.img); E.img = nil
+  ao()
+  cc.state = 'busy'
+  local function cv()
+    cu = cu + 1
+    if cu > #cq then cp(cr, ct, cs); return end
+    local cw = cq[cu]
+    cc.text = 'Downloading ' .. cu .. ' of ' .. #cq .. '...'
+    ap()
     pcall(function() ctx.net:keep_wifi(120000) end)
-    http_get(UPDATE_URL .. 'data/' .. t.name, function(body, err)
-      if not body then upd_fail('Download stopped (' .. tostring(err) .. '). Try again later.'); return end
-      if t.size >= 0 and #body ~= t.size then upd_fail('A file arrived damaged. Try again.'); return end
-      local h = sha1_of(body)
-      if h and h ~= t.sha1 then upd_fail('A file arrived damaged. Try again.'); return end
-      local st = gen .. '_' .. t.name
-      local ok, w = pcall(function() return ctx.storage:write(st, body) end)
-      body = nil
-      gc()
-      if not ok or w == false then upd_fail('Not enough storage for the update.'); return end
-      got[t.name] = st
-      step()
+    cl(ch .. 'data/' .. cw.name, function(cx, cy)
+      if not cx then co('Download stopped (' .. tostring(cy) .. '). Try again later.'); return end
+      if cw.size >= 0 and #cx ~= cw.size then co('A file arrived damaged. Try again.'); return end
+      local cz = cm(cx)
+      if cz and cz ~= cw.sha1 then co('A file arrived damaged. Try again.'); return end
+      local cA = cs .. '_' .. cw.name
+      local cB, cC = pcall(function() return ctx.storage:write(cA, cx) end)
+      cx = nil
+      ao()
+      if not cB or cC == false then co('Not enough storage for the update.'); return end
+      ct[cw.name] = cA
+      cv()
     end)
   end
-  step()
+  cv()
 end
 end
 ------------------------------------------------------------------ about
 
 -- About: a small logo with the name and version, the Updates card, a few facts about the
 -- catalog as dashed rows, then the credits
-local function draw_about(g)
-  header(g, 'About', nil, true)
-  local cx, cy = M + 28, 112
-  g:circle(cx, cy, 26, { line_width = 4 })
-  g:rect(cx - 36, cy - 2, 72, 5, { fill = true })
-  bold(g, M + 76, 86, 'VERSE CODEX', 'large')
-  if upd.ver == nil then upd.ver = (pkg_read_raw('update.tsv') or ''):match('V\tapp\t([%d%.]+)') or false end
-  text(g, M + 76, 120, upd.ver and ('Version ' .. upd.ver) or 'Unofficial fan app', 'small')
-  local y = 158
-  upd.btn = nil
-  rrect(g, M, y, CW, 84, 12, { lw = 2 })
-  if can_update() then
-    bold(g, M + 16, y + 8, 'Updates', 'medium')
-    local label = (upd.state == 'ready') and 'Download' or ((upd.state == 'busy' or upd.state == 'checking') and nil or 'Check')
-    local bw = label and pill_w(label) or 0
-    local msg = upd.text or ('Catalog ' .. (meta.date or '?') .. (meta.game and (' · game ' .. meta.game) or ''))
-    for j, l in ipairs(wrap(msg, 'small', CW - 40 - bw)) do
-      if j <= 2 then text(g, M + 16, y + 36 + (j - 1) * 21, l, 'small') end
+local function ch(ci)
+  aU(ci, 'About', nil, true)
+  local cj, ck = d + 28, 112
+  ci:circle(cj, ck, 26, { line_width = 4 })
+  ci:rect(cj - 36, ck - 2, 72, 5, { fill = true })
+  aG(ci, d + 76, 86, 'VERSE CODEX', 'large')
+  if cc.ver == nil then cc.ver = (ag('update.tsv') or ''):match('V\tapp\t([%d%.]+)') or false end
+  aF(ci, d + 76, 120, cc.ver and ('Version ' .. cc.ver) or 'Unofficial fan app', 'small')
+  local cl = 158
+  cc.btn = nil
+  aK(ci, d, cl, f, 84, 12, { lw = 2 })
+  if cd() then
+    aG(ci, d + 16, cl + 8, 'Updates', 'medium')
+    local cm = (cc.state == 'ready') and 'Download' or ((cc.state == 'busy' or cc.state == 'checking') and nil or 'Check')
+    local cn = cm and aO(cm) or 0
+    local co = cc.text or ('Catalog ' .. (v.date or '?') .. (v.game and (' · game ' .. v.game) or ''))
+    for cp, cq in ipairs(ad(co, 'small', f - 40 - cn)) do
+      if cp <= 2 then aF(ci, d + 16, cl + 36 + (cp - 1) * 21, cq, 'small') end
     end
-    if label then
-      local bx, by = W - M - 14 - bw, y + 27
-      pill(g, bx, by, label, true)
-      upd.btn = { bx - 10, by - 12, bw + 20, 54 }
+    if cm then
+      local cp, cq = b - d - 14 - cn, cl + 27
+      aN(ci, cp, cq, cm, true)
+      cc.btn = { cp - 10, cq - 12, cn + 20, 54 }
     end
   else
-    bold(g, M + 16, y + 10, 'Tips', 'medium')
-    text(g, M + 16, y + 40, 'Swipe or use the side keys to turn pages.', 'small')
+    aG(ci, d + 16, cl + 10, 'Tips', 'medium')
+    aF(ci, d + 16, cl + 40, 'Swipe or use the side keys to turn pages.', 'small')
   end
-  y = y + 100
-  local n = 0
-  for _k, c in ipairs(cats) do n = n + c.count end
-  local function cm(v) return tostring(v):reverse():gsub('(%d%d%d)', '%1,'):reverse():gsub('^,', '') end
+  cl = cl + 100
+  local cm = 0
+  for cn, co in ipairs(s) do cm = cm + co.count end
+  local function cn(co) return tostring(co):reverse():gsub('(%d%d%d)', '%1,'):reverse():gsub('^,', '') end
   -- four tiles: the number big, what it counts small; the price date as its day big
-  local day, rest = (meta.trade_date or ''):match('^(%d+) (.*)$')
-  local tiles = { { cm(n), '', 'Catalog entries' }, { cm(atlas_cat and atlas_cat.count or 0), '', 'Places in the Atlas' },
-                  { meta.game or '?', '', meta.keys and ('Game · keybinds ' .. meta.keys) or 'Game version' },
-                  { day or '?', rest or (meta.trade_date or ''), 'Trade prices' } }
-  local cw = idiv(CW - 10, 2)
-  for i, t in ipairs(tiles) do
-    local x, ty = M + ((i - 1) % 2) * (cw + 10), y + idiv(i - 1, 2) * 104
-    rrect(g, x, ty, cw, 94, 12, { lw = 2 })
-    bold(g, x + 14, ty + 8, t[1], 40)
-    if t[2] ~= '' then text(g, x + 22 + width(40, t[1]), ty + 8 + line_h(40) - 22, t[2], 'small') end
-    text(g, x + 14, ty + 64, fit(t[3], 'small', cw - 24), 'small')
+  local co, cp = (v.trade_date or ''):match('^(%d+) (.*)$')
+  local cq = { { cn(cm), '', 'Catalog entries' }, { cn(I and I.count or 0), '', 'Places in the Atlas' },
+                  { v.game or '?', '', v.keys and ('Game · keybinds ' .. v.keys) or 'Game version' },
+                  { co or '?', cp or (v.trade_date or ''), 'Trade prices' } }
+  local cr = a(f - 10, 2)
+  for cs, ct in ipairs(cq) do
+    local cu, cv = d + ((cs - 1) % 2) * (cr + 10), cl + a(cs - 1, 2) * 104
+    aK(ci, cu, cv, cr, 94, 12, { lw = 2 })
+    aG(ci, cu + 14, cv + 8, ct[1], 40)
+    if ct[2] ~= '' then aF(ci, cu + 22 + Z(40, ct[1]), cv + 8 + aa(40) - 22, ct[2], 'small') end
+    aF(ci, cu + 14, cv + 64, ac(ct[3], 'small', cr - 24), 'small')
   end
-  y = y + 2 * 104 + 10
-  local paras = {
+  cl = cl + 2 * 104 + 10
+  local cs = {
     'A pocket catalog of ships, weapons, armor and places, with trade prices and every default PC keybind. Works offline.',
     'Data and pictures: Star Citizen Wiki (CC BY-SA 4.0; pictures are Cloud Imperium game art). Prices: UEX players.',
     'Unofficial fan-made app, not affiliated with or endorsed by Cloud Imperium Games. Star Citizen is a trademark of Cloud Imperium Rights LLC.',
   }
-  for _k, p in ipairs(paras) do
-    for _j, l in ipairs(wrap(p, 'small', CW)) do
-      if y < PAGER_Y - 30 then text(g, M, y, l, 'small') end
-      y = y + 23
+  for ct, cu in ipairs(cs) do
+    for cv, cw in ipairs(ad(cu, 'small', f)) do
+      if cl < h - 30 then aF(ci, d, cl, cw, 'small') end
+      cl = cl + 23
     end
-    y = y + 10
+    cl = cl + 10
   end
-  footer(g, 'Unofficial fan app')
+  -- what this reader's Lua offers (for slimming the code later) and the memory in use now
+  if cl < h - 34 then
+    local ct, cu = pcall(collectgarbage, 'count')
+    local cv = 'Lua ' .. ((_VERSION or '?'):match('[%d%.]+') or '?') .. ' · load ' .. (type(load) == 'function' and 'yes' or 'no')
+      .. ' · dump ' .. ((type(string) == 'table' and type(string.dump) == 'function') and 'yes' or 'no')
+      .. ((ct and tonumber(cu)) and (' · ' .. math.floor(cu) .. ' KB in use') or '')
+    aL(ci, d, h - 34, f, 1)
+    aF(ci, d, h - 28, ac(cv, 'small', f), 'small')
+  end
+  aV(ci, 'Unofficial fan app')
 end
 
-function on_draw(c, g)
-  if not g then return end
-  local ok, e = pcall(function()
-    g:clear(WHITE)
-    if screen == 'home' then draw_home(g)
-    elseif screen == 'list' then if list.kind == 'fleet' then draw_fleet(g) else draw_list(g) end
-    elseif screen == 'groups' then draw_groups(g)
-    elseif screen == 'party' then party.draw(g)
-    elseif screen == 'split' then party.draw_split(g)
-    elseif screen == 'unlocks' or screen == 'unlock' or screen == 'ops' or screen == 'emerg' or screen == 'estep' then grp.draw(g)
-    elseif screen == 'detail' then draw_detail(g)
-    elseif screen == 'about' then draw_about(g)
-    elseif screen == 'sorts' then draw_sorts(g)
-    elseif screen == 'compare' then draw_compare(g)
-    elseif screen == 'loadout' then draw_loadout(g)
-    elseif screen == 'system' then draw_system(g) end
+function on_draw(ci, cj)
+  if not cj then return end
+  local ck, cl = pcall(function()
+    cj:clear(r)
+    if y == 'home' then bs(cj)
+    elseif y == 'list' then if B.kind == 'fleet' then Q(cj) else bW(cj) end
+    elseif y == 'groups' then bX(cj)
+    elseif y == 'party' then T.draw(cj)
+    elseif y == 'split' then T.draw_split(cj)
+    elseif y == 'unlocks' or y == 'unlock' or y == 'ops' or y == 'emerg' or y == 'estep' then U.draw(cj)
+    elseif y == 'detail' then cb(cj)
+    elseif y == 'about' then ch(cj)
+    elseif y == 'sorts' then bB(cj)
+    elseif y == 'compare' then bR(cj)
+    elseif y == 'loadout' then b2(cj)
+    elseif y == 'system' then b8(cj) end
   end)
-  if not ok then pcall(function() g:text(8, H - 100, fit('Error: ' .. tostring(e), 'small', W - 16)) end) end
+  if not ck then pcall(function() cj:text(8, c - 100, ac('Error: ' .. tostring(cl), 'small', b - 16)) end) end
 end
 
 ------------------------------------------------------------------ input
 
-local function page(delta)
-  if screen == 'list' then
-    local rows = list_rows()
-    local last = math.max(1, list.n - (list.n - 1) % rows)
-    list.top = math.max(1, math.min(last, list.top + delta * rows))
-  elseif screen == 'groups' and gsel.landing then
-    local _t, _r, _a, _b, _c, np = gsel.lay()
-    gsel.lp = math.max(1, math.min(np, (gsel.lp or 1) + delta))
-  elseif screen == 'groups' then
-    local n = #gsel.rows - 1
-    local last = math.max(1, n - (n - 1) % gsel.FPER)
-    gsel.top = math.max(1, math.min(last, gsel.top + delta * gsel.FPER))
-  elseif screen == 'detail' then
-    det.page = math.max(1, math.min(#det.pages, det.page + delta))
-  elseif screen == 'sorts' then
-    local n = #ssel.rows
-    local last = math.max(1, n - (n - 1) % ssel.PER)
-    ssel.top = math.max(1, math.min(last, ssel.top + delta * ssel.PER))
-  elseif screen == 'compare' then
-    cmp.page = math.max(1, math.min(cmp_pages(), cmp.page + delta))
-  elseif screen == 'loadout' then
-    lo.page = math.max(1, math.min(lo_pages(), lo.page + delta))
-  elseif screen == 'party' then
-    party.turn(delta)
-  elseif screen == 'unlocks' or screen == 'unlock' or screen == 'emerg' or screen == 'estep' then
-    grp.turn(delta)
-  elseif screen == 'system' then
-    sysv.page = math.max(1, math.min(sys_pages(), sysv.page + delta))
+local function ci(cj)
+  if y == 'list' then
+    local ck = V()
+    local cl = math.max(1, B.n - (B.n - 1) % ck)
+    B.top = math.max(1, math.min(cl, B.top + cj * ck))
+  elseif y == 'groups' and C.landing then
+    local ck, cl, cm, cn, co, cp = C.lay()
+    C.lp = math.max(1, math.min(cp, (C.lp or 1) + cj))
+  elseif y == 'groups' then
+    local ck = #C.rows - 1
+    local cl = math.max(1, ck - (ck - 1) % C.FPER)
+    C.top = math.max(1, math.min(cl, C.top + cj * C.FPER))
+  elseif y == 'detail' then
+    D.page = math.max(1, math.min(#D.pages, D.page + cj))
+  elseif y == 'sorts' then
+    local ck = #bz.rows
+    local cl = math.max(1, ck - (ck - 1) % bz.PER)
+    bz.top = math.max(1, math.min(cl, bz.top + cj * bz.PER))
+  elseif y == 'compare' then
+    bE.page = math.max(1, math.min(bQ(), bE.page + cj))
+  elseif y == 'loadout' then
+    bY.page = math.max(1, math.min(bZ(), bY.page + cj))
+  elseif y == 'party' then
+    T.turn(cj)
+  elseif y == 'unlocks' or y == 'unlock' or y == 'emerg' or y == 'estep' then
+    U.turn(cj)
+  elseif y == 'system' then
+    b5.page = math.max(1, math.min(b6(), b5.page + cj))
   end
 end
 
-local function open_groups(landing)
-  gsel.landing = landing or false
-  gsel.best = nil
-  if landing and list.key == 'trade' then
+local function cj(ck)
+  C.landing = ck or false
+  C.best = nil
+  if ck and B.key == 'trade' then
     -- the best run now: of every route, the one that makes most for a full run
-    for line in (pkg_read('i_trade.tsv') or ''):gmatch('[^\n]+') do
-      if line:find('\tRoutes', 1, true) then
-        local r = row_from('trade', line)
-        if r.run and r.group:find('^Routes') and (not gsel.best or r.run > gsel.best.run) then gsel.best = r end
+    for cl in (am('i_trade.tsv') or ''):gmatch('[^\n]+') do
+      if cl:find('\tRoutes', 1, true) then
+        local cm = at('trade', cl)
+        if cm.run and cm.group:find('^Routes') and (not C.best or cm.run > C.best.run) then C.best = cm end
       end
     end
   end
-  local total = cat_by_key[list.key] and cat_by_key[list.key].count or list.n
-  gsel.rows = { { label = 'All', all = true, count = total } }
-  for _k, gr in ipairs(groups_of[list.key] or {}) do
-    local nm, cn = gr:match('^(.-)	(.*)$')
-    gsel.rows[#gsel.rows + 1] = { label = nm, name = nm, count = tonumber(cn) or 0 }
+  local cl = t[B.key] and t[B.key].count or B.n
+  C.rows = { { label = 'All', all = true, count = cl } }
+  for cm, cn in ipairs(u[B.key] or {}) do
+    local co, cp = cn:match('^(.-)	(.*)$')
+    C.rows[#C.rows + 1] = { label = co, name = co, count = tonumber(cp) or 0 }
   end
-  if not landing then
+  if not ck then
     -- the Filter: biggest groups first (All stays on top)
-    local all = table.remove(gsel.rows, 1)
-    table.sort(gsel.rows, function(a, b) if a.count ~= b.count then return a.count > b.count end return a.label < b.label end)
-    table.insert(gsel.rows, 1, all)
+    local cm = table.remove(C.rows, 1)
+    table.sort(C.rows, function(cn, co) if cn.count ~= co.count then return cn.count > co.count end return cn.label < co.label end)
+    table.insert(C.rows, 1, cm)
   end
-  if landing and list.key == 'trade' then
-    table.insert(gsel.rows, 1, { tool = 'split', label = 'Split the take', sub = 'Who gets what after a run', short = 'Share the pay' })
-    table.insert(gsel.rows, 1, { tool = 'party', label = 'Party haul', sub = 'Plan a cargo run for your group', short = 'Plan a run' })
+  if ck and B.key == 'trade' then
+    table.insert(C.rows, 1, { tool = 'split', label = 'Split the take', sub = 'Who gets what after a run', short = 'Share the pay' })
+    table.insert(C.rows, 1, { tool = 'party', label = 'Party haul', sub = 'Plan a cargo run for your group', short = 'Plan a run' })
   end
-  if landing and list.key == 'guide' then
-    for k, t in ipairs(grp.tools()) do table.insert(gsel.rows, k, t) end
+  if ck and B.key == 'guide' then
+    for cm, cn in ipairs(U.tools()) do table.insert(C.rows, cm, cn) end
   end
-  gsel.top, gsel.lp = 1, 1
-  go('groups')
+  C.top, C.lp = 1, 1
+  aZ('groups')
 end
 
-local function toggle_fav()
-  local k = fav_index(det.key, det.title)
-  if k then table.remove(favs, k) else
-    favs[#favs + 1] = { key = det.key, id = det.id, name = det.title, sub = det.sub }
+local function ck()
+  local cl = aE(D.key, D.title)
+  if cl then table.remove(x, cl) else
+    x[#x + 1] = { key = D.key, id = D.id, name = D.title, sub = D.sub }
   end
-  save_favs()
+  aD()
 end
 
-local function go_back()
-  if screen == 'list' and list.up then list.unfold_close(); return end
-  if screen == 'detail' then release(det.img); det.img = nil; gc() end
-  if screen == 'compare' then cmp_release() end
-  if screen == 'loadout' then lo.heroes, lo.cards, lo.pg = {}, {}, nil end   -- rebuilt when the loadout opens again
-  if screen == 'groups' and gsel.landing then back() end    -- Trade's landing: straight home
-  local from = screen
-  back()
-  if from == 'list' and screen ~= 'list' and screen ~= 'groups' and screen ~= 'sorts' then
+local function cl()
+  if y == 'list' and B.up then B.unfold_close(); return end
+  if y == 'detail' then az(D.img); D.img = nil; ao() end
+  if y == 'compare' then bK() end
+  if y == 'loadout' then bY.heroes, bY.cards, bY.pg = {}, {}, nil end   -- rebuilt when the loadout opens again
+  if y == 'groups' and C.landing then a0() end    -- Trade's landing: straight home
+  local cm = y
+  a0()
+  if cm == 'list' and y ~= 'list' and y ~= 'groups' and y ~= 'sorts' then
     -- off a list with no list or group picker left to go back to: free its rows
-    local keep = false
-    for _k, s in ipairs(stack) do if s == 'list' or s == 'groups' or s == 'sorts' then keep = true end end
-    if not keep then list.src, list.offs, list.items, list.n, list.all, list.kinds, list.lazy, list.tsegs = nil, nil, nil, 0, nil, nil, nil, nil; gc() end
+    local cn = false
+    for co, cp in ipairs(A) do if cp == 'list' or cp == 'groups' or cp == 'sorts' then cn = true end end
+    if not cn then B.src, B.offs, B.items, B.n, B.all, B.kinds, B.lazy, B.tsegs = nil, nil, nil, 0, nil, nil, nil, nil; ao() end
   end
-  if screen == 'list' or screen == 'home' or screen == 'groups' then
+  if y == 'list' or y == 'home' or y == 'groups' then
     -- off the entries: free the last one's blocks (back onto it reloads it from its row)
-    det.blocks, det.pages, det.row, det.loadout, det.shops, det.route = nil, nil, nil, nil, nil, nil
-    gc()
+    D.blocks, D.pages, D.row, D.loadout, D.shops, D.route = nil, nil, nil, nil, nil, nil
+    ao()
   end
-  refresh_saved()
-  refresh_fleet()
-  if screen == 'compare' then cmp_pictures() end
-  if screen == 'home' then
-    drop_stats(); load_featured()
-    grp.U, grp.E, grp.O, grp.erows, grp.epages, grp.have = nil, nil, nil, nil, nil, nil
-    sysv.rows, sysv.nodes = {}, {}      -- the Atlas system view reads its places again when opened
-    gc()
-  end
-end
-
-local function tap_home(x, y)
-  if y < 64 and x >= W - M - 180 then grp.open_emerg(); return end
-  if y < 64 and x >= HOME.ABOUT_X - 8 then leave_home(); go('about'); return end
-  if y < 64 and x < idiv(W, 2) and can_quit() then pcall(function() ctx:host_quit() end); return end
-  if y >= TAB_Y then
-    local k = idiv(x, (idiv(W, #TABS))) + 1
-    local t = TABS[k] and TABS[k][1]
-    if t == 'search' then ask_search()
-    elseif t == 'guide' then if guide_cat then open_cat(guide_cat); open_groups(true) end
-    elseif t == 'atlas' then open_system(1)
-    elseif t == 'trade' then
-      if trade_cat then open_cat(trade_cat); open_groups(true) else status = 'No Trade data in this build' end
-    elseif t == 'saved' then open_saved() end
-    return
-  end
-  if in_box(x, y, idiv(W, 2), FEAT_Y + FEAT_H - 44, idiv(W, 2), 44) and feat.n > 1 then
-    feat.pick = feat.pick % feat.n + 1
-    load_featured()
-    return
-  end
-  if in_box(x, y, M, FEAT_Y, CW, FEAT_H) and feat.row then
-    list.kind = 'cat'
-    open_entry(feat.row)
-    return
-  end
-  for k, p in ipairs(HOME.PLAY) do
-    local bx, by, bw, bh = HOME.rect(k)
-    if in_box(x, y, bx, by, bw, bh) then leave_home(); p[3](); return end
-  end
-  for k, c in ipairs(cats) do
-    local bx, by, bw, bh = tile_rect(k)
-    if in_box(x, y, bx, by, bw, bh) then open_cat(c); return end
+  a7()
+  P()
+  if y == 'compare' then bL() end
+  if y == 'home' then
+    bw(); bi()
+    U.U, U.E, U.O, U.erows, U.epages, U.have = nil, nil, nil, nil, nil, nil
+    -- what the closed screens built: rebuilt when they open again
+    U.cur, U.ecur, C.rows, C.best = nil, nil, {}, nil
+    bz.rows, bz.hits, bz.heads = {}, nil, nil
+    T.ships = {}
+    b5.rows, b5.nodes = {}, {}      -- the Atlas system view reads its places again when opened
+    ao()
   end
 end
 
-local function tap(x, y)
-  if screen == 'home' then tap_home(x, y); return end
+local function cm(cn, co)
+  if co < 64 and cn >= b - d - 180 then U.open_emerg(); return end
+  if co < 64 and cn >= bl.ABOUT_X - 8 then a3(); aZ('about'); return end
+  if co < 64 and cn < a(b, 2) and aq() then pcall(function() ctx:host_quit() end); return end
+  if co >= bm then
+    local cp = a(cn, (a(b, #bo))) + 1
+    local cq = bo[cp] and bo[cp][1]
+    if cq == 'search' then a9()
+    elseif cq == 'guide' then if w then a4(w); cj(true) end
+    elseif cq == 'atlas' then b7(1)
+    elseif cq == 'trade' then
+      if J then a4(J); cj(true) else z = 'No Trade data in this build' end
+    elseif cq == 'saved' then a6() end
+    return
+  end
+  if aX(cn, co, a(b, 2), bj + bk - 44, a(b, 2), 44) and E.n > 1 then
+    E.pick = E.pick % E.n + 1
+    bi()
+    return
+  end
+  if aX(cn, co, d, bj, f, bk) and E.row then
+    B.kind = 'cat'
+    bh(E.row)
+    return
+  end
+  for cp, cq in ipairs(bl.PLAY) do
+    local cr, cs, ct, cu = bl.rect(cp)
+    if aX(cn, co, cr, cs, ct, cu) then a3(); cq[3](); return end
+  end
+  for cp, cq in ipairs(s) do
+    local cr, cs, ct, cu = bn(cp)
+    if aX(cn, co, cr, cs, ct, cu) then a4(cq); return end
+  end
+end
+
+local function cn(co, cp)
+  if y == 'home' then cm(co, cp); return end
   -- header: back on the left, the star on the right of an entry
-  if y < RULE_Y + 4 then
-    if screen == 'detail' and det.virt then if x < idiv(W, 2) then go_back() end
-    elseif screen == 'detail' and x > W - 62 then toggle_fav()
-    elseif screen == 'detail' and x > W - 122 and det.key ~= 'guide' and det.key ~= 'atlas' and det.key ~= 'trade' then cmp_toggle()
-    elseif screen == 'detail' and x > W - 190 and (det.key == 'ships' or det.key == 'ground') then fleet_toggle()
-    elseif screen == 'compare' and x > W - 110 then cmp_clear(); go_back()
-    elseif x < idiv(W, 2) then go_back() end
+  if cp < g + 4 then
+    if y == 'detail' and D.virt then if co < a(b, 2) then cl() end
+    elseif y == 'detail' and co > b - 62 then ck()
+    elseif y == 'detail' and co > b - 122 and D.key ~= 'guide' and D.key ~= 'atlas' and D.key ~= 'trade' then bJ()
+    elseif y == 'detail' and co > b - 190 and (D.key == 'ships' or D.key == 'ground') then M()
+    elseif y == 'compare' and co > b - 110 then bT(); cl()
+    elseif co < a(b, 2) then cl() end
     return
   end
-  if screen == 'about' then
-    local b = upd.btn
-    if b and in_box(x, y, b[1], b[2], b[3], b[4]) then
-      if upd.state == 'ready' then download_update() else check_update() end
+  if y == 'about' then
+    local cq = cc.btn
+    if cq and aX(co, cp, cq[1], cq[2], cq[3], cq[4]) then
+      if cc.state == 'ready' then cg() else cf() end
     end
     return
   end
-  local ph = pager_hit(x, y)
-  if ph then page(ph); return end
-  if y >= PAGER_Y - 6 then return end
-  if screen == 'sorts' then tap_sorts(x, y); return end
-  if screen == 'compare' then tap_compare(x, y); return end
-  if screen == 'loadout' then tap_loadout(x, y); return end
-  if screen == 'system' then tap_system(x, y); return end
-  if screen == 'party' then party.tap(x, y); return end
-  if screen == 'split' then party.tap_split(x, y); return end
-  if screen == 'unlocks' or screen == 'unlock' or screen == 'ops' or screen == 'emerg' or screen == 'estep' then grp.tap(x, y); return end
-  if screen == 'detail' then
-    for _k, h in ipairs(det.hits or {}) do
-      if y >= h.y and y < h.y + h.h and (not h.x or (x >= h.x and x < h.x + h.w)) then
-        if h.act == 'loadout' then open_loadout() else follow_link(h.target) end
+  local cq = aY(co, cp)
+  if cq then ci(cq); return end
+  if cp >= h - 6 then return end
+  if y == 'sorts' then bC(co, cp); return end
+  if y == 'compare' then bS(co, cp); return end
+  if y == 'loadout' then b3(co, cp); return end
+  if y == 'system' then b9(co, cp); return end
+  if y == 'party' then T.tap(co, cp); return end
+  if y == 'split' then T.tap_split(co, cp); return end
+  if y == 'unlocks' or y == 'unlock' or y == 'ops' or y == 'emerg' or y == 'estep' then U.tap(co, cp); return end
+  if y == 'detail' then
+    for cr, cs in ipairs(D.hits or {}) do
+      if cp >= cs.y and cp < cs.y + cs.h and (not cs.x or (co >= cs.x and co < cs.x + cs.w)) then
+        if cs.act == 'loadout' then b1() else b_(cs.target) end
         return
       end
     end
-    page(x < idiv(W, 3) and -1 or 1)
+    ci(co < a(b, 3) and -1 or 1)
     return
   end
-  if screen == 'list' and y >= 74 and y < 114 then
-    if list.kind == 'cat' then
-      for _k, c in ipairs(list.chips or {}) do
-        if x >= c.x - 4 and x < c.x + c.w + 4 then
-          if c.act == 'filter' then open_groups()
-          elseif c.act == 'sort' then open_sorts()
-          elseif c.act == 'compare' then open_compare() end
+  if y == 'list' and cp >= 74 and cp < 114 then
+    if B.kind == 'cat' then
+      for cr, cs in ipairs(B.chips or {}) do
+        if co >= cs.x - 4 and co < cs.x + cs.w + 4 then
+          if cs.act == 'filter' then cj()
+          elseif cs.act == 'sort' then bA()
+          elseif cs.act == 'compare' then bM() end
           return
         end
       end
-      if #(groups_of[list.key] or {}) > 1 then open_groups() end
-    elseif list.kind == 'search' then ask_search()
-    elseif list.kind == 'money' then grp.chip(x)
-    elseif list.kind == 'party' then go_back()
-    elseif list.kind == 'shop' and list.tsegs then
-      local j = math.min(#list.tsegs, math.max(1, idiv(x - M, idiv(CW, #list.tsegs)) + 1))
-      if j ~= list.tm then list.tsort(j) end
-    elseif list.kind == 'shop' and list.kinds then
-      for _k, c in ipairs(list.chips or {}) do
-        if x >= c.x - 3 and x < c.x + c.w + 3 then
-          list.kf = c.kf
-          local t = {}
-          for _j, r in ipairs(list.all) do if not c.kf or r:match('([^\t]*)$') == c.kf then t[#t + 1] = r end end
-          list.items, list.n, list.top = t, #t, 1
+      if #(u[B.key] or {}) > 1 then cj() end
+    elseif B.kind == 'search' then a9()
+    elseif B.kind == 'money' then U.chip(co)
+    elseif B.kind == 'party' then cl()
+    elseif B.kind == 'shop' and B.tsegs then
+      local cr = math.min(#B.tsegs, math.max(1, a(co - d, a(f, #B.tsegs)) + 1))
+      if cr ~= B.tm then B.tsort(cr) end
+    elseif B.kind == 'shop' and B.kinds then
+      for cr, cs in ipairs(B.chips or {}) do
+        if co >= cs.x - 3 and co < cs.x + cs.w + 3 then
+          B.kf = cs.kf
+          local ct = {}
+          for cu, cv in ipairs(B.all) do if not cs.kf or cv:match('([^\t]*)$') == cs.kf then ct[#ct + 1] = cv end end
+          B.items, B.n, B.top = ct, #ct, 1
         end
       end      -- the setup chips / Edit: back to the group card
-    elseif list.kind == 'saved' or list.kind == 'fleet' then
-      for _k, c in ipairs(list.chips or {}) do
-        if x >= c.x - 4 and x < c.x + c.w + 4 and c.act ~= list.kind then
-          status = nil
-          if c.act == 'fleet' then show_fleet() else set_items(saved_items()); list.kind, list.top = 'saved', 1 end
+    elseif B.kind == 'saved' or B.kind == 'fleet' then
+      for cr, cs in ipairs(B.chips or {}) do
+        if co >= cs.x - 4 and co < cs.x + cs.w + 4 and cs.act ~= B.kind then
+          z = nil
+          if cs.act == 'fleet' then O() else a2(a5()); B.kind, B.top = 'saved', 1 end
         end
       end
     end
     return
   end
-  if screen == 'list' and list.kind == 'fleet' then tap_fleet(x, y); return end
-  if screen == 'list' and y >= LIST_TOP then
-    local i = idiv((y - LIST_TOP), list.row_h())
-    if i < list_rows() then
-      local r = list_row(list.top + i)
-      if r and r.fold then list.unfold_open(r)
-      elseif r and r.chips then
+  if y == 'list' and B.kind == 'fleet' then R(co, cp); return end
+  if y == 'list' and cp >= k then
+    local cr = a((cp - k), B.row_h())
+    if cr < V() then
+      local cs = ax(B.top + cr)
+      if cs and cs.fold then B.unfold_open(cs)
+      elseif cs and cs.chips then
         -- a kind chip: the page with that kind's heading
-        for _k, c in ipairs(r.cx or {}) do
-          if x >= c[1] and x < c[1] + c[2] then list.top = idiv(c[3] - 1, list_rows()) * list_rows() + 1 end
+        for ct, cu in ipairs(cs.cx or {}) do
+          if co >= cu[1] and co < cu[1] + cu[2] then B.top = a(cu[3] - 1, V()) * V() + 1 end
         end
-      elseif r and not r.head then open_entry(r) end
+      elseif cs and not cs.head then bh(cs) end
     end
-  elseif screen == 'groups' and gsel.landing then
-    local rows, top, tools = gsel.page_rows()
-    if (gsel.lp or 1) == 1 then
-      if gsel.best and in_box(x, y, M, 80, CW, gsel.BR_H - 8) then open_entry(gsel.best); return end
-      for k, r in ipairs(tools) do
-        local bx, by, bw, bh = gsel.card(k, #tools)
-        if in_box(x, y, bx, by, bw, bh) then
-          if r.tool == 'party' then party.open() elseif r.tool == 'split' then party.open_split() else grp.open_tool(r.tool) end
+  elseif y == 'groups' and C.landing then
+    local cr, cs, ct = C.page_rows()
+    if (C.lp or 1) == 1 then
+      if C.best and aX(co, cp, d, 80, f, C.BR_H - 8) then bh(C.best); return end
+      for cu, cv in ipairs(ct) do
+        local cw, cx, cy, cz = C.card(cu, #ct)
+        if aX(co, cp, cw, cx, cy, cz) then
+          if cv.tool == 'party' then T.open() elseif cv.tool == 'split' then T.open_split() else U.open_tool(cv.tool) end
           return
         end
       end
-      if list.key == 'guide' and #tools == 3 then
-        for i, q in ipairs(gsel.QK) do
-          local bx, by, bw, bh = gsel.qk_cell(i)
-          if in_box(x, y, bx, by, bw, bh) then
-            local r = row_by_id('guide', q[3])
-            if r then open_entry(r) end
+      if B.key == 'guide' and #ct == 3 then
+        for cu, cv in ipairs(C.QK) do
+          local cw, cx, cy, cz = C.qk_cell(cu)
+          if aX(co, cp, cw, cx, cy, cz) then
+            local cA = b4('guide', cv[3])
+            if cA then bh(cA) end
             return
           end
         end
       end
     end
-    local r = y >= top and rows[idiv(y - top, 60) + 1]
-    if r then
-      list.group = r.name
-      list.top = 1
-      apply_group()
-      back()
+    local cu = cp >= cs and cr[a(cp - cs, 60) + 1]
+    if cu then
+      B.group = cu.name
+      B.top = 1
+      a1()
+      a0()
     end
-  elseif screen == 'groups' and y >= 70 then
-    local r
-    if y < 140 then r = gsel.rows[1]
-    elseif y >= gsel.FY then
-      local i = idiv(y - gsel.FY, gsel.FH) * 2 + ((x >= M + idiv(CW, 2)) and 1 or 0)
-      r = i < gsel.FPER and gsel.rows[gsel.top + 1 + i]
+  elseif y == 'groups' and cp >= 70 then
+    local cr
+    if cp < 140 then cr = C.rows[1]
+    elseif cp >= C.FY then
+      local cs = a(cp - C.FY, C.FH) * 2 + ((co >= d + a(f, 2)) and 1 or 0)
+      cr = cs < C.FPER and C.rows[C.top + 1 + cs]
     end
-    if r and r.tool == 'party' then party.open()
-    elseif r and r.tool == 'split' then party.open_split()
-    elseif r and r.tool then grp.open_tool(r.tool)
-    elseif r then
-      list.group = r.name
-      list.top = 1
-      apply_group()
-      back()
+    if cr and cr.tool == 'party' then T.open()
+    elseif cr and cr.tool == 'split' then T.open_split()
+    elseif cr and cr.tool then U.open_tool(cr.tool)
+    elseif cr then
+      B.group = cr.name
+      B.top = 1
+      a1()
+      a0()
     end
   end
 end
 
-local last_key, last_key_ms = nil, nil
-local function key_accepted(ev)
-  local ph = ev.phase or ev.action or ev.state
-  if ph == 'up' or ph == 'release' or ph == 'released' or ev.pressed == false or ev.down == false then return false end
-  local okt, nowms = pcall(function() return ctx.clock:millis() end)
-  local t = tonumber(ev.time_ms) or (okt and tonumber(nowms)) or nil
-  if t and last_key == ev.key and last_key_ms and t - last_key_ms >= 0 and t - last_key_ms < 250 then return false end
-  last_key, last_key_ms = ev.key, t
+local co, cp = nil, nil
+local function cq(cr)
+  local cs = cr.phase or cr.action or cr.state
+  if cs == 'up' or cs == 'release' or cs == 'released' or cr.pressed == false or cr.down == false then return false end
+  local ct, cu = pcall(function() return ctx.clock:millis() end)
+  local cv = tonumber(cr.time_ms) or (ct and tonumber(cu)) or nil
+  if cv and co == cr.key and cp and cv - cp >= 0 and cv - cp < 250 then return false end
+  co, cp = cr.key, cv
   return true
 end
 
-function on_input(c, ev)
-  local handled = true
-  local ok, e = pcall(function()
-    if type(ev) ~= 'table' then return end
-    if ev.type == 'pointer' then
-      if ev.phase ~= 'up' then return end
-      if ev.gesture == 'swipe_left' or ev.gesture == 'swipe_up' then page(1)
-      elseif ev.gesture == 'swipe_right' or ev.gesture == 'swipe_down' then page(-1)
-      else tap(ev.x or 0, ev.y or 0) end
-    elseif ev.type == 'touch' then
-      tap(ev.x or 0, ev.y or 0)
-    elseif ev.type == 'key' and ev.key == 'back' then
-      if ev.phase ~= 'up' and ev.phase ~= nil then return end
-      if screen == 'home' then handled = false else go_back() end
-    elseif ev.type == 'key' and key_accepted(ev) then
-      if ev.key == 'down' or ev.key == 'right' then page(1)
-      elseif ev.key == 'up' or ev.key == 'left' then page(-1) end
+function on_input(cr, cs)
+  local ct = true
+  local cu, cv = pcall(function()
+    if type(cs) ~= 'table' then return end
+    if cs.type == 'pointer' then
+      if cs.phase ~= 'up' then return end
+      if cs.gesture == 'swipe_left' or cs.gesture == 'swipe_up' then ci(1)
+      elseif cs.gesture == 'swipe_right' or cs.gesture == 'swipe_down' then ci(-1)
+      else cn(cs.x or 0, cs.y or 0) end
+    elseif cs.type == 'touch' then
+      cn(cs.x or 0, cs.y or 0)
+    elseif cs.type == 'key' and cs.key == 'back' then
+      if cs.phase ~= 'up' and cs.phase ~= nil then return end
+      if y == 'home' then ct = false else cl() end
+    elseif cs.type == 'key' and cq(cs) then
+      if cs.key == 'down' or cs.key == 'right' then ci(1)
+      elseif cs.key == 'up' or cs.key == 'left' then ci(-1) end
     end
   end)
-  if not ok then status = 'Error: ' .. tostring(e) end
-  refresh()
-  return handled
+  if not cu then z = 'Error: ' .. tostring(cv) end
+  ap()
+  return ct
 end
 
-function on_load(c)
-  load_overrides()
-  cmp_load()
-  load_cats()
-  load_favs()
-  load_fleet()
-  screen = 'home'
-  load_featured()
+function on_load(cr)
+  ce()
+  bG()
+  as()
+  aC()
+  N()
+  y = 'home'
+  bi()
 end
 
 function on_leave()
-  release(det.img); det.img = nil
-  release(feat.img); feat.img = nil
+  az(D.img); D.img = nil
+  az(E.img); E.img = nil
 end
 
 -- state for tools/test_app.py (the offline test); the host never calls it
 function _codex_state()
-  return { screen = screen, status = status, list = list, det = det, gsel = gsel, feat = feat, ROWS = ROWS,
-           upd = upd, meta = meta, override = override, cmp = cmp, ssel = ssel, stats = stats, lo = lo,
-           sysv = sysv, atlas_sys = atlas_sys, det_hist = det_hist, stack = stack, trade_cat = trade_cat, fleet = fleet, party = party, grp = grp }
+  return { screen = y, status = z, list = B, det = D, gsel = C, feat = E, ROWS = l,
+           upd = cc, meta = v, override = ai, cmp = bE, ssel = bz, stats = bu, lo = bY,
+           sysv = b5, atlas_sys = W, det_hist = H, stack = A, trade_cat = J, fleet = K, party = T, grp = U }
 end
