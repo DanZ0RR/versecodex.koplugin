@@ -198,8 +198,14 @@ local function load_cats()
   end
 end
 
+-- a sub-line stored once (tools/pack_index.py): "^<base36>" is line n+1 of u_<key>.tsv
+list.unsub = function(key, s)
+  if list.ud_key ~= key then list.ud, list.ud_key = split(pkg_read('u_' .. key .. '.tsv') or '', '\n'), key end
+  return list.ud[(tonumber(s:sub(2), 36) or -1) + 1] or s
+end
 local function row_from(key, line)
   local f = split(line, '\t')
+  if (f[3] or ''):byte(1) == 94 then f[3] = list.unsub(key, f[3]) end
   -- a route's stat ends "|<profit for a run>"
   local st, run = (f[8] or ''):match('^(.-)|(%d+)$')
   return { key = key, id = f[1], name = f[2] or '?', sub = f[3] or '', group = f[4] or '', shard = f[5] or '0',
@@ -608,6 +614,7 @@ local function search(q)
     local s, head = pkg_read('i_' .. c.key .. '.tsv') or '', nil
     for line in s:gmatch('[^\n]+') do
       local name, sub = line:match('^[^\t]*\t([^\t]*)\t([^\t]*)')
+      if sub and sub:byte(1) == 94 then sub = list.unsub(c.key, sub) end
       if name and (lower(name):find(q, 1, true) or lower(sub):find(q, 1, true)) then
         if nf < SEARCH_MAX then
           -- results grouped by kind under a heading with the count
@@ -2946,9 +2953,11 @@ grp.tools = function()
   load_unlocks()
   local all = 0
   for _k, u in ipairs(grp.U) do if #u.steps > 0 and done_of(u) == #u.steps then all = all + 1 end end
+  local nu = #grp.U
+  grp.U = nil          -- only counted here; Unlocks reads them again when opened (18 KB)
   return { { tool = 'money', label = 'Make money', tile = 'Money', sub = 'Ways to earn aUEC, solo or as a group', short = 'Ways to earn' },
-           { tool = 'unlocks', label = 'Unlocks', sub = 'Hangars, keycards, reputation · ' .. all .. ' of ' .. #grp.U .. ' done',
-             short = all .. ' of ' .. #grp.U .. ' done' },
+           { tool = 'unlocks', label = 'Unlocks', sub = 'Hangars, keycards, reputation · ' .. all .. ' of ' .. nu .. ' done',
+             short = all .. ' of ' .. nu .. ' done' },
            { tool = 'ops', label = 'Op checklists', tile = 'Op checks', sub = 'Before you launch with friends', short = 'Before launch' } }
 end
 
@@ -4187,7 +4196,7 @@ local upd, can_update, load_overrides, check_update, download_update
 do
 
 local UPDATE_URL = 'https://raw.githubusercontent.com/DanZ0RR/versecodex.koplugin/main/'
-local DATA_FORMAT = 2
+local DATA_FORMAT = 3      -- 3: repeated sub-lines stored once (u_<key>.tsv)
 upd = { state = 'idle', text = nil, btn = nil }
 
 can_update = function()
@@ -4532,6 +4541,7 @@ local function go_back()
   if screen == 'home' then
     drop_stats(); load_featured()
     grp.U, grp.E, grp.O, grp.erows, grp.epages, grp.have = nil, nil, nil, nil, nil, nil
+    sysv.rows, sysv.nodes = {}, {}      -- the Atlas system view reads its places again when opened
     gc()
   end
 end

@@ -1,9 +1,9 @@
-V	app	1.26.0
-V	data	2026-11-30T15:40:48Z	4.10.3	2
+V	app	1.27.0
+V	data	2026-11-30T15:40:48Z	4.10.3	3
 F	DATA-LICENSE.md	1212	13701b1173e8800e95bf626f4f2974019b154a11
 F	README.md	4412	35232c1c3c7d4303283fb946da7a64ae58d0d934
 F	_meta.lua	268	c94a99b64929e94b5addb62672d3713feeccb857
-F	app/index.lua	200351	bf3c359c65d22d36945a434bbb16756a7b34239f
+F	app/index.lua	201044	99a3384a608431a3f1a6cf004cb8874e68ac54ea
 F	data/cats.tsv	3422	63eaf25f7fb21ca22a6aa294ade818c264cbaea8
 F	data/d_armor_0.tsv	200104	ba8ab93bea8796f574d53e47e00985b938e5964a
 F	data/d_armor_1.tsv	200557	7e1f52233e6f3c6f9a53165ae5fd6a32c5a7278d
@@ -31,11 +31,11 @@ F	data/d_ships_1.tsv	199322	05eca0877d38a91a3fce906d73516e131c7a1fd2
 F	data/d_ships_2.tsv	14094	283e16787634be71886a85a892fb52598873e8ac
 F	data/d_shipwpn_0.tsv	121712	c768afee83dadec4bfdf89e47a661d8f84f43e14
 F	data/d_trade_0.tsv	184448	b29af82834517962cc14dc387ca114b1375cd946
-F	data/i_armor.tsv	185791	9af3ac88f3d8bf78399e0769399d5b09da62ae10
-F	data/i_atlas.tsv	99155	10268d735b4ada37fac8af1b11ab212d152b590e
+F	data/i_armor.tsv	128664	a907747d2bb2ae578d4781cdae0dcde5bd131db6
+F	data/i_atlas.tsv	76397	d46820aefb0d91395477f613963886f28ee3c121
 F	data/i_attach.tsv	12906	4e923fe6c41391a020076ae96b9c3aa67c7bdc7e
 F	data/i_comps.tsv	18092	333b715cabdb2ab309061074fac4b46509bc55fe
-F	data/i_fpswpn.tsv	35652	8810c9852a28687635ff15aee8c74392c55b2450
+F	data/i_fpswpn.tsv	27766	ba8211ba175cfcbe19a1aff8063c1e93c7439de5
 F	data/i_ground.tsv	2829	f524b421453ba0ad488dab08e75721deaa652c18
 F	data/i_guide.tsv	2608	0c162a8670247f5b13122e591df4aedbed5379db
 F	data/i_mining.tsv	6289	db9b61d1b37f0b8ee234ea84b1c2a55a21a87fdb
@@ -127,6 +127,9 @@ F	data/s_mining.tsv	1702	f2947e0099f1353d410e53195325a5d9e4e8481a
 F	data/s_missiles.tsv	3851	4b93dbbc81ab099cfaae55e3b0a14396d447064b
 F	data/s_ships.tsv	34579	61980329ab3c4f42b4bd2eb910390e6965832df3
 F	data/s_shipwpn.tsv	13307	21bfe543d3b0ee3b7da3c55619fd4b5ae48728b2
-F	data/update.tsv	8524	004e5aaa2664e65eb9d6cc491e9cf188187d4497
+F	data/u_armor.tsv	2228	4a3a2d3a4712e3dfc7fcbd1a1d242ba4cbc19d8a
+F	data/u_atlas.tsv	1132	c7d21e6968e5e8f08df4578c0062e5c9e47bf61b
+F	data/u_fpswpn.tsv	1225	8830c23ab69d77f82f988ab76d99b8f72fd663fa
+F	data/update.tsv	8720	ce1dcfd8b6e60c1b3ea334265ee48d61cb8d8e1f
 F	host.lua	25952	b95ac5b7327ab96b3ddb66c76ecc9832772bfd91
 F	main.lua	1431	969e475c3a85998a262b974b8b0b0bd0fad59c01
