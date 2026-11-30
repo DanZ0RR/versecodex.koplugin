@@ -119,101 +119,101 @@ z	Elespo	Man-made · buy 1 · sell 1	Manufactured	0			18,000
 3a	WiDoW	Drug · buy 2 · sell 10	Vice & drugs	0			8,600
 3b	Xa'Pyen	Alloy · buy 1 · sell 8	Metals	0			5,800
 3c	Year of the Rat Envelope	Temporary · sell 15	Seasonal	0			2,200,000
-3d	Agricium	ArcCorp Mining Area 141 to ARC-L4 Faint Glen Station	Routes in Stanton	0			+3,108/SCU
-3e	Titanium	HDMS-Lathan to Area18	Routes in Stanton	0			+1,266/SCU
-3f	Astatine	Shubin Mining Facility SM0-22 to CRU-L1 Ambitious Dream Station	Routes in Stanton	0			+1,140/SCU
-3g	Medical Supplies	Rayari Kaltag Research Outpost to New Babbage	Routes in Stanton	0			+2,157/SCU
-3h	Nitrogen	Rayari Anvik Research Outpost to HUR-L2 Faithful Dream Station	Routes in Stanton	0			+1,061/SCU
-3i	Stims	Rayari Cantwell Research Outpost to Rayari Deltana Research Outpost	Routes in Stanton	0			+1,154/SCU
-3j	Quartz	ArcCorp Mining Area 045 to Seraphim Station	Routes in Stanton	0			+895/SCU
-3k	Scrap	MIC-L4 Red Crossroads Station to HDMS-Perlman	Routes in Stanton	0			+839/SCU
-3l	Omnapoxy	Deakins Research Outpost to ARC-L4 Faint Glen Station	Routes in Stanton	0			+1,664/SCU
-3m	Bioplastic	Rayari Kaltag Research Outpost to Rayari McGrath Research Outpost	Routes in Stanton	0			+2,201/SCU
-3n	Hephaestanite	Shubin Mining Facility SAL-5 to New Babbage	Routes in Stanton	0			+1,471/SCU
-3o	Aluminum	Shubin Mining Facility SM0-10 to Area18	Routes in Stanton	0			+842/SCU
-3p	Cobalt	HDMS-Oparei to Shubin Mining Facility SCD-1	Routes in Stanton	0			+2,730/SCU
-3q	Iodine	ArcCorp Mining Area 061 to Rayari Deltana Research Outpost	Routes in Stanton	0			+2,333/SCU
-3r	Laranite	ArcCorp Mining Area 045 to Orison	Routes in Stanton	0			+1,300/SCU
-3s	Iron	Everus Harbor to New Babbage	Routes in Stanton	0			+640/SCU
-3t	Copper	Rayari Deltana Research Outpost to Baijini Point	Routes in Stanton	0			+575/SCU
-3u	Chlorine	Seraphim Station to Rayari McGrath Research Outpost	Routes in Stanton	0			+538/SCU
-3v	Fluorine	Rayari Deltana Research Outpost to Port Tressler	Routes in Stanton	0			+507/SCU
-3w	Corundum	Shubin Mining Facility SCD-1 to Area18	Routes in Stanton	0			+1,060/SCU
-3x	Agricultural Supplies	Terra Gateway to Pyro Gateway	Routes in Stanton	0			+469/SCU
-3y	Methane	CRU-L1 Ambitious Dream Station to Lorville	Routes in Stanton	0			+667/SCU
-3z	Silicon	Baijini Point to Seraphim Station	Routes in Stanton	0			+446/SCU
-40	Thermalfoam	Hickes Research Outpost to CRU-L4 Shallow Fields Station	Routes in Stanton	0			+1,912/SCU
-41	Hydrogen	Terra Gateway to Port Tressler	Routes in Stanton	0			+418/SCU
-42	Fresh Food	Rayari Kaltag Research Outpost to HDMS-Thedus	Routes in Stanton	0			+5,386/SCU
-43	Bexalite	HDMS-Thedus to Area18	Routes in Stanton	0			+5,060/SCU
-44	Revenant Tree Pollen	Terra Mills HydroFarm to New Babbage	Routes in Stanton	0			+393/SCU
-45	Pressurized Ice	Port Tressler to Baijini Point	Routes in Stanton	0			+864/SCU
-46	Tungsten	ArcCorp Mining Area 061 to Nyx Gateway	Routes in Stanton	0			+2,735/SCU
-47	Construction Materials	Seer's Canyon to Megumi Refueling	Routes in Pyro	0			+1,977/SCU
-48	Recycled Material Composite	Jackson's Swap to Rod's Fuel 'N Supplies	Routes in Pyro	0			+1,702/SCU
-49	Bexalite	Fallow Field to Sacren's Plot	Routes in Pyro	0			+12,444/SCU
-4a	Carbon-Silk	Sacren's Plot to Gaslight	Routes in Pyro	0			+5,796/SCU
-4b	Pressurized Ice	Ruin Station to Jackson's Swap	Routes in Pyro	0			+964/SCU
-4c	WiDoW	Megumi Refueling to The Golden Riviera	Routes in Pyro	0			+2,671/SCU
-4d	LifeCure Medsticks	Ashland to Chawla's Beach	Routes in Pyro	0			+826/SCU
-4e	CK13-GID Seed Blend	Ashland to Chawla's Beach	Routes in Pyro	0			+4,500/SCU
-4f	Scrap	Chawla's Beach to Checkmate	Routes in Pyro	0			+791/SCU
-4g	Organics	Rustville to Shepherd's Rest	Routes in Pyro	0			+2,743/SCU
-4h	Bioplastic	The Golden Riviera to Checkmate	Routes in Pyro	0			+2,062/SCU
-4i	Iron	Stanton Gateway to Endgame	Routes in Pyro	0			+1,050/SCU
-4j	Nitrogen	Gaslight to Rod's Fuel 'N Supplies	Routes in Pyro	0			+758/SCU
-4k	Silicon	Ruin Station to Patch City	Routes in Pyro	0			+1,019/SCU
-4l	Distilled Spirits	Gaslight to Stanton Gateway	Routes in Pyro	0			+588/SCU
-4m	Pitambu	Shepherd's Rest to Sacren's Plot	Routes in Pyro	0			+28,886/SCU
-4n	Elespo	Chawla's Beach to Ashland	Routes in Pyro	0			+12,000/SCU
-4o	Golden Medmon	Shepherd's Rest to Fallow Field	Routes in Pyro	0			+19,585/SCU
-4p	Altruciatoxin	The Golden Riviera to Rod's Fuel 'N Supplies	Routes in Pyro	0			+736/SCU
-4q	Audio-Visual Equipment	Seer's Canyon to Shepherd's Rest	Routes in Pyro	0			+13,996/SCU
-4r	Hydrogen	Gaslight to Checkmate	Routes in Pyro	0			+492/SCU
-4s	Degnous Root	Canard View to Jackson's Swap	Routes in Pyro	0			+14,844/SCU
-4t	Agricultural Supplies	Dudley & Daughters to Stanton Gateway	Routes in Pyro	0			+485/SCU
-4u	DynaFlex	Starlight Service Station to Ruin Station	Routes in Pyro	0			+550/SCU
-4v	Copper	Orbituary to Rod's Fuel 'N Supplies	Routes in Pyro	0			+1,607/SCU
-4w	Dymantium	Seer's Canyon to The Golden Riviera	Routes in Pyro	0			+3,242/SCU
-4x	Fresh Food	Shepherd's Rest to Jackson's Swap	Routes in Pyro	0			+4,179/SCU
-4y	Aluminum	Megumi Refueling to Ruin Station	Routes in Pyro	0			+1,016/SCU
-4z	Mercury	Checkmate to Ruin Station	Routes in Pyro	0			+385/SCU
-50	Stims	Starlight Service Station to Nyx Gateway	Routes in Pyro	0			+1,614/SCU
-51	Methane	Stanton Gateway to Levski	Routes in Nyx	0			+388/SCU
-52	Iron	Levski to People's Service Station Lambda	Routes in Nyx	0			+1,151/SCU
-53	Beryl	Levski to People's Service Station Theta	Routes in Nyx	0			+4,610/SCU
-54	Construction Materials	Levski to Pyro Gateway	Routes in Nyx	0			+2,360/SCU
-55	Scrap	Stanton Gateway to Levski	Routes in Nyx	0			+135/SCU
-56	Agricium	Levski to Stanton Gateway	Routes in Nyx	0			+1,621/SCU
-57	Dymantium	People's Service Station Alpha to Levski	Routes in Nyx	0			+4,472/SCU
-58	Construction Materials	Seer's Canyon to Port Tressler	Routes between systems	0			+1,977/SCU
-59	Quartz	ArcCorp Mining Area 045 to Stanton Gateway	Routes between systems	0			+1,795/SCU
-5a	Recycled Material Composite	Jackson's Swap to Terra Mills HydroFarm	Routes between systems	0			+1,402/SCU
-5b	Titanium	HDMS-Lathan to Ruin Station	Routes between systems	0			+1,266/SCU
-5c	Organics	Rustville to People's Service Station Alpha	Routes between systems	0			+4,743/SCU
-5d	Copper	Rayari Deltana Research Outpost to Rod's Fuel 'N Supplies	Routes between systems	0			+1,175/SCU
-5e	Iron	Everus Harbor to Endgame	Routes between systems	0			+1,140/SCU
-5f	Medical Supplies	Rayari Kaltag Research Outpost to Ruin Station	Routes between systems	0			+2,157/SCU
-5g	Nitrogen	Gaslight to HUR-L2 Faithful Dream Station	Routes between systems	0			+1,258/SCU
-5h	Stims	Rayari Cantwell Research Outpost to People's Service Station Alpha	Routes between systems	0			+1,254/SCU
-5i	Cobalt	HDMS-Oparei to Levski	Routes between systems	0			+3,730/SCU
-5j	Silicon	Baijini Point to Patch City	Routes between systems	0			+946/SCU
-5k	Bexalite	HDMS-Thedus to Sacren's Plot	Routes between systems	0			+12,060/SCU
-5l	Altruciatoxin	The Golden Riviera to Samson & Son's Salvage Center	Routes between systems	0			+1,236/SCU
-5m	Astatine	Shubin Mining Facility SM0-22 to Stanton Gateway	Routes between systems	0			+940/SCU
-5n	Scrap	MIC-L4 Red Crossroads Station to Checkmate	Routes between systems	0			+939/SCU
-5o	Laranite	ArcCorp Mining Area 045 to Rod's Fuel 'N Supplies	Routes between systems	0			+1,800/SCU
-5p	Pressurized Ice	Ruin Station to Baijini Point	Routes between systems	0			+864/SCU
-5q	Degnous Root	Canard View to HUR-L5 High Course Station	Routes between systems	0			+24,844/SCU
-5r	Corundum	Baijini Point to Orbituary	Routes between systems	0			+1,385/SCU
-5s	WiDoW	Megumi Refueling to Devlin Scrap & Salvage	Routes between systems	0			+2,571/SCU
-5t	Hephaestanite	Bueno Ravine to New Babbage	Routes between systems	0			+906/SCU
-5u	Bioplastic	Rayari Kaltag Research Outpost to Checkmate	Routes between systems	0			+2,301/SCU
-5v	Steel	Nyx Gateway to Endgame	Routes between systems	0			+767/SCU
-5w	Aluminum	Shubin Mining Facility SM0-10 to Stanton Gateway	Routes between systems	0			+842/SCU
-5x	Carbon-Silk	Sacren's Plot to Area18	Routes between systems	0			+2,796/SCU
-5y	Neon	Last Landings to CRU-L4 Shallow Fields Station	Routes between systems	0			+9,794/SCU
-5z	Iodine	ArcCorp Mining Area 061 to Levski	Routes between systems	0			+2,333/SCU
-60	Distilled Spirits	Gaslight to Area18	Routes between systems	0			+588/SCU
-61	Agricultural Supplies	Dudley & Daughters to Levski	Routes between systems	0			+585/SCU
+3d	Agricium	ArcCorp Mining Area 141 to ARC-L4 Faint Glen Station	Routes in Stanton	0			+3,108/SCU|1398600
+3e	Titanium	HDMS-Lathan to Area18	Routes in Stanton	0			+1,266/SCU|1266000
+3f	Astatine	Shubin Mining Facility SM0-22 to CRU-L1 Ambitious Dream Station	Routes in Stanton	0			+1,140/SCU|1140000
+3g	Medical Supplies	Rayari Kaltag Research Outpost to New Babbage	Routes in Stanton	0			+2,157/SCU|1095756
+3h	Nitrogen	Rayari Anvik Research Outpost to HUR-L2 Faithful Dream Station	Routes in Stanton	0			+1,061/SCU|1061000
+3i	Stims	Rayari Cantwell Research Outpost to Rayari Deltana Research Outpost	Routes in Stanton	0			+1,154/SCU|953204
+3j	Quartz	ArcCorp Mining Area 045 to Seraphim Station	Routes in Stanton	0			+895/SCU|895000
+3k	Scrap	MIC-L4 Red Crossroads Station to HDMS-Perlman	Routes in Stanton	0			+839/SCU|839000
+3l	Omnapoxy	Deakins Research Outpost to ARC-L4 Faint Glen Station	Routes in Stanton	0			+1,664/SCU|798720
+3m	Bioplastic	Rayari Kaltag Research Outpost to Rayari McGrath Research Outpost	Routes in Stanton	0			+2,201/SCU|741737
+3n	Hephaestanite	Shubin Mining Facility SAL-5 to New Babbage	Routes in Stanton	0			+1,471/SCU|739913
+3o	Aluminum	Shubin Mining Facility SM0-10 to Area18	Routes in Stanton	0			+842/SCU|722436
+3p	Cobalt	HDMS-Oparei to Shubin Mining Facility SCD-1	Routes in Stanton	0			+2,730/SCU|704340
+3q	Iodine	ArcCorp Mining Area 061 to Rayari Deltana Research Outpost	Routes in Stanton	0			+2,333/SCU|683569
+3r	Laranite	ArcCorp Mining Area 045 to Orison	Routes in Stanton	0			+1,300/SCU|670800
+3s	Iron	Everus Harbor to New Babbage	Routes in Stanton	0			+640/SCU|640000
+3t	Copper	Rayari Deltana Research Outpost to Baijini Point	Routes in Stanton	0			+575/SCU|575000
+3u	Chlorine	Seraphim Station to Rayari McGrath Research Outpost	Routes in Stanton	0			+538/SCU|538000
+3v	Fluorine	Rayari Deltana Research Outpost to Port Tressler	Routes in Stanton	0			+507/SCU|507000
+3w	Corundum	Shubin Mining Facility SCD-1 to Area18	Routes in Stanton	0			+1,060/SCU|482300
+3x	Agricultural Supplies	Terra Gateway to Pyro Gateway	Routes in Stanton	0			+469/SCU|469000
+3y	Methane	CRU-L1 Ambitious Dream Station to Lorville	Routes in Stanton	0			+667/SCU|468901
+3z	Silicon	Baijini Point to Seraphim Station	Routes in Stanton	0			+446/SCU|446000
+40	Thermalfoam	Hickes Research Outpost to CRU-L4 Shallow Fields Station	Routes in Stanton	0			+1,912/SCU|422552
+41	Hydrogen	Terra Gateway to Port Tressler	Routes in Stanton	0			+418/SCU|418000
+42	Fresh Food	Rayari Kaltag Research Outpost to HDMS-Thedus	Routes in Stanton	0			+5,386/SCU|409336
+43	Bexalite	HDMS-Thedus to Area18	Routes in Stanton	0			+5,060/SCU|394680
+44	Revenant Tree Pollen	Terra Mills HydroFarm to New Babbage	Routes in Stanton	0			+393/SCU|393000
+45	Pressurized Ice	Port Tressler to Baijini Point	Routes in Stanton	0			+864/SCU|392256
+46	Tungsten	ArcCorp Mining Area 061 to Nyx Gateway	Routes in Stanton	0			+2,735/SCU|388370
+47	Construction Materials	Seer's Canyon to Megumi Refueling	Routes in Pyro	0			+1,977/SCU|1977000
+48	Recycled Material Composite	Jackson's Swap to Rod's Fuel 'N Supplies	Routes in Pyro	0			+1,702/SCU|1702000
+49	Bexalite	Fallow Field to Sacren's Plot	Routes in Pyro	0			+12,444/SCU|1692384
+4a	Carbon-Silk	Sacren's Plot to Gaslight	Routes in Pyro	0			+5,796/SCU|1495368
+4b	Pressurized Ice	Ruin Station to Jackson's Swap	Routes in Pyro	0			+964/SCU|964000
+4c	WiDoW	Megumi Refueling to The Golden Riviera	Routes in Pyro	0			+2,671/SCU|830681
+4d	LifeCure Medsticks	Ashland to Chawla's Beach	Routes in Pyro	0			+826/SCU|826000
+4e	CK13-GID Seed Blend	Ashland to Chawla's Beach	Routes in Pyro	0			+4,500/SCU|823500
+4f	Scrap	Chawla's Beach to Checkmate	Routes in Pyro	0			+791/SCU|791000
+4g	Organics	Rustville to Shepherd's Rest	Routes in Pyro	0			+2,743/SCU|707694
+4h	Bioplastic	The Golden Riviera to Checkmate	Routes in Pyro	0			+2,062/SCU|678398
+4i	Iron	Stanton Gateway to Endgame	Routes in Pyro	0			+1,050/SCU|662550
+4j	Nitrogen	Gaslight to Rod's Fuel 'N Supplies	Routes in Pyro	0			+758/SCU|634446
+4k	Silicon	Ruin Station to Patch City	Routes in Pyro	0			+1,019/SCU|615476
+4l	Distilled Spirits	Gaslight to Stanton Gateway	Routes in Pyro	0			+588/SCU|588000
+4m	Pitambu	Shepherd's Rest to Sacren's Plot	Routes in Pyro	0			+28,886/SCU|577720
+4n	Elespo	Chawla's Beach to Ashland	Routes in Pyro	0			+12,000/SCU|576000
+4o	Golden Medmon	Shepherd's Rest to Fallow Field	Routes in Pyro	0			+19,585/SCU|567965
+4p	Altruciatoxin	The Golden Riviera to Rod's Fuel 'N Supplies	Routes in Pyro	0			+736/SCU|560096
+4q	Audio-Visual Equipment	Seer's Canyon to Shepherd's Rest	Routes in Pyro	0			+13,996/SCU|503856
+4r	Hydrogen	Gaslight to Checkmate	Routes in Pyro	0			+492/SCU|492000
+4s	Degnous Root	Canard View to Jackson's Swap	Routes in Pyro	0			+14,844/SCU|489852
+4t	Agricultural Supplies	Dudley & Daughters to Stanton Gateway	Routes in Pyro	0			+485/SCU|485000
+4u	DynaFlex	Starlight Service Station to Ruin Station	Routes in Pyro	0			+550/SCU|477950
+4v	Copper	Orbituary to Rod's Fuel 'N Supplies	Routes in Pyro	0			+1,607/SCU|424248
+4w	Dymantium	Seer's Canyon to The Golden Riviera	Routes in Pyro	0			+3,242/SCU|414976
+4x	Fresh Food	Shepherd's Rest to Jackson's Swap	Routes in Pyro	0			+4,179/SCU|392826
+4y	Aluminum	Megumi Refueling to Ruin Station	Routes in Pyro	0			+1,016/SCU|390144
+4z	Mercury	Checkmate to Ruin Station	Routes in Pyro	0			+385/SCU|385000
+50	Stims	Starlight Service Station to Nyx Gateway	Routes in Pyro	0			+1,614/SCU|376062
+51	Methane	Stanton Gateway to Levski	Routes in Nyx	0			+388/SCU|388000
+52	Iron	Levski to People's Service Station Lambda	Routes in Nyx	0			+1,151/SCU|233653
+53	Beryl	Levski to People's Service Station Theta	Routes in Nyx	0			+4,610/SCU|189010
+54	Construction Materials	Levski to Pyro Gateway	Routes in Nyx	0			+2,360/SCU|169920
+55	Scrap	Stanton Gateway to Levski	Routes in Nyx	0			+135/SCU|135000
+56	Agricium	Levski to Stanton Gateway	Routes in Nyx	0			+1,621/SCU|128059
+57	Dymantium	People's Service Station Alpha to Levski	Routes in Nyx	0			+4,472/SCU|111800
+58	Construction Materials	Seer's Canyon to Port Tressler	Routes between systems	0			+1,977/SCU|1977000
+59	Quartz	ArcCorp Mining Area 045 to Stanton Gateway	Routes between systems	0			+1,795/SCU|1795000
+5a	Recycled Material Composite	Jackson's Swap to Terra Mills HydroFarm	Routes between systems	0			+1,402/SCU|1402000
+5b	Titanium	HDMS-Lathan to Ruin Station	Routes between systems	0			+1,266/SCU|1266000
+5c	Organics	Rustville to People's Service Station Alpha	Routes between systems	0			+4,743/SCU|1223694
+5d	Copper	Rayari Deltana Research Outpost to Rod's Fuel 'N Supplies	Routes between systems	0			+1,175/SCU|1175000
+5e	Iron	Everus Harbor to Endgame	Routes between systems	0			+1,140/SCU|1140000
+5f	Medical Supplies	Rayari Kaltag Research Outpost to Ruin Station	Routes between systems	0			+2,157/SCU|1095756
+5g	Nitrogen	Gaslight to HUR-L2 Faithful Dream Station	Routes between systems	0			+1,258/SCU|1052946
+5h	Stims	Rayari Cantwell Research Outpost to People's Service Station Alpha	Routes between systems	0			+1,254/SCU|1035804
+5i	Cobalt	HDMS-Oparei to Levski	Routes between systems	0			+3,730/SCU|962340
+5j	Silicon	Baijini Point to Patch City	Routes between systems	0			+946/SCU|946000
+5k	Bexalite	HDMS-Thedus to Sacren's Plot	Routes between systems	0			+12,060/SCU|940680
+5l	Altruciatoxin	The Golden Riviera to Samson & Son's Salvage Center	Routes between systems	0			+1,236/SCU|940596
+5m	Astatine	Shubin Mining Facility SM0-22 to Stanton Gateway	Routes between systems	0			+940/SCU|940000
+5n	Scrap	MIC-L4 Red Crossroads Station to Checkmate	Routes between systems	0			+939/SCU|939000
+5o	Laranite	ArcCorp Mining Area 045 to Rod's Fuel 'N Supplies	Routes between systems	0			+1,800/SCU|928800
+5p	Pressurized Ice	Ruin Station to Baijini Point	Routes between systems	0			+864/SCU|864000
+5q	Degnous Root	Canard View to HUR-L5 High Course Station	Routes between systems	0			+24,844/SCU|819852
+5r	Corundum	Baijini Point to Orbituary	Routes between systems	0			+1,385/SCU|806070
+5s	WiDoW	Megumi Refueling to Devlin Scrap & Salvage	Routes between systems	0			+2,571/SCU|799581
+5t	Hephaestanite	Bueno Ravine to New Babbage	Routes between systems	0			+906/SCU|795468
+5u	Bioplastic	Rayari Kaltag Research Outpost to Checkmate	Routes between systems	0			+2,301/SCU|775437
+5v	Steel	Nyx Gateway to Endgame	Routes between systems	0			+767/SCU|767000
+5w	Aluminum	Shubin Mining Facility SM0-10 to Stanton Gateway	Routes between systems	0			+842/SCU|722436
+5x	Carbon-Silk	Sacren's Plot to Area18	Routes between systems	0			+2,796/SCU|721368
+5y	Neon	Last Landings to CRU-L4 Shallow Fields Station	Routes between systems	0			+9,794/SCU|705168
+5z	Iodine	ArcCorp Mining Area 061 to Levski	Routes between systems	0			+2,333/SCU|683569
+60	Distilled Spirits	Gaslight to Area18	Routes between systems	0			+588/SCU|588000
+61	Agricultural Supplies	Dudley & Daughters to Levski	Routes between systems	0			+585/SCU|585000
 62	Refining methods	9 methods: yield, cost and speed	Mining	0			

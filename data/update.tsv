@@ -1,6 +1,6 @@
-V	app	1.24.0
-V	data	2026-11-27T22:46:42Z	4.10.3	2
-F	data/cats.tsv	3422	a8a5322a2e2bbd989370888dcad5c92f17a211d9
+V	app	1.25.0
+V	data	2026-11-30T15:40:48Z	4.10.3	2
+F	data/cats.tsv	3422	63eaf25f7fb21ca22a6aa294ade818c264cbaea8
 F	data/d_armor_0.tsv	200104	ba8ab93bea8796f574d53e47e00985b938e5964a
 F	data/d_armor_1.tsv	200557	7e1f52233e6f3c6f9a53165ae5fd6a32c5a7278d
 F	data/d_armor_2.tsv	199865	a7a967ecbd3efea1a3c0c97944929e168d147de6
@@ -38,7 +38,7 @@ F	data/i_mining.tsv	6289	db9b61d1b37f0b8ee234ea84b1c2a55a21a87fdb
 F	data/i_missiles.tsv	5328	12cfa866b6df40fffa86684f59650d07f35799c3
 F	data/i_ships.tsv	17761	ccd0d5db10c65c0d506c35d55850331ab60d75d7
 F	data/i_shipwpn.tsv	13549	500add471e998d7d4fae36c2702821996ea68734
-F	data/i_trade.tsv	15659	6b5d68ce6eeb9758a71b3348bfb30ba2c58f97ce
+F	data/i_trade.tsv	16357	d8244f1cdcc8c440f1d303e6fe0302fcba61f3f1
 F	data/m_armor_0.tsv	238797	f58dd44f0642ae93eab2111489ca9c37f8264bdc
 F	data/m_armor_1.tsv	237129	46f78ab8ce8ad3b8fc9e0f8e650ae354b5ee7f1c
 F	data/m_armor_10.tsv	239841	31f0b76bfa356265ca94160e03e2148081100c70

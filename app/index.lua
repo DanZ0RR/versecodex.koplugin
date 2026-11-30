@@ -58,7 +58,8 @@ local fleet = {}                -- My fleet (48_fleet.lua): { key, id, name, sub
 local fleet_index, fleet_toggle, load_fleet, show_fleet, refresh_fleet, draw_fleet, tap_fleet, draw_hangar
 local party = {}                -- 49_party.lua: Party haul and Split the take (state and screens)
 local grp = {}                  -- 49_group.lua: the Guide's Make money, Unlocks and Op checklists
-local function list_rows() return list.kind == 'fleet' and FLEET_ROWS or ROWS end
+list.row_h = function() return (list.kind == 'cat' and list.key == 'trade' and (list.group or ''):find('^Routes')) and 98 or ROW_H end
+local function list_rows() return list.kind == 'fleet' and FLEET_ROWS or idiv(PAGER_Y - 8 - LIST_TOP, list.row_h()) end
 local atlas_sys = {}            -- star systems for the Atlas: { name, star, bodies = { {id, name, ring, kind} } }
 
 ------------------------------------------------------------------ helpers
@@ -199,8 +200,10 @@ end
 
 local function row_from(key, line)
   local f = split(line, '\t')
+  -- a route's stat ends "|<profit for a run>"
+  local st, run = (f[8] or ''):match('^(.-)|(%d+)$')
   return { key = key, id = f[1], name = f[2] or '?', sub = f[3] or '', group = f[4] or '', shard = f[5] or '0',
-           img = f[6] or '', badge = f[7] or '', stat = f[8] or '' }
+           img = f[6] or '', badge = f[7] or '', stat = st or f[8] or '', run = tonumber(run) }
 end
 local function parse_row(key, s, off)
   local e = s:find('\n', off, true) or (#s + 1)
@@ -587,7 +590,7 @@ end
 local function refresh_saved()
   if screen ~= 'list' or list.kind ~= 'saved' then return end
   set_items(saved_items())
-  if list.top > list.n then list.top = math.max(1, list.top - ROWS) end
+  if list.top > list.n then list.top = math.max(1, list.top - list_rows()) end
 end
 
 local function search(q)
@@ -655,6 +658,12 @@ end
 
 -- a keybind: "&Label=mode|Cap+Cap,mode|Cap=description" (mode: '', 'Hold', 'Double-tap', ...)
 local CAP_H = 28
+-- "26000 REM" -> "26,000 REM" (a whole number of five digits or more at the start)
+det.cm = function(v)
+  local n, rest = v:match('^(%d%d%d%d%d+)(.*)$')
+  if not n then return v end
+  return n:reverse():gsub('(%d%d%d)', '%1,'):reverse():gsub('^,', '') .. rest
+end
 local function cap_w(t) return width('small', t) + 18 end
 local function alt_w(a)
   local w = (a.mode ~= '') and (width('small', a.mode) + 8) or 0
@@ -730,7 +739,7 @@ local function detail_blocks(raw, title, sub, img)
       heroes[#heroes + 1] = { l = f[1], v = f[2] or '', u = f[3] or '' }
     elseif c == '%' then
       local f = split(field:sub(2), '=')
-      bars[#bars + 1] = { l = f[1], v = f[2] or '', r = (tonumber(f[3]) or 0) / 1000 }
+      bars[#bars + 1] = { l = f[1], v = det.cm(f[2] or ''), r = (tonumber(f[3]) or 0) / 1000 }
     elseif c == '$' then
       lo_f[#lo_f + 1] = field
     elseif c == '^' then
@@ -959,6 +968,7 @@ local function detail_blocks(raw, title, sub, img)
       local f = split(field:sub(2), '=')
       local target = f[3] or ''
       if c == '+' then
+        f[2] = (f[2] or ''):gsub('^1 commodities', '1 commodity'):gsub(' 1 commodities', ' 1 commodity')
         shops[#shops + 1] = { name = f[1] or 'Shop', sub = f[2] or '', items = target }
         target = 'shop:' .. #shops
       end
@@ -984,7 +994,7 @@ local function detail_blocks(raw, title, sub, img)
     else
       local eq = field:find('=', 1, true)
       if eq then
-        local label, value = field:sub(1, eq - 1), field:sub(eq + 1)
+        local label, value = field:sub(1, eq - 1), det.cm(field:sub(eq + 1))
         local lw = width('small', label) + 20
         local vl = wrap(value, 'medium', math.max(140, CW - lw))
         add({ k = 'kv', l = label, vl = vl, h = 18 + #vl * 26 })
@@ -1219,7 +1229,7 @@ end
 -- - lower, = neither), then "id<TAB>value~display..." per entry. Only one category's file is held,
 -- as a plain string (no table per entry: the heap is small).
 
-local function page_of(top, n) return idiv((top - 1), ROWS) + 1, math.max(1, idiv((n + ROWS - 1), ROWS)) end
+local function page_of(top, n) local rs = list_rows(); return idiv((top - 1), rs) + 1, math.max(1, idiv((n + rs - 1), rs)) end
 
 -- sorted: the one column a sorted list shows ("\nid<TAB>value~display" lines), kept in place of the
 -- whole file so a big sorted list (armor) holds less; the file is read again when needed
@@ -1716,10 +1726,19 @@ local function draw_list(g)
   else
     saved_pills(g)
   end
-  for i = 0, ROWS - 1 do
+  local rh = list.row_h()
+  if rh > ROW_H and list.rmax_g ~= list.group then
+    -- the best run in this group, for the bars
+    list.rmax, list.rmax_g = 1, list.group
+    for k = 1, list.n do
+      local r = list_row(k)
+      if r and r.run and r.run > list.rmax then list.rmax = r.run end
+    end
+  end
+  for i = 0, list_rows() - 1 do
     local r = list_row(list.top + i)
     if not r then break end
-    local y = LIST_TOP + i * ROW_H
+    local y = LIST_TOP + i * rh
     local right_w = 0
     local sv, sd = nil, nil
     if list.sort and list.kind == 'cat' then sv, sd = stat_cell(r.id, list.sort.col) end
@@ -1738,6 +1757,23 @@ local function draw_list(g)
       bold(g, M, y + 28, r.name:upper(), 'small')
       text_r(g, W - M, y + 28, tostring(r.n), 'small')
       hrule(g, M, y + ROW_H - 10, CW, 2)
+    elseif rh > ROW_H then
+      -- a route: the commodity and its profit per SCU, then from (a dot) and to (a ring) on lines of
+      -- their own, and a bar for the run's profit against the best run here (the order)
+      local a, b = r.sub:match('^(.-) to (.*)$')
+      local s = r.stat:match('^(.-)/SCU$') or r.stat
+      local uw = width('small', '/SCU')
+      text_r(g, W - M, y + 10, '/SCU', 'small')
+      bold_r(g, W - M - uw - 6, y + 6, s, 'medium')
+      bold(g, M, y + 6, fit(r.name, 'medium', CW - uw - width('medium', s) - 16), 'medium')
+      g:circle(M + 7, y + 45, 5, { fill = true })
+      g:line(M + 7, y + 50, M + 7, y + 64)
+      g:line(M + 8, y + 50, M + 8, y + 64)
+      g:circle(M + 7, y + 70, 6, { line_width = 2 })
+      text(g, M + 24, y + 35, fit(a or r.sub, 'small', CW - 150), 'small')
+      if b then text(g, M + 24, y + 59, fit(b, 'small', CW - 150), 'small') end
+      if r.run then bar(g, W - M - 110, y + 50, 110, 12, r.run / (list.rmax or r.run)) end
+      hrule(g, M, y + rh - 4, CW, 1)
     elseif list.sort and list.kind == 'cat' then
       -- sorted: the stat on the right with a bar under it, in place of the badge and key stat
       local d = sd or '-'
@@ -1758,14 +1794,17 @@ local function draw_list(g)
       if st ~= '' then bold_r(g, W - M, y + 6, st, 'medium') end
       local pw = bd ~= '' and math.min(pill_w(bd), 120) or 0
       local ix = 0
-      if r.key == 'guide' then ix = 46; list.gicon(g, M + 2, y + 18, r) end
+      if r.key == 'guide' then ix = 46; list.gicon(g, M + 2, y + 18, r)
+      elseif list.kind == 'saved' and ICONS[r.key] then ix = 46; ICONS[r.key](g, M - 4, y + 10) end
+      -- Saved: the whole name before the pill
+      if list.kind == 'saved' and pw > 0 and width('medium', r.name) + pw + 10 > CW - ix - right_w then pw = 0 end
       local nm = fit(r.name, 'medium', CW - ix - right_w - (pw > 0 and pw + 10 or 0))
       bold(g, M + ix, y + 6, nm, 'medium')
       if pw > 0 then pill(g, M + ix + width('medium', nm) + 10, y + 5, fit(bd, 'small', 96), false, 'small', 26) end
       local ratio = list.kind == 'cat' and r.key ~= 'guide' and list.kbar(st)
       text(g, M + ix, y + 36, fit(r.sub, 'small', (ratio and CW - 124 or CW) - ix), 'small')
       if ratio then bar(g, W - M - 110, y + 40, 110, 10, ratio) end
-      hrule(g, M, y + ROW_H - 2, CW, 1)
+      hrule(g, M + (list.kind == 'saved' and ix or 0), y + ROW_H - 2, CW - (list.kind == 'saved' and ix or 0), 1)
     elseif list.kind == 'party' then
       -- a run: profit on the right with a bar against the best run, the share on the sub line
       right_w = width('medium', r.badge) + 12
@@ -1829,6 +1868,7 @@ local function draw_list(g)
   pager(g, p, n)
   footer(g, list.kind == 'search' and 'Tap a result to open it' or list.kind == 'buy' and 'Cheapest first · tap a shop for the Atlas'
     or list.kind == 'party' and 'Profit for the group · tap a run for the plan'
+    or rh > ROW_H and 'Bar: profit for a full run · best first'
     or list.tsegs and (list.tm == 2 and #list.tsegs == 3 and 'Best: no terminal pays more' or 'Tap a commodity to open it')
     or list.kind == 'money' and (grp.mine and 'Yours first · bar: aUEC/h · dots: risk' or 'Bar: rough aUEC/h · dots: risk')
     or 'Tap an entry')
@@ -4277,18 +4317,21 @@ local function draw_about(g)
   y = y + 100
   local n = 0
   for _k, c in ipairs(cats) do n = n + c.count end
-  local facts = { { 'Catalog entries', n }, { 'Places in the Atlas', atlas_cat and atlas_cat.count },
-                  { 'Trade prices', meta.trade_date }, { 'Game version', meta.game }, { 'Default keybinds', meta.keys } }
-  for _k, f in ipairs(facts) do
-    if f[2] and f[2] ~= '' and f[2] ~= 0 then
-      local v = type(f[2]) == 'number' and tostring(f[2]):reverse():gsub('(%d%d%d)', '%1,'):reverse():gsub('^,', '') or f[2]
-      text(g, M, y + 8, f[1], 'small')
-      bold_r(g, W - M, y + 5, v, 'medium')
-      dashed(g, M, y + 38, CW)
-      y = y + 42
-    end
+  local function cm(v) return tostring(v):reverse():gsub('(%d%d%d)', '%1,'):reverse():gsub('^,', '') end
+  -- four tiles: the number big, what it counts small; the price date as its day big
+  local day, rest = (meta.trade_date or ''):match('^(%d+) (.*)$')
+  local tiles = { { cm(n), '', 'Catalog entries' }, { cm(atlas_cat and atlas_cat.count or 0), '', 'Places in the Atlas' },
+                  { meta.game or '?', '', meta.keys and ('Game · keybinds ' .. meta.keys) or 'Game version' },
+                  { day or '?', rest or (meta.trade_date or ''), 'Trade prices' } }
+  local cw = idiv(CW - 10, 2)
+  for i, t in ipairs(tiles) do
+    local x, ty = M + ((i - 1) % 2) * (cw + 10), y + idiv(i - 1, 2) * 104
+    rrect(g, x, ty, cw, 94, 12, { lw = 2 })
+    bold(g, x + 14, ty + 8, t[1], 40)
+    if t[2] ~= '' then text(g, x + 22 + width(40, t[1]), ty + 8 + line_h(40) - 22, t[2], 'small') end
+    text(g, x + 14, ty + 64, fit(t[3], 'small', cw - 24), 'small')
   end
-  y = y + 14
+  y = y + 2 * 104 + 10
   local paras = {
     'A pocket catalog of ships, weapons, armor and places, with trade prices and every default PC keybind. Works offline.',
     'Data and pictures: Star Citizen Wiki (CC BY-SA 4.0; pictures are Cloud Imperium game art). Prices: UEX players.',
@@ -4524,8 +4567,8 @@ local function tap(x, y)
   end
   if screen == 'list' and list.kind == 'fleet' then tap_fleet(x, y); return end
   if screen == 'list' and y >= LIST_TOP then
-    local i = idiv((y - LIST_TOP), ROW_H)
-    if i < ROWS then
+    local i = idiv((y - LIST_TOP), list.row_h())
+    if i < list_rows() then
       local r = list_row(list.top + i)
       if r and not r.head then open_entry(r) end
     end
