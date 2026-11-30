@@ -32,7 +32,7 @@ local i = 748              -- footer rule; "< 1 / 5 · hint >" below it
 local j = 64
 local k = 124
 local l = a((h - 8 - k), j)
-local m = l - 3     -- My fleet: totals and the Can do tags take three rows
+local m = l - 4     -- My fleet: totals, the Can do tags and the cargo bar take four rows
 local n = 92             -- detail content starts here (under the page segments)
 local o = h - 8
 local p = 150
@@ -2392,7 +2392,7 @@ b1 = function()
   local b9 = D.loadout
   if not b9 or #b9 == 0 then return end
   bY.row, bY.title, bY.ship_page = D.row, D.title, D.page
-  bY.heroes, bY.cards, bY.page = {}, {}, 1
+  bY.heroes, bY.cards, bY.page, bY.seen = {}, {}, 1, {}
   for b_, ca in ipairs(b9) do
     local cb = ca:sub(2, 2)
     if cb == 'H' then
@@ -2400,9 +2400,22 @@ b1 = function()
       if cc then bY.heroes[#bY.heroes + 1] = { l = ca:sub(3, cc - 1), v = ca:sub(cc + 1) } end
     elseif cb == 'C' then
       local cc = ae(ca:sub(3), '|')
-      bY.cards[#bY.cards + 1] = { kind = cc[1] or 'other', slot = cc[2] or '', item = cc[3] or '', size = cc[4] or '', link = cc[5] or '' }
+      -- the same part twice (two Noise Launchers): one row, "2x Noise Launcher"
+      local cd, ce = (cc[3] or ''):match('^(%d+)x (.+)$')
+      cd, ce = tonumber(cd) or 1, ce or cc[3] or ''
+      local cf = (cc[1] or '') .. '|' .. (cc[2] or '') .. '|' .. ce .. '|' .. (cc[4] or '') .. '|' .. (cc[5] or '')
+      local cg = bY.seen[cf]
+      if cg then
+        cg.n = cg.n + cd
+        cg.item = cg.n .. 'x ' .. ce
+      else
+        cg = { kind = cc[1] or 'other', slot = cc[2] or '', item = cc[3] or '', size = cc[4] or '', link = cc[5] or '', n = cd }
+        bY.seen[cf] = cg
+        bY.cards[#bY.cards + 1] = cg
+      end
     end
   end
+  bY.seen = {}
   bY.paginate()
   aZ('loadout')
 end
@@ -2906,7 +2919,7 @@ end
 do
 
 local ca = k - 6               -- the totals band
-local cb = k + 218              -- first ship row (under the totals and Can do)
+local cb = k + 280              -- first ship row (under the totals, Can do and the cargo bar)
 -- jobs the fleet can do, found in the ships' roles; the ones nothing covers are named
 local cc = { { 'cargo', { 'freight', 'cargo', 'transport' }, 'Cargo' }, { 'mining', { 'mining' }, 'Mining' },
                { 'fighting', { 'fighter', 'combat', 'gunship', 'bomber', 'interceptor' }, 'Fighting' },
@@ -3014,6 +3027,12 @@ local function ch()
     ao()
   end
   table.sort(ci, function(ck, cl) return af(ck.name) < af(cl.name) end)
+  -- where the cargo is: each ship's share of the fleet's SCU, biggest first
+  cd.parts = {}
+  for ck, cl in ipairs(ci) do
+    if (cl.scu or 0) > 0 then cd.parts[#cd.parts + 1] = { name = cl.name, n = cl.n, v = cl.scu * cl.n } end
+  end
+  table.sort(cd.parts, function(ck, cl) return ck.v > cl.v end)
   return ci
 end
 
@@ -3075,66 +3094,92 @@ local function cj(ck, cl)
   end
 end
 
-Q = function(ck)
-  aU(ck, 'Saved', nil, true)
-  bV(ck)
+-- where the cargo is: a bar in parts (the three biggest ships patterned, the rest empty), then a key
+local function ck(cl, cm)
+  aG(cl, d, cm, 'WHERE THE CARGO IS', 'small')
+  if cd.scu <= 0 or #cd.parts == 0 then aH(cl, b - d, cm, 'no cargo space', 'small'); return end
+  aH(cl, b - d, cm, cf(cd.scu) .. ' SCU', 'small')
+  local cn = { 'solid', 'hatch', 'dots' }
+  local co, cp = d, cm + 26
+  for cq, cr in ipairs(cd.parts) do
+    local cs = cq == #cd.parts and (d + f - co) or math.floor(f * cr.v / cd.scu + 0.5)
+    if cs > 0 then T.fill(cl, co, cp, cs, 22, cn[cq] or 'empty') end
+    co = co + cs
+  end
+  -- the key: up to three, each with its share
+  local cq = math.min(3, #cd.parts)
+  local cr = a(f, cq)
+  for cs = 1, cq do
+    local ct = cd.parts[cs]
+    local cu, cv = d + (cs - 1) * cr, cp + 32
+    T.key(cl, cu, cv + 3, cn[cs])
+    local cw = math.floor(ct.v * 100 / cd.scu + 0.5) .. '%'
+    aG(cl, cu + cr - 10 - Z('small', cw), cv, cw, 'small')
+    aF(cl, cu + 20, cv, ac(ct.name .. (ct.n > 1 and (' x' .. ct.n) or ''), 'small', cr - 40 - Z('small', cw)), 'small')
+  end
+end
+
+Q = function(cl)
+  aU(cl, 'Saved', nil, true)
+  bV(cl)
   if B.n == 0 then
-    aF(ck, d, k + 16, 'Your fleet is empty.', 'medium')
-    aF(ck, d, k + 48, 'Open a ship or vehicle and tap the hangar', 'small')
-    aF(ck, d, k + 72, 'at the top to add it here.', 'small')
-    aV(ck, 'Ships you own, with their totals')
+    aF(cl, d, k + 16, 'Your fleet is empty.', 'medium')
+    aF(cl, d, k + 48, 'Open a ship or vehicle and tap the hangar', 'small')
+    aF(cl, d, k + 72, 'at the top to add it here.', 'small')
+    aV(cl, 'Ships you own, with their totals')
     return
   end
   -- totals: ships, cargo, crew seats, then pledge value and the jobs nothing covers
-  local cl = ca
-  aL(ck, d, cl, f, 1)
-  local cm = a(f, 3)
-  for cn, co in ipairs({ { cf(cd.ships), cd.ships == 1 and 'Ship' or 'Ships' }, { cf(cd.scu), 'SCU cargo' }, { cf(cd.crew), 'Crew seats' } }) do
-    local cp = d + (cn - 1) * cm
-    if cn > 1 then ck:line(cp, cl + 10, cp, cl + 76) end
-    local cq = cp + (cn > 1 and 12 or 0)
-    local cr = 40
-    if Z(cr, co[1]) > cm - 20 then cr = 30 end
-    aG(ck, cq, cl + 8, co[1], cr)
-    aF(ck, cq, cl + 58, co[2], 'small')
+  local cm = ca
+  aL(cl, d, cm, f, 1)
+  local cn = a(f, 3)
+  for co, cp in ipairs({ { cf(cd.ships), cd.ships == 1 and 'Ship' or 'Ships' }, { cf(cd.scu), 'SCU cargo' }, { cf(cd.crew), 'Crew seats' } }) do
+    local cq = d + (co - 1) * cn
+    if co > 1 then cl:line(cq, cm + 10, cq, cm + 76) end
+    local cr = cq + (co > 1 and 12 or 0)
+    local cs = 40
+    if Z(cs, cp[1]) > cn - 20 then cs = 30 end
+    aG(cl, cr, cm + 8, cp[1], cs)
+    aF(cl, cr, cm + 58, cp[2], 'small')
   end
-  aL(ck, d, cl + 86, f, 1)
-  cj(ck, cl + 96)
-  aF(ck, d, cl + 192, 'Pledge value $' .. cf(cd.usd), 'small')
-  aL(ck, d, cb - 4, f, 2)
+  aL(cl, d, cm + 86, f, 1)
+  cj(cl, cm + 96)
+  aH(cl, b - d, cm + 96, 'Pledge value $' .. cf(cd.usd), 'small')
+  ck(cl, cm + 196)
+  aL(cl, d, cb - 4, f, 2)
   -- the ships: name, then its cargo or crew and what it is; - count + on the right
-  for cn = 0, m - 1 do
-    local co = ax(B.top + cn)
-    if not co then break end
-    local cp = cb + cn * j
-    aG(ck, d, cp + 6, ac(co.name, 'medium', f - 120), 'medium')
-    aF(ck, d, cp + 36, ac((co.stat ~= '' and (co.stat .. ' · ') or '') .. co.sub, 'small', f - 120), 'small')
-    ci(ck, b - d - 84, cp + 30, false)
-    aI(ck, b - d - 49, cp + 18, tostring(co.n), 'medium')
-    ci(ck, b - d - 14, cp + 30, true)
-    aL(ck, d, cp + j - 2, f, 1)
+  for co = 0, m - 1 do
+    local cp = ax(B.top + co)
+    if not cp then break end
+    local cq = cb + co * j
+    aG(cl, d, cq + 6, ac(cp.name, 'medium', f - 120), 'medium')
+    aF(cl, d, cq + 36, ac((cp.stat ~= '' and (cp.stat .. ' · ') or '') .. cp.sub, 'small', f - 120), 'small')
+    ci(cl, b - d - 84, cq + 30, false)
+    aI(cl, b - d - 49, cq + 18, tostring(cp.n), 'medium')
+    ci(cl, b - d - 14, cq + 30, true)
+    aL(cl, d, cq + j - 2, f, 1)
   end
-  if z then aF(ck, d, h - 30, ac(z, 'small', f), 'small') end
-  aW(ck, a(B.top - 1, m) + 1, math.max(1, a(B.n + m - 1, m)))
-  aV(ck, 'Tap a ship to open it')
+  if z then aF(cl, d, h - 30, ac(z, 'small', f), 'small') end
+  aW(cl, a(B.top - 1, m) + 1, math.max(1, a(B.n + m - 1, m)))
+  aV(cl, 'Tap a ship to open it')
 end
 
-R = function(ck, cl)
-  if cl < cb then return end
-  local cm = a(cl - cb, j)
-  if cm >= m then return end
-  local cn = ax(B.top + cm)
-  if not cn then return end
-  if ck >= b - d - 104 and ck < b - d - 34 then
+R = function(cl, cm)
+  if cm < cb then return end
+  local cn = a(cm - cb, j)
+  if cn >= m then return end
+  local co = ax(B.top + cn)
+  if not co then return end
+  if cl >= b - d - 104 and cl < b - d - 34 then
     -- the - and + buttons (and the count between them)
-    local co = L(cn.key, cn.name)
-    if not co then return end
-    if ck < b - d - 64 then
-      if K[co].n <= 1 then
-        table.remove(K, co)
-        z = cn.name .. ' removed from your fleet'
+    local cp = L(co.key, co.name)
+    if not cp then return end
+    if cl < b - d - 64 then
+      if K[cp].n <= 1 then
+        table.remove(K, cp)
+        z = co.name .. ' removed from your fleet'
       else
-        K[co].n = K[co].n - 1
+        K[cp].n = K[cp].n - 1
       end
     else
       return
@@ -3143,13 +3188,13 @@ R = function(ck, cl)
     P()
     return
   end
-  if ck >= b - d - 34 then
-    local co = L(cn.key, cn.name)
-    if co then K[co].n = math.min(99, K[co].n + 1); ce(); P() end
+  if cl >= b - d - 34 then
+    local cp = L(co.key, co.name)
+    if cp then K[cp].n = math.min(99, K[cp].n + 1); ce(); P() end
     return
   end
-  if cn.missing then z = 'Not in this catalog'; return end
-  bh(cn)
+  if co.missing then z = 'Not in this catalog'; return end
+  bh(co)
 end
 
 end
@@ -3163,7 +3208,7 @@ do
 
 for ca, cb in pairs({ pl = 3, mine = true, have = nil, U = nil, O = nil, ticks = nil, cur = nil, upage = 1, spage = 1,
                     op = 1, opt = {}, chips = {} }) do U[ca] = cb end
-local ca = { PL = { { 'Solo', 1, 1 }, { '2-3', 2, 3 }, { '4+', 4, 99 } }, U_TOP = 80, U_H = 82, U_ROWS = 7,
+local ca = { PL = { { 'Solo', 1, 1 }, { '2-3', 2, 3 }, { '4+', 4, 99 } }, U_TOP = 190, U_H = 74, U_ROWS = 7,
             S_TOP = 340, S_H = 44, CARD_Y = 170, CARD_H = 154, CHIP_Y = 76, OP_TOP = 180, OP_H = 50, BTN_Y = 660 }
 ca.S_ROWS = a(h - 8 - ca.S_TOP, ca.S_H)
 
@@ -3448,25 +3493,66 @@ U.turn = function(cq)
   end
 end
 
+-- the unlock to carry on with: the first started and not done, else the first not done
+U.unext = function()
+  local cq
+  for cr, cs in ipairs(U.U) do
+    local ct = ch(cs)
+    if ct < #cs.steps then
+      if ct > 0 then return cs end
+      cq = cq or cs
+    end
+  end
+  return cq
+end
+-- a progress ring: an outline with an arc for the share done, the count inside
+U.ring = function(cq, cr, cs, ct, cu)
+  cq:circle(cr, cs, 21, { line_width = 2 })
+  if cu > 0 and ct >= cu then cq:circle(cr, cs, 21, { fill = true })
+  elseif ct > 0 then cq:arc(cr, cs, 17, 270, 270 + math.floor(360 * ct / cu + 0.5), { line_width = 6 }) end
+  local cv = tostring(ct)
+  aG(cq, cr - a(Z('small', cv), 2), cs - 11, cv, 'small', (cu > 0 and ct >= cu) and r or q)
+end
+
 local function cq(cr)
-  local cs = 0
-  for ct, cu in ipairs(U.U) do if ch(cu) == #cu.steps then cs = cs + 1 end end
+  local cs, ct, cu = 0, 0, 0
+  for cv, cw in ipairs(U.U) do
+    local cx = ch(cw)
+    if cx == #cw.steps then cs = cs + 1 end
+    ct, cu = ct + cx, cu + #cw.steps
+  end
   aU(cr, 'Unlocks', cs .. ' of ' .. #U.U .. ' done', true)
-  for ct = 0, ca.U_ROWS - 1 do
-    local cu = U.U[(U.upage - 1) * ca.U_ROWS + ct + 1]
-    if not cu then break end
-    local cv = ca.U_TOP + ct * ca.U_H
-    local cw, cx = ch(cu), #cu.steps
-    local cy = cw == cx and 'Done' or (cw .. ' / ' .. cx)
-    aJ(cr, b - d - 18, cv + 4, cy, 'medium')
-    aG(cr, d, cv + 4, ac(cu.name, 'medium', f - Z('medium', cy) - 30), 'medium')
-    aF(cr, d, cv + 32, ac(cu.sub, 'small', f - 30), 'small')
-    aP(cr, d, cv + 58, f - 30, 12, cx > 0 and cw / cx or 0)
-    aR(cr, b - d - 8, cv + 20, 7)
-    aL(cr, d, cv + ca.U_H - 2, f, 1)
+  if U.upage == 1 then
+    -- every unlock's steps together, and the one to do next
+    aK(cr, d, 76, f, 100, 14, { lw = 3 })
+    aG(cr, d + 18, 86, 'ALL UNLOCKS', 'small')
+    local cv = tostring(ct)
+    aG(cr, d + 18, 110, cv, 40)
+    aF(cr, d + 26 + Z(40, cv), 110 + aa(40) - 22, 'of ' .. cu .. ' steps', 'small')
+    local cw = U.unext()
+    if cw then
+      local cx = U.next_step(cw)
+      aH(cr, b - d - 18, 86, 'next up', 'small')
+      aJ(cr, b - d - 18, 112, ac(cw.steps[cx].n, 'small', 220), 'small')
+      aH(cr, b - d - 18, 138, ac(cw.name, 'small', 220), 'small')
+    else aJ(cr, b - d - 18, 112, 'All done', 'medium') end
+  end
+  local cv = U.upage == 1 and ca.U_TOP or 80
+  for cw = 0, ca.U_ROWS - 1 do
+    local cx = U.U[(U.upage - 1) * ca.U_ROWS + cw + 1]
+    if not cx then break end
+    local cy = cv + cw * ca.U_H
+    local cz, cA = ch(cx), #cx.steps
+    local cB = cz == cA and 'Done' or (cz .. ' / ' .. cA)
+    U.ring(cr, d + 21, cy + 32, cz, cA)
+    aJ(cr, b - d - 18, cy + 8, cB, 'small')
+    aG(cr, d + 56, cy + 6, ac(cx.name, 'medium', f - 56 - Z('small', cB) - 30), 'medium')
+    aF(cr, d + 56, cy + 36, ac(cx.sub, 'small', f - 86), 'small')
+    aR(cr, b - d - 8, cy + 22, 7)
+    aL(cr, d + 56, cy + ca.U_H - 2, f - 56, 1)
   end
   aW(cr, U.upage, cp(#U.U, ca.U_ROWS))
-  aV(cr, 'Your ticks are kept on this device')
+  aV(cr, 'Ring: steps done · your ticks stay on this device')
 end
 
 -- the first step not ticked yet (nil when all are done)
@@ -3574,9 +3660,13 @@ end
 
 U.tap = function(ct, cu)
   if y == 'unlocks' then
-    if cu >= ca.U_TOP then
-      local cv = U.U[(U.upage - 1) * ca.U_ROWS + a(cu - ca.U_TOP, ca.U_H) + 1]
-      if cv and a(cu - ca.U_TOP, ca.U_H) < ca.U_ROWS then U.cur, U.spage = cv, 1; aZ('unlock') end
+    local cv = U.upage == 1 and ca.U_TOP or 80
+    if U.upage == 1 and cu >= 76 and cu < 176 then
+      local cw = U.unext()      -- the card: the unlock to carry on with
+      if cw then U.cur, U.spage = cw, 1; aZ('unlock') end
+    elseif cu >= cv then
+      local cw = U.U[(U.upage - 1) * ca.U_ROWS + a(cu - cv, ca.U_H) + 1]
+      if cw and a(cu - cv, ca.U_H) < ca.U_ROWS then U.cur, U.spage = cw, 1; aZ('unlock') end
     end
   elseif y == 'unlock' then
     local cv = U.cur
@@ -4182,6 +4272,26 @@ T.draw_split = function(cq)
   aV(cq, cr >= 0 and 'Bar: where the takings go · tap an amount' or 'Tap an amount to type it')
 end
 
+-- a part of a bar: 'solid', 'hatch' (diagonal lines), 'dots' or 'empty', outlined
+T.fill = function(cq, cr, cs, ct, cu, cv)
+  if cv == 'solid' then cq:rect(cr, cs, ct, cu, { fill = true })
+  elseif cv == 'hatch' then
+    for cw = 6, ct + cu, 8 do
+      local cx, cy, cz, cA = cr + cw, cs, cr + cw - cu, cs + cu
+      if cx > cr + ct then cy = cs + (cx - cr - ct); cx = cr + ct end
+      if cz < cr then cA = cs + cu - (cr - cz); cz = cr end
+      if cA > cy then cq:line(cx, cy, cz, cA) end
+    end
+  elseif cv == 'dots' then
+    for cw = cs + 5, cs + cu - 4, 7 do for cx = cr + 4, cr + ct - 3, 7 do cq:rect(cx, cw, 2, 2, { fill = true }) end end
+  end
+  cq:rect(cr, cs, ct, cu, { line_width = 2 })
+end
+-- its key: a 14 px square in the same pattern
+T.key = function(cq, cr, cs, ct)
+  cq:rect(cr, cs, 14, 14, { line_width = 2, fill = ct == 'solid' })
+  if ct == 'hatch' then cq:line(cr, cs + 14, cr + 14, cs) elseif ct == 'dots' then cq:rect(cr + 6, cs + 6, 3, 3, { fill = true }) end
+end
 -- where the takings go: one bar in parts (hatched, dotted, solid), then each part with its share
 T.money_bar = function(cq, cr, cs)
   local ct = 0
@@ -4191,26 +4301,12 @@ T.money_bar = function(cq, cr, cs)
   local cx = cu
   for cy, cz in ipairs(cs) do
     local cA = cy == #cs and (cu + cv - cx) or math.floor(cv * math.max(0, cz[2]) / ct + 0.5)
-    if cA > 0 then
-      if cz[3] == 'solid' then cq:rect(cx, cr, cA, cw, { fill = true })
-      elseif cz[3] == 'hatch' then
-        for cB = 6, cA + cw, 8 do
-          local cC, cD, cE, cF = cx + cB, cr, cx + cB - cw, cr + cw
-          if cC > cx + cA then cD = cr + (cC - cx - cA); cC = cx + cA end
-          if cE < cx then cF = cr + cw - (cx - cE); cE = cx end
-          if cF > cD then cq:line(cC, cD, cE, cF) end
-        end
-      else
-        for cB = cr + 5, cr + cw - 4, 7 do for cC = cx + 4, cx + cA - 3, 7 do cq:rect(cC, cB, 2, 2, { fill = true }) end end
-      end
-      cq:rect(cx, cr, cA, cw, { line_width = 2 })
-    end
+    if cA > 0 then T.fill(cq, cx, cr, cA, cw, cz[3]) end
     cx = cx + cA
   end
   for cy, cz in ipairs(cs) do
     local cA = cr + 36 + (cy - 1) * 26
-    cq:rect(d + 18, cA + 3, 14, 14, { line_width = 2, fill = cz[3] == 'solid' })
-    if cz[3] == 'hatch' then cq:line(d + 18, cA + 17, d + 32, cA + 3) elseif cz[3] == 'dots' then cq:rect(d + 24, cA + 9, 3, 3, { fill = true }) end
+    T.key(cq, d + 18, cA + 3, cz[3])
     aF(cq, d + 42, cA, cz[1], 'small')
     aJ(cq, b - d - 70, cA, cc(math.max(0, cz[2])), 'small')
     aH(cq, b - d - 18, cA, math.floor(math.max(0, cz[2]) * 100 / ct + 0.5) .. '%', 'small')
