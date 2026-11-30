@@ -1252,20 +1252,47 @@ local function open_compare()
   cmp_pictures()
 end
 
-local CMP_ROW_H = 58
-local CMP_TOP = 214
+local CMP_ROW_H = 64
+local CMP_TOP = 252
 local function cmp_rows_per_page() return idiv((PAGER_Y - 8 - CMP_TOP), CMP_ROW_H) end
 local function cmp_pages()
   local n = stats.cols and #stats.cols or 0
   return math.max(1, idiv(n + cmp_rows_per_page() - 1, cmp_rows_per_page()))
 end
 
+-- values of stat column c for each compared entry, and the best value (nil when fewer than two have it)
+cmp.best = function(c)
+  local col, vals, best, have = stats.cols[c], {}, nil, 0
+  for k, r in ipairs(cmp.rows) do
+    local v, d = stat_cell(r.id, c)
+    vals[k] = { v = v, d = d }
+    if v then
+      have = have + 1
+      if col.better == '+' and (not best or v > best) then best = v end
+      if col.better == '-' and (not best or v < best) then best = v end
+    end
+  end
+  if have < 2 or #cmp.rows < 2 then best = nil end
+  return vals, best
+end
+
 local function draw_compare(g)
   local n = #cmp.rows
   header(g, 'Compare', 'Clear', true)
   local colw = idiv(CW, math.max(1, n))
+  local cols = stats.cols or {}
+  local wins, most = {}, 0
+  for k = 1, n do wins[k] = 0 end
+  for c = 1, #cols do
+    local vals, best = cmp.best(c)
+    for k, cell in ipairs(vals) do
+      if best ~= nil and cell.v == best then wins[k] = wins[k] + 1 end
+    end
+  end
+  for k = 1, n do if wins[k] > most then most = wins[k] end end
   for k, r in ipairs(cmp.rows) do
     local x = M + (k - 1) * colw
+    local cx = x + idiv(colw, 2)
     local im = cmp.imgs[k]
     if im then
       local w, h = img_size(im)
@@ -1278,47 +1305,36 @@ local function draw_compare(g)
     local nm = fit(r.name, 'small', colw - 8)
     bold(g, x + idiv(colw - width('small', nm), 2), 156, nm, 'small')
     local who = fit((r.sub:match('^(.-) · ') or r.sub), 'small', colw - 8)
-    text_c(g, x + idiv(colw, 2), 178, who, 'small')
+    text_c(g, cx, 178, who, 'small')
+    if n > 1 and #cols > 0 then
+      local s = 'Best in ' .. wins[k]
+      pill(g, cx - idiv(pill_w(s), 2), 204, s, most > 0 and wins[k] == most)
+    end
   end
-  hrule(g, M, 204, CW, 2)
-  local cols = stats.cols or {}
+  hrule(g, M, 242, CW, 2)
   local per = cmp_rows_per_page()
   local first = (cmp.page - 1) * per + 1
   local y = CMP_TOP
   for c = first, math.min(#cols, first + per - 1) do
-    local col = cols[c]
-    text(g, M, y, col.label, 'small')
-    local vals, best, have = {}, nil, 0
-    for k, r in ipairs(cmp.rows) do
-      local v, d = stat_cell(r.id, c)
-      vals[k] = { v = v, d = d }
-      if v then
-        have = have + 1
-        if col.better == '+' and (not best or v > best) then best = v end
-        if col.better == '-' and (not best or v < best) then best = v end
-      end
-    end
+    text(g, M, y, cols[c].label, 'small')
+    local vals, best = cmp.best(c)
     for k, cell in ipairs(vals) do
       local cx = M + (k - 1) * colw + idiv(colw, 2)
-      local d = cell.d and fit(cell.d, 'medium', colw - 8) or '-'
-      local win = have > 1 and n > 1 and best ~= nil and cell.v == best
-      if win then
-        local w = width('medium', d)
-        bold(g, cx - idiv(w, 2), y + 22, d, 'medium')
-        g:rect(cx - idiv(w, 2) - 2, y + 48, w + 5, 3, { fill = true })
+      local d = cell.d and fit(cell.d, 'medium', colw - 24) or '-'
+      if best ~= nil and cell.v == best then
+        pill(g, cx - idiv(pill_w(d, 'medium'), 2), y + 22, d, true, 'medium', 34)
       else
-        text_c(g, cx, y + 22, d, 'medium')
+        text_c(g, cx, y + 27, d, 'medium')
       end
     end
     dashed(g, M, y + CMP_ROW_H - 4, CW)
     y = y + CMP_ROW_H
   end
-  for k = 1, n - 1 do g:line(M + k * colw, CMP_TOP, M + k * colw, y - 6) end
   if #cols == 0 then text(g, M, CMP_TOP + 10, 'No stats to compare in this category.', 'small') end
   if status then text(g, M, PAGER_Y - 30, fit(status, 'small', CW), 'small')
   elseif n == 1 then text(g, M, PAGER_Y - 30, 'Pin another entry (the bars icon) to compare.', 'small') end
   pager(g, cmp.page, cmp_pages())
-  footer(g, n > 1 and 'Bold and underlined: the best · tap a picture to open' or 'Tap the picture to open the entry')
+  footer(g, n > 1 and 'Black: the best · tap a picture to open' or 'Tap the picture to open the entry')
 end
 
 local function tap_compare(x, y)
@@ -1502,22 +1518,31 @@ local function draw_groups(g)
     return
   end
   header(g, 'Filter', cat_by_key[list.key] and cat_by_key[list.key].label or '', true)
-  for i = 0, ROWS - 1 do
-    local r = gsel.rows[gsel.top + i]
+  local all = gsel.rows[1]
+  local on = not list.group
+  rrect(g, M, 76, CW, 56, 14, on and { fill = true } or { lw = 3 })
+  local c = on and WHITE or BLACK
+  bold(g, M + 18, 92, 'All ' .. (cat_by_key[list.key] and cat_by_key[list.key].label or ''):lower(), 'medium', c)
+  local cs = tostring(all.count)
+  bold(g, W - M - 18 - width('medium', cs), 92, cs, 'medium', c)
+  local cw = idiv(CW - 12, 2)
+  for k = 1, gsel.FPER do
+    local r = gsel.rows[gsel.top + k]
     if not r then break end
-    local y = LIST_TOP - 40 + i * ROW_H
-    local on = (r.name == list.group) or (r.all and not list.group)
-    g:circle(M + 12, y + idiv(ROW_H, 2), 11, { line_width = 2 })
-    if on then g:circle(M + 12, y + idiv(ROW_H, 2), 6, { fill = true }) end
-    local label = fit(r.label, 'medium', CW - 120)
-    if on then bold(g, M + 36, y + 20, label, 'medium') else text(g, M + 36, y + 20, label, 'medium') end
-    text_r(g, W - M, y + 22, tostring(r.count), 'small')
-    hrule(g, M, y + ROW_H - 2, CW, 1)
+    local x, y = M + ((k - 1) % 2) * (cw + 12), gsel.FY + idiv(k - 1, 2) * gsel.FH
+    on = r.name == list.group
+    rrect(g, x, y, cw, gsel.FH - 10, 12, on and { fill = true } or { lw = 2 })
+    c = on and WHITE or BLACK
+    bold(g, x + 14, y + 10, fit(r.label, 'medium', cw - 26), 'medium', c)
+    local n = tostring(r.count)
+    bold(g, x + 14, y + 38, n, 40, c)
+    text(g, x + 22 + width(40, n), y + 56, r.count == 1 and 'item' or 'items', 'small', c)
   end
-  local p, n = page_of(gsel.top, #gsel.rows)
-  pager(g, p, n)
+  local n = #gsel.rows - 1
+  pager(g, idiv(gsel.top - 1, gsel.FPER) + 1, math.max(1, idiv(n + gsel.FPER - 1, gsel.FPER)))
   footer(g, 'Pick a group to narrow the list')
 end
+gsel.FPER, gsel.FY, gsel.FH = 10, 148, 106
 
 ------------------------------------------------------------------ loadout
 -- A ship's default equipment: the "$" fields of its detail line (tools/build_data.py lo_fields):
@@ -3598,9 +3623,9 @@ local function page(delta)
     local _t, _r, _a, _b, _c, np = gsel.lay()
     gsel.lp = math.max(1, math.min(np, (gsel.lp or 1) + delta))
   elseif screen == 'groups' then
-    local n = #gsel.rows
-    local last = math.max(1, n - (n - 1) % ROWS)
-    gsel.top = math.max(1, math.min(last, gsel.top + delta * ROWS))
+    local n = #gsel.rows - 1
+    local last = math.max(1, n - (n - 1) % gsel.FPER)
+    gsel.top = math.max(1, math.min(last, gsel.top + delta * gsel.FPER))
   elseif screen == 'detail' then
     det.page = math.max(1, math.min(#det.pages, det.page + delta))
   elseif screen == 'sorts' then
@@ -3777,9 +3802,13 @@ local function tap(x, y)
       apply_group()
       back()
     end
-  elseif screen == 'groups' and y >= LIST_TOP - 40 then
-    local i = idiv((y - (LIST_TOP - 40)), ROW_H)
-    local r = i < ROWS and gsel.rows[gsel.top + i]
+  elseif screen == 'groups' and y >= 70 then
+    local r
+    if y < 140 then r = gsel.rows[1]
+    elseif y >= gsel.FY then
+      local i = idiv(y - gsel.FY, gsel.FH) * 2 + ((x >= M + idiv(CW, 2)) and 1 or 0)
+      r = i < gsel.FPER and gsel.rows[gsel.top + 1 + i]
+    end
     if r and r.tool == 'party' then party.open()
     elseif r and r.tool == 'split' then party.open_split()
     elseif r and r.tool then grp.open_tool(r.tool)
