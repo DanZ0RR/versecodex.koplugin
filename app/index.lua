@@ -224,7 +224,11 @@ local function offs_pack(t)
   return table.concat(out)
 end
 local function list_row(i)
-  if list.items then return list.items[i] end
+  if list.items then
+    local v = list.items[i]
+    if type(v) == 'number' then return parse_row(list.key, list.src, v) end
+    return v
+  end
   local off = list.offs and tonumber(list.offs:sub(i * 6 - 5, i * 6))
   return off and parse_row(list.key, list.src, off) or nil
 end
@@ -484,6 +488,7 @@ end
 
 local function apply_group()
   if not list.src then return end
+  list.items = nil
   local all = line_offsets(list.src)
   if list.group then
     local out = {}
@@ -497,6 +502,18 @@ local function apply_group()
   list.offs, list.n = offs_pack(all), #all
   all = nil
   if apply_sort then apply_sort() end
+  if list.key == 'guide' and not list.group and not list.sort then
+    -- all of the Guide: its rows under a heading per group (How it works, Keybinds)
+    local items, head = {}, nil
+    for k = 1, list.n do
+      local off = tonumber(list.offs:sub(k * 6 - 5, k * 6))
+      local grp = list.src:match('^[^\t]*\t[^\t]*\t[^\t]*\t([^\t\n]*)', off)
+      if not head or head.name ~= grp then head = { head = true, name = grp, n = 0 }; items[#items + 1] = head end
+      head.n = head.n + 1
+      items[#items + 1] = off      -- a row is kept as its offset (list_row parses it)
+    end
+    list.items, list.found, list.n = items, list.n, #items
+  end
 end
 local function set_items(items) list.src, list.offs, list.items, list.n = nil, nil, items, #items end
 
@@ -568,7 +585,7 @@ local function search(q)
   q = lower((q or ''):gsub('^%s+', ''):gsub('%s+$', ''))
   if q == '' then return end
   leave_home()
-  local found, more = {}, false
+  local found, more, nf = {}, false, 0
   list.src, list.offs, list.items = nil, nil, nil
   local where = {}
   for _k, c in ipairs(cats) do where[#where + 1] = c end
@@ -576,14 +593,16 @@ local function search(q)
   if atlas_cat then where[#where + 1] = atlas_cat end
   if trade_cat then where[#where + 1] = trade_cat end
   for _k, c in ipairs(where) do
-    local s = pkg_read('i_' .. c.key .. '.tsv') or ''
+    local s, head = pkg_read('i_' .. c.key .. '.tsv') or '', nil
     for line in s:gmatch('[^\n]+') do
       local name, sub = line:match('^[^\t]*\t([^\t]*)\t([^\t]*)')
       if name and (lower(name):find(q, 1, true) or lower(sub):find(q, 1, true)) then
-        if #found < SEARCH_MAX then
+        if nf < SEARCH_MAX then
+          -- results grouped by kind under a heading with the count
+          if not head then head = { head = true, name = c.label, n = 0 }; found[#found + 1] = head end
+          head.n, nf = head.n + 1, nf + 1
           local r = row_from(c.key, line)
           r.own_sub = r.sub
-          r.sub = c.label .. ' · ' .. r.sub
           found[#found + 1] = r
         else
           more = true
@@ -595,9 +614,9 @@ local function search(q)
   end
   set_items(found)
   list.kind, list.key, list.group, list.top, list.query = 'search', nil, nil, 1, q
-  list.title = 'Search'
+  list.title, list.found = 'Search', nf
   if screen == 'list' and list.kind == 'search' then status = nil else go('list') end
-  if #found == 0 then status = 'Nothing found for "' .. q .. '"'
+  if nf == 0 then status = 'Nothing found for "' .. q .. '"'
   elseif more then status = 'First ' .. SEARCH_MAX .. ' matches shown' end
 end
 local function ask_search()
@@ -777,6 +796,34 @@ local function detail_blocks(raw, title, sub, img)
     det.route = route
     heroes = {}
   else det.route = nil end
+  -- a commodity: the heroes become a price range (every buy price under a line, every sell price
+  -- over it), and its best route moves up into a card
+  local comm = nil
+  if #heroes == 3 and heroes[1].l == 'Best buy' and heroes[2].l == 'Best sell' then
+    comm = { lo = nil, hi = nil, buys = {}, sells = {} }
+    local sec, keep = nil, {}
+    for _k, field in ipairs(rest) do
+      local c = field:sub(1, 1)
+      if c == '#' then sec = field:sub(2) end
+      local f = c == '>' and split(field:sub(2), '=')
+      local v = f and f[4] and tonumber((f[4]:gsub(',', '')))
+      if v and (sec == 'Buy at' or sec == 'Sell at') then
+        local t = sec == 'Buy at' and comm.buys or comm.sells
+        t[#t + 1] = v
+        if not comm.lo or v < comm.lo then comm.lo = v end
+        if not comm.hi or v > comm.hi then comm.hi = v end
+      end
+      if f and sec == 'Best routes' and not comm.route then
+        comm.route = { name = f[1] or '', target = f[3] or '', gain = f[4] or '' }
+      else keep[#keep + 1] = field end
+    end
+    rest = keep
+    if comm.lo and comm.hi and comm.hi > comm.lo then
+      add({ k = 'range', h = 150, lo = heroes[1].v, hi = heroes[2].v, per = heroes[3].v, r = comm })
+      heroes = {}
+    end
+    if comm.route then add({ k = 'rcard', h = 84, name = comm.route.name, target = comm.route.target, gain = comm.route.gain }) end
+  end
   if #heroes > 0 then add({ k = 'heroes', list = heroes, h = 96 }) end
   -- Loadout and Where to buy: full-width buttons, or two cards side by side when there are both
   local lo_sum, lo_first = nil, nil
@@ -810,9 +857,11 @@ local function detail_blocks(raw, title, sub, img)
     add({ k = 'peers', t = 'Compared with ' .. (peers or 'similar items'), h = 34 })
     for _k, b in ipairs(bars) do add({ k = 'bar', l = b.l, v = b.v, r = b.r, h = 50 }) end
   end
+  local sec = nil
   for _k, field in ipairs(rest) do
     local c = field:sub(1, 1)
     if c == '#' then
+      sec = field:sub(2)
       add({ k = 'head', t = field:sub(2), h = 48, brk = true })
     elseif c == '~' then
       local t = field:sub(2):gsub('\\n', '\n')
@@ -842,7 +891,14 @@ local function detail_blocks(raw, title, sub, img)
         shops[#shops + 1] = { name = f[1] or 'Shop', sub = f[2] or '', items = target }
         target = 'shop:' .. #shops
       end
-      add({ k = 'link', name = f[1] or '', sub = f[2] or '', target = target, price = f[4] or '', note = f[5] or '', h = 64 })
+      local b = { k = 'link', name = f[1] or '', sub = f[2] or '', target = target, price = f[4] or '', note = f[5] or '', h = 64 }
+      local v = comm and comm.hi and (sec == 'Buy at' or sec == 'Sell at') and tonumber((b.price:gsub(',', '')))
+      if v and comm.hi > comm.lo then
+        -- a bar for where this price sits in the range; the stock moves onto the sub line
+        b.rb = (v - comm.lo) / (comm.hi - comm.lo)
+        if b.note ~= '' then b.sub, b.note = b.sub .. ' · ' .. b.note, '' end
+      end
+      add(b)
     else
       local eq = field:find('=', 1, true)
       if eq then
@@ -1181,41 +1237,62 @@ local function open_sorts()
   ssel.rows = { { label = 'Name (A-Z)' } }
   for k, c in ipairs(stats.cols) do ssel.rows[#ssel.rows + 1] = { label = c.label, col = k, better = c.better } end
   ssel.top = 1
+  ssel.desc = not list.sort or list.sort.desc
   go('sorts')
 end
 
+-- a Highest first / Lowest first switch, then the stats as a grid of buttons (the current one black)
+ssel.SEG_Y, ssel.GY, ssel.GH, ssel.PER = 76, 132, 68, 18
 local function draw_sorts(g)
   local cat = cat_by_key[list.key] and cat_by_key[list.key].label or ''
   header(g, 'Sort ' .. cat:lower() .. ' by', nil, true)
-  for i = 0, ROWS - 1 do
+  local y, sw = ssel.SEG_Y, idiv(CW, 2)
+  rrect(g, M, y, CW, 42, 21, { lw = 2 })
+  for j = 0, 1 do
+    local on = (j == 0) == ssel.desc
+    local lab = j == 0 and 'Highest first' or 'Lowest first'
+    if on then
+      rrect(g, M + j * sw + 3, y + 3, sw - 6, 36, 18, { fill = true })
+      bold(g, M + j * sw + idiv(sw - width('small', lab), 2), y + 11, lab, 'small', WHITE)
+    else text_c(g, M + j * sw + idiv(sw, 2), y + 11, lab, 'small') end
+  end
+  local cw = idiv(CW - 12, 2)
+  local last = 0
+  for i = 0, ssel.PER - 1 do
     local r = ssel.rows[ssel.top + i]
     if not r then break end
-    local y = LIST_TOP - 40 + i * ROW_H
+    local x, ry = M + (i % 2) * (cw + 12), ssel.GY + idiv(i, 2) * ssel.GH
     local on = (r.col == nil and not list.sort) or (list.sort and list.sort.col == r.col)
-    g:circle(M + 12, y + idiv(ROW_H, 2), 11, { line_width = 2 })
-    if on then g:circle(M + 12, y + idiv(ROW_H, 2), 6, { fill = true }) end
-    local label = fit(r.label, 'medium', CW - 150)
-    if on then bold(g, M + 36, y + 20, label, 'medium') else text(g, M + 36, y + 20, label, 'medium') end
-    if on and r.col then text_r(g, W - M, y + 22, list.sort.desc and 'highest first' or 'lowest first', 'small') end
-    hrule(g, M, y + ROW_H - 2, CW, 1)
+    local lab = fit(r.col and r.label or 'Name', 'medium', cw - 20)
+    rrect(g, x, ry, cw, ssel.GH - 12, 14, on and { fill = true } or { lw = 2 })
+    if on then bold(g, x + idiv(cw - width('medium', lab), 2), ry + 15, lab, 'medium', WHITE)
+    else text_c(g, x + idiv(cw, 2), ry + 15, lab, 'medium') end
+    last = ry + ssel.GH
   end
-  local p, n = page_of(ssel.top, #ssel.rows)
-  pager(g, p, n)
-  footer(g, 'Tap the chosen stat again to reverse')
+  local now = list.sort and (list.sort.label .. ', ' .. (list.sort.desc and 'highest first' or 'lowest first')) or 'name, A to Z'
+  bold(g, M, last + 16, fit('Now: ' .. now, 'small', CW), 'small')
+  text(g, M, last + 42, 'Name always sorts A to Z.', 'small')
+  local n = #ssel.rows
+  pager(g, idiv(ssel.top - 1, ssel.PER) + 1, math.max(1, idiv(n + ssel.PER - 1, ssel.PER)))
+  footer(g, 'Pick the order, then tap a stat')
 end
 
 local function tap_sorts(x, y)
-  if y < LIST_TOP - 40 then return end
-  local i = idiv((y - (LIST_TOP - 40)), ROW_H)
-  local r = i < ROWS and ssel.rows[ssel.top + i]
-  if not r then return end
-  if not r.col then
-    list.sort = nil
-  elseif list.sort and list.sort.col == r.col then
-    list.sort.desc = not list.sort.desc
-  else
-    list.sort = { col = r.col, label = r.label, desc = r.better ~= '-' }
+  if y >= ssel.SEG_Y and y < ssel.SEG_Y + 44 then
+    ssel.desc = x < M + idiv(CW, 2)
+    if list.sort and list.sort.desc ~= ssel.desc then
+      list.sort.desc = ssel.desc
+      list.top = 1
+      apply_group()
+    end
+    return
   end
+  if y < ssel.GY then return end
+  local i = idiv(y - ssel.GY, ssel.GH) * 2 + ((x >= M + idiv(CW, 2)) and 1 or 0)
+  local r = i < ssel.PER and ssel.rows[ssel.top + i]
+  if not r then return end
+  if not r.col then list.sort = nil
+  else list.sort = { col = r.col, label = r.label, desc = ssel.desc } end
   list.top = 1
   apply_group()
   back()
@@ -1441,8 +1518,43 @@ list.kbar = function(st)
   return mx and mx > 0 and (v / mx) ^ (1 / 3) or nil
 end
 
+-- a Guide topic's 28 px line icon, picked from words in its name (keybind groups: a keyboard)
+list.gicon = function(g, x, y, r)
+  local n = lower(r.name)
+  local function has(w) return n:find(w, 1, true) end
+  if r.group == 'Keybinds' then
+    rrect(g, x, y + 4, 28, 20, 4, { lw = 2 })
+    for i = 0, 2 do g:rect(x + 6 + i * 7, y + 9, 3, 3, { fill = true }) end
+    g:rect(x + 8, y + 16, 12, 2, { fill = true })
+  elseif has('quantum') then
+    g:polyline({ x, y + 14, x + 26, y + 14 }); g:polyline({ x, y + 15, x + 26, y + 15 })
+    g:polyline({ x + 17, y + 6, x + 26, y + 14, x + 17, y + 23 })
+    g:polyline({ x, y + 6, x + 10, y + 6 }); g:polyline({ x, y + 22, x + 10, y + 22 })
+  elseif has('landing') or has('dock') then
+    g:rect(x, y + 25, 28, 3, { fill = true })
+    g:rect(x + 13, y, 3, 18, { fill = true })
+    g:polyline({ x + 6, y + 11, x + 14, y + 19, x + 22, y + 11 })
+  elseif has('scan') or has('radar') then
+    g:arc(x + 14, y + 16, 6, 200, 340, { line_width = 2 })
+    g:arc(x + 14, y + 16, 12, 200, 340, { line_width = 2 })
+    g:circle(x + 14, y + 16, 3, { fill = true })
+  elseif has('power') then
+    g:polygon({ x + 16, y, x + 4, y + 16, x + 13, y + 16, x + 10, y + 28, x + 24, y + 11, x + 15, y + 11 }, {})
+  elseif has('target') or has('countermeasure') then
+    g:circle(x + 14, y + 14, 11, { line_width = 2 })
+    g:line(x + 14, y, x + 14, y + 28); g:line(x, y + 14, x + 28, y + 14)
+  elseif has('throttle') or has('boost') or has('coupled') then
+    g:arc(x + 14, y + 18, 13, 180, 360, { line_width = 3 })
+    g:line(x + 14, y + 18, x + 22, y + 9); g:line(x + 15, y + 18, x + 23, y + 9)
+  else
+    g:circle(x + 14, y + 14, 13, { line_width = 3 })
+    g:line(x + 14, y + 14, x + 22, y + 6); g:line(x + 15, y + 14, x + 23, y + 6)
+  end
+end
+
 local function draw_list(g)
-  local right = tostring(list.kind == 'saved' and #favs or list.n)
+  local right = list.kind == 'search' and ((list.found or 0) .. ' found')
+    or tostring(list.kind == 'saved' and #favs or (list.items and list.kind == 'cat') and list.found or list.n)
   header(g, list.title, right, true)
   -- chips: the current filter (solid) and the action (outlined)
   local cx = M
@@ -1468,8 +1580,14 @@ local function draw_list(g)
       cx = cx + w + 8
     end
   elseif list.kind == 'search' then
-    cx = cx + pill(g, cx, 78, '"' .. fit(list.query or '', 'small', 220) .. '"', true) + 10
-    pill(g, cx, 78, 'New search', false)
+    -- the query in a search box; tapping it asks for a new one
+    rrect(g, M, 72, CW, 46, 23, { lw = 3 })
+    g:circle(M + 26, 93, 9, { line_width = 3 })
+    g:line(M + 33, 100, M + 41, 108)
+    g:line(M + 34, 100, M + 42, 108)
+    local cw = width('small', 'Change')
+    bold(g, M + 54, 83, fit(list.query or '', 'medium', CW - 90 - cw), 'medium')
+    text(g, W - M - 18 - cw, 86, 'Change', 'small')
   elseif list.kind == 'money' then
     grp.draw_chips(g)
   elseif list.kind == 'shop' or list.kind == 'places' or list.kind == 'buy' or list.kind == 'party' then
@@ -1508,11 +1626,13 @@ local function draw_list(g)
       right_w = st ~= '' and (width('medium', st) + 12) or 0
       if st ~= '' then bold_r(g, W - M, y + 6, st, 'medium') end
       local pw = bd ~= '' and math.min(pill_w(bd), 120) or 0
-      local nm = fit(r.name, 'medium', CW - right_w - (pw > 0 and pw + 10 or 0))
-      bold(g, M, y + 6, nm, 'medium')
-      if pw > 0 then pill(g, M + width('medium', nm) + 10, y + 5, fit(bd, 'small', 96), false, 'small', 26) end
-      local ratio = list.kind == 'cat' and list.kbar(st)
-      text(g, M, y + 36, fit(r.sub, 'small', ratio and CW - 124 or CW), 'small')
+      local ix = 0
+      if r.key == 'guide' then ix = 46; list.gicon(g, M + 2, y + 18, r) end
+      local nm = fit(r.name, 'medium', CW - ix - right_w - (pw > 0 and pw + 10 or 0))
+      bold(g, M + ix, y + 6, nm, 'medium')
+      if pw > 0 then pill(g, M + ix + width('medium', nm) + 10, y + 5, fit(bd, 'small', 96), false, 'small', 26) end
+      local ratio = list.kind == 'cat' and r.key ~= 'guide' and list.kbar(st)
+      text(g, M + ix, y + 36, fit(r.sub, 'small', (ratio and CW - 124 or CW) - ix), 'small')
       if ratio then bar(g, W - M - 110, y + 40, 110, 10, ratio) end
       hrule(g, M, y + ROW_H - 2, CW, 1)
     elseif list.kind == 'money' then
@@ -2871,22 +2991,53 @@ E.draw_step = function(g)
   for j, l in ipairs(wrap(st.t, 44, CW)) do
     if j <= 3 then bold(g, M, y, l, 44); y = y + 54 end
   end
-  y = y + 16
+  y = y + 10
   if st.key ~= '' then
-    local kw = width('medium', st.key) + 24
-    rrect(g, M, y, kw, 40, 8, { lw = 2 })
-    hrule(g, M + 4, y + 35, kw - 8, 2)
-    bold(g, M + 12, y + 7, st.key, 'medium')
-    y = y + 62
+    -- the keys drawn as big keycaps (centred), "Hold" under them, anything after a comma beside it
+    local main, rest = st.key:match('^([^,]*),?%s*(.*)$')
+    local mode = ''
+    if lower(main):match(' hold$') then main, mode = main:sub(1, -6), 'Hold' end
+    local caps, tw = split(main, '+'), 0
+    for j, c in ipairs(caps) do caps[j] = { t = c, w = math.max(76, width('large', c) + 40) }; tw = tw + caps[j].w + (j > 1 and 34 or 0) end
+    local x = idiv(W - tw, 2)
+    for j, c in ipairs(caps) do
+      if j > 1 then text_c(g, x + 17, y + 26, '+', 'large'); x = x + 34 end
+      rrect(g, x, y, c.w, 76, 14, { lw = 4 })
+      hrule(g, x + 8, y + 64, c.w - 16, 2)
+      bold(g, x + idiv(c.w - width('large', c.t), 2), y + 18, c.t, 'large')
+      x = x + c.w
+    end
+    y = y + 84
+    local under = mode .. ((mode ~= '' and rest ~= '') and ', then ' or '') .. rest
+    if under ~= '' then
+      local u = fit(under:sub(1, 1):upper() .. under:sub(2), 'medium', CW)
+      bold(g, idiv(W - width('medium', u), 2), y, u, 'medium')
+      y = y + 30
+    end
+    y = y + 14
   end
-  for j, l in ipairs(wrap(st.how, 'medium', CW)) do
-    if y + 30 > E.BTN_Y - 8 then break end
-    text(g, M, y, l, 'medium')
-    y = y + 31
+  for j, l in ipairs(wrap(st.how, 'small', CW)) do
+    if y + 24 > E.BTN_Y - 8 then break end
+    text(g, M, y, l, 'small')
+    y = y + 24
   end
-  rrect(g, M, E.BTN_Y, CW, 62, 16, { lw = 3 })
+  -- the steps still to come, as many as fit above the button
+  if k < n and y + 30 + 40 <= E.BTN_Y - 8 then
+    y = y + 14
+    bold(g, M, y, 'NEXT', 'small')
+    hrule(g, M, y + 24, CW, 2)
+    y = y + 32
+    for j = k + 1, n do
+      if y + 38 > E.BTN_Y - 8 then break end
+      g:circle(M + 12, y + 14, 12, { line_width = 2 })
+      text_c(g, M + 12, y + 3, tostring(j), 'small')
+      text(g, M + 36, y + 2, fit(e.steps[j].t, 'medium', CW - 36), 'medium')
+      y = y + 40
+    end
+  end
+  rrect(g, M, E.BTN_Y, CW, 62, 31, { fill = true })
   local label = k < n and 'Done, next step' or 'Done'
-  bold(g, idiv(W, 2) - idiv(width('large', label), 2), E.BTN_Y + 15, label, 'large')
+  bold(g, idiv(W, 2) - idiv(width('large', label), 2), E.BTN_Y + 15, label, 'large', WHITE)
   pager(g, k, n)
   footer(g, e.sym)
 end
@@ -3353,6 +3504,25 @@ local function draw_block(g, b, y)
       bar(g, M, ry + 28, CW, 12, r[3])
     end
     text(g, M, y + 166, fit(b.note, 'small', CW), 'small')
+  elseif b.k == 'range' then
+    -- buy prices as dots under the line, sell prices as rings over it
+    bold(g, M, y + 6, 'PRICE RANGE', 'small')
+    text_r(g, W - M, y + 6, 'aUEC per SCU', 'small')
+    local lx, lw, ly = M + 10, CW - 20, y + 74
+    hrule(g, lx, ly - 1, lw, 3)
+    local r = b.r
+    for _k, v in ipairs(r.buys) do g:circle(lx + math.floor((v - r.lo) / (r.hi - r.lo) * lw), ly + 11, 5, { fill = true }) end
+    for _k, v in ipairs(r.sells) do g:circle(lx + math.floor((v - r.lo) / (r.hi - r.lo) * lw), ly - 11, 5, { line_width = 2 }) end
+    text_r(g, W - M, y + 32, 'Sell up to ' .. b.hi, 'small')
+    text(g, M, y + 92, 'Buy from ' .. b.lo, 'small')
+    local s = b.per .. ' per SCU at best'
+    bold(g, idiv(W - width('medium', s), 2), y + 116, s, 'medium')
+  elseif b.k == 'rcard' then
+    rrect(g, M, y + 6, CW, 68, 12, { lw = 2 })
+    bold(g, M + 14, y + 14, 'Best route', 'medium')
+    if b.gain ~= '' then bold_r(g, W - M - 34, y + 14, b.gain, 'medium') end
+    text(g, M + 14, y + 44, fit(b.name, 'small', CW - 60), 'small')
+    chevron_right(g, W - M - 16, y + 32, 7)
   elseif b.k == 'peers' then
     text(g, M, y + 8, fit(b.t, 'small', CW), 'small')
   elseif b.k == 'bar' then
@@ -3411,10 +3581,11 @@ local function draw_block(g, b, y)
     local pw = (b.price ~= '') and (width('medium', b.price) + 12) or 0
     local nw = (b.note ~= '') and (width('small', b.note) + 12) or 0
     bold(g, M, y + 6, fit(b.name, 'medium', CW - 30 - pw), 'medium')
-    text(g, M, y + 36, fit(b.sub, 'small', CW - 30 - nw), 'small')
+    text(g, M, y + 36, fit(b.sub, 'small', CW - 30 - nw - (b.rb and 110 or 0)), 'small')
     if pw > 0 then bold_r(g, rx, y + 6, b.price, 'medium') end
     if nw > 0 then text_r(g, rx, y + 36, b.note, 'small') end
     if go_on then chevron_right(g, W - M - 10, y + 24, 7) end
+    if b.rb then bar(g, rx - 100, y + 40, 100, 10, b.rb) end
     hrule(g, M, y + b.h - 2, CW, 1)
   elseif b.k == 'key' then
     local dy
@@ -3458,6 +3629,7 @@ local function draw_detail(g)
       det.hits[#det.hits + 1] = { y = y + 6, h = 66, x = M, w = cw + 5, act = 'loadout' }
       det.hits[#det.hits + 1] = { y = y + 6, h = 66, x = M + cw + 5, w = cw + 5, act = 'link', target = 'buy' }
     end
+    if b.k == 'rcard' and b.target ~= '' then det.hits[#det.hits + 1] = { y = y + 6, h = 68, act = 'link', target = b.target } end
     if b.k == 'journey' then
       for j = 1, 2 do
         local t = det.route[j].target
@@ -3762,8 +3934,8 @@ local function page(delta)
     det.page = math.max(1, math.min(#det.pages, det.page + delta))
   elseif screen == 'sorts' then
     local n = #ssel.rows
-    local last = math.max(1, n - (n - 1) % ROWS)
-    ssel.top = math.max(1, math.min(last, ssel.top + delta * ROWS))
+    local last = math.max(1, n - (n - 1) % ssel.PER)
+    ssel.top = math.max(1, math.min(last, ssel.top + delta * ssel.PER))
   elseif screen == 'compare' then
     cmp.page = math.max(1, math.min(cmp_pages(), cmp.page + delta))
   elseif screen == 'loadout' then
