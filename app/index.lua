@@ -515,7 +515,7 @@ local function apply_group()
     list.items, list.found, list.n = items, list.n, #items
   end
 end
-local function set_items(items) list.src, list.offs, list.items, list.n = nil, nil, items, #items end
+local function set_items(items) list.src, list.offs, list.items, list.n, list.all, list.kinds = nil, nil, items, #items, nil, nil end
 
 local function leave_home()
   release(feat.img); feat.img = nil
@@ -524,7 +524,7 @@ end
 
 local function open_cat(c)
   leave_home()
-  list.src, list.offs, list.items = nil, nil, nil
+  list.src, list.offs, list.items, list.all, list.kinds = nil, nil, nil, nil, nil
   gc()
   list.src = pkg_read('i_' .. c.key .. '.tsv') or ''
   list.kind, list.key, list.group, list.top, list.query = 'cat', c.key, nil, 1, nil
@@ -890,7 +890,9 @@ local function detail_blocks(raw, title, sub, img)
     local c = field:sub(1, 1)
     if c == '#' then
       sec = field:sub(2)
-      add({ k = 'head', t = field:sub(2), h = 48, brk = true })
+      local bar = sec:find('|', 1, true)       -- "#Ships|2 of yours": a note on the right
+      if bar then sec = field:sub(2, bar) end
+      add({ k = 'head', t = sec, right = bar and field:sub(bar + 2) or nil, h = 48, brk = true })
     elseif c == '~' then
       local t = field:sub(2):gsub('\\n', '\n')
       for _j, l in ipairs(wrap(t, 'small', CW)) do add({ k = 'p', t = l, h = 25 }) end
@@ -1604,7 +1606,7 @@ list.gicon = function(g, x, y, r)
 end
 
 local function draw_list(g)
-  local right = list.kind == 'search' and ((list.found or 0) .. ' found')
+  local right = list.kind == 'shop' and list.kinds and 'aUEC' or list.kind == 'buy' and (math.max(0, #(list.items or {}) - 3) .. (#(list.items or {}) == 4 and ' shop' or ' shops')) or list.kind == 'search' and ((list.found or 0) .. ' found')
     or tostring(list.kind == 'saved' and #favs or (list.items and list.kind == 'cat') and list.found or list.n)
   header(g, list.title, right, true)
   -- chips: the current filter (solid) and the action (outlined)
@@ -1650,6 +1652,19 @@ local function draw_list(g)
       if cx + w > W - M - ew - 10 then break end
       cx = cx + pill(g, cx, 78, c, false) + 6
     end
+  elseif list.kind == 'shop' and list.kinds then
+    -- All n, then each kind with its count; the current one solid
+    local x = M
+    list.chips = {}
+    local function chip(label, kf)
+      local w = pill_w(label)
+      if x + w > W - M then return end
+      pill(g, x, 78, label, list.kf == kf)
+      list.chips[#list.chips + 1] = { x = x, w = w, kf = kf }
+      x = x + w + 6
+    end
+    chip('All ' .. #list.all, nil)
+    for _k, k in ipairs(list.kinds) do if #list.kinds > 1 then chip(k.label .. ' ' .. k.n, k.label) end end
   elseif list.kind == 'shop' or list.kind == 'places' or list.kind == 'buy' then
     pill(g, cx, 78, fit(list.query or list.title, 'small', CW - 30), true)
   else
@@ -1662,7 +1677,17 @@ local function draw_list(g)
     local right_w = 0
     local sv, sd = nil, nil
     if list.sort and list.kind == 'cat' then sv, sd = stat_cell(r.id, list.sort.col) end
-    if r.head then
+    if r.card == 1 then
+      -- Where to buy: the cheapest shop as a thick-outlined card over two rows
+      local b = r.best
+      rrect(g, M, y + 4, CW, 116, 14, { lw = 4 })
+      bold(g, M + 18, y + 16, 'CHEAPEST', 'small')
+      bold(g, M + 18, y + 44, b.badge, 40)
+      text(g, M + 26 + width(40, b.badge), y + 44 + line_h(40) - 22, 'aUEC', 'small')
+      bold_r(g, W - M - 18, y + 16, fit(b.name, 'medium', 170), 'medium')
+      text_r(g, W - M - 18, y + 48, fit((b.sub:match('^(.-) · ') or ''), 'small', 170), 'small')
+    elseif r.card then
+    elseif r.head then
       -- a Saved group heading: air above, the kind and its count, a heavier rule
       bold(g, M, y + 28, r.name:upper(), 'small')
       text_r(g, W - M, y + 28, tostring(r.n), 'small')
@@ -2193,9 +2218,9 @@ local function open_shop(n)
       if price then
         local r = parse_row(key, s, off)
         r.own_sub = r.sub
-        r.sub = label .. ' · ' .. r.sub
-        r.stat = commas(price) .. (key == 'trade' and ' /SCU' or ' aUEC')
+        r.stat = commas(price) .. (key == 'trade' and ' /SCU' or '')
         r.badge = ''
+        r.kind = label
         rows[#rows + 1] = r
       end
     end
@@ -2203,9 +2228,17 @@ local function open_shop(n)
     gc()
   end
   table.sort(rows, function(a, b) return lower(a.name) < lower(b.name) end)
+  -- the kinds it sells, for the chips (most items first)
+  local kinds, by = {}, {}
+  for _k, r in ipairs(rows) do
+    if not by[r.kind] then by[r.kind] = { label = r.kind, n = 0 }; kinds[#kinds + 1] = by[r.kind] end
+    by[r.kind].n = by[r.kind].n + 1
+  end
+  table.sort(kinds, function(a, b) return a.n > b.n end)
   set_items(rows)
   list.kind, list.key, list.group, list.top, list.sort = 'shop', nil, nil, 1, nil
   list.title = sh.name
+  list.all, list.kinds, list.kf = rows, kinds, nil
   list.query = (sh.sub ~= '' and sh.sub) or (#rows .. ' items')
   go('list')
 end
@@ -2250,8 +2283,8 @@ local function open_buy()
       local r = row_from('atlas', line)
       r.own_sub = r.sub
       r.sub = f.shop .. ' · ' .. r.sub
-      r.stat = commas(f.price) .. ' aUEC'
-      r.badge = ''
+      r.badge = commas(f.price)
+      r.stat = ''
       r.price = f.price
       rows[#rows + 1] = r
     end
@@ -2261,6 +2294,15 @@ local function open_buy()
     return lower(a.name) < lower(b.name)
   end)
   local title = det.title
+  if #rows > 0 then
+    for _k, r in ipairs(rows) do
+      r.stat = r.price == rows[1].price and 'cheapest' or ('+' .. commas(r.price - rows[1].price))
+    end
+    -- the cheapest as a card two rows tall, then the shops under a heading
+    table.insert(rows, 1, { head = true, card = 2, name = '' })
+    table.insert(rows, 1, { head = true, card = 1, name = '', best = rows[2] })
+    table.insert(rows, 3, { head = true, name = 'All shops', n = #rows - 2 })
+  end
   set_items(rows)
   list.kind, list.key, list.group, list.top, list.sort = 'buy', nil, nil, 1, nil
   list.title = 'Where to buy'
@@ -2772,14 +2814,14 @@ grp.raw = function(r)
   local a, b = tonumber(f[4]) or 1, tonumber(f[5]) or 1
   local inc = (f[6] or ''):gsub('/h$', '')
   local out = { '@*Make money', '@' .. (f[8] or ''), '@' .. players_s(a, b),
-                '!aUEC per hour=' .. inc .. '=', '!Players=' .. (a == b and tostring(a) or (b >= 99 and (a .. '+') or (a .. '-' .. b))) .. '=' }
+                '!aUEC an hour=' .. inc .. '=' }
   local ships = list_of(f[10])
   local own = owned(list_of(f[11]))
   local mine = {}
   for _k, h in ipairs(own) do mine[h.name] = h end
-  out[#out + 1] = '#Ships'
+  -- the ships: yours first (a Yours pill), then the others
   local rows = rows_named(ships)
-  local shown = {}
+  local shown, yours, others = {}, {}, {}
   for _k, n in ipairs(ships) do
     local rr = rows[n]
     local h = mine[n]
@@ -2787,7 +2829,8 @@ grp.raw = function(r)
       for _j, o in ipairs(own) do if o.name:sub(1, #n + 1) == n .. ' ' then h = o end end
     end
     if rr then
-      out[#out + 1] = '>' .. n .. '=' .. (h and 'In My fleet' or rr.sub) .. '=' .. rr.key .. ':' .. rr.id .. '=='
+      local t = h and yours or others
+      t[#t + 1] = '>' .. n .. '=' .. rr.sub .. '=' .. rr.key .. ':' .. rr.id .. '==' .. (h and 'Yours' or '')
       shown[n] = true
       if h then shown[h.name] = true end
     end
@@ -2796,9 +2839,12 @@ grp.raw = function(r)
   for _k, h in ipairs(own) do
     if not shown[h.name] and extra < 3 then
       extra = extra + 1
-      out[#out + 1] = '>' .. h.name .. '=In My fleet · fits this job=' .. h.key .. ':' .. h.id .. '=='
+      yours[#yours + 1] = '>' .. h.name .. '=Fits this job=' .. h.key .. ':' .. h.id .. '==Yours'
     end
   end
+  out[#out + 1] = '#Ships' .. (#yours > 0 and ('|' .. #yours .. ' of yours') or '')
+  for _k, l in ipairs(yours) do out[#out + 1] = l end
+  for _k, l in ipairs(others) do out[#out + 1] = l end
   if #ships == 0 and extra == 0 then out[#out + 1] = 'Needs=' .. (f[9] or '') end
   for i = 12, #f do out[#out + 1] = f[i] end
   out[#out + 1] = '~Earnings are rough community estimates for Star Citizen 4.10; they change with every patch.'
@@ -3624,6 +3670,7 @@ local function draw_block(g, b, y)
     bar(g, M, y + 28, CW, 14, b.r)
   elseif b.k == 'head' then
     bold(g, M, y + 14, b.t, 'medium')
+    if b.right then bold_r(g, W - M, y + 18, b.right, 'small') end
     hrule(g, M, y + 42, CW, 2)
   elseif b.k == 'kv' then
     text(g, M, y + 8, b.l, 'small')
@@ -3708,11 +3755,15 @@ local function draw_block(g, b, y)
     local go_on = b.target ~= ''
     local rx = W - M - (go_on and 22 or 0)
     local pw = (b.price ~= '') and (width('medium', b.price) + 12) or 0
-    local nw = (b.note ~= '') and (width('small', b.note) + 12) or 0
-    bold(g, M, y + 6, fit(b.name, 'medium', CW - 30 - pw), 'medium')
+    local yours = b.note == 'Yours'
+    local nw = (b.note ~= '' and not yours) and (width('small', b.note) + 12) or 0
+    local nm = fit(b.name, 'medium', CW - 30 - pw - (yours and 80 or 0))
+    bold(g, M, y + 6, nm, 'medium')
+    if yours then pill(g, M + width('medium', nm) + 10, y + 5, 'Yours', true, 'small', 26) end
     text(g, M, y + 36, fit(b.sub, 'small', CW - 30 - nw - (b.rb and 110 or 0)), 'small')
     if pw > 0 then bold_r(g, rx, y + 6, b.price, 'medium') end
     if nw > 0 then text_r(g, rx, y + 36, b.note, 'small') end
+    if yours then nw = 0 end
     if go_on then chevron_right(g, W - M - 10, y + 24, 7) end
     if b.rb then bar(g, rx - 100, y + 40, 100, 10, b.rb) end
     hrule(g, M, y + b.h - 2, CW, 1)
@@ -4113,7 +4164,7 @@ local function go_back()
     -- off a list with no list or group picker left to go back to: free its rows
     local keep = false
     for _k, s in ipairs(stack) do if s == 'list' or s == 'groups' or s == 'sorts' then keep = true end end
-    if not keep then list.src, list.offs, list.items, list.n = nil, nil, nil, 0; gc() end
+    if not keep then list.src, list.offs, list.items, list.n, list.all, list.kinds = nil, nil, nil, 0, nil, nil; gc() end
   end
   if screen == 'list' or screen == 'home' or screen == 'groups' then
     -- off the entries: free the last one's blocks (back onto it reloads it from its row)
@@ -4213,7 +4264,16 @@ local function tap(x, y)
       if #(groups_of[list.key] or {}) > 1 then open_groups() end
     elseif list.kind == 'search' then ask_search()
     elseif list.kind == 'money' then grp.chip(x)
-    elseif list.kind == 'party' then go_back()      -- the setup chips / Edit: back to the group card
+    elseif list.kind == 'party' then go_back()
+    elseif list.kind == 'shop' and list.kinds then
+      for _k, c in ipairs(list.chips or {}) do
+        if x >= c.x - 3 and x < c.x + c.w + 3 then
+          list.kf = c.kf
+          local t = {}
+          for _j, r in ipairs(list.all) do if not c.kf or r.kind == c.kf then t[#t + 1] = r end end
+          list.items, list.n, list.top = t, #t, 1
+        end
+      end      -- the setup chips / Edit: back to the group card
     elseif list.kind == 'saved' or list.kind == 'fleet' then
       for _k, c in ipairs(list.chips or {}) do
         if x >= c.x - 4 and x < c.x + c.w + 4 and c.act ~= list.kind then
