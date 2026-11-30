@@ -48,7 +48,7 @@ local stack = {}
 local list = { title = '', src = nil, offs = nil, items = nil, n = 0, top = 1, key = nil, group = nil, kind = 'cat', query = nil }
 local gsel = { rows = {}, top = 1, landing = false }
 local det = { blocks = {}, pages = {}, page = 1, key = nil, id = nil, title = '', sub = '', cat = '', img = nil }
-local feat = { rows = {}, pick = 1, img = nil, row = nil, heroes = nil }
+local feat = { n = 0, pick = 1, img = nil, row = nil, heroes = nil }
 local apply_sort = nil          -- set in 35_compare_sort.lua (called by apply_group)
 local load_entry = nil          -- set in 20_detail_layout.lua (back() restores an earlier entry)
 local det_hist = {}             -- the entry shown under each 'detail' in the stack
@@ -738,6 +738,45 @@ local function detail_blocks(raw, title, sub, img)
     if line ~= '' then lines[#lines + 1] = line end
     add({ k = 'tags', pill = tags[pk].t, lines = lines, h = 40 + math.max(0, #lines - 1) * 26 })
   end
+  -- a trade route: the profit first, then buy -> sell as a line of two stops, then the stock and
+  -- demand as bars (in place of the Buy/Sell/Per SCU heroes and The run / Buy at / Sell at)
+  local route = nil
+  for _k, t in ipairs(tags) do if t.t == 'Trade route' then route = {} end end
+  if route then
+    local keep, sec = {}, nil
+    for _k, field in ipairs(rest) do
+      local c = field:sub(1, 1)
+      if c == '#' then sec = field:sub(2) end
+      if sec == 'The run' or sec == 'Buy at' or sec == 'Sell at' then
+        local f = split(c == '>' and field:sub(2) or field, '=')
+        if c == '>' then
+          route[#route + 1] = { name = f[1] or '', sub = f[2] or '', target = f[3] or '', price = f[4] or '', note = f[5] or '' }
+        elseif f[2] then route[f[1]:match('^(%a+)')] = { l = f[1], v = f[2] } end
+      else keep[#keep + 1] = field end
+    end
+    rest = keep
+    for j = #blocks, 1, -1 do if blocks[j].k == 'sub' then table.remove(blocks, j) end end   -- "A to B": the stops say it
+    local per = ''
+    for _k, hd in ipairs(heroes) do if hd.l == 'Per SCU' then per = hd.v end end
+    local pr = route.Profit
+    if pr then
+      add({ k = 'rhero', v = pr.v:gsub(' aUEC$', ''), h = 88,
+            t = pr.l .. (per ~= '' and (' · ' .. per .. ' per SCU') or '') .. (route.Return and (' · ' .. route.Return.v .. ' return') or '') })
+    end
+    if #route >= 2 then add({ k = 'journey', h = 196 }) end
+    local function n_of(e) local v = e and e.v:match('^([%d,]+)'); return v and tonumber((v:gsub(',', ''))) end
+    local st, dm = n_of(route.Stock), n_of(route.Demand)
+    local run_s = pr and pr.l:match('([%d,]+) SCU')
+    local run = run_s and tonumber((run_s:gsub(',', '')))
+    if st and dm then
+      local mx = math.max(st, dm, 1)
+      add({ k = 'fits', h = 196, rows = { { route.Stock.l, route.Stock.v, st / mx }, { route.Demand.l, route.Demand.v, dm / mx } },
+            note = run and (run < st and ('Capped at ' .. run_s .. ' SCU a run; more is in stock.')
+                            or ('The stock limits this run to ' .. run_s .. ' SCU.')) or '' })
+    end
+    det.route = route
+    heroes = {}
+  else det.route = nil end
   if #heroes > 0 then add({ k = 'heroes', list = heroes, h = 96 }) end
   -- Loadout and Where to buy: full-width buttons, or two cards side by side when there are both
   local lo_sum, lo_first = nil, nil
@@ -869,16 +908,22 @@ end
 
 local function load_featured()
   -- ships with a picture, one featured a day (Another picks the next)
-  if #feat.rows == 0 then
-    local s = pkg_read('i_ships.tsv') or ''
-    for line in s:gmatch('[^\n]+') do
-      local r = row_from('ships', line)
-      if r.img ~= '' then feat.rows[#feat.rows + 1] = line end
+  -- only the count and the pick are kept: the line is found again in i_ships.tsv each time
+  local s, k, pick = pkg_read('i_ships.tsv') or '', 0, nil
+  for line in s:gmatch('[^\n]+') do
+    if (line:match('^[^\t]*\t[^\t]*\t[^\t]*\t[^\t]*\t[^\t]*\t([^\t]*)') or '') ~= '' then
+      k = k + 1
+      if k == feat.pick then pick = line end
     end
-    if #feat.rows > 0 then feat.pick = now_day() % #feat.rows + 1 end
   end
-  if #feat.rows == 0 then return end
-  feat.row = row_from('ships', feat.rows[feat.pick])
+  s = nil
+  if feat.n == 0 and k > 0 then
+    feat.n, feat.pick = k, now_day() % k + 1
+    return load_featured()
+  end
+  feat.n = k
+  if not pick then return end
+  feat.row = row_from('ships', pick)
   release(feat.img); feat.img = nil
   feat.img = load_picture('ships', feat.row.id, feat.row.img)
   feat.heroes = {}
@@ -993,7 +1038,7 @@ local function draw_home(g)
       if hy > FEAT_Y + FEAT_H - 56 then break end
       bold(g, rx, hy, fit(h, 'small', nw), 'small')
     end
-    if #feat.rows > 1 then
+    if feat.n > 1 then
       text_r(g, W - M - 26, FEAT_Y + FEAT_H - 30, 'Another', 'small')
       chevron_right(g, W - M - 18, FEAT_Y + FEAT_H - 26, 6)
     end
@@ -1374,6 +1419,28 @@ local function saved_pills(g)
   list.chips = { { x = M, w = w1, act = 'saved' }, { x = M + w1 + 8, w = w2, act = 'fleet' } }
 end
 
+-- "223 m/s" -> 223, "m/s"; "100k HP" -> 100000, "HP"
+list.knum = function(n, k, u)
+  n = n and tonumber((n:gsub(',', '')))
+  if not n then return nil end
+  if k == 'k' then n = n * 1000 elseif k == 'M' then n = n * 1000000 elseif k ~= '' then u = k .. u end
+  return n, u
+end
+-- the bar for a row's key stat: cube root of its share (capital guns dwarf the rest) of the category's largest value with
+-- the same unit (found once per category in one pass over the index file)
+list.kbar = function(st)
+  if list.kkey ~= list.key then
+    list.kkey, list.kmax = list.key, {}
+    for n, k, u in (list.src or ''):gmatch('\t([%d%.,]+)(%a?)%s?([^\t\n]*)\n') do
+      local v, unit = list.knum(n, k, u)
+      if v and v > (list.kmax[unit] or 0) then list.kmax[unit] = v end
+    end
+  end
+  local v, u = list.knum(st:match('^([%d%.,]+)(%a?)%s?(.*)$'))
+  local mx = v and list.kmax[u]
+  return mx and mx > 0 and (v / mx) ^ (1 / 3) or nil
+end
+
 local function draw_list(g)
   local right = tostring(list.kind == 'saved' and #favs or list.n)
   header(g, list.title, right, true)
@@ -1434,9 +1501,36 @@ local function draw_list(g)
       bold(g, M, y + 6, fit(r.name, 'medium', CW - right_w - 6), 'medium')
       text(g, M, y + 36, fit(r.sub, 'small', CW - 124), 'small')
       hrule(g, M, y + ROW_H - 2, CW, 1)
+    elseif list.kind == 'cat' or list.kind == 'search' or list.kind == 'saved' then
+      -- catalog rows: the name with its size in an outlined pill, the key stat on the right with
+      -- a bar (against the category's largest of the same unit) under it
+      local st, bd = r.stat, r.badge
+      right_w = st ~= '' and (width('medium', st) + 12) or 0
+      if st ~= '' then bold_r(g, W - M, y + 6, st, 'medium') end
+      local pw = bd ~= '' and math.min(pill_w(bd), 120) or 0
+      local nm = fit(r.name, 'medium', CW - right_w - (pw > 0 and pw + 10 or 0))
+      bold(g, M, y + 6, nm, 'medium')
+      if pw > 0 then pill(g, M + width('medium', nm) + 10, y + 5, fit(bd, 'small', 96), false, 'small', 26) end
+      local ratio = list.kind == 'cat' and list.kbar(st)
+      text(g, M, y + 36, fit(r.sub, 'small', ratio and CW - 124 or CW), 'small')
+      if ratio then bar(g, W - M - 110, y + 40, 110, 10, ratio) end
+      hrule(g, M, y + ROW_H - 2, CW, 1)
+    elseif list.kind == 'money' then
+      -- a way to earn: the rate on the right, a bar for its rank and dots for the risk under it
+      local mx = 1
+      for _k, it in ipairs(list.items) do if it.srt > mx then mx = it.srt end end
+      right_w = width('medium', r.badge) + 12
+      bold_r(g, W - M, y + 6, r.badge, 'medium')
+      bold(g, M, y + 6, fit(r.name, 'medium', CW - right_w), 'medium')
+      text(g, M, y + 36, fit(r.sub, 'small', CW - 170), 'small')
+      bar(g, W - M - 160, y + 41, 76, 10, r.srt / mx)
+      local risk = grp.RISK[lower(r.stat)] or 2
+      for d = 0, 4 do
+        g:circle(W - M - 64 + d * 14, y + 46, 5, { line_width = 2, fill = d < risk })
+      end
+      hrule(g, M, y + ROW_H - 2, CW, 1)
     else
-      -- the key value in bold beside the name, the other one small under it: catalog rows lead
-      -- with their stat (230 m/s) over the size (Small); runs, ways and shops with their badge
+      -- runs, ways and shops: the badge in bold beside the name, the stat small under it
       local top, low = r.badge, r.stat
       if list.kind == 'cat' or list.kind == 'search' or list.kind == 'saved' then top, low = r.stat, r.badge end
       if top == '' then top, low = low, '' end
@@ -1458,7 +1552,7 @@ local function draw_list(g)
   pager(g, p, n)
   footer(g, list.kind == 'search' and 'Tap a result to open it' or list.kind == 'buy' and 'Cheapest first · tap a shop for the Atlas'
     or list.kind == 'party' and 'Profit for the group · tap a run for the plan'
-    or list.kind == 'money' and (grp.mine and 'Ships you own first · rough estimates' or 'Most aUEC first · rough estimates')
+    or list.kind == 'money' and (grp.mine and 'Yours first · bar: aUEC/h · dots: risk' or 'Bar: rough aUEC/h · dots: risk')
     or 'Tap an entry')
 end
 
@@ -2360,6 +2454,8 @@ grp.tools = function()
 end
 
 ------ make money
+-- risk words in p_group.tsv as 1..5 dots on the list
+grp.RISK = { ['low risk'] = 1, ['cargo risk'] = 2, volatile = 3, combat = 3, pvp = 4 }
 local function load_have()
   grp.have = {}
   for _k, it in ipairs(party.fleet_items()) do
@@ -3228,6 +3324,35 @@ local function draw_block(g, b, y)
       text(g, tx, y + 64, fit(hd.l, 'small', cw - 14), 'small')
     end
     hrule(g, M, y + 92, CW, 1)
+  elseif b.k == 'rhero' then
+    local vw = width(40, b.v)
+    bold(g, M, y + 6, b.v, 40)
+    text(g, M + vw + 8, y + 6 + line_h(40) - 22, 'aUEC', 'small')
+    text(g, M, y + 58, fit(b.t, 'small', CW), 'small')
+  elseif b.k == 'journey' then
+    -- buy (a filled dot) joined by a line to sell (an open dot)
+    g:rect(M + 11, y + 36, 3, 82, { fill = true })
+    for j = 1, 2 do
+      local s, sy = det.route[j], y + 8 + (j - 1) * 100
+      g:circle(M + 12, sy + 20, 11, { line_width = 3, fill = j == 1 })
+      bold(g, M + 36, sy, j == 1 and 'BUY' or 'SELL', 'small')
+      local pw = width('medium', s.price) + 34
+      bold(g, M + 36, sy + 22, fit(s.name, 'medium', CW - 36 - pw), 'medium')
+      bold_r(g, W - M - 22, sy + 22, s.price, 'medium')
+      local note = s.note ~= '' and (j == 1 and (s.note .. ' in stock') or ('wants ' .. s.note)) or ''
+      text(g, M + 36, sy + 50, fit(s.sub .. (note ~= '' and (' · ' .. note) or ''), 'small', CW - 60), 'small')
+      if s.target ~= '' then chevron_right(g, W - M - 10, sy + 28, 7) end
+    end
+    hrule(g, M, y + b.h - 2, CW, 2)
+  elseif b.k == 'fits' then
+    bold(g, M, y + 14, 'How much fits', 'medium')
+    for j, r in ipairs(b.rows) do
+      local ry = y + 52 + (j - 1) * 56
+      text(g, M, ry, r[1], 'small')
+      bold_r(g, W - M, ry - 2, r[2], 'medium')
+      bar(g, M, ry + 28, CW, 12, r[3])
+    end
+    text(g, M, y + 166, fit(b.note, 'small', CW), 'small')
   elseif b.k == 'peers' then
     text(g, M, y + 8, fit(b.t, 'small', CW), 'small')
   elseif b.k == 'bar' then
@@ -3333,6 +3458,12 @@ local function draw_detail(g)
       det.hits[#det.hits + 1] = { y = y + 6, h = 66, x = M, w = cw + 5, act = 'loadout' }
       det.hits[#det.hits + 1] = { y = y + 6, h = 66, x = M + cw + 5, w = cw + 5, act = 'link', target = 'buy' }
     end
+    if b.k == 'journey' then
+      for j = 1, 2 do
+        local t = det.route[j].target
+        if t ~= '' then det.hits[#det.hits + 1] = { y = y + 8 + (j - 1) * 100, h = 90, act = 'link', target = t } end
+      end
+    end
     if b.k == 'link' and b.target ~= '' then det.hits[#det.hits + 1] = { y = y, h = b.h, act = 'link', target = b.target } end
     draw_block(g, b, y)
     y = y + b.h
@@ -3342,6 +3473,7 @@ local function draw_detail(g)
   local owned = (det.key == 'ships' or det.key == 'ground') and fleet_index(det.key, det.title) ~= nil
   footer(g, det.key == 'party' and 'Tap a terminal for the Atlas'
     or det.key == 'money' and 'Tap a ship for its page'
+    or det.route and 'Tap a terminal to open it'
     or owned and 'In My fleet (Saved tab) · hangar to remove' or saved and 'Saved · tap the star to remove' or 'Tap the star to save')
 end
 
@@ -3674,6 +3806,11 @@ local function go_back()
   if screen == 'compare' then cmp_release() end
   if screen == 'groups' and gsel.landing then back() end    -- Trade's landing: straight home
   back()
+  if screen == 'list' or screen == 'home' or screen == 'groups' then
+    -- off the entries: free the last one's blocks (back onto it reloads it from its row)
+    det.blocks, det.pages, det.row, det.loadout, det.shops, det.route = nil, nil, nil, nil, nil, nil
+    gc()
+  end
   refresh_saved()
   refresh_fleet()
   if screen == 'compare' then cmp_pictures() end
@@ -3695,8 +3832,8 @@ local function tap_home(x, y)
     elseif t == 'saved' then open_saved() end
     return
   end
-  if in_box(x, y, idiv(W, 2), FEAT_Y + FEAT_H - 44, idiv(W, 2), 44) and #feat.rows > 1 then
-    feat.pick = feat.pick % #feat.rows + 1
+  if in_box(x, y, idiv(W, 2), FEAT_Y + FEAT_H - 44, idiv(W, 2), 44) and feat.n > 1 then
+    feat.pick = feat.pick % feat.n + 1
     load_featured()
     return
   end
