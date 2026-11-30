@@ -664,6 +664,35 @@ det.cm = function(v)
   if not n then return v end
   return n:reverse():gsub('(%d%d%d)', '%1,'):reverse():gsub('^,', '') .. rest
 end
+-- a stat's label: words after the first in lower case ("Rate Of Fire" -> "Rate of fire")
+det.lab = function(l)
+  local first = true
+  return (l:gsub('%S+', function(w)
+    if first then first = false; return nil end
+    if w:match('^%u%l+$') then return w:lower() end
+    return nil
+  end))
+end
+det.UNITS = { m = 1, km = 1, s = 1, ms = 1, kg = 1, rpm = 1, SCU = 1, MW = 1, kW = 1, W = 1, GJ = 1, MJ = 1 }
+-- a stat's value: commas in big numbers, a space before the unit ("180m" -> "180 m"),
+-- a list as "a · b · c" ("Optics (S3), Barrel (S2)")
+det.val = function(v)
+  v = det.cm(v)
+  local n, u = v:match('^([%d%.,%-%+]+)(%a+)$')
+  if n and det.UNITS[u] then v = n .. ' ' .. u end
+  if v:find('%a') and v:find(', ', 1, true) and not v:find('. ', 1, true) then v = v:gsub(', ', ' · ') end
+  return v
+end
+-- the icon for a section heading, by its name (nil: none)
+det.hic = function(t)
+  local s = lower(t)
+  for _k, m in ipairs({ { 'shield', 'shield' }, { 'durab', 'shield' }, { 'armor', 'shield' }, { 'insur', 'shield' },
+                        { 'flight', 'flight' }, { 'quantum', 'arrow' }, { 'missile', 'arrow' }, { 'weapon', 'target' },
+                        { 'damage', 'target' }, { 'stats', 'bars' }, { 'overview', 'info' }, { 'mining', 'bars' } }) do
+    if s:find(m[1], 1, true) then return m[2] end
+  end
+  return nil
+end
 local function cap_w(t) return width('small', t) + 18 end
 local function alt_w(a)
   local w = (a.mode ~= '') and (width('small', a.mode) + 8) or 0
@@ -904,6 +933,7 @@ local function detail_blocks(raw, title, sub, img)
     if #kc > 0 then rest = keep; add({ k = 'kcard', keys = kc, h = 52 + #kc * 36 }) end
   end
   local sec, same, skip = nil, nil, nil
+  local seen = {}      -- stats already shown (some sources list one twice)
   for idx, field in ipairs(rest) do
     if idx == skip then field = '' end
     local c = field:sub(1, 1)
@@ -928,7 +958,7 @@ local function detail_blocks(raw, title, sub, img)
         same = true
         add({ k = 'same', t = sec:upper(), price = p, n = n, h = 120, brk = true })
       else
-        add({ k = 'head', t = sec, right = bar and field:sub(bar + 2) or nil, pill = how, h = 48, brk = true })
+        add({ k = 'head', t = sec, right = bar and field:sub(bar + 2) or nil, pill = how, ic = det.hic(sec), h = 48, brk = true })
       end
     elseif c == '~' then
       local t = field:sub(2):gsub('\\n', '\n')
@@ -994,10 +1024,22 @@ local function detail_blocks(raw, title, sub, img)
     else
       local eq = field:find('=', 1, true)
       if eq then
-        local label, value = field:sub(1, eq - 1), det.cm(field:sub(eq + 1))
-        local lw = width('small', label) + 20
-        local vl = wrap(value, 'medium', math.max(140, CW - lw))
-        add({ k = 'kv', l = label, vl = vl, h = 18 + #vl * 26 })
+        -- stats two to a row (label small over the value bold); a long value takes the whole row
+        local label, value = det.lab(field:sub(1, eq - 1)), det.val(field:sub(eq + 1))
+        local key = lower(label) .. '=' .. value
+        if not seen[key] then
+          seen[key] = true
+          local short = width('medium', value) <= idiv(CW, 2) - 26
+          local last = blocks[#blocks]
+          if short and last and last.k == 'kv2' and last.short and not last.b then
+            last.b = { l = label, v = value }
+          elseif short then
+            add({ k = 'kv2', short = true, a = { l = label, v = value }, h = 60 })
+          else
+            local vl = wrap(value, 'medium', CW)
+            add({ k = 'kv2', a = { l = label, vl = vl }, h = 36 + #vl * 26 })
+          end
+        end
       end
     end
   end
@@ -1263,6 +1305,8 @@ local function cell_of(line, col)
     if i == col then
       local t = cell:find('~', 1, true)
       if not t then return nil end
+      -- "~15200 REM": the value is the number the text starts with (see apply_sort)
+      if t == 1 then return tonumber(cell:match('^~(%-?[%d%.]+)')), cell:sub(2) end
       return tonumber(cell:sub(1, t - 1)), cell:sub(t + 1)
     end
   end
@@ -1293,7 +1337,11 @@ apply_sort = function()
       local v = cell_of(line:sub(tab + 1), col)
       if v then
         vals[line:sub(1, tab - 1)] = v
-        keep[#keep + 1] = line:sub(1, tab) .. line:sub(tab + 1):match(cell_pat)
+        -- "15200~15200 REM" kept as "~15200 REM" (2,500 armor rows: 10 KB less)
+        local cell = line:sub(tab + 1):match(cell_pat)
+        local cv, cd = cell:match('^([^~]*)~(.*)$')
+        if cv and cv ~= '' and cd:sub(1, #cv) == cv and not cd:sub(#cv + 1, #cv + 1):match('[%d%.,]') then cell = '~' .. cd end
+        keep[#keep + 1] = line:sub(1, tab) .. cell
       end
     end
   end
@@ -3923,7 +3971,9 @@ local function draw_block(g, b, y)
     bold_r(g, W - M, y, fit(b.v, 'medium', idiv(CW, 2)), 'medium')
     bar(g, M, y + 28, CW, 14, b.r)
   elseif b.k == 'head' then
-    bold(g, M, y + 14, b.t, 'medium')
+    local ix = 0
+    if b.ic then ix = 32; det.hicon(g, M, y + 16, b.ic) end
+    bold(g, M + ix, y + 14, b.t, 'medium')
     if b.right then bold_r(g, W - M, y + 18, b.right, 'small') end
     if b.pill then pill(g, W - M - pill_w(b.pill), y + 10, b.pill, true) end
     hrule(g, M, y + 42, CW, 2)
@@ -3935,10 +3985,19 @@ local function draw_block(g, b, y)
     text(g, M + 26 + width(40, b.price), y + 46 + line_h(40) - 22, '/SCU', 'small')
     text_r(g, W - M - 18, y + 26, 'the same at', 'small')
     bold_r(g, W - M - 18, y + 52, 'all ' .. b.n, 'large')
-  elseif b.k == 'kv' then
-    text(g, M, y + 8, b.l, 'small')
-    for j, v in ipairs(b.vl) do bold_r(g, W - M, y + 5 + (j - 1) * 26, v, 'medium') end
-    dashed(g, M, y + b.h - 3, CW)
+  elseif b.k == 'kv2' then
+    -- two stats side by side, a thin line between them; or one long one across
+    local cw = idiv(CW, 2)
+    text(g, M, y + 4, fit(b.a.l, 'small', b.short and cw - 14 or CW), 'small')
+    if b.a.vl then
+      for j, l in ipairs(b.a.vl) do bold(g, M, y + 26 + (j - 1) * 26, l, 'medium') end
+    else bold(g, M, y + 26, fit(b.a.v, 'medium', cw - 14), 'medium') end
+    if b.b then
+      g:line(M + cw, y + 6, M + cw, y + b.h - 10)
+      text(g, M + cw + 14, y + 4, fit(b.b.l, 'small', cw - 14), 'small')
+      bold(g, M + cw + 14, y + 26, fit(b.b.v, 'medium', cw - 14), 'medium')
+    end
+    dashed(g, M, y + b.h - 4, CW)
   elseif b.k == 'p' then
     text(g, M, y + 2, b.t, 'small')
   elseif b.k == 'lobtn' then
@@ -4049,6 +4108,28 @@ local function draw_block(g, b, y)
     end
     for j, l in ipairs(b.desc) do text(g, M + 12, dy + (j - 1) * 22, l, 'small') end
     dashed(g, M, y + b.h - 3, CW)
+  end
+end
+
+-- section heading icons, 22 px: shield, flight (a delta), arrow, target, bars, info
+det.hicon = function(g, x, y, k)
+  if k == 'shield' then
+    g:polygon({ x + 11, y, x + 22, y + 4, x + 19, y + 16, x + 11, y + 22, x + 3, y + 16, x, y + 4 }, { line_width = 2 })
+  elseif k == 'flight' then
+    g:polygon({ x + 11, y, x + 22, y + 22, x + 11, y + 16, x, y + 22 }, { line_width = 2 })
+  elseif k == 'arrow' then
+    g:rect(x, y + 10, 20, 3, { fill = true })
+    g:polyline({ x + 13, y + 3, x + 21, y + 11, x + 13, y + 19 })
+    g:polyline({ x + 13, y + 4, x + 20, y + 11, x + 13, y + 18 })
+  elseif k == 'target' then
+    g:circle(x + 11, y + 11, 10, { line_width = 2 })
+    g:circle(x + 11, y + 11, 3, { fill = true })
+  elseif k == 'bars' then
+    for i = 0, 2 do g:rect(x + 2 + i * 7, y + 14 - i * 6, 5, 8 + i * 6, { fill = true }) end
+  else
+    g:circle(x + 11, y + 11, 10, { line_width = 2 })
+    g:rect(x + 10, y + 9, 3, 8, { fill = true })
+    g:rect(x + 10, y + 4, 3, 3, { fill = true })
   end
 end
 
