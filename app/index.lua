@@ -224,9 +224,17 @@ local function offs_pack(t)
   return table.concat(out)
 end
 local function list_row(i)
+  -- a category list's text is let go while an entry is open (see open_entry): read it again
+  if not list.src and list.lazy then list.src = pkg_read('i_' .. list.lazy .. '.tsv') or ''; list.lazy = nil end
   if list.items then
     local v = list.items[i]
     if type(v) == 'number' then return parse_row(list.key, list.src, v) end
+    if type(v) == 'string' then
+      -- a packed shop item: name, key, id, sub, shard, img, price, kind
+      local f = split(v, '\t')
+      return { name = f[1], key = f[2], id = f[3], sub = f[4], own_sub = f[4], shard = f[5], img = f[6],
+               stat = f[7], kind = f[8], badge = '', group = '' }
+    end
     return v
   end
   local off = list.offs and tonumber(list.offs:sub(i * 6 - 5, i * 6))
@@ -487,6 +495,7 @@ local function back()
 end
 
 local function apply_group()
+  if not list.src and list.lazy then list.src = pkg_read('i_' .. list.lazy .. '.tsv') or ''; list.lazy = nil end
   if not list.src then return end
   list.items = nil
   local all = line_offsets(list.src)
@@ -515,7 +524,7 @@ local function apply_group()
     list.items, list.found, list.n = items, list.n, #items
   end
 end
-local function set_items(items) list.src, list.offs, list.items, list.n, list.all, list.kinds = nil, nil, items, #items, nil, nil end
+local function set_items(items) list.src, list.offs, list.items, list.n, list.all, list.kinds, list.lazy = nil, nil, items, #items, nil, nil, nil end
 
 local function leave_home()
   release(feat.img); feat.img = nil
@@ -524,7 +533,7 @@ end
 
 local function open_cat(c)
   leave_home()
-  list.src, list.offs, list.items, list.all, list.kinds = nil, nil, nil, nil, nil
+  list.src, list.offs, list.items, list.all, list.kinds, list.lazy = nil, nil, nil, nil, nil, nil
   gc()
   list.src = pkg_read('i_' .. c.key .. '.tsv') or ''
   list.kind, list.key, list.group, list.top, list.query = 'cat', c.key, nil, 1, nil
@@ -1010,6 +1019,11 @@ load_entry = function(r)
 end
 local function open_entry(r)
   local snap = (screen == 'detail') and { row = det.row, page = det.page } or nil
+  if screen == 'list' and list.kind == 'cat' and list.src and list.key then
+    -- the list's text (armor: 180 KB) is not needed on the entry: let it go, list_row reads it again
+    list.src, list.lazy = nil, list.key
+    gc()
+  end
   if load_entry(r) then go('detail', snap) end
 end
 
@@ -1859,10 +1873,32 @@ local lo, lo_pages, draw_lobtn, open_loadout, draw_loadout, tap_loadout, row_by_
 do
 
 lo = { row = nil, title = '', heroes = {}, cards = {}, page = 1, ship_page = 1 }
-local LO_TOP, LO_CARD_H, LO_GAP = 178, 70, 8
+local LO_TOP, LO_ROW, LO_HEAD = 172, 56, 36
 
-local function lo_per_page() return 2 * idiv((PAGER_Y - 8 - LO_TOP), (LO_CARD_H + LO_GAP)) end
-lo_pages = function() return math.max(1, idiv(#lo.cards + lo_per_page() - 1, lo_per_page())) end
+-- the parts as rows under WEAPONS and SYSTEMS, cut into pages: lo.pg = { { {y=, head=} or {y=, c=} }, ... }
+lo.paginate = function()
+  local weap, sys = {}, {}
+  for _k, c in ipairs(lo.cards) do
+    local t = (c.kind == 'gun' or c.kind == 'missile') and weap or sys
+    t[#t + 1] = c
+  end
+  local pages, pg, y = {}, {}, LO_TOP
+  local function put(it, h)
+    if y + h > PAGER_Y - 8 or (it.head and y + h + LO_ROW > PAGER_Y - 8) then pages[#pages + 1] = pg; pg, y = {}, LO_TOP end
+    it.y = y
+    pg[#pg + 1] = it
+    y = y + h
+  end
+  for _k, grp in ipairs({ { 'WEAPONS', weap }, { 'SYSTEMS', sys } }) do
+    if #grp[2] > 0 then
+      put({ head = grp[1], n = #grp[2] }, LO_HEAD)
+      for _j, c in ipairs(grp[2]) do put({ c = c }, LO_ROW) end
+    end
+  end
+  if #pg > 0 then pages[#pages + 1] = pg end
+  lo.pg = pages
+end
+lo_pages = function() return math.max(1, #(lo.pg or {})) end
 
 local LO_ICONS = {
   gun = function(g, x, y)
@@ -1933,6 +1969,7 @@ open_loadout = function()
       lo.cards[#lo.cards + 1] = { kind = p[1] or 'other', slot = p[2] or '', item = p[3] or '', size = p[4] or '', link = p[5] or '' }
     end
   end
+  lo.paginate()
   go('loadout')
 end
 
@@ -1953,34 +1990,30 @@ draw_loadout = function(g)
   else
     text(g, M, 96, 'No weapons fitted by default.', 'small')
   end
-  local per = lo_per_page()
-  local first = (lo.page - 1) * per + 1
-  local cw = idiv((CW - 10), 2)
-  for i = first, math.min(#lo.cards, first + per - 1) do
-    local c = lo.cards[i]
-    local k = i - first
-    local x = M + (k % 2) * (cw + 10)
-    local y = LO_TOP + idiv(k, 2) * (LO_CARD_H + LO_GAP)
-    rrect(g, x, y, cw, LO_CARD_H, 10, { lw = 2 })
-    local icon = LO_ICONS[c.kind] or LO_ICONS.other
-    icon(g, x + 10, y + 21)
-    local sw = (c.size ~= '') and (width('small', c.size) + 6) or 0
-    text(g, x + 46, y + 6, fit(c.slot, 'small', cw - 58 - sw), 'small')
-    if c.size ~= '' then bold_r(g, x + cw - 10, y + 6, c.size, 'small') end
-    -- the item name on up to two lines
-    local iw = cw - 58 - (c.link ~= '' and 12 or 0)
-    local il = wrap(c.item, 'small', iw)
-    for j = 1, math.min(2, #il) do
-      local l = il[j]
-      if j == 2 and #il > 2 then l = fit(l .. ' ' .. table.concat(il, ' ', 3), 'small', iw) end
-      bold(g, x + 46, y + 26 + (j - 1) * 20, l, 'small')
+  for _k, it in ipairs((lo.pg or {})[lo.page] or {}) do
+    local y = it.y
+    if it.head then
+      bold(g, M, y + 8, it.head, 'small')
+      text_r(g, W - M, y + 8, tostring(it.n), 'small')
+      hrule(g, M, y + 32, CW, 2)
+    else
+      -- a part: its icon, the slot small, the item bold on one line, the size as a pill
+      local c = it.c
+      local icon = LO_ICONS[c.kind] or LO_ICONS.other
+      icon(g, M + 2, y + 15)
+      local pw = c.size ~= '' and pill_w(c.size) or 0
+      local room = CW - 42 - pw - (c.link ~= '' and 30 or 6)
+      text(g, M + 42, y + 4, fit(c.slot, 'small', room), 'small')
+      bold(g, M + 42, y + 25, fit(c.item, 'medium', room), 'medium')
+      if pw > 0 then pill(g, W - M - (c.link ~= '' and 26 or 0) - pw, y + 14, c.size, false) end
+      if c.link ~= '' then chevron_right(g, W - M - 8, y + 22, 6) end
+      hrule(g, M + 42, y + LO_ROW - 2, CW - 42, 1)
     end
-    if c.link ~= '' then chevron_right(g, x + cw - 14, y + 40, 5) end
   end
   if #lo.cards == 0 then text(g, M, LO_TOP + 10, 'No default equipment listed for this vehicle.', 'small') end
   if status then text(g, M, PAGER_Y - 30, fit(status, 'small', CW), 'small') end
   pager(g, lo.page, lo_pages())
-  footer(g, 'Tap a card to open the item')
+  footer(g, 'Tap a part to open it')
 end
 
 row_by_id = function(key, id)
@@ -1996,12 +2029,11 @@ end
 
 tap_loadout = function(x, y)
   if y < LO_TOP then return end
-  local cw = idiv((CW - 10), 2)
-  local col = (x >= M + cw + 5) and 1 or 0
-  local rowi = idiv((y - LO_TOP), (LO_CARD_H + LO_GAP))
-  local i = (lo.page - 1) * lo_per_page() + rowi * 2 + col + 1
-  local c = lo.cards[i]
-  if not c or rowi >= idiv(lo_per_page(), 2) then return end
+  local c = nil
+  for _k, it in ipairs((lo.pg or {})[lo.page] or {}) do
+    if it.c and y >= it.y and y < it.y + LO_ROW then c = it.c end
+  end
+  if not c then return end
   local key, id = c.link:match('^(%w+):(%w+)$')
   local r = key and row_by_id(key, id)
   if r then open_entry(r) else status = c.item .. ' has no entry in the catalog' end
@@ -2216,23 +2248,22 @@ local function open_shop(n)
       local id = s:match('^([^\t]*)', off)
       local price = ids[id]
       if price then
+        -- one string per item (a table each took 140 KB for a big shop); list_row unpacks it
         local r = parse_row(key, s, off)
-        r.own_sub = r.sub
-        r.stat = commas(price) .. (key == 'trade' and ' /SCU' or '')
-        r.badge = ''
-        r.kind = label
-        rows[#rows + 1] = r
+        rows[#rows + 1] = table.concat({ r.name, key, r.id, r.sub, r.shard, r.img,
+                                         commas(price) .. (key == 'trade' and ' /SCU' or ''), label }, '\t')
       end
     end
     s = nil
     gc()
   end
-  table.sort(rows, function(a, b) return lower(a.name) < lower(b.name) end)
+  table.sort(rows, function(a, b) return lower(a) < lower(b) end)
   -- the kinds it sells, for the chips (most items first)
   local kinds, by = {}, {}
   for _k, r in ipairs(rows) do
-    if not by[r.kind] then by[r.kind] = { label = r.kind, n = 0 }; kinds[#kinds + 1] = by[r.kind] end
-    by[r.kind].n = by[r.kind].n + 1
+    local kd = r:match('([^\t]*)$')
+    if not by[kd] then by[kd] = { label = kd, n = 0 }; kinds[#kinds + 1] = by[kd] end
+    by[kd].n = by[kd].n + 1
   end
   table.sort(kinds, function(a, b) return a.n > b.n end)
   set_items(rows)
@@ -2241,6 +2272,9 @@ local function open_shop(n)
   list.all, list.kinds, list.kf = rows, kinds, nil
   list.query = (sh.sub ~= '' and sh.sub) or (#rows .. ' items')
   go('list')
+  -- the place page is read again on Back: let its blocks go while the shop is open
+  det.blocks, det.pages, det.row, det.shops, det.loadout = nil, nil, nil, nil, nil
+  gc()
 end
 
 -- Where to buy the entry being shown: every Atlas shop whose items include it, cheapest first.
@@ -2611,7 +2645,7 @@ do
 for k, v in pairs({ pl = 3, mine = true, have = nil, U = nil, O = nil, ticks = nil, cur = nil, upage = 1, spage = 1,
                     op = 1, opt = {}, chips = {} }) do grp[k] = v end
 local K = { PL = { { 'Solo', 1, 1 }, { '2-3', 2, 3 }, { '4+', 4, 99 } }, U_TOP = 80, U_H = 82, U_ROWS = 7,
-            S_TOP = 178, S_H = 80, CHIP_Y = 76, OP_TOP = 180, OP_H = 50, BTN_Y = 660 }
+            S_TOP = 340, S_H = 44, CARD_Y = 170, CARD_H = 154, CHIP_Y = 76, OP_TOP = 180, OP_H = 50, BTN_Y = 660 }
 K.S_ROWS = idiv(PAGER_Y - 8 - K.S_TOP, K.S_H)
 
 -- the fields of every p_group.tsv line of one kind (M, U or O)
@@ -2914,25 +2948,54 @@ local function draw_unlocks(g)
   footer(g, 'Your ticks are kept on this device')
 end
 
+-- the first step not ticked yet (nil when all are done)
+grp.next_step = function(u)
+  for k = 1, #u.steps do if not ticked(u, k) then return k end end
+  return nil
+end
+
 local function draw_unlock(g)
   local u = grp.cur
-  header(g, 'Unlocks', nil, true)
-  bold(g, M, 78, fit(u.name, 'large', CW), 'large')
   local d, n = done_of(u), #u.steps
-  text(g, M, 114, fit(u.reward .. ' · ' .. d .. ' of ' .. n .. ' steps', 'small', CW), 'small')
-  bar(g, M, 146, CW, 14, n > 0 and d / n or 0)
+  header(g, 'Unlocks', d .. ' of ' .. n, true)
+  bold(g, M, 78, fit(u.name, 'large', CW), 'large')
+  text(g, M, 112, fit('Reward: ' .. u.reward:gsub('^[Rr]eward: ', ''), 'small', CW), 'small')
+  -- one cell per step, filled as they are ticked
+  local cw = idiv(CW - (n - 1) * 4, math.max(1, n))
+  for k = 1, n do rrect(g, M + (k - 1) * (cw + 4), 142, cw, 12, 6, { fill = ticked(u, k), lw = 2 }) end
+  -- the next step in a thick card with its full how-to and a Tick it button
+  local y, nk = K.CARD_Y, grp.next_step(u)
+  rrect(g, M, y, CW, K.CARD_H, 14, { lw = 4 })
+  if nk then
+    local st = u.steps[nk]
+    bold(g, M + 16, y + 12, 'NEXT  ·  STEP ' .. nk, 'small')
+    rrect(g, W - M - 118, y + 8, 104, 30, 15, { fill = true })
+    bold(g, W - M - 66 - idiv(width('small', 'Tick it'), 2), y + 13, 'Tick it', 'small', WHITE)
+    bold(g, M + 16, y + 42, fit(st.n, 'medium', CW - 32), 'medium')
+    for j, l in ipairs(wrap(st.how, 'small', CW - 32)) do
+      if j > 3 then break end
+      text(g, M + 16, y + 74 + (j - 1) * 22, l, 'small')
+    end
+  else
+    bold(g, M + 16, y + 20, 'All done', 'large')
+    text(g, M + 16, y + 62, fit('Every step is ticked. Tap a step to untick it.', 'small', CW - 32), 'small')
+  end
+  -- every step on one line: a solid box and struck through when ticked
   for i = 0, K.S_ROWS - 1 do
     local k = (grp.spage - 1) * K.S_ROWS + i + 1
     local st = u.steps[k]
     if not st then break end
-    local y = K.S_TOP + i * K.S_H
-    check_box(g, M, y + 8, ticked(u, k))
-    bold(g, M + 40, y + 4, fit(st.n, 'medium', CW - 40), 'medium')
-    for j, l in ipairs(wrap(st.how, 'small', CW - 40)) do
-      if j > 2 then break end
-      text(g, M + 40, y + 32 + (j - 1) * 21, (j == 2 and #wrap(st.how, 'small', CW - 40) > 2) and fit(l .. '…', 'small', CW - 40) or l, 'small')
+    local sy = K.S_TOP + i * K.S_H
+    local s = fit(st.n, 'medium', CW - 40)
+    if ticked(u, k) then
+      rrect(g, M, sy + 9, 24, 24, 5, { fill = true })
+      text(g, M + 36, sy + 8, s, 'medium')
+      hrule(g, M + 36, sy + 20, width('medium', s), 2)
+    else
+      rrect(g, M, sy + 9, 24, 24, 5, { lw = 2 })
+      if k == nk then bold(g, M + 36, sy + 8, s, 'medium') else text(g, M + 36, sy + 8, s, 'medium') end
     end
-    hrule(g, M, y + K.S_H - 2, CW, 1)
+    hrule(g, M, sy + K.S_H - 2, CW, 1)
   end
   pager(g, grp.spage, pages_of(n, K.S_ROWS))
   footer(g, 'Tap a step to tick it')
@@ -2996,8 +3059,12 @@ grp.tap = function(x, y)
     end
   elseif screen == 'unlock' then
     local u = grp.cur
-    if y >= K.S_TOP and idiv(y - K.S_TOP, K.S_H) < K.S_ROWS then
-      local k = (grp.spage - 1) * K.S_ROWS + idiv(y - K.S_TOP, K.S_H) + 1
+    local k = nil
+    if y >= K.CARD_Y and y < K.CARD_Y + K.CARD_H then k = grp.next_step(u)      -- the card ticks the next step
+    elseif y >= K.S_TOP and idiv(y - K.S_TOP, K.S_H) < K.S_ROWS then
+      k = (grp.spage - 1) * K.S_ROWS + idiv(y - K.S_TOP, K.S_H) + 1
+    end
+    if k then
       if u.steps[k] then
         local bits = grp.ticks[u.id] or ''
         while #bits < #u.steps do bits = bits .. '0' end
@@ -4156,7 +4223,7 @@ end
 local function go_back()
   if screen == 'detail' then release(det.img); det.img = nil; gc() end
   if screen == 'compare' then cmp_release() end
-  if screen == 'loadout' then lo.heroes, lo.cards = {}, {} end   -- rebuilt when the loadout opens again
+  if screen == 'loadout' then lo.heroes, lo.cards, lo.pg = {}, {}, nil end   -- rebuilt when the loadout opens again
   if screen == 'groups' and gsel.landing then back() end    -- Trade's landing: straight home
   local from = screen
   back()
@@ -4164,7 +4231,7 @@ local function go_back()
     -- off a list with no list or group picker left to go back to: free its rows
     local keep = false
     for _k, s in ipairs(stack) do if s == 'list' or s == 'groups' or s == 'sorts' then keep = true end end
-    if not keep then list.src, list.offs, list.items, list.n, list.all, list.kinds = nil, nil, nil, 0, nil, nil; gc() end
+    if not keep then list.src, list.offs, list.items, list.n, list.all, list.kinds, list.lazy = nil, nil, nil, 0, nil, nil, nil; gc() end
   end
   if screen == 'list' or screen == 'home' or screen == 'groups' then
     -- off the entries: free the last one's blocks (back onto it reloads it from its row)
@@ -4174,7 +4241,11 @@ local function go_back()
   refresh_saved()
   refresh_fleet()
   if screen == 'compare' then cmp_pictures() end
-  if screen == 'home' then drop_stats(); load_featured() end
+  if screen == 'home' then
+    drop_stats(); load_featured()
+    grp.U, grp.E, grp.O, grp.erows, grp.epages, grp.have = nil, nil, nil, nil, nil, nil
+    gc()
+  end
 end
 
 local function tap_home(x, y)
@@ -4270,7 +4341,7 @@ local function tap(x, y)
         if x >= c.x - 3 and x < c.x + c.w + 3 then
           list.kf = c.kf
           local t = {}
-          for _j, r in ipairs(list.all) do if not c.kf or r.kind == c.kf then t[#t + 1] = r end end
+          for _j, r in ipairs(list.all) do if not c.kf or r:match('([^\t]*)$') == c.kf then t[#t + 1] = r end end
           list.items, list.n, list.top = t, #t, 1
         end
       end      -- the setup chips / Edit: back to the group card
