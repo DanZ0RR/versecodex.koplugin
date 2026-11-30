@@ -1486,7 +1486,42 @@ local function open_sorts()
   for k, c in ipairs(stats.cols) do ssel.rows[#ssel.rows + 1] = { label = c.label, col = k, better = c.better } end
   ssel.top = 1
   ssel.desc = not list.sort or list.sort.desc
+  ssel.lay()
   go('sorts')
+end
+
+-- the stats under headings by what they measure (the first heading a label matches)
+ssel.GROUPS = { { 'Toughness', 'shield', { 'hp', 'regen', 'reduction', 'radiation' } },
+                { 'Damage', 'target', { 'dps', 'damage', 'fire rate' } },
+                { 'Speed and range', 'arrow', { 'speed', '0 to scm', 'range' } },
+                { 'Size and crew', 'box', { 'cargo', 'crew', 'mass', 'size', 'carrying' } },
+                { 'Cost', 'coin', { 'price' } } }
+-- Name on a bar of its own, then each heading and its buttons, two a row: ssel.heads and ssel.hits
+ssel.lay = function()
+  local by, order = {}, {}
+  for i, r in ipairs(ssel.rows) do
+    if r.col then
+      local l, gi = lower(r.label), #ssel.GROUPS + 1
+      for j, gr in ipairs(ssel.GROUPS) do
+        for _k, w in ipairs(gr[3]) do if gi > #ssel.GROUPS and l:find(w, 1, true) then gi = j end end
+      end
+      if not by[gi] then by[gi] = {}; order[#order + 1] = gi end
+      table.insert(by[gi], i)
+    end
+  end
+  table.sort(order)
+  ssel.hits = { { x = M, y = 130, w = CW, h = 42, i = 1 } }
+  ssel.heads = {}
+  local y, bw = 186, idiv(CW - 10, 2)
+  for _k, gi in ipairs(order) do
+    local gr = ssel.GROUPS[gi] or { 'Performance', 'bars' }
+    ssel.heads[#ssel.heads + 1] = { t = gr[1], ic = gr[2], y = y }
+    y = y + 34
+    for n, i in ipairs(by[gi]) do
+      ssel.hits[#ssel.hits + 1] = { x = M + ((n - 1) % 2) * (bw + 10), y = y + idiv(n - 1, 2) * 48, w = bw, h = 40, i = i }
+    end
+    y = y + idiv(#by[gi] + 1, 2) * 48 + 10
+  end
 end
 
 -- a Highest first / Lowest first switch, then the stats as a grid of buttons (the current one black)
@@ -1504,25 +1539,29 @@ local function draw_sorts(g)
       bold(g, M + j * sw + idiv(sw - width('small', lab), 2), y + 11, lab, 'small', WHITE)
     else text_c(g, M + j * sw + idiv(sw, 2), y + 11, lab, 'small') end
   end
-  local cw = idiv(CW - 12, 2)
-  local last = 0
-  for i = 0, ssel.PER - 1 do
-    local r = ssel.rows[ssel.top + i]
-    if not r then break end
-    local x, ry = M + (i % 2) * (cw + 12), ssel.GY + idiv(i, 2) * ssel.GH
-    local on = (r.col == nil and not list.sort) or (list.sort and list.sort.col == r.col)
-    local lab = fit(r.col and r.label or 'Name', 'medium', cw - 20)
-    rrect(g, x, ry, cw, ssel.GH - 12, 14, on and { fill = true } or { lw = 2 })
-    if on then bold(g, x + idiv(cw - width('medium', lab), 2), ry + 15, lab, 'medium', WHITE)
-    else text_c(g, x + idiv(cw, 2), ry + 15, lab, 'medium') end
-    last = ry + ssel.GH
+  for _k, h in ipairs(ssel.heads or {}) do
+    det.hicon(g, M, h.y + 2, h.ic)
+    bold(g, M + 32, h.y + 2, h.t:upper(), 'small')
+    hrule(g, M, h.y + 26, CW, 2)
   end
-  local now = list.sort and (list.sort.label .. ', ' .. (list.sort.desc and 'highest first' or 'lowest first')) or 'name, A to Z'
-  bold(g, M, last + 16, fit('Now: ' .. now, 'small', CW), 'small')
-  text(g, M, last + 42, 'Name always sorts A to Z.', 'small')
-  local n = #ssel.rows
-  pager(g, idiv(ssel.top - 1, ssel.PER) + 1, math.max(1, idiv(n + ssel.PER - 1, ssel.PER)))
-  footer(g, 'Pick the order, then tap a stat')
+  for _k, h in ipairs(ssel.hits or {}) do
+    local r = ssel.rows[h.i]
+    local on = (r.col == nil and not list.sort) or (list.sort and list.sort.col == r.col)
+    if not r.col then
+      -- Name: a bar of its own; it always sorts A to Z
+      rrect(g, h.x, h.y, h.w, h.h, 21, on and { fill = true } or { lw = 2 })
+      bold(g, h.x + 20, h.y + 9, 'Name, A to Z', 'medium', on and WHITE or BLACK)
+      local nt = on and 'now' or 'always A to Z'
+      text(g, h.x + h.w - 20 - width('small', nt), h.y + 12, nt, 'small', on and WHITE or BLACK)
+    else
+      local lab = fit(r.label, 'medium', h.w - 20)
+      rrect(g, h.x, h.y, h.w, h.h, 20, on and { fill = true } or { lw = 2 })
+      if on then bold(g, h.x + idiv(h.w - width('medium', lab), 2), h.y + 9, lab, 'medium', WHITE)
+      else text_c(g, h.x + idiv(h.w, 2), h.y + 9, lab, 'medium') end
+    end
+  end
+  footer(g, list.sort and fit('Now: ' .. list.sort.label .. ', ' .. (list.sort.desc and 'highest first' or 'lowest first'), 'small', CW)
+    or 'Pick the order, then tap a stat')
 end
 
 local function tap_sorts(x, y)
@@ -1535,9 +1574,10 @@ local function tap_sorts(x, y)
     end
     return
   end
-  if y < ssel.GY then return end
-  local i = idiv(y - ssel.GY, ssel.GH) * 2 + ((x >= M + idiv(CW, 2)) and 1 or 0)
-  local r = i < ssel.PER and ssel.rows[ssel.top + i]
+  local r
+  for _k, h in ipairs(ssel.hits or {}) do
+    if x >= h.x and x < h.x + h.w and y >= h.y - 4 and y < h.y + h.h + 4 then r = ssel.rows[h.i] end
+  end
   if not r then return end
   if not r.col then list.sort = nil
   else list.sort = { col = r.col, label = r.label, desc = ssel.desc } end
@@ -3658,21 +3698,39 @@ E.draw_list = function(g)
   footer(g, 'Pick what is happening')
 end
 
+E.BACK_W = 132
 E.draw_step = function(g)
   local e = grp.ecur
   local n, k = #e.steps, grp.estep
   local st = e.steps[k]
   header(g, e.name, 'Step ' .. k .. ' of ' .. n, true)
-  local sw = idiv(CW - (n - 1) * 8, n)
-  for j = 1, n do rrect(g, M + (j - 1) * (sw + 8), 76, sw, 8, 4, { fill = j <= k, lw = 2 }) end
-  local y = 112
+  -- the steps as numbered circles on a line: done ticked, this one black, the rest outlined
+  local gap = n > 1 and (CW - 40) / (n - 1) or 0
+  for j = 1, n do
+    local cx = math.floor(M + 20 + (j - 1) * gap + 0.5)
+    if j < n then g:rect(cx + 18, 95, math.floor(gap) - 36, 2, { fill = true }) end
+    if j == k then
+      g:circle(cx, 96, 18, { fill = true })
+      bold(g, cx - idiv(width('medium', tostring(j)), 2), 84, tostring(j), 'medium', WHITE)
+    else
+      g:circle(cx, 96, 16, { line_width = 2 })
+      if j < k then
+        g:polyline({ cx - 7, 96, cx - 2, 102, cx + 8, 89 })
+        g:polyline({ cx - 7, 97, cx - 2, 103, cx + 8, 90 })
+      else text_c(g, cx, 85, tostring(j), 'small') end
+    end
+  end
+  local y = 132
   for j, l in ipairs(wrap(st.t, 44, CW)) do
     if j <= 3 then bold(g, M, y, l, 44); y = y + 54 end
   end
   y = y + 10
   if st.key ~= '' then
-    -- the keys drawn as big keycaps (centred), "Hold" under them, anything after a comma beside it
+    -- the keys drawn as big keycaps (centred) in a card headed PRESS, "Hold" under them
     local main, rest = st.key:match('^([^,]*),?%s*(.*)$')
+    local top = y
+    bold(g, M + 16, y + 10, 'PRESS', 'small')
+    y = y + 36
     local mode = ''
     if lower(main):match(' hold$') then main, mode = main:sub(1, -6), 'Hold' end
     local caps, tw = split(main, '+'), 0
@@ -3692,7 +3750,9 @@ E.draw_step = function(g)
       bold(g, idiv(W - width('medium', u), 2), y, u, 'medium')
       y = y + 30
     end
-    y = y + 14
+    y = y + 8
+    rrect(g, M, top, CW, y - top, 14, { lw = 3 })
+    y = y + 16
   end
   for j, l in ipairs(wrap(st.how, 'small', CW)) do
     if y + 24 > E.BTN_Y - 8 then break end
@@ -3713,9 +3773,18 @@ E.draw_step = function(g)
       y = y + 40
     end
   end
-  rrect(g, M, E.BTN_Y, CW, 62, 31, { fill = true })
+  -- Back (from step 2 on) beside the main button
+  local bx = M
+  if k > 1 then
+    rrect(g, M, E.BTN_Y, E.BACK_W, 62, 31, { lw = 3 })
+    chevron_left(g, M + 26, E.BTN_Y + 22, 9)
+    bold(g, M + 50, E.BTN_Y + 17, 'Back', 'medium')
+    bx = M + E.BACK_W + 12
+  end
+  rrect(g, bx, E.BTN_Y, W - M - bx, 62, 31, { fill = true })
   local label = k < n and 'Done, next step' or 'Done'
-  bold(g, idiv(W, 2) - idiv(width('large', label), 2), E.BTN_Y + 15, label, 'large', WHITE)
+  local lf = width('large', label) <= W - M - bx - 30 and 'large' or 'medium'
+  bold(g, bx + idiv(W - M - bx - width(lf, label), 2), E.BTN_Y + (lf == 'large' and 15 or 19), label, lf, WHITE)
   pager(g, k, n)
   footer(g, e.sym)
 end
@@ -3733,7 +3802,8 @@ grp.tap = function(x, y)
     end
   elseif screen == 'estep' then
     if y >= E.BTN_Y and y < E.BTN_Y + 62 then
-      if grp.estep < #grp.ecur.steps then grp.estep = grp.estep + 1 else back() end
+      if grp.estep > 1 and x < M + E.BACK_W + 6 then grp.estep = grp.estep - 1
+      elseif grp.estep < #grp.ecur.steps then grp.estep = grp.estep + 1 else back() end
     end
   else E.g_tap(x, y) end
 end
@@ -4422,6 +4492,13 @@ det.hicon = function(g, x, y, k)
   elseif k == 'target' then
     g:circle(x + 11, y + 11, 10, { line_width = 2 })
     g:circle(x + 11, y + 11, 3, { fill = true })
+  elseif k == 'box' then
+    g:rect(x + 1, y + 4, 20, 17, { line_width = 2 })
+    g:rect(x + 1, y + 10, 20, 2, { fill = true })
+  elseif k == 'coin' then
+    g:circle(x + 11, y + 11, 10, { line_width = 2 })
+    g:rect(x + 8, y + 6, 7, 2, { fill = true }); g:rect(x + 8, y + 10, 7, 2, { fill = true }); g:rect(x + 8, y + 14, 7, 2, { fill = true })
+    g:rect(x + 7, y + 6, 2, 6, { fill = true }); g:rect(x + 14, y + 10, 2, 6, { fill = true })
   elseif k == 'bars' then
     for i = 0, 2 do g:rect(x + 2 + i * 7, y + 14 - i * 6, 5, 8 + i * 6, { fill = true }) end
   else
