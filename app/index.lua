@@ -184,7 +184,7 @@ local function load_cats()
       groups_of[c.key] = {}
     elseif f[1] == 'G' and groups_of[f[2]] then
       local gr = groups_of[f[2]]
-      gr[#gr + 1] = { name = f[3], count = tonumber(f[4]) or 0 }
+      gr[#gr + 1] = f[3] .. '	' .. (f[4] or '0')      -- "name<tab>count": a string each, not a table
     elseif f[1] == 'M' then
       meta[f[2]] = f[3]
     elseif f[1] == 'Y' then
@@ -230,10 +230,10 @@ local function list_row(i)
     local v = list.items[i]
     if type(v) == 'number' then return parse_row(list.key, list.src, v) end
     if type(v) == 'string' then
-      -- a packed shop item: name, key, id, sub, shard, img, price, kind
+      -- a packed shop item: name, key, id, sub, shard, img, price, best paid anywhere, kind
       local f = split(v, '\t')
       return { name = f[1], key = f[2], id = f[3], sub = f[4], own_sub = f[4], shard = f[5], img = f[6],
-               stat = f[7], kind = f[8], badge = '', group = '' }
+               stat = f[7], kind = f[9], best = (f[8] or '') ~= '' and f[8] or nil, badge = '', group = '' }
     end
     return v
   end
@@ -524,7 +524,7 @@ local function apply_group()
     list.items, list.found, list.n = items, list.n, #items
   end
 end
-local function set_items(items) list.src, list.offs, list.items, list.n, list.all, list.kinds, list.lazy = nil, nil, items, #items, nil, nil, nil end
+local function set_items(items) list.src, list.offs, list.items, list.n, list.all, list.kinds, list.lazy, list.tsegs = nil, nil, items, #items, nil, nil, nil, nil end
 
 local function leave_home()
   release(feat.img); feat.img = nil
@@ -894,14 +894,33 @@ local function detail_blocks(raw, title, sub, img)
     end
     if #kc > 0 then rest = keep; add({ k = 'kcard', keys = kc, h = 52 + #kc * 36 }) end
   end
-  local sec = nil
-  for _k, field in ipairs(rest) do
+  local sec, same, skip = nil, nil, nil
+  for idx, field in ipairs(rest) do
+    if idx == skip then field = '' end
     local c = field:sub(1, 1)
     if c == '#' then
       sec = field:sub(2)
       local bar = sec:find('|', 1, true)       -- "#Ships|2 of yours": a note on the right
       if bar then sec = field:sub(2, bar) end
-      add({ k = 'head', t = sec, right = bar and field:sub(bar + 2) or nil, h = 48, brk = true })
+      -- every place under it pays the same (raw ore at refineries): one price card, short rows
+      local n, p = 0, nil
+      same = nil
+      for j = idx + 1, #rest do
+        local f2 = rest[j]
+        if f2:sub(1, 1) ~= '>' then break end
+        local ff = split(f2:sub(2), '=')
+        if not ff[4] or ff[4] == '' or (ff[5] or '') ~= '' or (p and ff[4] ~= p) then n = -1; break end
+        p, n = ff[4], n + 1
+      end
+      -- "#Found at" then "*Mined by=Ship": the one way to mine it as a pill on the heading
+      local how = (rest[idx + 1] or ''):match('^%*Mined by=([^|]+)$')
+      if how then skip = idx + 1; how = how == 'Harvestables' and how or (how .. ' mining') end
+      if n >= 3 then
+        same = true
+        add({ k = 'same', t = sec:upper(), price = p, n = n, h = 120, brk = true })
+      else
+        add({ k = 'head', t = sec, right = bar and field:sub(bar + 2) or nil, pill = how, h = 48, brk = true })
+      end
     elseif c == '~' then
       local t = field:sub(2):gsub('\\n', '\n')
       for _j, l in ipairs(wrap(t, 'small', CW)) do add({ k = 'p', t = l, h = 25 }) end
@@ -944,6 +963,7 @@ local function detail_blocks(raw, title, sub, img)
         target = 'shop:' .. #shops
       end
       local b = { k = 'link', name = f[1] or '', sub = f[2] or '', target = target, price = f[4] or '', note = f[5] or '', h = 64 }
+      if same and c == '>' then b.price, b.short, b.h = '', true, 42 end
       local v = comm and comm.hi and (sec == 'Buy at' or sec == 'Sell at') and tonumber((b.price:gsub(',', '')))
       if v and comm.hi > comm.lo then
         -- a bar for where this price sits in the range; the stock moves onto the sub line
@@ -1666,6 +1686,18 @@ local function draw_list(g)
       if cx + w > W - M - ew - 10 then break end
       cx = cx + pill(g, cx, 78, c, false) + 6
     end
+  elseif list.kind == 'shop' and list.tsegs then
+    -- a trade terminal: a switch for the order, the current one a black pill inside
+    local n = #list.tsegs
+    local sw = idiv(CW, n)
+    rrect(g, M, 74, CW, 40, 20, { lw = 2 })
+    for j, lab in ipairs(list.tsegs) do
+      local x = M + (j - 1) * sw
+      if j == list.tm then
+        rrect(g, x + 3, 77, sw - 6, 34, 17, { fill = true })
+        bold(g, x + idiv(sw - width('small', lab), 2), 84, lab, 'small', WHITE)
+      else text_c(g, x + idiv(sw, 2), 84, lab, 'small') end
+    end
   elseif list.kind == 'shop' and list.kinds then
     -- All n, then each kind with its count; the current one solid
     local x = M
@@ -1742,6 +1774,24 @@ local function draw_list(g)
       text(g, M, y + 36, fit(r.stat .. ' · ' .. r.sub, 'small', CW - 116), 'small')
       bar(g, W - M - 100, y + 41, 100, 10, r.share or 0)
       hrule(g, M, y + ROW_H - 2, CW, 1)
+    elseif r.best then
+      -- a commodity a terminal buys: Best when no one pays more, else how far under the best it is
+      local p = tonumber(((r.stat:match('^[%d,]+') or ''):gsub(',', ''))) or 0
+      local bn = tonumber((r.best:gsub(',', ''))) or 1
+      local low = 'best ' .. r.best
+      if p >= bn then
+        right_w = pill_w('Best') + 8
+        pill(g, W - M - right_w + 8, y + 6, 'Best', true)
+      else
+        local s = '-' .. math.max(1, idiv((bn - p) * 100 + bn - 1, bn)) .. '%'
+        right_w = width('medium', s) + 12
+        bold_r(g, W - M, y + 6, s, 'medium')
+      end
+      bold(g, M, y + 6, fit(r.name, 'medium', CW - right_w), 'medium')
+      local low_w = width('small', low) + 12
+      text(g, M, y + 36, fit((r.sub:match('^[^·]+') or ''):gsub(' $', '') .. ' · ' .. r.stat, 'small', CW - low_w), 'small')
+      text_r(g, W - M, y + 36, low, 'small')
+      hrule(g, M, y + ROW_H - 2, CW, 1)
     elseif list.kind == 'money' then
       -- a way to earn: the rate on the right, a bar for its rank and dots for the risk under it
       local mx = 1
@@ -1779,6 +1829,7 @@ local function draw_list(g)
   pager(g, p, n)
   footer(g, list.kind == 'search' and 'Tap a result to open it' or list.kind == 'buy' and 'Cheapest first · tap a shop for the Atlas'
     or list.kind == 'party' and 'Profit for the group · tap a run for the plan'
+    or list.tsegs and (list.tm == 2 and #list.tsegs == 3 and 'Best: no terminal pays more' or 'Tap a commodity to open it')
     or list.kind == 'money' and (grp.mine and 'Yours first · bar: aUEC/h · dots: risk' or 'Bar: rough aUEC/h · dots: risk')
     or 'Tap an entry')
 end
@@ -1789,12 +1840,51 @@ gsel.lay = function()
   local tools, rows = {}, {}
   for _k, r in ipairs(gsel.rows) do if r.tool then tools[#tools + 1] = r else rows[#rows + 1] = r end end
   local th = idiv(#tools + 1, 2) * 76
+  if list.key == 'guide' and #tools == 3 then th = 110 + gsel.QK_H end     -- three tiles, then the quick keys
   local top1 = 80 + th + (th > 0 and 6 or 0) + 38
   local per1 = math.max(1, idiv(PAGER_Y - 8 - top1, 60))
   local per = idiv(PAGER_Y - 8 - 118, 60)
   return tools, rows, top1, per1, per, 1 + math.max(0, idiv(#rows - per1 + per - 1, per))
 end
+-- the Guide's quick keys: key, what it does, the keybind topic a tap opens
+gsel.QK = { { 'F', 'Interact', '14' }, { 'F1', 'mobiGlas', 'j' }, { 'F2', 'Star map', 'j' },
+            { 'N', 'Landing gear', 'd' }, { 'B', 'Master mode', 'd' }, { 'U', 'Power on', 'k' } }
+gsel.QK_H, gsel.QK_Y = 196, 202
+gsel.qk_cell = function(i)     -- x, y, w, h of quick key i
+  local cw = idiv(CW, 3)
+  return M + ((i - 1) % 3) * cw, gsel.QK_Y + 38 + idiv(i - 1, 3) * 76, cw, 72
+end
+gsel.GSUB = { All = 'Every guide, by section', ['How it works'] = 'The game\'s systems explained', Keybinds = 'Every default PC key' }
+gsel.gicon = function(g, x, y, kind)
+  if kind == 'money' then
+    for i = 0, 2 do rrect(g, x + 2, y + 18 - i * 8, 24, 9, 4, { lw = 2 }) end
+  elseif kind == 'unlocks' then
+    rrect(g, x + 2, y + 12, 24, 16, 3, { lw = 2 })
+    g:arc(x + 14, y + 12, 8, 180, 360, { line_width = 2 })
+  elseif kind == 'ops' or kind == 'Keybinds' then
+    if kind == 'ops' then
+      for i = 0, 2 do
+        rrect(g, x, y + 2 + i * 9, 6, 6, 1, { lw = 2 })
+        g:rect(x + 10, y + 4 + i * 9, 18, 2, { fill = true })
+      end
+    else
+      rrect(g, x, y + 6, 28, 18, 3, { lw = 2 })
+      for i = 0, 3 do g:rect(x + 4 + i * 6, y + 10, 3, 3, { fill = true }) end
+      g:rect(x + 8, y + 17, 12, 2, { fill = true })
+    end
+  elseif kind == 'All' then
+    rrect(g, x, y + 3, 13, 22, 2, { lw = 2 })
+    rrect(g, x + 15, y + 3, 13, 22, 2, { lw = 2 })
+  else
+    g:circle(x + 14, y + 14, 11, { line_width = 2 })
+    g:circle(x + 14, y + 14, 4, { fill = true })
+  end
+end
 gsel.card = function(k, n)
+  if list.key == 'guide' and n == 3 then      -- three tiles in a row
+    local tw = idiv(CW - 20, 3)
+    return M + (k - 1) * (tw + 10), 80, tw, 104
+  end
   local cw = idiv(CW - 10, 2)
   local x, y = M + ((k - 1) % 2) * (cw + 10), 80 + idiv(k - 1, 2) * 76
   if k == n and n % 2 == 1 then return x, y, CW, 68 end
@@ -1816,26 +1906,56 @@ local function draw_groups(g)
     header(g, cat_by_key[list.key] and cat_by_key[list.key].label or '', right, true)
     local rows, top, tools = gsel.page_rows()
     if (gsel.lp or 1) == 1 then
+      local tiles = list.key == 'guide' and #tools == 3
       for k, r in ipairs(tools) do
         local x, y, w, h = gsel.card(k, #tools)
         rrect(g, x, y, w, h, 12, { lw = 2 })
-        bold(g, x + 14, y + 10, fit(r.label, 'medium', w - 40), 'medium')
-        text(g, x + 14, y + 38, fit(r.short or r.sub, 'small', w - 40), 'small')
-        chevron_right(g, x + w - 20, y + 26, 7)
+        if tiles then
+          -- a tile: its icon, the name, the short line
+          gsel.gicon(g, x + 12, y + 12, r.tool)
+          bold(g, x + 12, y + 48, fit(r.tile or r.label, 'medium', w - 20), 'medium')
+          text(g, x + 12, y + 76, fit(r.short or r.sub, 'small', w - 20), 'small')
+        else
+          bold(g, x + 14, y + 10, fit(r.label, 'medium', w - 40), 'medium')
+          text(g, x + 14, y + 38, fit(r.short or r.sub, 'small', w - 40), 'small')
+          chevron_right(g, x + w - 20, y + 26, 7)
+        end
+      end
+      if tiles then
+        -- the keys used most, as keycaps; each opens its keybind topic
+        bold(g, M, gsel.QK_Y, 'QUICK KEYS', 'small')
+        text_r(g, W - M, gsel.QK_Y, 'Default PC', 'small')
+        hrule(g, M, gsel.QK_Y + 26, CW, 2)
+        for i, q in ipairs(gsel.QK) do
+          local x, y = gsel.qk_cell(i)
+          local kw = width('medium', q[1]) + 26
+          rrect(g, x, y, kw, 40, 8, { lw = 2 })
+          g:rect(x + 4, y + 38, kw - 8, 3, { fill = true })
+          bold(g, x + 13, y + 8, q[1], 'medium')
+          text(g, x, y + 46, fit(q[2], 'small', idiv(CW, 3) - 6), 'small')
+        end
       end
     end
     bold(g, M, top - 36, 'Browse', 'medium')
     hrule(g, M, top - 6, CW, 2)
     for i, r in ipairs(rows) do
       local y = top + (i - 1) * 60
-      text(g, M, y + 16, fit(r.label, 'medium', CW - 90), 'medium')
+      local gs = list.key == 'guide' and gsel.GSUB[r.label]
+      if gs then
+        -- the Guide's sections: an icon, the name and what is in it
+        gsel.gicon(g, M + 2, y + 16, r.label)
+        bold(g, M + 44, y + 6, fit(r.label, 'medium', CW - 120), 'medium')
+        text(g, M + 44, y + 34, fit(gs, 'small', CW - 120), 'small')
+      else
+        text(g, M, y + 16, fit(r.label, 'medium', CW - 90), 'medium')
+      end
       text_r(g, W - M - 22, y + 18, tostring(r.count), 'small')
       chevron_right(g, W - M - 8, y + 20, 7)
-      hrule(g, M, y + 58, CW, 1)
+      hrule(g, gs and M + 44 or M, y + 58, gs and CW - 44 or CW, 1)
     end
     local _t, _r, _a, _b, _c, np = gsel.lay()
     pager(g, gsel.lp or 1, np)
-    footer(g, list.key == 'guide' and 'Guides, keybinds and tools' or 'Prices from UEX players · aUEC per SCU')
+    footer(g, list.key == 'guide' and ((gsel.lp or 1) == 1 and 'Tap a key for its keybind topic' or 'Guides, keybinds and tools') or 'Prices from UEX players · aUEC per SCU')
     return
   end
   header(g, 'Filter', cat_by_key[list.key] and cat_by_key[list.key].label or '', true)
@@ -2241,6 +2361,8 @@ local function open_shop(n)
     end
   end
   local rows = {}
+  -- a trade terminal that buys: each commodity carries the best price paid anywhere (its index stat)
+  local bought = want.trade and next(want, nil) == 'trade' and next(want, 'trade') == nil and sh.name:lower():find('bought', 1, true)
   for key, ids in pairs(want) do
     local s = pkg_read('i_' .. key .. '.tsv') or ''
     local label = cat_by_key[key] and cat_by_key[key].label or key
@@ -2251,7 +2373,8 @@ local function open_shop(n)
         -- one string per item (a table each took 140 KB for a big shop); list_row unpacks it
         local r = parse_row(key, s, off)
         rows[#rows + 1] = table.concat({ r.name, key, r.id, r.sub, r.shard, r.img,
-                                         commas(price) .. (key == 'trade' and ' /SCU' or ''), label }, '\t')
+                                         commas(price) .. (key == 'trade' and ' /SCU' or ''),
+                                         bought and r.stat or '', label }, '\t')
       end
     end
     s = nil
@@ -2271,10 +2394,34 @@ local function open_shop(n)
   list.title = sh.name
   list.all, list.kinds, list.kf = rows, kinds, nil
   list.query = (sh.sub ~= '' and sh.sub) or (#rows .. ' items')
+  -- a trade terminal sorts with a switch in place of the kind chips
+  list.tsegs = want.trade and #kinds == 1 and (bought and { 'A - Z', 'Best paid', 'Price' } or { 'A - Z', 'Cheapest' }) or nil
+  if list.tsegs then list.tsort(bought and 2 or 1) end
   go('list')
   -- the place page is read again on Back: let its blocks go while the shop is open
   det.blocks, det.pages, det.row, det.shops, det.loadout = nil, nil, nil, nil, nil
   gc()
+end
+
+-- a trade terminal's order: 1 by name, 2 by price against the best anywhere, 3 by price
+-- (highest first where it buys, lowest first where it sells)
+list.tsort = function(m)
+  list.tm = m
+  local function num(r, i) return tonumber((((split(r, '\t')[i] or ''):match('^[%d,%.]+') or ''):gsub(',', ''))) or 0 end
+  local function key(r)
+    if m == 1 then return 0 end
+    local p = num(r, 7)
+    if #list.tsegs == 2 then return p end
+    if m == 2 then local b = num(r, 8); return b > 0 and -p / b or 0 end
+    return -p
+  end
+  local ks = {}
+  for _k, r in ipairs(list.all) do ks[r] = key(r) end
+  table.sort(list.all, function(a, b)
+    if ks[a] ~= ks[b] then return ks[a] < ks[b] end
+    return lower(a) < lower(b)
+  end)
+  list.items, list.n, list.top = list.all, #list.all, 1
 end
 
 -- Where to buy the entry being shown: every Atlas shop whose items include it, cheapest first.
@@ -2711,10 +2858,10 @@ grp.tools = function()
   load_unlocks()
   local all = 0
   for _k, u in ipairs(grp.U) do if #u.steps > 0 and done_of(u) == #u.steps then all = all + 1 end end
-  return { { tool = 'money', label = 'Make money', sub = 'Ways to earn aUEC, solo or as a group', short = 'Ways to earn' },
+  return { { tool = 'money', label = 'Make money', tile = 'Money', sub = 'Ways to earn aUEC, solo or as a group', short = 'Ways to earn' },
            { tool = 'unlocks', label = 'Unlocks', sub = 'Hangars, keycards, reputation · ' .. all .. ' of ' .. #grp.U .. ' done',
              short = all .. ' of ' .. #grp.U .. ' done' },
-           { tool = 'ops', label = 'Op checklists', sub = 'Before you launch with friends', short = 'Before launch' } }
+           { tool = 'ops', label = 'Op checklists', tile = 'Op checks', sub = 'Before you launch with friends', short = 'Before launch' } }
 end
 
 ------ make money
@@ -3738,7 +3885,16 @@ local function draw_block(g, b, y)
   elseif b.k == 'head' then
     bold(g, M, y + 14, b.t, 'medium')
     if b.right then bold_r(g, W - M, y + 18, b.right, 'small') end
+    if b.pill then pill(g, W - M - pill_w(b.pill), y + 10, b.pill, true) end
     hrule(g, M, y + 42, CW, 2)
+  elseif b.k == 'same' then
+    -- one price for every place under it: the price big, "the same at all n" on the right
+    rrect(g, M, y + 10, CW, 100, 14, { lw = 4 })
+    bold(g, M + 18, y + 22, fit(b.t, 'small', CW - 150), 'small')
+    bold(g, M + 18, y + 46, b.price, 40)
+    text(g, M + 26 + width(40, b.price), y + 46 + line_h(40) - 22, '/SCU', 'small')
+    text_r(g, W - M - 18, y + 26, 'the same at', 'small')
+    bold_r(g, W - M - 18, y + 52, 'all ' .. b.n, 'large')
   elseif b.k == 'kv' then
     text(g, M, y + 8, b.l, 'small')
     for j, v in ipairs(b.vl) do bold_r(g, W - M, y + 5 + (j - 1) * 26, v, 'medium') end
@@ -3817,6 +3973,11 @@ local function draw_block(g, b, y)
     end
     chevron_right(g, W - M - 10, y + 26, 7)
     hrule(g, M, y + b.h - 2, CW, 1)
+  elseif b.k == 'link' and b.short then
+    -- one line: the name and a chevron (the price is in the card above)
+    bold(g, M, y + 8, fit(b.name, 'medium', CW - 30), 'medium')
+    if b.target ~= '' then chevron_right(g, W - M - 10, y + 18, 7) end
+    dashed(g, M, y + b.h - 3, CW)
   elseif b.k == 'link' then
     -- a price on the right (Trade: aUEC per SCU, with the stock under it)
     local go_on = b.target ~= ''
@@ -4200,7 +4361,10 @@ local function open_groups(landing)
   gsel.landing = landing or false
   local total = cat_by_key[list.key] and cat_by_key[list.key].count or list.n
   gsel.rows = { { label = 'All', all = true, count = total } }
-  for _k, gr in ipairs(groups_of[list.key] or {}) do gsel.rows[#gsel.rows + 1] = { label = gr.name, name = gr.name, count = gr.count } end
+  for _k, gr in ipairs(groups_of[list.key] or {}) do
+    local nm, cn = gr:match('^(.-)	(.*)$')
+    gsel.rows[#gsel.rows + 1] = { label = nm, name = nm, count = tonumber(cn) or 0 }
+  end
   if landing and list.key == 'trade' then
     table.insert(gsel.rows, 1, { tool = 'split', label = 'Split the take', sub = 'Who gets what after a run', short = 'Share the pay' })
     table.insert(gsel.rows, 1, { tool = 'party', label = 'Party haul', sub = 'Plan a cargo run for your group', short = 'Plan a run' })
@@ -4231,7 +4395,7 @@ local function go_back()
     -- off a list with no list or group picker left to go back to: free its rows
     local keep = false
     for _k, s in ipairs(stack) do if s == 'list' or s == 'groups' or s == 'sorts' then keep = true end end
-    if not keep then list.src, list.offs, list.items, list.n, list.all, list.kinds, list.lazy = nil, nil, nil, 0, nil, nil, nil; gc() end
+    if not keep then list.src, list.offs, list.items, list.n, list.all, list.kinds, list.lazy, list.tsegs = nil, nil, nil, 0, nil, nil, nil, nil; gc() end
   end
   if screen == 'list' or screen == 'home' or screen == 'groups' then
     -- off the entries: free the last one's blocks (back onto it reloads it from its row)
@@ -4336,6 +4500,9 @@ local function tap(x, y)
     elseif list.kind == 'search' then ask_search()
     elseif list.kind == 'money' then grp.chip(x)
     elseif list.kind == 'party' then go_back()
+    elseif list.kind == 'shop' and list.tsegs then
+      local j = math.min(#list.tsegs, math.max(1, idiv(x - M, idiv(CW, #list.tsegs)) + 1))
+      if j ~= list.tm then list.tsort(j) end
     elseif list.kind == 'shop' and list.kinds then
       for _k, c in ipairs(list.chips or {}) do
         if x >= c.x - 3 and x < c.x + c.w + 3 then
@@ -4370,6 +4537,16 @@ local function tap(x, y)
         if in_box(x, y, bx, by, bw, bh) then
           if r.tool == 'party' then party.open() elseif r.tool == 'split' then party.open_split() else grp.open_tool(r.tool) end
           return
+        end
+      end
+      if list.key == 'guide' and #tools == 3 then
+        for i, q in ipairs(gsel.QK) do
+          local bx, by, bw, bh = gsel.qk_cell(i)
+          if in_box(x, y, bx, by, bw, bh) then
+            local r = row_by_id('guide', q[3])
+            if r then open_entry(r) end
+            return
+          end
         end
       end
     end
