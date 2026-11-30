@@ -760,13 +760,20 @@ local function detail_blocks(raw, title, sub, img)
   -- a trade route: the profit first, then buy -> sell as a line of two stops, then the stock and
   -- demand as bars (in place of the Buy/Sell/Per SCU heroes and The run / Buy at / Sell at)
   local route = nil
-  for _k, t in ipairs(tags) do if t.t == 'Trade route' then route = {} end end
+  for _k, t in ipairs(tags) do if t.t == 'Trade route' or t.t == 'Party run' then route = {} end end
   if route then
     local keep, sec = {}, nil
     for _k, field in ipairs(rest) do
       local c = field:sub(1, 1)
       if c == '#' then sec = field:sub(2) end
-      if sec == 'The run' or sec == 'Buy at' or sec == 'Sell at' then
+      if sec == 'Who carries what' then
+        -- a hold's load: "name=149 of 696 SCU=214" (how full, out of 1000)
+        local f = split(field, '=')
+        if c ~= '#' and f[2] then
+          route.loads = route.loads or {}
+          route.loads[#route.loads + 1] = { l = f[1], v = f[2], r = f[3] and (tonumber(f[3]) or 0) / 1000 }
+        end
+      elseif sec == 'The run' or sec == 'Buy at' or sec == 'Sell at' then
         local f = split(c == '>' and field:sub(2) or field, '=')
         if c == '>' then
           route[#route + 1] = { name = f[1] or '', sub = f[2] or '', target = f[3] or '', price = f[4] or '', note = f[5] or '' }
@@ -780,9 +787,14 @@ local function detail_blocks(raw, title, sub, img)
     local pr = route.Profit
     if pr then
       add({ k = 'rhero', v = pr.v:gsub(' aUEC$', ''), h = 88,
-            t = pr.l .. (per ~= '' and (' · ' .. per .. ' per SCU') or '') .. (route.Return and (' · ' .. route.Return.v .. ' return') or '') })
+            t = (pr.l:gsub('^Profit for ', '')) .. (route.Each and (' · ' .. (route.Each.v:gsub(' aUEC$', '')) .. ' each of ' .. (route.Each.l:match('%d+') or '?')) or '')
+              .. (per ~= '' and (' · ' .. per .. '/SCU') or '') .. (route.Return and (' · ' .. route.Return.v .. ' return') or '') })
     end
     if #route >= 2 then add({ k = 'journey', h = 196 }) end
+    if route.loads then
+      add({ k = 'head', t = 'Who carries what', h = 48, brk = true })
+      for _k, l in ipairs(route.loads) do add({ k = 'load', l = l.l, v = l.v, r = l.r, h = l.r and 58 or 36 }) end
+    end
     local function n_of(e) local v = e and e.v:match('^([%d,]+)'); return v and tonumber((v:gsub(',', ''))) end
     local st, dm = n_of(route.Stock), n_of(route.Demand)
     local run_s = pr and pr.l:match('([%d,]+) SCU')
@@ -1590,7 +1602,16 @@ local function draw_list(g)
     text(g, W - M - 18 - cw, 86, 'Change', 'small')
   elseif list.kind == 'money' then
     grp.draw_chips(g)
-  elseif list.kind == 'shop' or list.kind == 'places' or list.kind == 'buy' or list.kind == 'party' then
+  elseif list.kind == 'party' then
+    -- the group's setup as chips; tapping them goes back to change it
+    local ew = width('small', 'Edit')
+    bold(g, W - M - ew - 1, 84, 'Edit', 'small')
+    for _k, c in ipairs(split(list.query or '', ' · ')) do
+      local w = pill_w(c)
+      if cx + w > W - M - ew - 10 then break end
+      cx = cx + pill(g, cx, 78, c, false) + 6
+    end
+  elseif list.kind == 'shop' or list.kind == 'places' or list.kind == 'buy' then
     pill(g, cx, 78, fit(list.query or list.title, 'small', CW - 30), true)
   else
     saved_pills(g)
@@ -1634,6 +1655,14 @@ local function draw_list(g)
       local ratio = list.kind == 'cat' and r.key ~= 'guide' and list.kbar(st)
       text(g, M + ix, y + 36, fit(r.sub, 'small', (ratio and CW - 124 or CW) - ix), 'small')
       if ratio then bar(g, W - M - 110, y + 40, 110, 10, ratio) end
+      hrule(g, M, y + ROW_H - 2, CW, 1)
+    elseif list.kind == 'party' then
+      -- a run: profit on the right with a bar against the best run, the share on the sub line
+      right_w = width('medium', r.badge) + 12
+      bold_r(g, W - M, y + 6, r.badge, 'medium')
+      bold(g, M, y + 6, fit(r.name, 'medium', CW - right_w), 'medium')
+      text(g, M, y + 36, fit(r.stat .. ' · ' .. r.sub, 'small', CW - 116), 'small')
+      bar(g, W - M - 100, y + 41, 100, 10, r.share or 0)
       hrule(g, M, y + ROW_H - 2, CW, 1)
     elseif list.kind == 'money' then
       -- a way to earn: the rate on the right, a bar for its rank and dots for the risk under it
@@ -2501,7 +2530,7 @@ do
 for k, v in pairs({ pl = 3, mine = true, have = nil, U = nil, O = nil, ticks = nil, cur = nil, upage = 1, spage = 1,
                     op = 1, opt = {}, chips = {} }) do grp[k] = v end
 local K = { PL = { { 'Solo', 1, 1 }, { '2-3', 2, 3 }, { '4+', 4, 99 } }, U_TOP = 80, U_H = 82, U_ROWS = 7,
-            S_TOP = 178, S_H = 80, CHIP_Y = 76, OP_TOP = 156, OP_H = 50, BTN_Y = 660 }
+            S_TOP = 178, S_H = 80, CHIP_Y = 76, OP_TOP = 180, OP_H = 50, BTN_Y = 660 }
 K.S_ROWS = idiv(PAGER_Y - 8 - K.S_TOP, K.S_H)
 
 -- the fields of every p_group.tsv line of one kind (M, U or O)
@@ -2838,18 +2867,34 @@ local function draw_ops(g)
   local t = grp.opt[o.id] or {}
   local n = 0
   for i = 1, #o.items do if t[i] then n = n + 1 end end
-  bold(g, M, K.OP_TOP - 34, o.label .. ' op', 'medium')
-  text_r(g, W - M, K.OP_TOP - 30, n .. ' of ' .. #o.items, 'small')
-  hrule(g, M, K.OP_TOP - 4, CW, 2)
+  bold(g, M, K.OP_TOP - 62, o.label .. ' op', 'medium')
+  bold_r(g, W - M, K.OP_TOP - 58, n .. ' of ' .. #o.items .. ' ready', 'small')
+  -- one cell per line, filled as they are ticked
+  local cn = #o.items
+  local cw = idiv(CW - (cn - 1) * 5, math.max(1, cn))
+  for i = 1, cn do rrect(g, M + (i - 1) * (cw + 5), K.OP_TOP - 26, cw, 12, 6, { fill = i <= n, lw = 2 }) end
   for i, it in ipairs(o.items) do
     local y = K.OP_TOP + (i - 1) * K.OP_H
-    check_box(g, M, y + 10, t[i])
-    text(g, M + 40, y + 12, fit(it, 'medium', CW - 40), 'medium')
+    local s = fit(it, 'medium', CW - 40)
+    if t[i] then
+      -- done: a solid box with a white tick, the line struck through
+      rrect(g, M, y + 10, 26, 26, 5, { fill = true })
+      for d = 0, 2 do
+        g:line(M + 5, y + 22 + d, M + 11, y + 28 + d, { color = WHITE })
+        g:line(M + 11, y + 28 + d, M + 21, y + 16 + d, { color = WHITE })
+      end
+      text(g, M + 40, y + 12, s, 'medium')
+      hrule(g, M + 40, y + 24, width('medium', s), 2)
+    else
+      check_box(g, M, y + 10, false)
+      text(g, M + 40, y + 12, s, 'medium')
+    end
     hrule(g, M, y + K.OP_H - 2, CW, 1)
   end
-  rrect(g, M, K.BTN_Y, 200, 38, 18, { lw = 2 })
-  bold(g, M + 100 - idiv(width('medium', 'Untick all'), 2), K.BTN_Y + 7, 'Untick all', 'medium')
-  footer(g, 'Ticks clear when the app closes')
+  rrect(g, M, K.BTN_Y, 160, 40, 20, { lw = 2 })
+  bold(g, M + 80 - idiv(width('small', 'Untick all'), 2), K.BTN_Y + 10, 'Untick all', 'small')
+  text_r(g, W - M, K.BTN_Y + 11, 'Ticks clear when the app closes', 'small')
+  footer(g, 'Tap a line to tick it')
 end
 
 grp.draw = function(g)
@@ -2887,7 +2932,7 @@ grp.tap = function(x, y)
     if y >= K.OP_TOP and y < K.OP_TOP + #o.items * K.OP_H then
       local i = idiv(y - K.OP_TOP, K.OP_H) + 1
       grp.opt[o.id][i] = not grp.opt[o.id][i] or nil
-    elseif y >= K.BTN_Y and y < K.BTN_Y + 38 and x < M + 200 then
+    elseif y >= K.BTN_Y and y < K.BTN_Y + 40 and x < M + 160 then
       grp.opt[o.id] = {}
     end
   end
@@ -3296,14 +3341,14 @@ local function find_runs()
   local rows = {}
   for k = 1, math.min(#runs, K.RUNS_MAX) do
     local b = runs[k]
-    rows[k] = { key = 'party', rawf = party.raw, vcat = 'Party haul', id = 'run' .. k, name = b.name, sub = b.tb.name .. ' > ' .. b.ts.name, group = '', shard = '0', img = '',
+    rows[k] = { key = 'party', rawf = party.raw, vcat = 'Party haul', id = 'run' .. k, name = b.name, sub = b.tb.name .. ' > ' .. b.ts.name, group = '', shard = '0', img = '', share = b.total / runs[1].total,
                 badge = '+' .. short_n(b.total), stat = short_n(b.total / party.players) .. ' each', run = b }
   end
   set_items(rows)
   list.kind, list.key, list.group, list.top, list.sort = 'party', nil, nil, 1, nil
   list.title = 'Party haul'
   list.query = party.players .. ' players · ' .. commas(cap) .. ' SCU · ' ..
-    (party.budget > 0 and (short_n(party.budget) .. ' budget') or 'no budget limit') .. ' · ' .. (any and 'any system' or party.sys)
+    (party.budget > 0 and (short_n(party.budget) .. ' budget') or 'no budget limit') .. ' · ' .. (any and 'Any system' or party.sys)
   go('list')
   if #rows == 0 then status = 'No profitable run for this group' end
 end
@@ -3339,12 +3384,16 @@ party.raw = function(r)
   if not b then return nil end
   local np = party.players
   local f = { '@*Party run', '@' .. (party.sys == 'Any' and 'Any system' or party.sys), '@' .. np .. ' players',
-              '!Profit=+' .. short_n(b.total) .. '=', '!Each of ' .. np .. '=' .. short_n(b.total / np) .. '=',
-              '!Cargo=' .. commas(b.scu) .. '=SCU', '#Route' }
-  f[#f + 1] = '>Buy at ' .. b.tb.name .. '=' .. b.tb.where .. '=' .. (b.tb.pid ~= '' and ('atlas:' .. b.tb.pid) or '') ..
-    '=' .. commas(b.pb) .. '=stock ' .. commas(b.stock) .. ' SCU'
-  f[#f + 1] = '>Sell at ' .. b.ts.name .. '=' .. b.ts.where .. '=' .. (b.ts.pid ~= '' and ('atlas:' .. b.ts.pid) or '') ..
-    '=' .. commas(b.ps) .. '=per SCU'
+              '!Per SCU=+' .. commas(b.ps - b.pb) .. '=', '#The run',
+              'Profit for ' .. commas(b.scu) .. ' SCU=+' .. commas(b.total) .. ' aUEC',
+              'Each of ' .. np .. '=' .. short_n(b.total / np) .. ' aUEC',
+              'Return=' .. math.floor((b.ps - b.pb) * 100 / math.max(1, b.pb) + 0.5) .. '%', '#Buy at' }
+  -- shown like a trade route: the profit first, buy and sell joined by a line, then each hold's load
+  f[#f + 1] = '>' .. b.tb.name .. '=' .. b.tb.where .. '=' .. (b.tb.pid ~= '' and ('atlas:' .. b.tb.pid) or '') ..
+    '=' .. commas(b.pb) .. '=' .. commas(b.stock) .. ' SCU'
+  f[#f + 1] = '#Sell at'
+  f[#f + 1] = '>' .. b.ts.name .. '=' .. b.ts.where .. '=' .. (b.ts.pid ~= '' and ('atlas:' .. b.ts.pid) or '') ..
+    '=' .. commas(b.ps) .. '='
   -- who carries what: the biggest holds fill first
   local units = {}
   for _k, s in ipairs(party.ships) do
@@ -3358,8 +3407,9 @@ party.raw = function(r)
     if k > 12 then f[#f + 1] = 'More=' .. (#units - 12) .. ' more ships'; break end
     local take = math.min(u.scu, left)
     left = left - take
-    f[#f + 1] = u.name .. '=' .. (take == 0 and 'empty: nothing left to buy' or
-      (take == u.scu and (commas(take) .. ' SCU, full') or (commas(take) .. ' of ' .. commas(u.scu) .. ' SCU')))
+    f[#f + 1] = u.name .. '=' .. (take == 0 and 'empty' or
+      (take == u.scu and (commas(take) .. ' SCU, full') or (commas(take) .. ' of ' .. commas(u.scu) .. ' SCU'))) ..
+      '=' .. math.floor(take * 1000 / math.max(1, u.scu))
   end
   f[#f + 1] = '#Money'
   f[#f + 1] = 'Limited by=' .. ((b.scu >= party_scu()) and 'your cargo space' or
@@ -3517,6 +3567,10 @@ local function draw_block(g, b, y)
     text(g, M, y + 92, 'Buy from ' .. b.lo, 'small')
     local s = b.per .. ' per SCU at best'
     bold(g, idiv(W - width('medium', s), 2), y + 116, s, 'medium')
+  elseif b.k == 'load' then
+    text(g, M, y + 6, fit(b.l, 'small', CW - width('medium', b.v) - 16), 'small')
+    bold_r(g, W - M, y + 4, b.v, 'medium')
+    if b.r then bar(g, M, y + 34, CW, 12, b.r) end
   elseif b.k == 'rcard' then
     rrect(g, M, y + 6, CW, 68, 12, { lw = 2 })
     bold(g, M + 14, y + 14, 'Best route', 'medium')
@@ -4076,6 +4130,7 @@ local function tap(x, y)
       if #(groups_of[list.key] or {}) > 1 then open_groups() end
     elseif list.kind == 'search' then ask_search()
     elseif list.kind == 'money' then grp.chip(x)
+    elseif list.kind == 'party' then go_back()      -- the setup chips / Edit: back to the group card
     elseif list.kind == 'saved' or list.kind == 'fleet' then
       for _k, c in ipairs(list.chips or {}) do
         if x >= c.x - 4 and x < c.x + c.w + 4 and c.act ~= list.kind then
