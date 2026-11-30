@@ -225,12 +225,32 @@ local function line_offsets(s)
   end
   return offs
 end
--- a list's line offsets packed six digits each into one string (a table of 2,500 numbers takes
--- three times the heap); offs_pack({...}) -> string, offs_at(s, i) -> number or nil
+-- a list's line offsets packed three bytes each into one string (a table of 2,500 numbers takes
+-- five times the heap); offs_pack({...}) -> string, list.oat(s, i) -> number or nil.
+-- Built from one-byte strings (there are only 256, each held once) in 768-byte chunks: a short
+-- string per offset filled Lua's string table, which then doubled and stayed doubled
 local function offs_pack(t)
-  local out = {}
-  for k, v in ipairs(t) do out[k] = string.format('%06d', v) end
+  local out, ch, c = {}, {}, string.char
+  for _k, v in ipairs(t) do
+    ch[#ch + 1] = c(idiv(v, 65536) % 256); ch[#ch + 1] = c(idiv(v, 256) % 256); ch[#ch + 1] = c(v % 256)
+    if #ch >= 768 then out[#out + 1] = table.concat(ch); ch = {} end
+  end
+  out[#out + 1] = table.concat(ch)
   return table.concat(out)
+end
+-- the base-36 id at s[p] up to a tab or line end, as a number (no string made)
+list.idn = function(s, p)
+  local n = 0
+  while true do
+    local b = s:byte(p)
+    if not b or b == 9 or b == 10 then return n end
+    n = n * 36 + (b <= 57 and b - 48 or (b >= 97 and b - 87 or b - 55))
+    p = p + 1
+  end
+end
+list.oat = function(s, i)
+  local a, b, c = s:byte(i * 3 - 2, i * 3)
+  return c and (a * 65536 + b * 256 + c) or nil
 end
 local function list_row(i)
   -- a category list's text is let go while an entry is open (see open_entry): read it again
@@ -242,11 +262,12 @@ local function list_row(i)
       -- a packed shop item: name, key, id, sub, shard, img, price, best paid anywhere, kind
       local f = split(v, '\t')
       return { name = f[1], key = f[2], id = f[3], sub = f[4], own_sub = f[4], shard = f[5], img = f[6],
-               stat = f[7], kind = f[9], best = (f[8] or '') ~= '' and f[8] or nil, badge = '', group = '' }
+               stat = f[7], kind = f[9], best = (f[8] or '') ~= '' and f[8] or nil, badge = '', group = '',
+               fold = list.folds and list.folds[v] }
     end
     return v
   end
-  local off = list.offs and tonumber(list.offs:sub(i * 6 - 5, i * 6))
+  local off = list.offs and list.oat(list.offs, i)
   return off and parse_row(list.key, list.src, off) or nil
 end
 
@@ -524,7 +545,7 @@ local function apply_group()
     -- all of the Guide: its rows under a heading per group (How it works, Keybinds)
     local items, head = {}, nil
     for k = 1, list.n do
-      local off = tonumber(list.offs:sub(k * 6 - 5, k * 6))
+      local off = list.oat(list.offs, k)
       local grp = list.src:match('^[^\t]*\t[^\t]*\t[^\t]*\t([^\t\n]*)', off)
       if not head or head.name ~= grp then head = { head = true, name = grp, n = 0 }; items[#items + 1] = head end
       head.n = head.n + 1
@@ -533,7 +554,7 @@ local function apply_group()
     list.items, list.found, list.n = items, list.n, #items
   end
 end
-local function set_items(items) list.src, list.offs, list.items, list.n, list.all, list.kinds, list.lazy, list.tsegs = nil, nil, items, #items, nil, nil, nil, nil end
+local function set_items(items) list.src, list.offs, list.items, list.n, list.all, list.kinds, list.lazy, list.tsegs, list.up = nil, nil, items, #items, nil, nil, nil, nil, nil end
 
 local function leave_home()
   release(feat.img); feat.img = nil
@@ -612,10 +633,9 @@ local function search(q)
   if trade_cat then where[#where + 1] = trade_cat end
   for _k, c in ipairs(where) do
     local s, head = pkg_read('i_' .. c.key .. '.tsv') or '', nil
-    for line in s:gmatch('[^\n]+') do
-      local name, sub = line:match('^[^\t]*\t([^\t]*)\t([^\t]*)')
-      if sub and sub:byte(1) == 94 then sub = list.unsub(c.key, sub) end
-      if name and (lower(name):find(q, 1, true) or lower(sub):find(q, 1, true)) then
+    for _k, ls in ipairs(list.hits(c.key, s, q)) do
+      local line = s:sub(ls, (s:find('\n', ls, true) or (#s + 1)) - 1)
+      do
         if nf < SEARCH_MAX then
           -- results grouped by kind under a heading with the count
           if not head then head = { head = true, name = c.label, key = c.key, n = 0 }; found[#found + 1] = head end
@@ -641,6 +661,54 @@ local function search(q)
   if screen == 'list' and list.kind == 'search' then status = nil else go('list') end
   if nf == 0 then status = 'Nothing found for "' .. q .. '"'
   elseif more then status = 'First ' .. SEARCH_MAX .. ' matches shown' end
+end
+list.B36 = '0123456789abcdefghijklmnopqrstuvwxyz'
+-- where q is in a list's names or sub-lines: the start of each line, in order. Finds q in the
+-- lower-cased text rather than cutting out every line's name and sub-line: those few thousand short
+-- strings filled Lua's string table, which then doubled (32 KB) and stayed so
+list.hits = function(key, s, q)
+  local low, at = lower(s), {}
+  local function line_of(p)
+    local ls = p
+    while ls > 1 and low:byte(ls - 1) ~= 10 do ls = ls - 1 end
+    return ls
+  end
+  local function take(ls, a, b)
+    -- only in field 2 (name) or 3 (sub-line)
+    local t1 = low:find('\t', ls, true)
+    local t3 = t1 and low:find('\t', (low:find('\t', t1 + 1, true) or #low) + 1, true)
+    local e = low:find('\n', ls, true) or (#low + 1)
+    if t1 and a > t1 and b < math.min(t3 or e, e) then at[ls] = true end
+  end
+  local p = 1
+  while true do
+    local a, b = low:find(q, p, true)
+    if not a then break end
+    take(line_of(a), a, b)
+    p = a + 1
+  end
+  -- sub-lines stored once (u_<key>.tsv): the lines that use a matching one
+  local u = pkg_read('u_' .. key .. '.tsv')
+  if u then
+    local n = 0
+    for l in (u .. '\n'):gmatch('([^\n]*)\n') do
+      if lower(l):find(q, 1, true) then
+        local code = '\t^' .. (n < 36 and list.B36:sub(n + 1, n + 1) or (list.B36:sub(idiv(n, 36) + 1, idiv(n, 36) + 1) .. list.B36:sub(n % 36 + 1, n % 36 + 1))) .. '\t'
+        local pp = 1
+        while true do
+          local a, b = s:find(code, pp, true)
+          if not a then break end
+          take(line_of(a), a + 1, b - 1)
+          pp = a + 1
+        end
+      end
+      n = n + 1
+    end
+  end
+  local out = {}
+  for ls in pairs(at) do out[#out + 1] = ls end
+  table.sort(out)
+  return out
 end
 local function ask_search()
   local ok = pcall(function()
@@ -684,6 +752,7 @@ det.lab = function(l)
     return nil
   end))
 end
+det.HOT = { Quantainium = 1, Riccite = 1, Stileron = 1, Taranite = 1, Bexalite = 1, Gold = 1, Hadanite = 1 }
 det.UNITS = { m = 1, km = 1, s = 1, ms = 1, kg = 1, rpm = 1, SCU = 1, MW = 1, kW = 1, W = 1, GJ = 1, MJ = 1 }
 -- a stat's value: commas in big numbers, a space before the unit ("180m" -> "180 m"),
 -- a list as "a · b · c" ("Optics (S3), Barrel (S2)")
@@ -729,7 +798,7 @@ local function key_block(s)
     rw = rw + w
   end
   if #row > 0 then rows[#rows + 1] = { alts = row, w = rw } end
-  local b = { k = 'key', rows = rows, label = label }
+  local b = { k = 'key', rows = rows, label = label, raw = s }
   if #rows == 1 and width('small', label) + 16 + rows[1].w <= CW then
     b.lines, b.inline, b.h = { label }, true, 38
   else
@@ -988,21 +1057,24 @@ local function detail_blocks(raw, title, sub, img)
         end
       end
       if base then
-        blocks[#blocks] = { k = 'kpair', base = base, d1 = d[1], d2 = d[2], r1 = last.rows[1], r2 = b.rows[1], h = 72 }
+        blocks[#blocks] = { k = 'kpair', base = base, d1 = d[1], d2 = d[2], raw1 = last.raw, raw2 = b.raw, h = 72 }
       else add(b) end
     elseif c == '*' then
       -- a word list under a heading with its count (Atlas: mining resources, creatures):
       -- "Aluminum · Tin · Ouratite", wrapped between items
       local eq = field:find('=', 1, true)
       if eq then
+        -- as pills, wrapped: black for the most valued, an arch for those only in caves
         local items = split(field:sub(eq + 1), '|')
-        local lines, line = {}, ''
+        local cs, x, row = {}, 0, 0
         for _j, t in ipairs(items) do
-          local try = line == '' and t or (line .. ' · ' .. t)
-          if line ~= '' and width('medium', try) > CW then lines[#lines + 1] = line; line = t else line = try end
+          local nm, cave = t:gsub(' %(caves%)$', '')
+          local w = width('small', nm) + 24 + (cave > 0 and 32 or 0)
+          if x > 0 and x + w > CW then x, row = 0, row + 1 end
+          cs[#cs + 1] = { t = nm, cave = cave > 0, hot = det.HOT[nm], x = x, row = row, w = w }
+          x = x + w + 6
         end
-        if line ~= '' then lines[#lines + 1] = line end
-        add({ k = 'chips', label = field:sub(2, eq - 1), n = #items, rows = lines, h = 44 + #lines * 28 })
+        add({ k = 'chips', label = field:sub(2, eq - 1), n = #items, cs = cs, h = 50 + (row + 1) * 36 })
       end
     elseif c == '>' or c == '+' then
       -- a link row: >Name=Sub=key:id (another entry or list:<id>:<type>), +Shop=Sub=items
@@ -1056,6 +1128,12 @@ local function detail_blocks(raw, title, sub, img)
   end
   blocks.loadout = lo_f
   blocks.shops = shops
+  -- keys kept as their text and height; the page drawn builds them again (a Guide topic's keys as
+  -- tables, with their caps and wrapped lines, held 30 KB and hundreds of short strings)
+  for i, b in ipairs(blocks) do
+    if b.k == 'key' then blocks[i] = { k = 'key', raw = b.raw, h = b.h }
+    elseif b.k == 'kcard' then for j, kb in ipairs(b.keys) do b.keys[j] = kb.raw end end
+  end
   return blocks
 end
 
@@ -1340,29 +1418,43 @@ apply_sort = function()
   list.smax = nil
   if not list.sort or not list.offs or not list.src then return end
   if not load_stats(list.key) then list.sort = nil; return end
-  local col, vals, keep = list.sort.col, {}, {}
-  local cell_pat = '^' .. ('[^\t]*\t'):rep(col - 1) .. '([^\t]*)'
+  -- few short strings held at once: ids as numbers, kept lines joined a hundred at a time, and a
+  -- collection every 200 lines (thousands of short strings make Lua's string table double, 32 KB,
+  -- and it stays so)
+  local col, vals, keep, chunk, cnt = list.sort.col, {}, {}, {}, 0
   for line in stats.src:gmatch('[^\n]+') do
     local tab = line:find('\t', 1, true)
-    if tab and line:sub(1, 1) ~= '#' then
-      local v = cell_of(line:sub(tab + 1), col)
+    if tab and line:byte(1) ~= 35 then
+      local a = tab + 1
+      for _j = 2, col do
+        local nt = line:find('\t', a, true)
+        if not nt then a = nil; break end
+        a = nt + 1
+      end
+      local cell = a and line:sub(a, (line:find('\t', a, true) or (#line + 1)) - 1) or ''
+      local t = cell:find('~', 1, true)
+      local v = t and (t == 1 and tonumber(cell:match('^~(%-?[%d%.]+)')) or tonumber(cell:sub(1, t - 1)))
       if v then
-        vals[line:sub(1, tab - 1)] = v
+        vals[list.idn(line, 1)] = v
         -- "15200~15200 REM" kept as "~15200 REM" (2,500 armor rows: 10 KB less)
-        local cell = line:sub(tab + 1):match(cell_pat)
-        local cv, cd = cell:match('^([^~]*)~(.*)$')
-        if cv and cv ~= '' and cd:sub(1, #cv) == cv and not cd:sub(#cv + 1, #cv + 1):match('[%d%.,]') then cell = '~' .. cd end
-        keep[#keep + 1] = line:sub(1, tab) .. cell
+        local cv, cd = cell:sub(1, t - 1), cell:sub(t + 1)
+        if cv ~= '' and cd:sub(1, #cv) == cv and not cd:sub(#cv + 1, #cv + 1):match('[%d%.,]') then cell = '~' .. cd end
+        chunk[#chunk + 1] = line:sub(1, tab) .. cell
+        if #chunk >= 100 then keep[#keep + 1] = table.concat(chunk, '\n'); chunk = {} end
       end
     end
+    cnt = cnt + 1
+    if cnt % 200 == 0 then gc() end
   end
+  if #chunk > 0 then keep[#keep + 1] = table.concat(chunk, '\n') end
+  chunk = nil
   -- keep just this column (the whole file is read again when another view needs it)
   stats.sorted = { key = list.key, col = col, src = '\n' .. table.concat(keep, '\n') .. '\n' }
   keep = nil
   stats.key, stats.cols, stats.src = nil, nil, nil
   local offs, keyv, src = {}, {}, list.src
-  for k = 1, list.n do offs[k] = tonumber(list.offs:sub(k * 6 - 5, k * 6)) end
-  for k, off in ipairs(offs) do keyv[k] = vals[src:match('^([^\t]*)', off)] end
+  for k = 1, list.n do offs[k] = list.oat(list.offs, k) end
+  for k, off in ipairs(offs) do keyv[k] = vals[list.idn(src, off)] end
   vals = nil
   local idx = {}
   for k = 1, #offs do idx[k] = k end
@@ -1933,9 +2025,19 @@ local function draw_list(g)
       local top, low = r.badge, r.stat
       if list.kind == 'cat' or list.kind == 'search' or list.kind == 'saved' then top, low = r.stat, r.badge end
       if top == '' then top, low = low, '' end
-      right_w = top ~= '' and (width('medium', top) + 12) or 0
-      if top ~= '' then bold_r(g, W - M, y + 6, top, 'medium') end
+      local fx = r.fold and 18 or 0
+      right_w = (top ~= '' and (width('medium', top) + 12) or 0) + fx
+      if top ~= '' then bold_r(g, W - M - fx, y + 6, top, 'medium') end
+      if r.fold then
+        -- colours folded into one row: how many, and a chevron to open them
+        local pl = #r.fold .. ' colors'
+        local nm = fit(r.name, 'medium', CW - right_w - pill_w(pl) - 10)
+        bold(g, M, y + 6, nm, 'medium')
+        pill(g, M + width('medium', nm) + 10, y + 5, pl, false, 'small', 26)
+        chevron_right(g, W - M - 8, y + 12, 7)
+      else
       bold(g, M, y + 6, fit(r.name, 'medium', CW - right_w), 'medium')
+      end
       local low_w = low ~= '' and (width('small', low) + 12) or 0
       text(g, M, y + 36, fit(r.sub, 'small', CW - low_w), 'small')
       if low ~= '' then text_r(g, W - M, y + 36, low, 'small') end
@@ -1949,7 +2051,8 @@ local function draw_list(g)
   if status then text(g, M, PAGER_Y - 30, fit(status, 'small', CW), 'small') end
   local p, n = page_of(list.top, list.n)
   pager(g, p, n)
-  footer(g, list.kind == 'search' and ((list.items[1] or {}).chips and 'Tap a kind to jump · match underlined' or 'Tap a result to open it') or list.kind == 'buy' and 'Cheapest first · tap a shop for the Atlas'
+  footer(g, list.up and 'Each color · tap one to open it' or list.folds and list.kind == 'shop' and not list.tsegs and 'Colors folded · tap a row to see them'
+    or list.kind == 'search' and ((list.items[1] or {}).chips and 'Tap a kind to jump · match underlined' or 'Tap a result to open it') or list.kind == 'buy' and 'Cheapest first · tap a shop for the Atlas'
     or list.kind == 'party' and 'Profit for the group · tap a run for the plan'
     or rh > ROW_H and 'Bar: profit for a full run · best first'
     or list.tsegs and (list.tm == 2 and #list.tsegs == 3 and 'Best: no terminal pays more' or 'Tap a commodity to open it')
@@ -2528,7 +2631,7 @@ local function open_shop(n)
     local key, id, price = it:match('^(%w+):(%w+)~(.+)$')
     if key then
       want[key] = want[key] or {}
-      want[key][id] = tonumber(price)
+      want[key][list.idn(id, 1)] = tonumber(price)      -- ids as numbers: no string a line below
     end
   end
   local rows = {}
@@ -2538,20 +2641,23 @@ local function open_shop(n)
     local s = pkg_read('i_' .. key .. '.tsv') or ''
     local label = cat_by_key[key] and cat_by_key[key].label or key
     for _k, off in ipairs(line_offsets(s)) do
-      local id = s:match('^([^\t]*)', off)
-      local price = ids[id]
+      local price = ids[list.idn(s, off)]
       if price then
         -- one string per item (a table each took 140 KB for a big shop); list_row unpacks it
         local r = parse_row(key, s, off)
         rows[#rows + 1] = table.concat({ r.name, key, r.id, r.sub, r.shard, r.img,
                                          commas(price) .. (key == 'trade' and ' /SCU' or ''),
                                          bought and r.stat or '', label }, '\t')
+        if #rows % 100 == 0 then gc() end      -- see list.fold
       end
     end
     s = nil
     gc()
   end
   table.sort(rows, function(a, b) return lower(a) < lower(b) end)
+  local nall = #rows
+  list.folds = nil
+  if not (want.trade and next(want, 'trade') == nil and next(want) == 'trade') then rows = list.fold(rows) end
   -- the kinds it sells, for the chips (most items first)
   local kinds, by = {}, {}
   for _k, r in ipairs(rows) do
@@ -2564,7 +2670,7 @@ local function open_shop(n)
   list.kind, list.key, list.group, list.top, list.sort = 'shop', nil, nil, 1, nil
   list.title = sh.name
   list.all, list.kinds, list.kf = rows, kinds, nil
-  list.query = (sh.sub ~= '' and sh.sub) or (#rows .. ' items')
+  list.query = (sh.sub ~= '' and sh.sub) or (nall .. ' items')
   -- a trade terminal sorts with a switch in place of the kind chips
   list.tsegs = want.trade and #kinds == 1 and (bought and { 'A - Z', 'Best paid', 'Price' } or { 'A - Z', 'Cheapest' }) or nil
   if list.tsegs then list.tsort(bought and 2 or 1) end
@@ -2572,6 +2678,61 @@ local function open_shop(n)
   -- the place page is read again on Back: let its blocks go while the shop is open
   det.blocks, det.pages, det.row, det.shops, det.loadout = nil, nil, nil, nil, nil
   gc()
+end
+
+-- a shop's colours folded: rows of one kind and sub-line whose names share two words or more and
+-- differ only in words with no digits ("ADP Arms Black", "ADP Arms Dark Green") become one row
+-- "ADP Arms" with the price (or range); list.folds[row] holds the rows it stands for
+list.fold = function(rows)
+  local out, folds = {}, {}
+  local function words(s) local t = {}; for w in s:gmatch('%S+') do t[#t + 1] = w end; return t end
+  local i = 1
+  while i <= #rows do
+    -- a collection now and then: thousands of short strings make Lua's string table double
+    if i % 60 == 0 then gc() end
+    local f = split(rows[i], '\t')
+    local base, j = words(f[1]), i
+    local common = #base
+    while rows[j + 1] do
+      local g = split(rows[j + 1], '\t')
+      if g[2] ~= f[2] or g[4] ~= f[4] then break end
+      local w, c = words(g[1]), 0
+      while c < math.min(common, #w) and w[c + 1] == base[c + 1] do c = c + 1 end
+      if c < 2 then break end
+      local rest = table.concat(w, ' ', c + 1)
+      if rest:find('[%d%(]') then break end
+      common, j = c, j + 1
+    end
+    if j > i and not table.concat(base, ' ', common + 1):find('[%d%(]') then
+      local lo, hi = nil, nil
+      local vs = {}
+      for k = i, j do
+        vs[#vs + 1] = rows[k]
+        local pr = tonumber(((split(rows[k], '\t')[7] or ''):gsub(',', '')))
+        if pr then lo, hi = math.min(lo or pr, pr), math.max(hi or pr, pr) end
+      end
+      local price = lo and (lo == hi and commas(lo) or (commas(lo) .. ' - ' .. commas(hi))) or ''
+      local r = table.concat({ table.concat(base, ' ', 1, common), f[2], f[3], f[4], f[5], f[6], price, '', f[9] }, '\t')
+      out[#out + 1] = r
+      folds[r] = vs
+      i = j + 1
+    else
+      out[#out + 1] = rows[i]
+      i = i + 1
+    end
+  end
+  list.folds = next(folds) and folds or nil
+  return out
+end
+-- a folded row opened: its colours as the list; Back returns to the shop as it was
+list.unfold_open = function(r)
+  list.up = { items = list.items, all = list.all, kinds = list.kinds, kf = list.kf, title = list.title, top = list.top, n = list.n }
+  list.items, list.all, list.kinds, list.n, list.top, list.title = r.fold, nil, nil, #r.fold, 1, r.name
+end
+list.unfold_close = function()
+  local u = list.up
+  list.up = nil
+  list.items, list.all, list.kinds, list.kf, list.title, list.top, list.n = u.items, u.all, u.kinds, u.kf, u.title, u.top, u.n
 end
 
 -- a trade terminal's order: 1 by name, 2 by price against the best anywhere, 3 by price
@@ -3596,12 +3757,12 @@ for k, v in pairs({ players = 4, budget = 0, extra = 0, sys = 'Stanton', ships =
 local sp = party.split
 -- layout and limits (one table: the main chunk is near Lua's 200 locals)
 local K = { SYSTEMS = { 'Any', 'Stanton', 'Pyro', 'Nyx' }, CARD_TOP = 80, WHERE_Y = 252, SHIP_TOP = 360, SHIP_ROWS = 5, SHIP_H = 60, BTN_Y = 672,
-            RUNS_MAX = 40, AMT_TOP = 428, AMT_H = 52 }
+            RUNS_MAX = 40, AMT_TOP = 476, AMT_H = 52 }
 K.AMOUNTS = { { 'takings', 'Takings', 'What the run sold for' }, { 'cargo', 'Cargo bought', '' },
               { 'fuel', 'Fuel & repairs', '' }, { 'refinery', 'Refinery fee', '' } }
 -- Split the take: the answer card first, then players and cut, then the money
 K.CARD_Y = 80
-K.SP_Y = K.CARD_Y + 182
+K.SP_Y = K.CARD_Y + 230
 
 local function commas(n)
   local s = tostring(math.floor(math.abs(n) + 0.5))
@@ -3930,16 +4091,15 @@ party.draw_split = function(g)
   bold(g, M, K.AMT_TOP - 26, 'MONEY', 'small')
   local profit, cut, shared = split_math()
   local y = K.CARD_Y
-  rrect(g, M, y, CW, 170, 14, { lw = 3 })
+  rrect(g, M, y, CW, 218, 14, { lw = 3 })
   if profit >= 0 then
     text(g, M + 18, y + 12, 'Each player gets', 'small')
     local v = commas(math.floor(shared / sp.players))
     bold(g, M + 18, y + 36, v, 40)
     text(g, M + 26 + width(40, v), y + 54, 'aUEC', 'small')
-    hrule(g, M + 18, y + 98, CW - 36, 1)
-    text(g, M + 18, y + 108, fit(sp.cut > 0 and ('The ship owner also gets ' .. commas(cut) .. ' as the cut')
-      or 'No cut for the ship owner', 'small', CW - 36), 'small')
-    text(g, M + 18, y + 134, fit('Profit ' .. commas(profit) .. ' · ' .. commas(shared) .. ' shared by ' .. sp.players, 'small', CW - 36), 'small')
+    bold_r(g, W - M - 18, y + 20, 'x ' .. sp.players, 'large')
+    party.money_bar(g, y + 98, { { 'Costs', sp.cargo + sp.fuel + sp.refinery, 'hatch' }, { 'Owner cut', cut, 'dots' },
+                                 { 'Shares', shared, 'solid' } })
   else
     text(g, M + 18, y + 12, 'Each player covers', 'small')
     local v = commas(math.ceil(-profit / sp.players))
@@ -3949,7 +4109,42 @@ party.draw_split = function(g)
     text(g, M + 18, y + 108, 'The run lost ' .. commas(-profit) .. ' aUEC', 'small')
   end
   if status then text(g, M, PAGER_Y - 10, fit(status, 'small', CW), 'small') end
-  footer(g, 'Tap an amount to type it')
+  footer(g, profit >= 0 and 'Bar: where the takings go · tap an amount' or 'Tap an amount to type it')
+end
+
+-- where the takings go: one bar in parts (hatched, dotted, solid), then each part with its share
+party.money_bar = function(g, y, parts)
+  local tot = 0
+  for _k, p in ipairs(parts) do tot = tot + math.max(0, p[2]) end
+  if tot <= 0 then return end
+  local bx, bw, bh = M + 18, CW - 36, 26
+  local x = bx
+  for k, p in ipairs(parts) do
+    local w = k == #parts and (bx + bw - x) or math.floor(bw * math.max(0, p[2]) / tot + 0.5)
+    if w > 0 then
+      if p[3] == 'solid' then g:rect(x, y, w, bh, { fill = true })
+      elseif p[3] == 'hatch' then
+        for d = 6, w + bh, 8 do
+          local x1, y1, x2, y2 = x + d, y, x + d - bh, y + bh
+          if x1 > x + w then y1 = y + (x1 - x - w); x1 = x + w end
+          if x2 < x then y2 = y + bh - (x - x2); x2 = x end
+          if y2 > y1 then g:line(x1, y1, x2, y2) end
+        end
+      else
+        for yy = y + 5, y + bh - 4, 7 do for xx = x + 4, x + w - 3, 7 do g:rect(xx, yy, 2, 2, { fill = true }) end end
+      end
+      g:rect(x, y, w, bh, { line_width = 2 })
+    end
+    x = x + w
+  end
+  for k, p in ipairs(parts) do
+    local ly = y + 36 + (k - 1) * 26
+    g:rect(M + 18, ly + 3, 14, 14, { line_width = 2, fill = p[3] == 'solid' })
+    if p[3] == 'hatch' then g:line(M + 18, ly + 17, M + 32, ly + 3) elseif p[3] == 'dots' then g:rect(M + 24, ly + 9, 3, 3, { fill = true }) end
+    text(g, M + 42, ly, p[1], 'small')
+    bold_r(g, W - M - 70, ly, commas(math.max(0, p[2])), 'small')
+    text_r(g, W - M - 18, ly, math.floor(math.max(0, p[2]) * 100 / tot + 0.5) .. '%', 'small')
+  end
 end
 
 party.tap_split = function(x, y)
@@ -4119,12 +4314,28 @@ local function draw_block(g, b, y)
   elseif b.k == 'chips' then
     bold(g, M, y + 4, b.label, 'medium')
     text_r(g, W - M, y + 8, tostring(b.n), 'small')
-    for j, l in ipairs(b.rows) do text(g, M, y + 34 + (j - 1) * 28, fit(l, 'medium', CW), 'medium') end
-    dashed(g, M, y + b.h - 8, CW)
+    hrule(g, M, y + 32, CW, 2)
+    for _j, c in ipairs(b.cs) do
+      local cx, cy = M + c.x, y + 40 + c.row * 36
+      if c.hot then pill(g, cx, cy, c.t, true, 'small', 28)
+      else
+        rrect(g, cx, cy, c.w, 28, 14, { lw = 2 })
+        text(g, cx + 12, cy + 4, c.t, 'small')
+      end
+      if c.cave then
+        -- a cave: an arch on the ground
+        local ax = cx + c.w - 30
+        g:arc(ax + 9, cy + 14, 8, 180, 360, { line_width = 2 })
+        g:line(ax + 1, cy + 14, ax + 1, cy + 22); g:line(ax + 17, cy + 14, ax + 17, cy + 22)
+        g:line(ax - 1, cy + 22, ax + 19, cy + 22)
+      end
+      if c.hot or c.cave then det.leg_on = true end
+    end
   elseif b.k == 'kcard' then
     rrect(g, M, y + 4, CW, b.h - 14, 12, { lw = 2 })
     bold(g, M + 14, y + 14, 'KEYS', 'small')
-    for j, kb in ipairs(b.keys) do
+    for j, raw in ipairs(b.keys) do
+      local kb = key_block(raw)
       local r = kb.rows[1]
       local ky = y + 42 + (j - 1) * 36
       if r then draw_alts(g, W - M - 14 - r.w, ky, r.alts) end
@@ -4134,8 +4345,9 @@ local function draw_block(g, b, y)
     bold(g, M, y + 20, fit(b.base, 'medium', 130), 'medium')
     text(g, M + 140, y + 9, b.d1, 'small')
     text(g, M + 140, y + 41, b.d2, 'small')
-    draw_alts(g, W - M - b.r1.w, y + 5, b.r1.alts)
-    draw_alts(g, W - M - b.r2.w, y + 37, b.r2.alts)
+    local r1, r2 = key_block(b.raw1).rows[1], key_block(b.raw2).rows[1]
+    draw_alts(g, W - M - r1.w, y + 5, r1.alts)
+    draw_alts(g, W - M - r2.w, y + 37, r2.alts)
     dashed(g, M, y + b.h - 3, CW)
   elseif b.k == 'link' and b.shop then
     local s = b.shop
@@ -4180,6 +4392,7 @@ local function draw_block(g, b, y)
     if b.rb then bar(g, rx - 100, y + 40, 100, 10, b.rb) end
     hrule(g, M, y + b.h - 2, CW, 1)
   elseif b.k == 'key' then
+    b = key_block(b.raw)
     local dy
     if b.inline then
       text(g, M, y + 9, b.lines[1], 'small')
@@ -4260,7 +4473,9 @@ local function draw_detail(g)
   footer(g, det.key == 'party' and 'Tap a terminal for the Atlas'
     or det.key == 'money' and 'Tap a ship for its page'
     or det.route and 'Tap a terminal to open it'
+    or det.leg_on and 'Black: high value · arch: only in caves'
     or owned and 'In My fleet (Saved tab) · hangar to remove' or saved and 'Saved · tap the star to remove' or 'Tap the star to save')
+  det.leg_on = nil
 end
 
 ------------------------------------------------------------------ updates
@@ -4610,6 +4825,7 @@ local function toggle_fav()
 end
 
 local function go_back()
+  if screen == 'list' and list.up then list.unfold_close(); return end
   if screen == 'detail' then release(det.img); det.img = nil; gc() end
   if screen == 'compare' then cmp_release() end
   if screen == 'loadout' then lo.heroes, lo.cards, lo.pg = {}, {}, nil end   -- rebuilt when the loadout opens again
@@ -4753,7 +4969,8 @@ local function tap(x, y)
     local i = idiv((y - LIST_TOP), list.row_h())
     if i < list_rows() then
       local r = list_row(list.top + i)
-      if r and r.chips then
+      if r and r.fold then list.unfold_open(r)
+      elseif r and r.chips then
         -- a kind chip: the page with that kind's heading
         for _k, c in ipairs(r.cx or {}) do
           if x >= c[1] and x < c[1] + c[2] then list.top = idiv(c[3] - 1, list_rows()) * list_rows() + 1 end
