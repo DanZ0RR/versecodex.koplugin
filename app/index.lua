@@ -671,7 +671,7 @@ local function key_block(s)
     rw = rw + w
   end
   if #row > 0 then rows[#rows + 1] = { alts = row, w = rw } end
-  local b = { k = 'key', rows = rows }
+  local b = { k = 'key', rows = rows, label = label }
   if #rows == 1 and width('small', label) + 16 + rows[1].w <= CW then
     b.lines, b.inline, b.h = { label }, true, 38
   else
@@ -869,6 +869,22 @@ local function detail_blocks(raw, title, sub, img)
     add({ k = 'peers', t = 'Compared with ' .. (peers or 'similar items'), h = 34 })
     for _k, b in ipairs(bars) do add({ k = 'bar', l = b.l, v = b.v, r = b.r, h = 50 }) end
   end
+  -- a Guide topic (paragraphs and a Keys section): its keys in a card at the top
+  local hasp = false
+  for _k, f in ipairs(rest) do if f:sub(1, 1) == '~' then hasp = true end end
+  if hasp then
+    local keep, inkeys, kc = {}, false, {}
+    for _k, f in ipairs(rest) do
+      local c = f:sub(1, 1)
+      if f == '#Keys' then inkeys = true
+      elseif inkeys and c == '&' then kc[#kc + 1] = key_block(f:sub(2))
+      else
+        if c == '#' or c == '~' then inkeys = false end
+        keep[#keep + 1] = f
+      end
+    end
+    if #kc > 0 then rest = keep; add({ k = 'kcard', keys = kc, h = 52 + #kc * 36 }) end
+  end
   local sec = nil
   for _k, field in ipairs(rest) do
     local c = field:sub(1, 1)
@@ -880,7 +896,20 @@ local function detail_blocks(raw, title, sub, img)
       for _j, l in ipairs(wrap(t, 'small', CW)) do add({ k = 'p', t = l, h = 25 }) end
       add({ k = 'gap', h = 8 })
     elseif c == '&' then
-      add(key_block(field:sub(2)))
+      -- "Pitch up" then "Pitch down" (same keys row each, no notes): one row with both
+      local b, last = key_block(field:sub(2)), blocks[#blocks]
+      local base, d = nil, nil
+      if last and last.k == 'key' and last.inline and b.inline and #last.desc == 0 and #b.desc == 0
+        and last.rows[1].w <= CW - 196 and b.rows[1].w <= CW - 196 then
+        for _k, dd in ipairs({ { 'up', 'down' }, { 'left', 'right' }, { 'forward', 'backward' } }) do
+          local ba, ra = last.label:match('^(.-) ' .. dd[1] .. '(.*)$')
+          local bb, rb = b.label:match('^(.-) ' .. dd[2] .. '(.*)$')
+          if ba and ba == bb and ra == rb then base, d = ba .. ra, dd end
+        end
+      end
+      if base then
+        blocks[#blocks] = { k = 'kpair', base = base, d1 = d[1], d2 = d[2], r1 = last.rows[1], r2 = b.rows[1], h = 72 }
+      else add(b) end
     elseif c == '*' then
       -- a word list under a heading with its count (Atlas: mining resources, creatures):
       -- "Aluminum · Tin · Ouratite", wrapped between items
@@ -909,6 +938,16 @@ local function detail_blocks(raw, title, sub, img)
         -- a bar for where this price sits in the range; the stock moves onto the sub line
         b.rb = (v - comm.lo) / (comm.hi - comm.lo)
         if b.note ~= '' then b.sub, b.note = b.sub .. ' · ' .. b.note, '' end
+      end
+      if c == '+' then
+        -- "Metro Center · 274 items: armor, attachments": the count big on the right, the kinds as pills
+        local where, rest2 = b.sub:match('^(.-) · (.*)$')
+        local cnt, kinds = (rest2 or b.sub):match('^(%d+) items?: (.*)$')
+        if cnt then
+          local ks = {}
+          for _j, k in ipairs(split(kinds, ', ')) do ks[#ks + 1] = k:sub(1, 1):upper() .. k:sub(2) end
+          b.shop, b.h = { where = where or '', n = cnt, kinds = ks }, 72
+        end
       end
       add(b)
     else
@@ -3628,6 +3667,42 @@ local function draw_block(g, b, y)
     text_r(g, W - M, y + 8, tostring(b.n), 'small')
     for j, l in ipairs(b.rows) do text(g, M, y + 34 + (j - 1) * 28, fit(l, 'medium', CW), 'medium') end
     dashed(g, M, y + b.h - 8, CW)
+  elseif b.k == 'kcard' then
+    rrect(g, M, y + 4, CW, b.h - 14, 12, { lw = 2 })
+    bold(g, M + 14, y + 14, 'KEYS', 'small')
+    for j, kb in ipairs(b.keys) do
+      local r = kb.rows[1]
+      local ky = y + 42 + (j - 1) * 36
+      if r then draw_alts(g, W - M - 14 - r.w, ky, r.alts) end
+      text(g, M + 14, ky + 4, fit(kb.label, 'small', CW - 40 - (r and r.w or 0)), 'small')
+    end
+  elseif b.k == 'kpair' then
+    bold(g, M, y + 20, fit(b.base, 'medium', 130), 'medium')
+    text(g, M + 140, y + 9, b.d1, 'small')
+    text(g, M + 140, y + 41, b.d2, 'small')
+    draw_alts(g, W - M - b.r1.w, y + 5, b.r1.alts)
+    draw_alts(g, W - M - b.r2.w, y + 37, b.r2.alts)
+    dashed(g, M, y + b.h - 3, CW)
+  elseif b.k == 'link' and b.shop then
+    local s = b.shop
+    bold(g, M, y + 6, fit(b.name, 'medium', CW - 100), 'medium')
+    bold_r(g, W - M - 24, y + 2, s.n, 'large')
+    text_r(g, W - M - 24, y + 38, 'items', 'small')
+    local x = M
+    if s.where ~= '' then
+      local wt = fit(s.where, 'small', 180)
+      text(g, x, y + 40, wt, 'small')
+      x = x + width('small', wt) + 10
+    end
+    for _j, k in ipairs(s.kinds) do
+      local w = width('small', k) + 18
+      if x + w > W - M - 80 then break end
+      rrect(g, x, y + 38, w, 24, 12, { lw = 2 })
+      text(g, x + 9, y + 40, k, 'small')
+      x = x + w + 6
+    end
+    chevron_right(g, W - M - 10, y + 26, 7)
+    hrule(g, M, y + b.h - 2, CW, 1)
   elseif b.k == 'link' then
     -- a price on the right (Trade: aUEC per SCU, with the stock under it)
     local go_on = b.target ~= ''
@@ -4030,8 +4105,16 @@ end
 local function go_back()
   if screen == 'detail' then release(det.img); det.img = nil; gc() end
   if screen == 'compare' then cmp_release() end
+  if screen == 'loadout' then lo.heroes, lo.cards = {}, {} end   -- rebuilt when the loadout opens again
   if screen == 'groups' and gsel.landing then back() end    -- Trade's landing: straight home
+  local from = screen
   back()
+  if from == 'list' and screen ~= 'list' and screen ~= 'groups' and screen ~= 'sorts' then
+    -- off a list with no list or group picker left to go back to: free its rows
+    local keep = false
+    for _k, s in ipairs(stack) do if s == 'list' or s == 'groups' or s == 'sorts' then keep = true end end
+    if not keep then list.src, list.offs, list.items, list.n = nil, nil, nil, 0; gc() end
+  end
   if screen == 'list' or screen == 'home' or screen == 'groups' then
     -- off the entries: free the last one's blocks (back onto it reloads it from its row)
     det.blocks, det.pages, det.row, det.loadout, det.shops, det.route = nil, nil, nil, nil, nil, nil
