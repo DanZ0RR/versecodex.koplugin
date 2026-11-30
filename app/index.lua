@@ -618,7 +618,7 @@ local function search(q)
       if name and (lower(name):find(q, 1, true) or lower(sub):find(q, 1, true)) then
         if nf < SEARCH_MAX then
           -- results grouped by kind under a heading with the count
-          if not head then head = { head = true, name = c.label, n = 0 }; found[#found + 1] = head end
+          if not head then head = { head = true, name = c.label, key = c.key, n = 0 }; found[#found + 1] = head end
           head.n, nf = head.n + 1, nf + 1
           local r = row_from(c.key, line)
           r.own_sub = r.sub
@@ -631,6 +631,10 @@ local function search(q)
     s = nil
     gc()
   end
+  -- two kinds or more: a row of chips first, one a kind with its count; a tap jumps to it
+  local heads = {}
+  for i, r in ipairs(found) do if r.head then heads[#heads + 1] = i + 1 end end
+  if #heads > 1 then table.insert(found, 1, { chips = heads, name = '', sub = '', stat = '', badge = '' }) end
   set_items(found)
   list.kind, list.key, list.group, list.top, list.query = 'search', nil, nil, 1, q
   list.title, list.found = 'Search', nf
@@ -1807,6 +1811,25 @@ local function draw_list(g)
       bold_r(g, W - M - 18, y + 16, fit(b.name, 'medium', 170), 'medium')
       text_r(g, W - M - 18, y + 48, fit((b.sub:match('^(.-) · ') or ''), 'small', 170), 'small')
     elseif r.card then
+    elseif r.chips then
+      -- Search: the kinds found, as chips with their counts; the first solid
+      local x = M
+      r.cx = {}
+      for j, at in ipairs(r.chips) do
+        local h = list.items[at]
+        local s = h.name .. ' ' .. h.n
+        if x + pill_w(s) > W - M then break end
+        local w = pill(g, x, y + 14, s, j == 1)
+        r.cx[#r.cx + 1] = { x, w, at }
+        x = x + w + 8
+      end
+    elseif r.head and list.kind == 'search' then
+      -- Search: the kind's icon and name, the count right, a heavier rule
+      local ix = 0
+      if ICONS[r.key] then ix = 46; ICONS[r.key](g, M - 4, y + 18) end
+      bold(g, M + ix, y + 26, r.name, 'medium')
+      text_r(g, W - M, y + 30, tostring(r.n), 'small')
+      hrule(g, M, y + ROW_H - 4, CW, 2)
     elseif r.head then
       -- a Saved group heading: air above, the kind and its count, a heavier rule
       bold(g, M, y + 28, r.name:upper(), 'small')
@@ -1855,6 +1878,11 @@ local function draw_list(g)
       if list.kind == 'saved' and pw > 0 and width('medium', r.name) + pw + 10 > CW - ix - right_w then pw = 0 end
       local nm = fit(r.name, 'medium', CW - ix - right_w - (pw > 0 and pw + 10 or 0))
       bold(g, M + ix, y + 6, nm, 'medium')
+      if list.kind == 'search' then
+        -- the part that matched, underlined
+        local a, b = lower(nm):find(list.query or '', 1, true)
+        if a then g:rect(M + ix + width('medium', nm:sub(1, a - 1)), y + 32, width('medium', nm:sub(a, b)), 2, { fill = true }) end
+      end
       if pw > 0 then pill(g, M + ix + width('medium', nm) + 10, y + 5, fit(bd, 'small', 96), false, 'small', 26) end
       local ratio = list.kind == 'cat' and r.key ~= 'guide' and list.kbar(st)
       text(g, M + ix, y + 36, fit(r.sub, 'small', (ratio and CW - 124 or CW) - ix), 'small')
@@ -1921,7 +1949,7 @@ local function draw_list(g)
   if status then text(g, M, PAGER_Y - 30, fit(status, 'small', CW), 'small') end
   local p, n = page_of(list.top, list.n)
   pager(g, p, n)
-  footer(g, list.kind == 'search' and 'Tap a result to open it' or list.kind == 'buy' and 'Cheapest first · tap a shop for the Atlas'
+  footer(g, list.kind == 'search' and ((list.items[1] or {}).chips and 'Tap a kind to jump · match underlined' or 'Tap a result to open it') or list.kind == 'buy' and 'Cheapest first · tap a shop for the Atlas'
     or list.kind == 'party' and 'Profit for the group · tap a run for the plan'
     or rh > ROW_H and 'Bar: profit for a full run · best first'
     or list.tsegs and (list.tm == 2 and #list.tsegs == 3 and 'Best: no terminal pays more' or 'Tap a commodity to open it')
@@ -1936,6 +1964,7 @@ gsel.lay = function()
   for _k, r in ipairs(gsel.rows) do if r.tool then tools[#tools + 1] = r else rows[#rows + 1] = r end end
   local th = idiv(#tools + 1, 2) * 76
   if list.key == 'guide' and #tools == 3 then th = 110 + gsel.QK_H end     -- three tiles, then the quick keys
+  if gsel.best then th = th + gsel.BR_H end                                 -- Trade: the best run card
   local top1 = 80 + th + (th > 0 and 6 or 0) + 38
   local per1 = math.max(1, idiv(PAGER_Y - 8 - top1, 60))
   local per = idiv(PAGER_Y - 8 - 118, 60)
@@ -1944,7 +1973,46 @@ end
 -- the Guide's quick keys: key, what it does, the keybind topic a tap opens
 gsel.QK = { { 'F', 'Interact', '14' }, { 'F1', 'mobiGlas', 'j' }, { 'F2', 'Star map', 'j' },
             { 'N', 'Landing gear', 'd' }, { 'B', 'Master mode', 'd' }, { 'U', 'Power on', 'k' } }
-gsel.QK_H, gsel.QK_Y = 196, 202
+gsel.QK_H, gsel.QK_Y, gsel.BR_H = 196, 202, 138
+-- Trade's landing: the best run now, a thick card: profit per SCU big, then from (a dot) to (a ring)
+gsel.draw_best = function(g)
+  local r, y = gsel.best, 80
+  rrect(g, M, y, CW, gsel.BR_H - 10, 14, { lw = 3 })
+  bold(g, M + 16, y + 10, 'BEST RUN NOW', 'small')
+  text_r(g, W - M - 16, y + 10, (r.group:gsub('^Routes in ', ''):gsub('^Routes b', 'B')), 'small')
+  local s = r.stat:match('^(.-)/SCU$') or r.stat
+  bold(g, M + 16, y + 30, s, 40)
+  text(g, M + 24 + width(40, s), y + 30 + line_h(40) - 22, fit('aUEC/SCU · ' .. r.name, 'small', CW - 60 - width(40, s)), 'small')
+  chevron_right(g, W - M - 22, y + 42, 7)
+  local a, b = r.sub:match('^(.-) to (.*)$')
+  local ly = y + 86
+  g:circle(M + 22, ly, 5, { fill = true })
+  g:rect(M + 27, ly - 1, CW - 54, 3, { fill = true })
+  g:circle(W - M - 22, ly, 6, { line_width = 2 })
+  local hw = idiv(CW, 2) - 22
+  bold(g, M + 16, ly + 10, fit(a or r.sub, 'small', hw), 'small')
+  if b then bold_r(g, W - M - 16, ly + 10, fit(b, 'small', hw), 'small') end
+end
+-- Trade's Browse rows: an icon by the group's name
+gsel.ticon = function(g, x, y, l)
+  if l:find('^Routes') then
+    g:circle(x + 4, y + 12, 4, { fill = true })
+    g:rect(x + 8, y + 11, 14, 2, { fill = true })
+    g:circle(x + 25, y + 12, 4, { line_width = 2 })
+  elseif l == 'Mining' then
+    g:arc(x + 14, y + 14, 13, 200, 340, { line_width = 3 })
+    g:line(x + 14, y + 3, x + 10, y + 24); g:line(x + 15, y + 3, x + 11, y + 24)
+  elseif l == 'Metals' then
+    g:polygon({ x + 5, y + 8, x + 23, y + 8, x + 28, y + 20, x, y + 20 }, { line_width = 2 })
+  elseif l == 'Minerals' then
+    g:polygon({ x + 5, y + 4, x + 23, y + 4, x + 28, y + 10, x + 14, y + 24, x, y + 10 }, { line_width = 2 })
+  elseif l == 'Gases' then
+    g:circle(x + 7, y + 15, 7, { line_width = 2 })
+    g:circle(x + 19, y + 11, 9, { line_width = 2 })
+  else
+    for i = 0, 2 do g:rect(x + 2, y + 4 + i * 8, 24, 3, { fill = true }) end
+  end
+end
 gsel.qk_cell = function(i)     -- x, y, w, h of quick key i
   local cw = idiv(CW, 3)
   return M + ((i - 1) % 3) * cw, gsel.QK_Y + 38 + idiv(i - 1, 3) * 76, cw, 72
@@ -1981,7 +2049,7 @@ gsel.card = function(k, n)
     return M + (k - 1) * (tw + 10), 80, tw, 104
   end
   local cw = idiv(CW - 10, 2)
-  local x, y = M + ((k - 1) % 2) * (cw + 10), 80 + idiv(k - 1, 2) * 76
+  local x, y = M + ((k - 1) % 2) * (cw + 10), 80 + (gsel.best and gsel.BR_H or 0) + idiv(k - 1, 2) * 76
   if k == n and n % 2 == 1 then return x, y, CW, 68 end
   return x, y, cw, 68
 end
@@ -2001,6 +2069,7 @@ local function draw_groups(g)
     header(g, cat_by_key[list.key] and cat_by_key[list.key].label or '', right, true)
     local rows, top, tools = gsel.page_rows()
     if (gsel.lp or 1) == 1 then
+      if gsel.best then gsel.draw_best(g) end
       local tiles = list.key == 'guide' and #tools == 3
       for k, r in ipairs(tools) do
         local x, y, w, h = gsel.card(k, #tools)
@@ -2041,6 +2110,9 @@ local function draw_groups(g)
         gsel.gicon(g, M + 2, y + 16, r.label)
         bold(g, M + 44, y + 6, fit(r.label, 'medium', CW - 120), 'medium')
         text(g, M + 44, y + 34, fit(gs, 'small', CW - 120), 'small')
+      elseif list.key == 'trade' then
+        gsel.ticon(g, M, y + 16, r.label)
+        text(g, M + 44, y + 16, fit(r.label, 'medium', CW - 134), 'medium')
       else
         text(g, M, y + 16, fit(r.label, 'medium', CW - 90), 'medium')
       end
@@ -2062,6 +2134,7 @@ local function draw_groups(g)
   local cs = tostring(all.count)
   bold(g, W - M - 18 - width('medium', cs), 92, cs, 'medium', c)
   local cw = idiv(CW - 12, 2)
+  local most = (gsel.rows[2] and gsel.rows[2].count or 1)
   for k = 1, gsel.FPER do
     local r = gsel.rows[gsel.top + k]
     if not r then break end
@@ -2071,12 +2144,15 @@ local function draw_groups(g)
     c = on and WHITE or BLACK
     bold(g, x + 14, y + 10, fit(r.label, 'medium', cw - 26), 'medium', c)
     local n = tostring(r.count)
-    bold(g, x + 14, y + 38, n, 40, c)
-    text(g, x + 22 + width(40, n), y + 56, r.count == 1 and 'item' or 'items', 'small', c)
+    bold(g, x + 14, y + 34, n, 40, c)
+    -- its share of the list, and a bar against the biggest group
+    local pct = math.floor(r.count * 100 / math.max(1, all.count) + 0.5)
+    text(g, x + 22 + width(40, n), y + 52, (pct < 1 and '<1' or tostring(pct)) .. '% of all', 'small', c)
+    if not on then bar(g, x + 14, y + 78, cw - 28, 10, r.count / math.max(1, most)) end
   end
   local n = #gsel.rows - 1
   pager(g, idiv(gsel.top - 1, gsel.FPER) + 1, math.max(1, idiv(n + gsel.FPER - 1, gsel.FPER)))
-  footer(g, 'Pick a group to narrow the list')
+  footer(g, 'Biggest first · bar: against the biggest')
 end
 gsel.FPER, gsel.FY, gsel.FH = 10, 148, 106
 
@@ -4492,11 +4568,27 @@ end
 
 local function open_groups(landing)
   gsel.landing = landing or false
+  gsel.best = nil
+  if landing and list.key == 'trade' then
+    -- the best run now: of every route, the one that makes most for a full run
+    for line in (pkg_read('i_trade.tsv') or ''):gmatch('[^\n]+') do
+      if line:find('\tRoutes', 1, true) then
+        local r = row_from('trade', line)
+        if r.run and r.group:find('^Routes') and (not gsel.best or r.run > gsel.best.run) then gsel.best = r end
+      end
+    end
+  end
   local total = cat_by_key[list.key] and cat_by_key[list.key].count or list.n
   gsel.rows = { { label = 'All', all = true, count = total } }
   for _k, gr in ipairs(groups_of[list.key] or {}) do
     local nm, cn = gr:match('^(.-)	(.*)$')
     gsel.rows[#gsel.rows + 1] = { label = nm, name = nm, count = tonumber(cn) or 0 }
+  end
+  if not landing then
+    -- the Filter: biggest groups first (All stays on top)
+    local all = table.remove(gsel.rows, 1)
+    table.sort(gsel.rows, function(a, b) if a.count ~= b.count then return a.count > b.count end return a.label < b.label end)
+    table.insert(gsel.rows, 1, all)
   end
   if landing and list.key == 'trade' then
     table.insert(gsel.rows, 1, { tool = 'split', label = 'Split the take', sub = 'Who gets what after a run', short = 'Share the pay' })
@@ -4661,11 +4753,17 @@ local function tap(x, y)
     local i = idiv((y - LIST_TOP), list.row_h())
     if i < list_rows() then
       local r = list_row(list.top + i)
-      if r and not r.head then open_entry(r) end
+      if r and r.chips then
+        -- a kind chip: the page with that kind's heading
+        for _k, c in ipairs(r.cx or {}) do
+          if x >= c[1] and x < c[1] + c[2] then list.top = idiv(c[3] - 1, list_rows()) * list_rows() + 1 end
+        end
+      elseif r and not r.head then open_entry(r) end
     end
   elseif screen == 'groups' and gsel.landing then
     local rows, top, tools = gsel.page_rows()
     if (gsel.lp or 1) == 1 then
+      if gsel.best and in_box(x, y, M, 80, CW, gsel.BR_H - 8) then open_entry(gsel.best); return end
       for k, r in ipairs(tools) do
         local bx, by, bw, bh = gsel.card(k, #tools)
         if in_box(x, y, bx, by, bw, bh) then
