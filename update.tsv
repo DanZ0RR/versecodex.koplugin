@@ -1,9 +1,9 @@
-V	app	1.34.0
+V	app	1.34.1
 V	data	2026-11-30T15:40:48Z	4.10.3	3
 F	DATA-LICENSE.md	1212	13701b1173e8800e95bf626f4f2974019b154a11
 F	README.md	4412	35232c1c3c7d4303283fb946da7a64ae58d0d934
 F	_meta.lua	268	c94a99b64929e94b5addb62672d3713feeccb857
-F	app/index.lua	214592	be23d6b886dfe61094e07b6425b906baf40c5b6f
+F	app/index.lua	215179	c910666dfca5a89f7f4acc1cd4f81976d5e27c3f
 F	data/cats.tsv	3422	63eaf25f7fb21ca22a6aa294ade818c264cbaea8
 F	data/d_armor_0.tsv	200104	ba8ab93bea8796f574d53e47e00985b938e5964a
 F	data/d_armor_1.tsv	200557	7e1f52233e6f3c6f9a53165ae5fd6a32c5a7278d
@@ -130,6 +130,6 @@ F	data/s_shipwpn.tsv	13307	21bfe543d3b0ee3b7da3c55619fd4b5ae48728b2
 F	data/u_armor.tsv	2228	4a3a2d3a4712e3dfc7fcbd1a1d242ba4cbc19d8a
 F	data/u_atlas.tsv	1132	c7d21e6968e5e8f08df4578c0062e5c9e47bf61b
 F	data/u_fpswpn.tsv	1225	8830c23ab69d77f82f988ab76d99b8f72fd663fa
-F	data/update.tsv	8720	6fb9b9e6e399caf4e86db3f4c3e0dc7e9194b529
+F	data/update.tsv	8720	b528c72fa909aaa8a178bdd1095f218910e004c8
 F	host.lua	25952	b95ac5b7327ab96b3ddb66c76ecc9832772bfd91
 F	main.lua	1431	969e475c3a85998a262b974b8b0b0bd0fad59c01

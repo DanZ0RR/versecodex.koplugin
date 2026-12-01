@@ -1414,9 +1414,7 @@ local function bt(bu)
     aK(bu, bz, bA, bB, bC, 12, { lw = 2 })
     aG(bu, bz + 12, bA + 6, ac(by[1], 'medium', bB - 36), 'medium')
     local bD = by[2]
-    if not bD then
-      bD = U.tools()[2].short
-    end
+    if not bD then bD = U.usum or '' end     -- worked out in on_load and on each tick, not here
     aF(bu, bz + 12, bA + 32, ac(bD, 'small', bB - 36), 'small')
     aR(bu, bz + bB - 18, bA + 22, 6)
   end
@@ -3313,12 +3311,19 @@ local function cg()
   for ci, cj in pairs(U.ticks) do if cj:find('1', 1, true) then ch[#ch + 1] = ci .. '\t' .. cj end end
   table.sort(ch)
   an('ticks.txt', table.concat(ch, '\n') .. '\n')
+  U.recount()      -- Home's "n of 5 done", kept current here so drawing Home reads nothing
 end
 local function ch(ci, cj) return (U.ticks[ci.id] or ''):sub(cj, cj) == '1' end
 local function ci(cj)
   local ck = 0
   for cl = 1, #cj.steps do if ch(cj, cl) then ck = ck + 1 end end
   return ck
+end
+U.recount = function()
+  if not U.U then return end
+  local cj = 0
+  for ck, cl in ipairs(U.U) do if #cl.steps > 0 and ci(cl) == #cl.steps then cj = cj + 1 end end
+  U.usum = cj .. ' of ' .. #U.U .. ' done'
 end
 local function cj(ck)
   cf()
@@ -3333,6 +3338,7 @@ U.tools = function()
   for cl, cm in ipairs(U.U) do if #cm.steps > 0 and ci(cm) == #cm.steps then ck = ck + 1 end end
   local cl = #U.U
   U.U = nil          -- only counted here; Unlocks reads them again when opened (18 KB)
+  U.usum = ck .. ' of ' .. cl .. ' done'     -- Home's Unlocks tile draws this
   return { { tool = 'money', label = 'Make money', tile = 'Money', sub = 'Ways to earn aUEC, solo or as a group', short = 'Ways to earn' },
            { tool = 'unlocks', label = 'Unlocks', sub = 'Hangars, keycards, reputation · ' .. ck .. ' of ' .. cl .. ' done',
              short = ck .. ' of ' .. cl .. ' done' },
@@ -5286,6 +5292,8 @@ function on_load(cs)
   as()
   aC()
   N()
+  B.rec_load()      -- Recent: read here, not on the first draw of Saved
+  U.tools()          -- Home's Unlocks count (grp.usum): worked out here, not while drawing
   y = 'home'
   bj()
 end
