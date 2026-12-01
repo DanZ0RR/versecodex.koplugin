@@ -486,6 +486,35 @@ aT.LO.cool = a1('P,4*4@6@6*P,>.+:,<?0P,+0><?:,.P,1,4/6.2+P,6/9,8+4.C5.)P,;-:2;2=
 aT.LO.qd = a1('P+<1<9A5R553*C55-P,)6=6=4)4')
 aT.LO.radar = a1('C.<*A.<0^p*A.<6^p*A.<<_o*')
 aT.LO.cm = a1('C.<*C55+C<.+P,A/D/D.A.P,>3?5@5?2P,928595:3P,7.5.5/7/P,:*9(8(9+P,?+@(?(>*')
+aT.UI = {}   -- Guide tiles, sections and topics, Trade rows, headings, the warning
+aT.UI.money = a1('P,<-+-+2<2P3::=:?:B:@9?9>9>4,4,:;:P09;+;+@9@:A=A=:::P1B@C?C>C=B;B:?:?ABAP3:B;B=C>C?C@BBBBA?A=A:A')
+aT.UI.unlocks = a1('P-@4,4,767@7P2@7677888898:8;7;7?@?P2,?5?5;4;4:49485867,7P.@B@?7?5?,?,BP,2420/0/4P,203.0./0P,2/3-1,0-P,3.4-2*1+P,4-6,5)3*P,5,7,7)5)P,6,8-9*7)P,8-9.;+:*P,9-:/<-;,P,9.:0=0<.P,=0=,:,:0C10*C1.*C2-*C3+*C5+*C7+*C9+*C:-*C;.*C;0*')
+aT.UI.ops = a1('P1,242@2@,:,:*2*2,,,P,,32342,2P.@2425363<3@3P/,505/5042523,3P,@3<3<5@5P,63533565P-,7271705,5P.@5<5653527@7P.,949@9@727,7P,,:2:49,9P.@9495:6:<:@:P/,<0</<0;2<2:,:P,@:<:<<@<P,6:5:3<6<P-,>2>1>0<,<P.@<<<6<3<2>@>P-,C@C@>2>,>')
+aT.UI.all = a1('P,+++4444+P,8+84A4A+P,+8+A4A48P,888AAAA8')
+aT.UI.how = a1('P8A1@/<0;/;+8*6-4-1+/,00/1+1*272A2P6A2728393:5:6:799897:B:B8?6?4P7*4-6-8+:5:493927262533435272*2P9+;,=0<1=1A4B6?8?;A=@<<=;A;B:7:5:+:')
+aT.UI.keybinds = a1('P4B.*.*2-20222426292:2=2B2P,B2=2=4B4P,*4-4-2*2P,04242202P,44646242P,94:4:292P<B4=4:49464442404-4*4*6/626366686:6<6?6B6P,B6?6?9B9P,*9/9/6*6P,29393626P,69898666P,:9<9<6:6P6B9?9<9:989693929/9*9*:0:<:B:P,B:<:<<B<P,*<0<0:*:P.B?B<<<0<*<*?')
+aT.UI.quantum = a1('P/,3,9:9:>B6:.:3P,)0101.).P,)>1>1<)<')
+aT.UI.landing = a1('P,*@*CBCB@P/3*33.36<>3939*')
+aT.UI.scan = a1('C6;,A6;1Rj+A6;7Rj+')
+aT.UI.power = a1('P.9)-8582C?272')
+aT.UI.target = a1('P,5)5/7/7)P,5=5C7C7=P,)5)7/7/5P,=5=7C7C5R661+C66*')
+aT.UI.throttle = a1('P,,>,C@C@>P,4?<09.1=C;-,')
+aT.UI.info = a1('P4>-<+:*8*6*4*2*0+.--.6.?.P4A0?.6.7.7/8/8081717262A2P4-.+0+262525141404/5/5.6.P1B2A262+2*2*34383B3P1B3838>?>A<B:B8B6B4P1*4*6*8*:+<->4>43*3P5.?0A2B4B6B8B:B<A>??>8>4>->')
+aT.UI.t_all = a1('P,1,10B0B,P,1418B8B4P,1<1@B@B<C,.*C,6*C,>*')
+aT.UI.t_route = a1('C,6,P,07<7<505R?6,+')
+aT.UI.t_mining = a1('P/+ABAC:>59726,:P,,)),.11.P,/078870/P,:5<1;194P,;7?6>5;6P,83706073')
+aT.UI.t_metals = a1('P.?2-2-303:3?3P,?3:3:5@5P,,50503-3P.C=@5:505,5)=')
+aT.UI.t_minerals = a1('P+5?21.1P+>1:17?P,:,2,.0>0P+316>91')
+aT.UI.t_gases = a1('P83000.2.525:5>5>2<0909,;,;*1*1,3,P,.=2=25.5P,>5:5:=>=P0.@0B<B>@>=:=2=.=')
+aT.UI.h_shield = a1('P.3)+,+43=;4;,')
+aT.UI.h_flight = a1('P-3)1.2.4.5.P,5.4.4282P,.2222.1.P3,<0:3;6::<=;824222.2);')
+aT.UI.h_arrow = a1('P/)0)6464;=34+40')
+aT.UI.h_target = a1('P,2)2.4.4)P,282=4=48P,)2)4.4.2P,8284=4=2R33/*C33*')
+aT.UI.h_box = a1('P.*1<1<.:*,**.P,*<2<22*2P,<<<2424<')
+aT.UI.h_coin = a1('P49,8+6*5*3)1*0*.+-,,,3,:,PF<0;.:-:,3,4,5-6-7.8/9091:2:3:49596877869594:3::::9;8<6<5=3<1PF,-+.*0*1)3*5*6+8,9,:3:2:1909/8.7-6-5,4,3,2-1-0.//.0-1-2,3,,,P4-:.;0<1<3=5<6<8;9:::3:,:C33,')
+aT.UI.h_bars = a1('P,*6*=.=.6P,101=5=50P,8*8=<=<*')
+aT.UI.h_info = a1('P49,8+6*5*3)1*0*.+-,,-3-:-P1;.:-3-4-4.5.4/30<0P1,-+.*0302/1.2.2-3-P/<030*0*12141<1P0<14149:9;8<6<5=3P0*1)3*5*6+8,92921P5-:.;0<1<3=5<6<8;9::94929,9')
+aT.UI.warn = a1('P-4*00305080P,805058<8P,,8383000P/<85838,8+949=9P1=949595:6;5;5<4<><P1*<4<3<3;2;3:3949+9P-?>><4<*<)>')
 end
 ------------------------------------------------------------------ navigation
 
@@ -594,16 +623,67 @@ local function a6()
   end
   return a_
 end
+-- Recent: the last entries opened, newest first, kept as recent.txt ("key<TAB>id<TAB>name<TAB>sub")
+B.RECENT_MAX = 10
+B.rec_load = function()
+  if B.rec then return B.rec end
+  B.rec = {}
+  for a7 in (ah('recent.txt') or ''):gmatch('[^\n]+') do
+    local a8 = ae(a7, '\t')
+    if #a8 >= 3 then B.rec[#B.rec + 1] = { key = a8[1], id = a8[2], name = a8[3], sub = a8[4] or '' } end
+  end
+  return B.rec
+end
+B.remember = function(a7)
+  if not a7 or not a7.id or a7.id == '' or not t[a7.key or ''] then return end
+  local a8 = B.rec_load()
+  for a9 = #a8, 1, -1 do if a8[a9].key == a7.key and a8[a9].id == a7.id then table.remove(a8, a9) end end
+  table.insert(a8, 1, { key = a7.key, id = a7.id, name = a7.name or '?', sub = a7.own_sub or a7.sub or '' })
+  while #a8 > B.RECENT_MAX do table.remove(a8) end
+  local a9 = {}
+  for a_, ba in ipairs(a8) do a9[#a9 + 1] = table.concat({ ba.key, ba.id, ba.name, ba.sub }, '\t') end
+  an('recent.txt', table.concat(a9, '\n') .. '\n')
+end
+-- the recent entries as Saved-style rows (each with its kind's icon and figure), newest first
+B.recent_items = function()
+  local a7, a8 = {}, {}
+  for a9, a_ in ipairs(B.rec_load()) do
+    local ba = { key = a_.key, id = a_.id, name = a_.name, sub = a_.sub, group = '', badge = '', stat = '' }
+    a7[#a7 + 1] = ba
+    a8[a_.key] = a8[a_.key] or {}
+    table.insert(a8[a_.key], ba)
+  end
+  for a9, a_ in pairs(a8) do
+    local ba = am('i_' .. a9 .. '.tsv')
+    if ba then
+      ba = '\n' .. ba
+      for bb, bc in ipairs(a_) do
+        local bd = ba:find('\n' .. bc.id .. '\t', 1, true)
+        if bd then
+          local be = au(a9, ba, bd + 1)
+          bc.sub, bc.badge, bc.stat = be.sub, be.badge, be.stat
+        end
+      end
+    end
+    ba = nil
+    ao()
+  end
+  return a7
+end
+B.show_recent = function()
+  a3(B.recent_items())
+  B.kind, B.top, B.recent = 'saved', 1, true
+end
 local function a7()
   a4()
   a3(a6())
-  B.kind, B.key, B.group, B.top, B.query = 'saved', nil, nil, 1, nil
+  B.kind, B.key, B.group, B.top, B.query, B.recent = 'saved', nil, nil, 1, nil, nil
   B.title = 'Saved'
   a0('list')
 end
 local function a8()
   if y ~= 'list' or B.kind ~= 'saved' then return end
-  a3(a6())
+  a3(B.recent and B.recent_items() or a6())
   if B.top > B.n then B.top = math.max(1, B.top - V()) end
 end
 
@@ -730,6 +810,17 @@ D.cm = function(bc)
   if not bd then return bc end
   return bd:reverse():gsub('(%d%d%d)', '%1,'):reverse():gsub('^,', '') .. be
 end
+-- a big figure: commas from four digits ("1890" -> "1,890"), a unit stuck to it set apart ("60m" ->
+-- "60" and "m": the big digits have no letters), the label in sentence case
+D.hero = function(bc, bd, be)
+  if be == '' then
+    local bf, bg = bd:match('^([%d%.,%-%+]+)%s*(%a[%a/%%]*)$')
+    if bf then bd, be = bf, bg end
+  end
+  local bf, bg, bh = bd:match('^([%-%+]?)(%d%d%d%d+)(.*)$')
+  if bg then bd = bf .. bg:reverse():gsub('(%d%d%d)', '%1,'):reverse():gsub('^,', '') .. bh end
+  return { l = D.lab(bc), v = bd, u = be }
+end
 -- a stat's label: words after the first in lower case ("Rate Of Fire" -> "Rate of fire")
 D.lab = function(bc)
   local bd = true
@@ -832,7 +923,7 @@ local function bg(bh, bi, bj, bk)
       bo[#bo + 1] = { t = bx:sub(bz and 3 or 2), solid = bz }
     elseif by == '!' then
       local bz = ae(bx:sub(2), '=')
-      bp[#bp + 1] = { l = bz[1], v = bz[2] or '', u = bz[3] or '' }
+      bp[#bp + 1] = D.hero(bz[1] or '', bz[2] or '', bz[3] or '')
     elseif by == '%' then
       local bz = ae(bx:sub(2), '=')
       bq[#bq + 1] = { l = bz[1], v = D.cm(bz[2] or ''), r = (tonumber(bz[3]) or 0) / 1000 }
@@ -1172,7 +1263,7 @@ local function bi(bj)
     B.src, B.lazy = nil, B.key
     ao()
   end
-  if G(bj) then a0('detail', bk) end
+  if G(bj) then B.remember(bj); a0('detail', bk) end
 end
 
 ------------------------------------------------------------------ home
@@ -1766,9 +1857,11 @@ end
 local function bW(bX)
   local bY = 0
   for bZ, b0 in ipairs(K) do bY = bY + b0.n end
-  local bZ = aN(bX, d, 78, 'Saved  ' .. #x, B.kind == 'saved')
+  local bZ = aN(bX, d, 78, 'Saved  ' .. #x, B.kind == 'saved' and not B.recent)
   local b0 = aN(bX, d + bZ + 8, 78, 'My fleet  ' .. bY, B.kind == 'fleet')
-  B.chips = { { x = d, w = bZ, act = 'saved' }, { x = d + bZ + 8, w = b0, act = 'fleet' } }
+  local b1 = d + bZ + b0 + 16
+  local b2 = aN(bX, b1, 78, 'Recent  ' .. #B.rec_load(), B.kind == 'saved' and B.recent)
+  B.chips = { { x = d, w = bZ, act = 'saved' }, { x = d + bZ + 8, w = b0, act = 'fleet' }, { x = b1, w = b2, act = 'recent' } }
 end
 
 -- "223 m/s" -> 223, "m/s"; "100k HP" -> 100000, "HP"
@@ -1795,41 +1888,18 @@ end
 
 -- a Guide topic's 28 px line icon, picked from words in its name (keybind groups: a keyboard)
 B.gicon = function(bX, bY, bZ, b0)
+  -- a Guide topic's icon, by what it is about (icons from 04_icons.lua)
   local b1 = af(b0.name)
   local function b2(b3) return b1:find(b3, 1, true) end
-  if b0.group == 'Keybinds' then
-    aK(bX, bY, bZ + 4, 28, 20, 4, { lw = 2 })
-    for b3 = 0, 2 do bX:rect(bY + 6 + b3 * 7, bZ + 9, 3, 3, { fill = true }) end
-    bX:rect(bY + 8, bZ + 16, 12, 2, { fill = true })
-  elseif b2('quantum') then
-    bX:polyline({ bY, bZ + 14, bY + 26, bZ + 14 }); bX:polyline({ bY, bZ + 15, bY + 26, bZ + 15 })
-    bX:polyline({ bY + 17, bZ + 6, bY + 26, bZ + 14, bY + 17, bZ + 23 })
-    bX:polyline({ bY, bZ + 6, bY + 10, bZ + 6 }); bX:polyline({ bY, bZ + 22, bY + 10, bZ + 22 })
-  elseif b2('landing') or b2('dock') then
-    bX:rect(bY, bZ + 25, 28, 3, { fill = true })
-    bX:rect(bY + 13, bZ, 3, 18, { fill = true })
-    bX:polyline({ bY + 6, bZ + 11, bY + 14, bZ + 19, bY + 22, bZ + 11 })
-  elseif b2('scan') or b2('radar') then
-    bX:arc(bY + 14, bZ + 16, 6, 200, 340, { line_width = 2 })
-    bX:arc(bY + 14, bZ + 16, 12, 200, 340, { line_width = 2 })
-    bX:circle(bY + 14, bZ + 16, 3, { fill = true })
-  elseif b2('power') then
-    bX:polygon({ bY + 16, bZ, bY + 4, bZ + 16, bY + 13, bZ + 16, bY + 10, bZ + 28, bY + 24, bZ + 11, bY + 15, bZ + 11 }, {})
-  elseif b2('target') or b2('countermeasure') then
-    bX:circle(bY + 14, bZ + 14, 11, { line_width = 2 })
-    bX:line(bY + 14, bZ, bY + 14, bZ + 28); bX:line(bY, bZ + 14, bY + 28, bZ + 14)
-  elseif b2('throttle') or b2('boost') or b2('coupled') then
-    bX:arc(bY + 14, bZ + 18, 13, 180, 360, { line_width = 3 })
-    bX:line(bY + 14, bZ + 18, bY + 22, bZ + 9); bX:line(bY + 15, bZ + 18, bY + 23, bZ + 9)
-  else
-    bX:circle(bY + 14, bZ + 14, 13, { line_width = 3 })
-    bX:line(bY + 14, bZ + 14, bY + 22, bZ + 6); bX:line(bY + 15, bZ + 14, bY + 23, bZ + 6)
-  end
+  local b3 = b0.group == 'Keybinds' and 'keybinds' or b2('quantum') and 'quantum' or (b2('landing') or b2('dock')) and 'landing'
+    or (b2('scan') or b2('radar')) and 'scan' or b2('power') and 'power' or (b2('target') or b2('countermeasure')) and 'target'
+    or (b2('throttle') or b2('boost') or b2('coupled')) and 'throttle' or 'info'
+  aT.UI[b3](bX, bY, bZ)
 end
 
 local function bX(bY)
   local bZ = B.kind == 'shop' and B.kinds and 'aUEC' or B.kind == 'buy' and (math.max(0, #(B.items or {}) - 3) .. (#(B.items or {}) == 4 and ' shop' or ' shops')) or B.kind == 'search' and ((B.found or 0) .. ' found')
-    or tostring(B.kind == 'saved' and #x or (B.items and B.kind == 'cat') and B.found or B.n)
+    or tostring(B.kind == 'saved' and (B.recent and B.n or #x) or (B.items and B.kind == 'cat') and B.found or B.n)
   aV(bY, B.title, bZ, true)
   -- chips: the current filter (solid) and the action (outlined)
   local b0 = d
@@ -2015,6 +2085,17 @@ local function bX(bY)
       aF(bY, d, b4 + 36, ac(b3.stat .. ' · ' .. b3.sub, 'small', f - 116), 'small')
       aP(bY, b - d - 100, b4 + 41, 100, 10, b3.share or 0)
       aL(bY, d, b4 + j - 2, f, 1)
+    elseif b3.best and B.tm == 2 and #(B.tsegs or {}) == 3
+      and (tonumber(((b3.stat:match('^[%d,]+') or ''):gsub(',', ''))) or 0) >= (tonumber((b3.best:gsub(',', ''))) or 1) then
+      -- under "Best price anywhere" (the heading says so): the price big on the right
+      local b8 = b3.stat:match('^(.-) ?/SCU$') or b3.stat
+      local b9 = Z('small', '/SCU')
+      aH(bY, b - d, b4 + 10, '/SCU', 'small')
+      aJ(bY, b - d - b9 - 6, b4 + 6, b8, 'medium')
+      b5 = Z('medium', b8) + b9 + 16
+      aG(bY, d, b4 + 6, ac(b3.name, 'medium', f - b5), 'medium')
+      aF(bY, d, b4 + 36, ac((b3.sub:match('^[^·]+') or ''):gsub(' $', ''), 'small', f), 'small')
+      aL(bY, d, b4 + j - 2, f, 1)
     elseif b3.best then
       -- a commodity a terminal buys: Best when no one pays more, else how far under the best it is
       local b8 = tonumber(((b3.stat:match('^[%d,]+') or ''):gsub(',', ''))) or 0
@@ -2072,17 +2153,19 @@ local function bX(bY)
     end
   end
   if B.n == 0 and not z then
-    aF(bY, d, k + 16, B.kind == 'saved' and 'Nothing saved yet.' or 'Nothing here.', 'medium')
-    if B.kind == 'saved' then aF(bY, d, k + 48, 'Open an entry and tap the star to keep it here.', 'small') end
+    aF(bY, d, k + 16, B.recent and 'Nothing opened yet.' or B.kind == 'saved' and 'Nothing saved yet.' or 'Nothing here.', 'medium')
+    if B.kind == 'saved' then
+      aF(bY, d, k + 48, B.recent and 'The last ' .. B.RECENT_MAX .. ' entries you open show here.' or 'Open an entry and tap the star to keep it here.', 'small')
+    end
   end
   if z then aF(bY, d, h - 30, ac(z, 'small', f), 'small') end
   local b2, b3 = bu(B.top, B.n)
   aX(bY, b2, b3)
-  aW(bY, B.up and 'Each color · tap one to open it' or B.folds and B.kind == 'shop' and not B.tsegs and 'Colors folded · tap a row to see them'
+  aW(bY, B.recent and 'Last opened first · kept on this device' or B.up and 'Each color · tap one to open it' or B.folds and B.kind == 'shop' and not B.tsegs and 'Colors folded · tap a row to see them'
     or B.kind == 'search' and ((B.items[1] or {}).chips and 'Tap a kind to jump · match underlined' or 'Tap a result to open it') or B.kind == 'buy' and 'Cheapest first · tap a shop for the Atlas'
     or B.kind == 'party' and 'Profit for the group · tap a run for the plan'
     or b1 > j and 'Bar: profit for a full run · best first'
-    or B.tsegs and (B.tm == 2 and #B.tsegs == 3 and 'Best: no terminal pays more' or 'Tap a commodity to open it')
+    or B.tsegs and (B.tm == 2 and #B.tsegs == 3 and 'Best paid first · tap a commodity' or 'Tap a commodity to open it')
     or B.kind == 'money' and (U.mine and 'Yours first · bar: aUEC/h · dots: risk' or 'Bar: rough aUEC/h · dots: risk')
     or 'Tap an entry')
 end
@@ -2125,23 +2208,10 @@ C.draw_best = function(bY)
 end
 -- Trade's Browse rows: an icon by the group's name
 C.ticon = function(bY, bZ, b0, b1)
-  if b1:find('^Routes') then
-    bY:circle(bZ + 4, b0 + 12, 4, { fill = true })
-    bY:rect(bZ + 8, b0 + 11, 14, 2, { fill = true })
-    bY:circle(bZ + 25, b0 + 12, 4, { line_width = 2 })
-  elseif b1 == 'Mining' then
-    bY:arc(bZ + 14, b0 + 14, 13, 200, 340, { line_width = 3 })
-    bY:line(bZ + 14, b0 + 3, bZ + 10, b0 + 24); bY:line(bZ + 15, b0 + 3, bZ + 11, b0 + 24)
-  elseif b1 == 'Metals' then
-    bY:polygon({ bZ + 5, b0 + 8, bZ + 23, b0 + 8, bZ + 28, b0 + 20, bZ, b0 + 20 }, { line_width = 2 })
-  elseif b1 == 'Minerals' then
-    bY:polygon({ bZ + 5, b0 + 4, bZ + 23, b0 + 4, bZ + 28, b0 + 10, bZ + 14, b0 + 24, bZ, b0 + 10 }, { line_width = 2 })
-  elseif b1 == 'Gases' then
-    bY:circle(bZ + 7, b0 + 15, 7, { line_width = 2 })
-    bY:circle(bZ + 19, b0 + 11, 9, { line_width = 2 })
-  else
-    for b2 = 0, 2 do bY:rect(bZ + 2, b0 + 4 + b2 * 8, 24, 3, { fill = true }) end
-  end
+  -- Trade's Browse rows: an icon by the group's name
+  local b2 = b1:find('^Routes') and 't_route' or b1 == 'Mining' and 't_mining' or b1 == 'Metals' and 't_metals'
+    or b1 == 'Minerals' and 't_minerals' or b1 == 'Gases' and 't_gases' or 't_all'
+  aT.UI[b2](bY, bZ, b0)
 end
 C.qk_cell = function(bY)     -- x, y, w, h of quick key i
   local bZ = a(f, 3)
@@ -2149,29 +2219,9 @@ C.qk_cell = function(bY)     -- x, y, w, h of quick key i
 end
 C.GSUB = { All = 'Every guide, by section', ['How it works'] = 'The game\'s systems explained', Keybinds = 'Every default PC key' }
 C.gicon = function(bY, bZ, b0, b1)
-  if b1 == 'money' then
-    for b2 = 0, 2 do aK(bY, bZ + 2, b0 + 18 - b2 * 8, 24, 9, 4, { lw = 2 }) end
-  elseif b1 == 'unlocks' then
-    aK(bY, bZ + 2, b0 + 12, 24, 16, 3, { lw = 2 })
-    bY:arc(bZ + 14, b0 + 12, 8, 180, 360, { line_width = 2 })
-  elseif b1 == 'ops' or b1 == 'Keybinds' then
-    if b1 == 'ops' then
-      for b2 = 0, 2 do
-        aK(bY, bZ, b0 + 2 + b2 * 9, 6, 6, 1, { lw = 2 })
-        bY:rect(bZ + 10, b0 + 4 + b2 * 9, 18, 2, { fill = true })
-      end
-    else
-      aK(bY, bZ, b0 + 6, 28, 18, 3, { lw = 2 })
-      for b2 = 0, 3 do bY:rect(bZ + 4 + b2 * 6, b0 + 10, 3, 3, { fill = true }) end
-      bY:rect(bZ + 8, b0 + 17, 12, 2, { fill = true })
-    end
-  elseif b1 == 'All' then
-    aK(bY, bZ, b0 + 3, 13, 22, 2, { lw = 2 })
-    aK(bY, bZ + 15, b0 + 3, 13, 22, 2, { lw = 2 })
-  else
-    bY:circle(bZ + 14, b0 + 14, 11, { line_width = 2 })
-    bY:circle(bZ + 14, b0 + 14, 4, { fill = true })
-  end
+  -- the Guide's tiles and sections
+  local b2 = ({ money = 'money', unlocks = 'unlocks', ops = 'ops', Keybinds = 'keybinds', All = 'all' })[b1] or 'how'
+  aT.UI[b2](bY, bZ, b0)
 end
 C.card = function(bY, bZ)
   if B.key == 'guide' and bZ == 3 then      -- three tiles in a row
@@ -2795,6 +2845,24 @@ B.tsort = function(cl)
     return af(cp) < af(cq)
   end)
   B.items, B.n, B.top = B.all, #B.all, 1
+  -- Best paid, where the terminal buys: the ones no terminal pays more for under a heading of their
+  -- own (no pill a row), then the rest with how far under the best each is
+  if cl == 2 and #B.tsegs == 3 then
+    local cp, cq = {}, {}
+    for cr, cs in ipairs(B.all) do
+      local ct = cm(cs, 8)
+      if ct > 0 and cm(cs, 7) >= ct then cp[#cp + 1] = cs else cq[#cq + 1] = cs end
+    end
+    if #cp > 0 then
+      local cr = { { head = true, name = 'Best price anywhere', n = #cp } }
+      for cs, ct in ipairs(cp) do cr[#cr + 1] = ct end
+      if #cq > 0 then
+        cr[#cr + 1] = { head = true, name = 'Others pay more', n = #cq }
+        for cs, ct in ipairs(cq) do cr[#cr + 1] = ct end
+      end
+      B.items, B.n = cr, #cr
+    end
+  end
 end
 
 -- Where to buy the entry being shown: every Atlas shop whose items include it, cheapest first.
@@ -3694,13 +3762,7 @@ end
 local cu = { TOP = 78, BOTTOM = h - 8, HEAD = 32, ROW = 58, BTN_Y = h - 82 }
 
 cu.warn = function(cv, cw, cx, cy)
-  local cz = a(cy, 2)
-  for cA = 0, 1 do
-    cv:line(cw + cz, cx + cA, cw + cy - cA, cx + cy - 1)
-    cv:line(cw + cz, cx + cA, cw + cA, cx + cy - 1)
-    cv:line(cw, cx + cy - 1 - cA, cw + cy, cx + cy - 1 - cA)
-  end
-  aG(cv, cw + cz - a(Z('small', '!'), 2), cx + a(cy, 2) - 7, '!', 'small')
+  aT.UI.warn(cv, cw, cx)     -- a solid warning triangle, 24 px
 end
 
 U.emerg_button = function(cv)
@@ -4343,7 +4405,10 @@ local function cb(cc, cd, ce)
       if cm > cg - 24 then cl = 30; cm = Z(cl, ci.v) end
       aG(cc, ck, ce + 14, ci.v, cl)
       if ci.u ~= '' then aF(cc, ck + cm + 5, ce + 14 + aa(cl) - 22, ac(ci.u, 'small', cg - cm - 20), 'small') end
-      aF(cc, ck, ce + 64, ac(ci.l, 'small', cg - 14), 'small')
+      -- a label too wide loses words from the end ("Extraction power" -> "Extraction")
+      local cn = ci.l
+      while Z('small', cn) > cg - 14 and cn:find(' ', 1, true) do cn = cn:gsub(' [^ ]*$', '') end
+      aF(cc, ck, ce + 64, ac(cn, 'small', cg - 14), 'small')
     end
     aL(cc, d, ce + 92, f, 1)
   elseif cd.k == 'rhero' then
@@ -4565,31 +4630,9 @@ end
 
 -- section heading icons, 22 px: shield, flight (a delta), arrow, target, bars, info
 D.hicon = function(cc, cd, ce, cf)
-  if cf == 'shield' then
-    cc:polygon({ cd + 11, ce, cd + 22, ce + 4, cd + 19, ce + 16, cd + 11, ce + 22, cd + 3, ce + 16, cd, ce + 4 }, { line_width = 2 })
-  elseif cf == 'flight' then
-    cc:polygon({ cd + 11, ce, cd + 22, ce + 22, cd + 11, ce + 16, cd, ce + 22 }, { line_width = 2 })
-  elseif cf == 'arrow' then
-    cc:rect(cd, ce + 10, 20, 3, { fill = true })
-    cc:polyline({ cd + 13, ce + 3, cd + 21, ce + 11, cd + 13, ce + 19 })
-    cc:polyline({ cd + 13, ce + 4, cd + 20, ce + 11, cd + 13, ce + 18 })
-  elseif cf == 'target' then
-    cc:circle(cd + 11, ce + 11, 10, { line_width = 2 })
-    cc:circle(cd + 11, ce + 11, 3, { fill = true })
-  elseif cf == 'box' then
-    cc:rect(cd + 1, ce + 4, 20, 17, { line_width = 2 })
-    cc:rect(cd + 1, ce + 10, 20, 2, { fill = true })
-  elseif cf == 'coin' then
-    cc:circle(cd + 11, ce + 11, 10, { line_width = 2 })
-    cc:rect(cd + 8, ce + 6, 7, 2, { fill = true }); cc:rect(cd + 8, ce + 10, 7, 2, { fill = true }); cc:rect(cd + 8, ce + 14, 7, 2, { fill = true })
-    cc:rect(cd + 7, ce + 6, 2, 6, { fill = true }); cc:rect(cd + 14, ce + 10, 2, 6, { fill = true })
-  elseif cf == 'bars' then
-    for cg = 0, 2 do cc:rect(cd + 2 + cg * 7, ce + 14 - cg * 6, 5, 8 + cg * 6, { fill = true }) end
-  else
-    cc:circle(cd + 11, ce + 11, 10, { line_width = 2 })
-    cc:rect(cd + 10, ce + 9, 3, 8, { fill = true })
-    cc:rect(cd + 10, ce + 4, 3, 3, { fill = true })
-  end
+  -- a section heading's icon, 22 px (entries and the sort picker)
+  local cg = aT.UI['h_' .. (cf == 'arrow' and 'arrow' or cf)] or aT.UI.h_info
+  cg(cc, cd, ce)
 end
 
 local function cc(cd)
@@ -5130,9 +5173,12 @@ local function co(cp, cq)
       end      -- the setup chips / Edit: back to the group card
     elseif B.kind == 'saved' or B.kind == 'fleet' then
       for cs, ct in ipairs(B.chips or {}) do
-        if cp >= ct.x - 4 and cp < ct.x + ct.w + 4 and ct.act ~= B.kind then
+        local cu = B.kind == 'saved' and B.recent and 'recent' or B.kind
+        if cp >= ct.x - 4 and cp < ct.x + ct.w + 4 and ct.act ~= cu then
           z = nil
-          if ct.act == 'fleet' then O() else a3(a6()); B.kind, B.top = 'saved', 1 end
+          if ct.act == 'fleet' then O(); B.recent = nil
+          elseif ct.act == 'recent' then B.show_recent()
+          else a3(a6()); B.kind, B.top, B.recent = 'saved', 1, nil end
         end
       end
     end
