@@ -370,7 +370,7 @@ local function aO(aP, aQ)
   if not aP:find('%d%s*%a') then aP = aP:upper() end      -- as pill() draws it
   return Z(aQ or 'small', aP) + 20
 end
--- a gauge (mobiGlas): slanted segments, filled to ratio 0..1
+-- a gauge (mobiGlas): slanted segments filled to ratio 0..1, the empty ones only underlined (calmer on e-ink)
 local function aP(aQ, aR, aS, aT, aU, aV)
   local aW = math.max(6, aU)
   local aX = math.max(3, a(aT + 2, aW + 2))
@@ -382,7 +382,7 @@ local function aP(aQ, aR, aS, aT, aU, aV)
     local a1 = math.floor(aR + a0 * (aW + 2))
     local a2 = math.floor(aR + a0 * (aW + 2) + aW)
     local a3 = { a1 + aY, aS, a2, aS, a2 - aY, aS + aU, a1, aS + aU }
-    if a0 < aZ then aQ:polygon(a3, { fill = true }) else aQ:polygon(a3, { line_width = 1 }) end
+    if a0 < aZ then aQ:polygon(a3, { fill = true }) else aQ:rect(a1, aS + aU - 1, a2 - aY - a1, 2, { fill = true }) end
   end
 end
 local function aQ(aR, aS, aT, aU)
@@ -446,13 +446,15 @@ local function aX(aY, aZ, a0, a1)
   aY:polygon({ d + 94, g - 2, d + 98, g - 2, d + 104, g + 3, d + 104, g + 6, d + 100, g + 6, d + 94, g + 1 }, { fill = true })
   aY:rect(d + 102, g + 3, f - 102, 3, { fill = true })
 end
--- the footer: a rule, then "< 1 / 5 · hint >" (pager() before footer() sets the page; one page: the hint only)
+-- the footer: a stepped rule (the header's, mirrored: thin, then a step up to thick at the right), then "< 1 / 5 · hint >" (pager() before footer() sets the page; one page: the hint only)
 local aY, aZ
 do
 local a0 = { cur = 1, n = 1 }
 aZ = function(a1, a2, a3) a0.cur, a0.n = a2, a3 end
 aY = function(a1, a2)
-  aL(a1, 0, i, b, 2)
+  a1:rect(0, i, b - 106, 2, { fill = true })
+  a1:polygon({ b - 108, i, b - 103, i - 4, b - 98, i - 4, b - 103, i + 2, b - 108, i + 2 }, { fill = true })
+  a1:rect(b - 100, i - 4, 100, 3, { fill = true })
   local a3 = a2 or ''
   if a0.n > 1 then
     a3 = a0.cur .. ' / ' .. a0.n .. (a3 ~= '' and ('  ·  ' .. a3) or '')
@@ -947,7 +949,7 @@ local function bi(bj, bk, bl, bm)
   local function bo(bp) bn[#bn + 1] = bp end
   if bm then
     local bp, bq = aB(bm)
-    if bp > 0 then bo({ k = 'img', h = bq + 14, w = bp, ih = bq }) end
+    if bp > 0 then bo({ k = 'img', h = bq + 26, w = bp, ih = bq, mk = (bl:match('^(.-) ·') or ''):upper() }) end
   end
   local bp = ad(bk, 'large', f)
   bo({ k = 'title', lines = bp, h = #bp * 32 + 2 })
@@ -1342,7 +1344,7 @@ end
 -- Home: the ship of the day (picture left, facts right), Play (the group tools), the catalog
 local bm, bn = 68, 150
 -- (one table: the main chunk is near Lua's 200 locals)
-local bo = { PLAY_Y = 262, PLAY_H = 58, GRID_Y = 432, TILE_H = 84, GAP = 8, ABOUT_X = b - d - 176 - 38 }
+local bo = { PLAY_Y = 262, PLAY_H = 58, GRID_Y = 432, TILE_H = 84, GAP = 8, ABOUT_X = b - d - 160 - 36 }
 local bp = 722
 local function bq(br)
   local bs = a((f - 2 * bo.GAP), 3)
@@ -1414,8 +1416,8 @@ local function bv(bw)
   if aq() then aQ(bw, d, 22, 10); bx = d + 22
   else bw:polygon({ d + 11, 26, d + 11, 40, d - 2, 40 }, { fill = true }); bx = d + 16 end
   aG(bw, bx, 16, 'VERSE CODEX', 'large')
-  bw:circle(bo.ABOUT_X + 15, 33, 14, { line_width = 2 })
-  aG(bw, bo.ABOUT_X + 15 - a(Z('medium', 'i'), 2), 21, 'i', 'medium')
+  aK(bw, bo.ABOUT_X, 18, 28, 30, 7, { lw = 2 })   -- About: a cut-corner "i"
+  aG(bw, bo.ABOUT_X + 14 - a(Z('medium', 'i'), 2), 21, 'i', 'medium')
   U.emerg_button(bw)            -- Emergency, top right (49_group.lua)
   -- the stepped rule under the title (as in header())
   bw:rect(d, g - 10, 96, 3, { fill = true })
@@ -3610,13 +3612,11 @@ U.unext = function()
   end
   return ct
 end
--- a progress ring: an outline with an arc for the share done, the count inside
+-- a progress counter (mobiGlas): "3/11" in a cut-corner cell, black once started
 U.ring = function(ct, cu, cv, cw, cx)
-  ct:circle(cu, cv, 21, { line_width = 2 })
-  if cx > 0 and cw >= cx then ct:circle(cu, cv, 21, { fill = true })
-  elseif cw > 0 then ct:arc(cu, cv, 17, 270, 270 + math.floor(360 * cw / cx + 0.5), { line_width = 6 }) end
-  local cy = tostring(cw)
-  aG(ct, cu - a(Z('small', cy), 2), cv - 11, cy, 'small', (cx > 0 and cw >= cx) and r or q)
+  local cy = cw .. '/' .. cx
+  aK(ct, cu, cv, 46, 32, 6, cw > 0 and { fill = true } or { lw = 2 })
+  aG(ct, cu + 23 - a(Z('small', cy), 2), cv + 6, cy, 'small', cw > 0 and r or q)
 end
 
 local function ct(cu)
@@ -3648,8 +3648,8 @@ local function ct(cu)
     if not cA then break end
     local cB = cy + cz * cd.U_H
     local cC, cD = ck(cA), #cA.steps
-    local cE = cC == cD and 'Done' or (cC .. ' / ' .. cD)
-    U.ring(cu, d + 21, cB + 32, cC, cD)
+    local cE = cC == cD and 'Done' or ''     -- the count is in the cell at the left
+    U.ring(cu, d, cB + 16, cC, cD)
     aJ(cu, b - d - 18, cB + 8, cE, 'small')
     aG(cu, d + 56, cB + 6, ac(cA.name, 'medium', f - 56 - Z('small', cE) - 30), 'medium')
     aF(cu, d + 56, cB + 36, ac(cA.sub, 'small', f - 86), 'small')
@@ -3657,7 +3657,7 @@ local function ct(cu)
     aL(cu, d + 56, cB + cd.U_H - 2, f - 56, 1)
   end
   aZ(cu, U.upage, cs(#U.U, cd.U_ROWS))
-  aY(cu, 'Ring: steps done · your ticks stay on this device')
+  aY(cu, 'Your ticks stay on this device')
 end
 
 -- the first step not ticked yet (nil when all are done)
@@ -3815,10 +3815,10 @@ cw.warn = function(cx, cy, cz, cA)
 end
 
 U.emerg_button = function(cx)
-  local cy = b - d - 176
-  aK(cx, cy, 12, 176, 42, 21, { lw = 3 })
+  local cy = b - d - 160
+  aK(cx, cy, 12, 160, 42, 21, { lw = 3 })
   cw.warn(cx, cy + 12, 20, 24)
-  aG(cx, cy + 46, 21, 'Emergency', 'medium')
+  aG(cx, cy + 44, 23, 'EMERGENCY', 'small')
 end
 
 cw.load = function()
@@ -4431,6 +4431,13 @@ end
 local function cd(ce, cf, cg)
   if cf.k == 'img' then
     ce:image(D.img, d + a((f - cf.w), 2), cg + 4)
+    -- corner brackets round the picture, the maker set into the bottom edge (a mobiGlas scan)
+    local ch = cg + cf.ih + 14
+    for ci, cj in ipairs({ { d, cg, 1, 1 }, { b - d, cg, -1, 1 }, { d, ch, 1, -1 }, { b - d, ch, -1, -1 } }) do
+      ce:rect(cj[3] > 0 and cj[1] or cj[1] - 3, cj[4] > 0 and cj[2] or cj[2] - 18, 3, 18, { fill = true })
+      ce:rect(cj[3] > 0 and cj[1] or cj[1] - 18, cj[4] > 0 and cj[2] or cj[2] - 3, 18, 3, { fill = true })
+    end
+    if cf.mk ~= '' then aJ(ce, b - d - 26, ch - 13, ac(cf.mk, 'small', 200), 'small') end
   elseif cf.k == 'title' then
     for ch, ci in ipairs(cf.lines) do aG(ce, d, cg + (ch - 1) * 32, ci, 'large') end
   elseif cf.k == 'sub' then
@@ -5121,7 +5128,7 @@ local function co()
 end
 
 local function cp(cq, cr)
-  if cr < 64 and cq >= b - d - 180 then U.open_emerg(); return end
+  if cr < 64 and cq >= b - d - 164 then U.open_emerg(); return end
   if cr < 64 and cq >= bo.ABOUT_X - 8 then a6(); a2('about'); return end
   if cr < 64 and cq < a(b, 2) and aq() then pcall(function() ctx:host_quit() end); return end
   if cr >= bp then
