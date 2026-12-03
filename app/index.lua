@@ -1415,7 +1415,8 @@ local function bv(bw)
   local bx = d
   if aq() then aQ(bw, d, 22, 10); bx = d + 22
   else bw:polygon({ d + 11, 26, d + 11, 40, d - 2, 40 }, { fill = true }); bx = d + 16 end
-  aG(bw, bx, 16, 'VERSE CODEX', 'large')
+  -- the title in the large font unless the reader's font is too wide for it beside the (i)
+  aG(bw, bx, 16, 'VERSE CODEX', Z('large', 'VERSE CODEX') <= bo.ABOUT_X - bx - 8 and 'large' or 'medium')
   aK(bw, bo.ABOUT_X, 18, 28, 30, 7, { lw = 2 })   -- About: a cut-corner "i"
   aG(bw, bo.ABOUT_X + 14 - a(Z('medium', 'i'), 2), 21, 'i', 'medium')
   U.emerg_button(bw)            -- Emergency, top right (49_group.lua)
@@ -3818,7 +3819,9 @@ U.emerg_button = function(cx)
   local cy = b - d - 160
   aK(cx, cy, 12, 160, 42, 21, { lw = 3 })
   cw.warn(cx, cy + 12, 20, 24)
-  aG(cx, cy + 44, 23, 'EMERGENCY', 'small')
+  -- capitals when they fit (the reader's font may be wider), else mixed case, trimmed if need be
+  local cz = Z('small', 'EMERGENCY') <= 160 - 44 - 12 and 'EMERGENCY' or ac('Emergency', 'small', 160 - 44 - 12)
+  aG(cx, cy + 44, 23, cz, 'small')
 end
 
 cw.load = function()
